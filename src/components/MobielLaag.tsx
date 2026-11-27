@@ -31,7 +31,10 @@ export function Laag({ className, label, children }: { className: string; label:
     const titel = ref.current?.querySelector<HTMLElement>('h1[tabindex="-1"]');
     (titel ?? ref.current)?.focus({ preventScroll: true });
     // De rest van de pagina achter het venster is niet bereikbaar met Tab of een schermlezer (aria-modal alleen is niet genoeg)
-    const achter = [...(ref.current?.parentElement?.children ?? [])].filter((e): e is HTMLElement => e !== ref.current && e instanceof HTMLElement && !e.inert);
+    // Ook de onderbalk (die onder het venster ligt). Geen aria-modal: dan zou een schermlezer ook de spelerbalk (Speler.tsx,
+    // buiten het venster) verbergen; inert houdt de rest al onbereikbaar.
+    const nav = document.querySelector<HTMLElement>('.bottom-nav');
+    const achter = [...(ref.current?.parentElement?.children ?? []), ...(nav ? [nav] : [])].filter((e): e is HTMLElement => e !== ref.current && e instanceof HTMLElement && !e.inert);
     achter.forEach((e) => (e.inert = true));
     return () => {
       achter.forEach((e) => (e.inert = false));
@@ -44,7 +47,6 @@ export function Laag({ className, label, children }: { className: string; label:
       ref={ref}
       className={`am-laag ${className}`}
       role="dialog"
-      aria-modal="true"
       aria-label={label}
       tabIndex={-1}
       onKeyDown={(e) => {

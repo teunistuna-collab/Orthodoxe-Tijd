@@ -1,6 +1,6 @@
 // Controle van de speler (lib/speler.ts): de pure staatfuncties. Draaien: npm run check:speler
 import assert from 'node:assert/strict';
-import { bronVan, heeftOpname, naEinde, naFout, naVolgende, naVorige, opnieuw, type SpelerStaat } from '../src/lib/speler';
+import { bronVan, hervat, heeftOpname, koppelMediaSession, naEinde, naFout, naVolgende, naVorige, opnieuw, pauze, type SpelerStaat } from '../src/lib/speler';
 
 const s = (index: number, lijst = [83, 84, 85]): SpelerStaat => ({ lijst, index, speelt: true, titel: 'Negende uur', klaar: false, melding: null });
 
@@ -23,5 +23,16 @@ assert.equal(bronVan(84), '/audio/psalmen/psalm-084.mp3');
 assert.equal(bronVan(1), null);
 assert.equal(heeftOpname(148), true);
 assert.equal(heeftOpname(1), false);
+
+// Vergrendelscherm (Media Session): afspelen en pauze doen precies dat (geen wissel), en een browser die een knop niet kent
+// (setActionHandler gooit) breekt het laden van de app niet; de andere knoppen worden wel gekoppeld
+{
+  const gekoppeld: Record<string, unknown> = {};
+  const ms = { setActionHandler: (actie: string, f: unknown) => { if (actie === 'previoustrack') throw new TypeError('onbekend'); gekoppeld[actie] = f; } };
+  assert.doesNotThrow(() => koppelMediaSession(ms));
+  assert.equal(gekoppeld.play, hervat);
+  assert.equal(gekoppeld.pause, pauze);
+  assert.ok(typeof gekoppeld.nexttrack === 'function');
+}
 
 console.log('speler: alle controles geslaagd');

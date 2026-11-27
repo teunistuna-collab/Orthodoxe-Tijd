@@ -126,9 +126,24 @@ function werkMediaSessionBij() {
   const nr = staat.lijst[staat.index];
   navigator.mediaSession.metadata = nr ? new MediaMetadata({ title: `Psalm ${nr}`, artist: staat.titel, album: 'Orthodoxe Tijd' }) : null;
 }
-if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
-  navigator.mediaSession.setActionHandler('play', wissel);
-  navigator.mediaSession.setActionHandler('pause', wissel);
-  navigator.mediaSession.setActionHandler('nexttrack', volgende);
-  navigator.mediaSession.setActionHandler('previoustrack', vorige);
+/** Afspelen en pauze precies zoals gevraagd (het vergrendelscherm kan een andere stand denken dan de speler). */
+export function hervat() {
+  if (!staat.lijst.length) return;
+  if (staat.klaar || !audio) return wissel();
+  if (audio.paused) void audio.play().catch(() => zet({ ...staat, speelt: false }));
 }
+export function pauze() {
+  audio?.pause();
+}
+/** Koppelt de knoppen van het vergrendelscherm; een browser die een knop niet kent, breekt zo het laden van de app niet. */
+export function koppelMediaSession(ms: Pick<MediaSession, 'setActionHandler'>) {
+  const knoppen: [MediaSessionAction, () => void][] = [['play', hervat], ['pause', pauze], ['nexttrack', volgende], ['previoustrack', vorige]];
+  for (const [actie, f] of knoppen) {
+    try {
+      ms.setActionHandler(actie, f);
+    } catch {
+      /* deze knop kent de browser niet */
+    }
+  }
+}
+if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) koppelMediaSession(navigator.mediaSession);
