@@ -39,22 +39,33 @@ export interface Psalm {
  * scripts/psalmen.check.ts controleert dit tegen psalmen.json en of de audiobestanden echt bestaan.
  */
 const SPOTIFY = 'https://open.spotify.com/episode/';
+const A = (n: number) => `/audio/psalmen/psalm-${String(n).padStart(3, '0')}.mp3`;
 export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: string; spotify?: string }> = {
   // Psalm 3, 37, 87 en 142: de tekst uit de Hexapsalm (parochie, 20-11-2026), zonder aanwijzingen (scripts/psalmen-uit-pdf.mjs)
   3: { tekst: true, mt: 3 },
-  24: { tekst: true, mt: 25, spotify: SPOTIFY + '0NKuEgEoj22Zh19LJezfgo' },
-  37: { tekst: true, mt: 38 },
-  50: { tekst: true, mt: 51, spotify: SPOTIFY + '4KurhPj7vA2GyMIz2fz077' },
-  62: { tekst: true, mt: 63, spotify: SPOTIFY + '5tq6vbtT4hJEyVW4z3Nu4D' },
-  84: { tekst: true, mt: 85, spotify: SPOTIFY + '4DShQW0DArd2zNMJ18gypx' },
-  87: { tekst: true, mt: 88 },
-  89: { tekst: true, mt: 90, spotify: SPOTIFY + '4FgFvTxwWpFrED5Mh6Liud' },
-  90: { tekst: true, mt: 91, spotify: SPOTIFY + '5YMsHG3SUGN8Y7FrCDvdxo' },
-  102: { tekst: true, mt: 103 },
-  103: { tekst: true, mt: 104, spotify: SPOTIFY + '14xz55Rz248tCs0V2kK6zY' },
+  // Opnames: aangeleverd 27-11-2026 (public/audio/psalmen); psalmen met alleen een opname hebben geen "tekst"
+  24: { tekst: true, mt: 25, audio: A(24), spotify: SPOTIFY + '0NKuEgEoj22Zh19LJezfgo' },
+  37: { tekst: true, mt: 38, audio: A(37) },
+  50: { tekst: true, mt: 51, audio: A(50), spotify: SPOTIFY + '4KurhPj7vA2GyMIz2fz077' },
+  62: { tekst: true, mt: 63, audio: A(62), spotify: SPOTIFY + '5tq6vbtT4hJEyVW4z3Nu4D' },
+  69: { mt: 70, audio: A(69) },
+  83: { mt: 84, audio: A(83) },
+  84: { tekst: true, mt: 85, audio: A(84), spotify: SPOTIFY + '4DShQW0DArd2zNMJ18gypx' },
+  85: { mt: 86, audio: A(85) },
+  87: { tekst: true, mt: 88, audio: A(87) },
+  89: { tekst: true, mt: 90, audio: A(89), spotify: SPOTIFY + '4FgFvTxwWpFrED5Mh6Liud' },
+  90: { tekst: true, mt: 91, audio: A(90), spotify: SPOTIFY + '5YMsHG3SUGN8Y7FrCDvdxo' },
+  100: { mt: 101, audio: A(100) },
+  102: { tekst: true, mt: 103, audio: A(102) },
+  103: { tekst: true, mt: 104, audio: A(103), spotify: SPOTIFY + '14xz55Rz248tCs0V2kK6zY' },
+  116: { mt: 117, audio: A(116) },
   118: { tekst: true, spotify: SPOTIFY + '3XVIwDOok000qHWsBRik2W' },
-  140: { tekst: true, mt: 141 },
-  142: { tekst: true, mt: 143 },
+  120: { mt: 121, audio: A(120) },
+  129: { mt: 130, audio: A(129) },
+  140: { tekst: true, mt: 141, audio: A(140) },
+  142: { tekst: true, mt: 143, audio: A(142) },
+  148: { audio: A(148) },
+  149: { audio: A(149) },
 };
 
 /**
