@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { Mode } from './kalender';
+import { huidigeGebedstijden, useGebedstijden } from './gebedstijden';
 import { STANDAARD, aanDeBeurt, ietsAan, meldingenRond, schoonVoorkeuren, vandaagIn, vergeetOud, voorDeServer, type Herinneringen, type Melding } from './herinneringPlanning';
 
 export { AVOND, OCHTEND, STANDAARD, ietsAan, meldingenRond, type Herinneringen, type Melding, type Vooraf } from './herinneringPlanning';
@@ -120,7 +121,7 @@ async function synchroniseer(h: Herinneringen, mode: Mode) {
       const { publicKey } = (await r.json()) as { publicKey: string };
       ab = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: sleutelBytes(publicKey) });
     }
-    const r = await post('/api/push/abonnement', { abonnement: ab.toJSON(), voorkeuren: voorDeServer(h), mode, tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    const r = await post('/api/push/abonnement', { abonnement: ab.toJSON(), voorkeuren: voorDeServer(metTijden(h)), mode, tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
     zetPush(r.ok ? 'aan' : 'fout');
   } catch {
     zetPush('fout');
@@ -130,7 +131,13 @@ async function synchroniseer(h: Herinneringen, mode: Mode) {
 /* ---------- Tonen terwijl de app open is ---------- */
 
 /** De eerstvolgende herinnering vanaf nu (binnen twee dagen), voor de uitleg in Instellingen. */
-export const volgendeMelding = (h: Herinneringen, mode: Mode, nu = new Date()) => meldingenRond(vandaagIn(), h, mode).find((m) => m.tijd.getTime() > nu.getTime());
+/** De voorkeuren met de huidige gebedstijden erbij (lib/gebedstijden.ts). */
+const metTijden = (h: Herinneringen): Herinneringen => {
+  const g = huidigeGebedstijden();
+  return { ...h, tijden: g.tijden, derdeZesdeSamen: g.derdeZesdeSamen };
+};
+
+export const volgendeMelding = (h: Herinneringen, mode: Mode, nu = new Date()) => meldingenRond(vandaagIn(), metTijden(h), mode).find((m) => m.tijd.getTime() > nu.getTime());
 
 export async function toon(m: Pick<Melding, 'id' | 'titel' | 'tekst' | 'url'>) {
   const opties: NotificationOptions = { body: m.tekst, tag: m.id, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', data: { url: m.url } };
@@ -158,7 +165,7 @@ function leesVerstuurd(): Record<string, number> {
 export function controleer(mode: Mode, nu = Date.now()) {
   if (push === 'aan' || toestemming() !== 'granted' || !ietsAan(huidig)) return;
   const verstuurd = leesVerstuurd();
-  const lijst = aanDeBeurt(huidig, mode, verstuurd, nu);
+  const lijst = aanDeBeurt(metTijden(huidig), mode, verstuurd, nu);
   if (!lijst.length) return;
   for (const m of lijst) verstuurd[m.id] = nu;
   vergeetOud(verstuurd, nu);
@@ -173,12 +180,13 @@ export function controleer(mode: Mode, nu = Date.now()) {
 /** In App: houdt de pushaanmelding bij, controleert elke 30 s zelf (als push niet werkt) en volgt een tik op een melding. */
 export function useHerinneringPlanner(mode: Mode) {
   const h = useHerinneringen();
+  const g = useGebedstijden();
   // Bij openen en na elke wijziging (keuze, kalender, tijdzone van het apparaat) de server bijwerken; even wachten zodat
   // snel achter elkaar tikken één aanmelding geeft.
   useEffect(() => {
     const t = window.setTimeout(() => void synchroniseer(h, mode), 800);
     return () => window.clearTimeout(t);
-  }, [h, mode]);
+  }, [h, g, mode]); // g: na een andere gebedstijd ook de server bijwerken
   useEffect(() => {
     const tik = () => controleer(mode);
     tik();

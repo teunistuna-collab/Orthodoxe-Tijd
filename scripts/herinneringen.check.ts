@@ -102,4 +102,12 @@ assert.equal(schoonVoorkeuren({ naamdagLijst: 'kapot' }).naamdagLijst.length, 0)
 // Privacy: de namen gaan alleen naar de meldingenserver als Naamdagen aanstaat
 assert.deepEqual(voorDeServer({ ...naam, naamdagen: false }).naamdagLijst, []);
 assert.deepEqual(voorDeServer(naam).naamdagLijst, naam.naamdagLijst);
+// Eigen gebedstijden: de melding volgt de eigen tijd; bij samennemen geen aparte melding voor het Zesde uur
+const eigen = meldingenRond(utc(2026, 11, 28), { ...STANDAARD, uren: ['Vespers', 'Zesde Uur'], tijden: { Vespers: '20:00' } }, 'oud').filter((m) => m.id.endsWith('2026-11-28'));
+assert.equal(eigen.find((m) => m.id.startsWith('uur:Vespers'))!.tijd.getHours(), 20);
+const samen = meldingenRond(utc(2026, 11, 28), { ...STANDAARD, uren: ['Zesde Uur'], derdeZesdeSamen: true }, 'oud');
+assert.equal(samen.filter((m) => m.id.startsWith('uur:Zesde Uur')).length, 0);
+assert.deepEqual(schoonVoorkeuren({ tijden: { Vespers: '20:00', Metten: 'x' }, derdeZesdeSamen: true }).tijden, { Vespers: '20:00' });
+assert.equal(schoonVoorkeuren({ derdeZesdeSamen: true }).derdeZesdeSamen, true);
+
 console.log('herinneringen: alle controles geslaagd');

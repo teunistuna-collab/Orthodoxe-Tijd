@@ -24,9 +24,13 @@ export interface Herinneringen {
   naamdagen: boolean;
   /** Kopie van Onze heiligen (lib/onzeHeiligenOpslag.ts), zodat de planning en de pushserver de naamdagen kennen. */
   naamdagLijst: Naamdag[];
+  /** Eigen gebedstijden (lib/gebedstijden.ts), zodat app en meldingenserver dezelfde tijden gebruiken */
+  tijden: Record<string, string>;
+  /** Derde en zesde uur samen: dan geen aparte melding voor het Zesde uur */
+  derdeZesdeSamen: boolean;
 }
 
-export const STANDAARD: Herinneringen = { uren: [], vooraf: 0, vasten: false, vastenMoment: 'avond', alleenGroteVasten: false, feesten: false, feestKeuze: 'alle', feestIds: [], feestMoment: 'ervoor', naamdagen: false, naamdagLijst: [] };
+export const STANDAARD: Herinneringen = { uren: [], vooraf: 0, vasten: false, vastenMoment: 'avond', alleenGroteVasten: false, feesten: false, feestKeuze: 'alle', feestIds: [], feestMoment: 'ervoor', naamdagen: false, naamdagLijst: [], tijden: {}, derdeZesdeSamen: false };
 
 /** Vaste meldtijden voor vasten en feesten: de avond ervoor om 20.00 uur, de dag zelf om 7.00 uur (lokale tijd). */
 export const AVOND = 20;
@@ -58,6 +62,8 @@ export function schoonVoorkeuren(v: unknown): Herinneringen {
     feestMoment: kies(o.feestMoment, ['ervoor', 'dag'] as const, 'ervoor'),
     naamdagen: o.naamdagen === true,
     naamdagLijst: (Array.isArray(o.naamdagLijst) ? o.naamdagLijst : []).map(schoonNaamdag).filter((n): n is Naamdag => !!n).slice(0, MAX_HEILIGEN),
+    tijden: Object.fromEntries(Object.entries(o.tijden && typeof o.tijden === 'object' ? (o.tijden as Record<string, unknown>) : {}).filter((e): e is [string, string] => UREN.has(e[0]) && typeof e[1] === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(e[1]))),
+    derdeZesdeSamen: o.derdeZesdeSamen === true,
   };
 }
 
@@ -128,7 +134,8 @@ export function meldingenRond(dag: Date, h: Herinneringen, mode: Mode, tz?: stri
     const sleutel = ymd(d);
     for (const s of serviceConfig) {
       if (!h.uren.includes(s.title)) continue;
-      const [uur, minuut] = s.time.split(':').map(Number);
+      if (h.derdeZesdeSamen && s.title === 'Zesde Uur') continue;
+      const [uur, minuut] = (h.tijden?.[s.title] ?? s.time).split(':').map(Number);
       uit.push({
         id: `uur:${s.title}:${sleutel}`, // zonder het moment: een andere keuze vooraf geeft geen tweede melding
         tijd: kloktijd(d, uur, minuut - h.vooraf, tz),
