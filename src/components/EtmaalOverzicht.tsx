@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { INITIALEN, serviceConfig, type ServiceMapping } from '../lib/etmaal';
 import { usePaginaOpen } from '../lib/paginaOpen';
+import { tijdVan, useGebedstijden } from '../lib/gebedstijden';
 import NisKop from './NisKop';
 import { terugNaarGroep } from '../lib/navigatie';
 import './Vandaag.css';
@@ -23,6 +24,7 @@ const buren = (i: number) => [i, (i + 1) % N, (i + N - 1) % N];
 export default function EtmaalOverzicht({ nuIndex, onOpen }: { nuIndex: number; onOpen: (index: number) => void }) {
   const open = usePaginaOpen('etmaal');
   const [handmatig, setHandmatig] = useState<number | null>(null);
+  const gebedstijden = useGebedstijden();
   const gekozen = handmatig ?? nuIndex;
   const dienst = serviceConfig[gekozen];
 
@@ -75,7 +77,7 @@ export default function EtmaalOverzicht({ nuIndex, onOpen }: { nuIndex: number; 
           {serviceConfig.map((s, i) => (
             <li key={s.title}>
               <button type="button" className={i === gekozen ? 'is-actief' : undefined} aria-pressed={i === gekozen} aria-current={i === nuIndex ? 'time' : undefined} onClick={() => setHandmatig(i)}>
-                <time>{s.time}</time>
+                <time>{tijdVan(s.title, gebedstijden)}</time>
                 <span>{naam(s.title)}</span>
                 <ChevronRight aria-hidden="true" />
               </button>

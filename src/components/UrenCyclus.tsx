@@ -7,7 +7,7 @@ import { OPEN_DIENST_EVENT } from '../lib/events';
 import { CycleTransition, LiturgicalPopup, TimeSanctificationTimeline } from './CycleSections';
 import { ETMAAL_INFO, ETMAAL_INLEIDING } from '../lib/cyclusTeksten';
 import { serviceConfig, type PsalmMapping } from '../lib/etmaal';
-import { dienstOp, useGebedstijden } from '../lib/gebedstijden';
+import { dienstOp, tijdVan, useGebedstijden } from '../lib/gebedstijden';
 import EtmaalOverzicht from './EtmaalOverzicht';
 import EtmaalMobiel from './EtmaalMobiel';
 import { useMobiel } from '../lib/desktop';
@@ -181,7 +181,7 @@ export default function UrenCyclus() {
         <Modal
           open
           onClose={closeModal}
-          eyebrow={`${currentService.time} uur`}
+          eyebrow={`${tijdVan(currentService.title, gebedstijden)} uur`}
           title={currentTitle}
           centerTitle
           maxWidth="max-w-3xl"

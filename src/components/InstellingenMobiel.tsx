@@ -237,6 +237,26 @@ function Kalender() {
   );
 }
 
+/** Tijdveld dat tijdens het typen niet terugspringt: tussenwaarden (bij "20" eerst "02:00") blijven staan; alleen een
+ *  geldige tijd wordt bewaard, en bij het verlaten van het veld toont het weer de bewaarde tijd. */
+function TijdVeld({ waarde, min, onZet }: { waarde: string; min?: string; onZet: (t: string) => void }) {
+  const [concept, setConcept] = useState<string | null>(null);
+  return (
+    <input
+      className="ism-tijd"
+      type="time"
+      value={concept ?? waarde}
+      min={min}
+      onChange={(e) => {
+        const t = e.target.value;
+        setConcept(t);
+        if (t && (!min || t >= min)) onZet(t);
+      }}
+      onBlur={() => setConcept(null)}
+    />
+  );
+}
+
 // Eigen gebedstijden (lib/gebedstijden.ts): ze bepalen het actuele uur, de herinneringen en vanaf wanneer liturgisch de
 // volgende dag begint (de tijd van de Vespers).
 function Gebedsuren() {
@@ -250,7 +270,7 @@ function Gebedsuren() {
           <li key={s.title}>
             <label className="ism-regel">
               <span className="ism-tekst"><b>{naamVan(s)}</b>{s.title === 'Vespers' && <span>Begin van de liturgische dag</span>}</span>
-              <input className="ism-tijd" type="time" value={tijdVan(s.title, g)} min={s.title === 'Vespers' ? '12:00' : undefined} onChange={(e) => e.target.value && zetTijd(s.title, e.target.value)} />
+              <TijdVeld waarde={tijdVan(s.title, g)} min={s.title === 'Vespers' ? '12:00' : undefined} onZet={(t) => zetTijd(s.title, t)} />
             </label>
           </li>
         ))}

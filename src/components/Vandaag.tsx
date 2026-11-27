@@ -281,6 +281,8 @@ export default function Vandaag() {
                 </div>
               </div>
 
+              {/* Vanaf de vespers: het feest, de heiligen en de lezingen hieronder zijn al van de volgende dag */}
+              {kerkLabel && <p className="vm2-kerklabel">{kerkLabel}</p>}
               {/* Het feest of de gedachtenis van de dag; alleen als de kalender er een heeft */}
               {hoofdFeest && (
                 <div className="vg-ingang vg-feestdag">
