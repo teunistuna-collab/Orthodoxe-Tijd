@@ -22,9 +22,11 @@ export type Onderdeel =
 
 export type KortStap = { soort: 'aanbidding' } | { soort: 'kernvers'; kernvers: ServiceMapping['kernvers'] } | { soort: 'jezusgebed' };
 
-/** De eerste pagina van Kort: de aanbidding, in twee alinea's (tekst exact zoals aangeleverd, 15-11-2026). */
+/** De eerste pagina van Kort: de aanbidding, drie regels (aangeleverd 15-11-2026; "neerknielen" aaneen en de middelste
+ *  regel aangevuld op aanwijzing van de gebruiker, 27-11-2026). */
 export const AANBIDDING = [
-  'Kom laat ons aanbidden en neer knielen voor onze Koning God,',
+  'Kom laat ons aanbidden en neerknielen voor onze Koning God,',
+  'kom laat ons aanbidden en neerknielen voor Christus, onze Koning en God,',
   'kom laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en God.',
 ];
 export type BronOnderdeel = { psalm: number; alleen?: 'zon-en-feestdag' } | { hexapsalm: number } | { gebed: string } | { titel: string; tekst: string | null };

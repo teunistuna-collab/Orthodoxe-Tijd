@@ -215,7 +215,16 @@ function StapInhoud({ stap }: { stap: Onderdeel | KortStap }) {
     return (
       <>
         <h1 className="sr-only" tabIndex={-1}>Aanbidding</h1>
-        {AANBIDDING.map((alinea) => <p key={alinea} className="gw-gebed gw-aanbidding">{alinea}</p>)}
+        {/* Elke regel vast afgebroken vóór "voor", zodat de drie regels gelijk lopen ("… aanbidden en neerknielen" / "voor …") */}
+        {AANBIDDING.map((alinea) => {
+          const i = alinea.indexOf(' voor ');
+          return (
+            <p key={alinea} className="gw-gebed gw-aanbidding">
+              <span>{alinea.slice(0, i)}</span>
+              <span>{alinea.slice(i + 1)}</span>
+            </p>
+          );
+        })}
       </>
     );
   if (stap.soort === 'psalm') return <PsalmStap nr={stap.nr} titel={stap.titel} />;

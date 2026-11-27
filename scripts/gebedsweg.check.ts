@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { serviceConfig, slugVan } from '../src/lib/etmaal';
-import { bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, stapIndex } from '../src/lib/gebedsweg';
+import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, stapIndex } from '../src/lib/gebedsweg';
 
 const uur = (titel: string) => serviceConfig.find((d) => d.title === titel)!;
 const alles = () => true;
@@ -124,5 +124,10 @@ assert.equal(leesUurBestand({ onderdelen: [{ hexapsalm: 50 }] }), null);
   assert.equal(heelUurLabel([gb(false), ps(83, true), ps(84, true)]), 'Bid de beschikbare psalmen');
   assert.equal(heelUurLabel([gb(true), ps(83, true), ps(84, false)]), 'Bid de beschikbare delen');
 }
+
+// De aanbidding van Bid kort: drie regels, "neerknielen" aaneen
+assert.equal(AANBIDDING.length, 3);
+assert.ok(AANBIDDING.every((r) => r.includes('neerknielen') && !r.includes('neer knielen')));
+assert.ok(AANBIDDING[1].includes('voor Christus, onze Koning en God'));
 
 console.log('gebedsweg: alle controles geslaagd');
