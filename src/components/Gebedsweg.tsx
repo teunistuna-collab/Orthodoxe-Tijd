@@ -15,6 +15,7 @@ import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { Verzen } from './PsalterMobiel';
 import { useHexaPsalm, type HexaStrofe } from '../lib/hexapsalm';
 import { heeftOpname, speel } from '../lib/speler';
+import { LuisterKnop } from './Speler';
 import { SIERKRUIS } from './symbolen';
 import './gebedsweg.css';
 
@@ -203,7 +204,7 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
         </div>
       </div>
       <div className="gw-vlak">
-        <StapInhoud stap={stap} />
+        <StapInhoud stap={stap} d={d} />
       </div>
       <div className="gw-voet">
         <a className="gw-verder" href={laatste ? amen : bidPad(slug, weg, i + 2)}>{laatste ? 'Amen' : 'Verder'}</a>
@@ -213,7 +214,7 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
   );
 }
 
-function StapInhoud({ stap }: { stap: Onderdeel | KortStap }) {
+function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap; d: ServiceMapping }) {
   if (stap.soort === 'kernvers')
     return (
       <>
@@ -238,8 +239,8 @@ function StapInhoud({ stap }: { stap: Onderdeel | KortStap }) {
         })}
       </>
     );
-  if (stap.soort === 'psalm') return <PsalmStap nr={stap.nr} titel={stap.titel} />;
-  if (stap.soort === 'hexapsalm') return <HexapsalmStap nr={stap.nr} />;
+  if (stap.soort === 'psalm') return <PsalmStap nr={stap.nr} titel={stap.titel} d={d} />;
+  if (stap.soort === 'hexapsalm') return <HexapsalmStap nr={stap.nr} d={d} />;
   const tekst = stap.soort === 'gebed' ? GEBEDEN.find((g) => g.id === stap.id)?.tekst : stap.tekst;
   return (
     <>
@@ -285,13 +286,14 @@ function HexaStrofen({ strofen }: { strofen: HexaStrofe[] }) {
   );
 }
 
-function HexapsalmStap({ nr }: { nr: number }) {
+function HexapsalmStap({ nr, d }: { nr: number; d: ServiceMapping }) {
   const psalm = useHexaPsalm(nr);
   return (
     <>
       <p className="gw-label gw-hexa-label">Hexapsalm</p>
       <h1 className="gw-titel" tabIndex={-1}>Psalm {nr}</h1>
       <Sierlijn />
+      <LuisterKnop nr={nr} titel={naamVan(d)} />
       {psalm === null ? (
         <p className="gw-noot">De tekst wordt geladen…</p>
       ) : psalm === 'fout' ? (
@@ -306,7 +308,7 @@ function HexapsalmStap({ nr }: { nr: number }) {
   );
 }
 
-function PsalmStap({ nr, titel }: { nr: number; titel: string }) {
+function PsalmStap({ nr, titel, d }: { nr: number; titel: string; d: ServiceMapping }) {
   const [teksten, setTeksten] = useState<PsalmTeksten | null>(null);
   const [fout, setFout] = useState(false);
   useEffect(() => {
@@ -317,6 +319,7 @@ function PsalmStap({ nr, titel }: { nr: number; titel: string }) {
     <>
       <h1 className="gw-titel" tabIndex={-1}>{titel}</h1>
       <Sierlijn />
+      <LuisterKnop nr={nr} titel={naamVan(d)} />
       {tekst ? <Verzen verzen={tekst.verzen} idVoorvoegsel="gw-vers" /> : <p className="gw-noot">{fout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>}
     </>
   );

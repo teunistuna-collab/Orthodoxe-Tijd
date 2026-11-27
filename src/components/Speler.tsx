@@ -1,5 +1,5 @@
-import { Pause, Play, RotateCcw, SkipBack, SkipForward, X } from 'lucide-react';
-import { sluit, useSpeler, volgende, vorige, wissel } from '../lib/speler';
+import { Headphones, Pause, Play, RotateCcw, SkipBack, SkipForward, X } from 'lucide-react';
+import { heeftOpname, sluit, speel, useSpeler, volgende, vorige, wissel } from '../lib/speler';
 import './speler.css';
 
 // De spelerbalk (spec psalmaudio): smal, direct boven de onderbalk, alleen als er iets in de speler staat. Titel van de
@@ -34,5 +34,19 @@ export default function Speler() {
         <X aria-hidden="true" />
       </button>
     </section>
+  );
+}
+
+/** "Luister" bij een losse psalm: start de speler met alleen deze psalm; speelt hij al, dan pauzeren/hervatten. */
+export function LuisterKnop({ nr, titel }: { nr: number; titel: string }) {
+  const s = useSpeler();
+  if (!heeftOpname(nr)) return null;
+  const deze = s.lijst.length === 1 && s.lijst[0] === nr;
+  const speelt = deze && s.speelt;
+  return (
+    <button type="button" className="luister-knop" aria-pressed={speelt} onClick={() => (deze ? wissel() : speel([nr], titel))}>
+      {speelt ? <Pause aria-hidden="true" /> : <Headphones aria-hidden="true" />}
+      <span>{speelt ? 'Pauzeer' : `Luister naar Psalm ${nr}`}</span>
+    </button>
   );
 }

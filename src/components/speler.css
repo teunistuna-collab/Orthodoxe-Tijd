@@ -19,3 +19,9 @@
   /* In een volledige laag (die de onderbalk bedekt) zit de balk helemaal onderaan */
   html:has(.am-laag:not(.em-laag)) .speler { bottom: env(safe-area-inset-bottom); }
 }
+
+/* "Luister naar Psalm …" (Psalter en gebed): een rustige knop in de stijl van de keuzes */
+#top .luister-knop, .luister-knop { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px auto 12px; padding: 0 16px; border: 1px solid rgba(176, 126, 37, .6); border-radius: 999px; background: rgba(255, 249, 235, .55); font-family: var(--font-lees); font-size: 16px; color: #6e4a20; cursor: pointer; }
+.luister-knop svg { width: 18px; height: 18px; color: #7d5218; }
+html.lees-nacht .luister-knop, .gw.is-nacht .luister-knop { border-color: rgba(217, 181, 110, .5); background: rgba(255, 250, 238, .06); color: #e9dcc0; }
+.luister-knop:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }

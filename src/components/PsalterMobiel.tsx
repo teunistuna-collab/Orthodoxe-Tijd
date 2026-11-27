@@ -5,6 +5,7 @@ import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik,
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
+import { LuisterKnop } from './Speler';
 import { vorigeAdres } from '../lib/vorigAdres';
 import { KATHISMA_UITLEG, LEESPLEK, NIET_BESCHIKBAAR, kathismaPad, leesPlek, stukNaam } from './psalmenAdres';
 import { useApp } from '../lib/context';
@@ -213,7 +214,7 @@ export function Verzen({ verzen, idVoorvoegsel }: { verzen: PsalmBlok[]; idVoorv
   );
 }
 
-function LeesKop({ terug, titel, deelPad, audioSrc, leeg, slim }: { terug: string; titel: string; deelPad: string; audioSrc?: string; leeg?: boolean; slim?: boolean }) {
+function LeesKop({ terug, titel, deelPad, leeg, slim }: { terug: string; titel: string; deelPad: string; leeg?: boolean; slim?: boolean }) {
   const [bediening, setBediening] = useState(false);
   const bewaard = useFavorieten().includes(deelPad);
   return (
@@ -224,7 +225,7 @@ function LeesKop({ terug, titel, deelPad, audioSrc, leeg, slim }: { terug: strin
         slim={slim}
         rechts={
           <>
-            <button type="button" className="am-knopje am-aa" aria-expanded={bediening} aria-label="Tekstgrootte, avondweergave en audio" onClick={() => setBediening((b) => !b)}>
+            <button type="button" className="am-knopje am-aa" aria-expanded={bediening} aria-label="Tekstgrootte en avondweergave" onClick={() => setBediening((b) => !b)}>
               Aa
             </button>
             {/* Bewaren en delen alleen als er tekst is (een lege pagina bewaar je niet) */}
@@ -239,7 +240,7 @@ function LeesKop({ terug, titel, deelPad, audioSrc, leeg, slim }: { terug: strin
           </>
         }
       />
-      {bediening && <Leesbediening className="am-lb" audioSrc={audioSrc} />}
+      {bediening && <Leesbediening className="am-lb" />}
     </>
   );
 }
@@ -303,7 +304,7 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
 
   return (
     <Laag className="am-lees pm-lees" label={psalm.title}>
-      <LeesKop terug={terug} slim={!!herkomst} titel={psalm.title} deelPad={pad} audioSrc={psalm.hasText ? psalm.audioSrc : undefined} leeg={!psalm.hasText} />
+      <LeesKop terug={terug} slim={!!herkomst} titel={psalm.title} deelPad={pad} leeg={!psalm.hasText} />
       <article ref={vlakRef} className="pm-lees-vlak lees-vlak">
         <header className="pm-lees-kop">
           {k && <p className="pm-context">Kathisma {k.nr}{stap ? ` · Stasis ${stap.deel}` : ''}</p>}
@@ -314,6 +315,8 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
           {psalm.subtitle && <p className="pm-opschrift">{psalm.subtitle}</p>}
           {stap?.vanVers && <p className="pm-opschrift">Verzen {stap.vanVers}–{stap.totVers}</p>}
           <Sierlijn />
+          {/* Luisteren naar de aangeleverde opname (ook als de tekst nog volgt); via de ene speler van de app */}
+          <LuisterKnop nr={psalm.septuagintNumber} titel="Psalter" />
         </header>
         {/* Luisteren, zoals op de webversie: de aflevering van de podcast "Psalmen van de Vroege Kerk" (NBG) over deze
             psalm; op een telefoon opent die in de Spotify-app (de ingesloten speler speelt daar zonder login alleen een
