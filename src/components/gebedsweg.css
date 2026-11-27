@@ -49,7 +49,13 @@
 #top#top#top#top#top#top#top#top#top .gw-bid .am-kop { grid-template-columns: 44px 1fr 44px; }
 #top#top#top#top#top#top#top#top#top .gw-bid .am-terug { justify-content: center; width: 44px; padding: 0; font-size: 28px; line-height: 1; color: var(--gw-zacht) !important; }
 .gw-context { font-family: var(--font-titel); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gw-accent); }
-.gw-vlak { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; padding: 8px 26px 24px; overflow-y: auto; overscroll-behavior: contain; }
+/* Korte tekst staat in het midden, lange tekst begint bovenaan en is helemaal te scrollen. Geen "justify-content: safe
+   center": oudere Safari (iPhone) kent "safe" niet en centreert dan gewoon, waardoor de eerste verzen boven de scrollrand
+   vallen en onbereikbaar zijn (melding 27-11-2026, Psalm 84). De vulruimte hieronder doet hetzelfde, overal. */
+.gw-vlak { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 8px 26px 24px; overflow-y: auto; overscroll-behavior: contain; }
+/* Onzichtbare vulruimte vóór en na de inhoud (ook als de eerste kop alleen voor schermlezers is) */
+.gw-vlak::before { content: ""; margin-top: auto; }
+.gw-vlak::after { content: ""; margin-bottom: auto; }
 #top#top#top#top#top#top#top#top#top .gw-titel { margin: 0; font-family: var(--font-lees) !important; font-weight: 400 !important; font-size: 26px; letter-spacing: normal; text-transform: none; color: var(--gw-accent); }
 .gw-titel:focus { outline: none; }
 .gw-groot { margin: 0; font-family: var(--font-lees); font-size: 24px; line-height: 1.45; text-wrap: balance; }
@@ -67,7 +73,9 @@
 
 /* Kort: dezelfde achtergrond als het pijlgebed op Vandaag (vandaag-mobiel.css, .vm2-bidden), tekst licht en onderaan */
 .gw.is-kort { --gw-tekst: #f6ead2; --gw-zacht: #e0c48a; --gw-accent: #e0b95a; background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 42%, rgba(21, 11, 6, .82) 66%, rgba(21, 11, 6, .94)), url('/images/vandaag/pijlgebed-hoek.webp') center top / cover no-repeat, #150b06; }
-.gw.is-kort .gw-vlak { justify-content: flex-end; padding-bottom: 12px; }
+/* Bid kort: de tekst onderaan op het beeld; bij lange tekst gewoon vanaf boven te scrollen (geen flex-end, zelfde reden) */
+.gw.is-kort .gw-vlak { justify-content: flex-start; padding-bottom: 12px; }
+.gw.is-kort .gw-vlak::after { margin-bottom: 0; }
 .gw.is-kort .gw-groot { text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 .gw.is-kort .gw-context { text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
 
@@ -114,7 +122,8 @@
 #top#top#top#top#top#top#top#top#top .gw-bid .gw-aa { width: 40px; font-family: var(--font-lees); font-size: 19px; line-height: 1; }
 .gw-aa sup { font-size: 12px; }
 #top#top#top#top#top#top#top#top#top .gw-bid .gw-aa:disabled { opacity: .35; cursor: default; }
-.gw-bid .gw-vlak { zoom: var(--lees-schaal, 1); }
+/* De tekstgrootte op de inhoud, niet op het scrollende vlak zelf (zoom op een scrollvlak rekent in Safari de scrollhoogte verkeerd) */
+.gw-bid .gw-vlak > * { zoom: var(--lees-schaal, 1); }
 
 /* Hexapsalm (20-11-2026): de regels zoals aangeleverd (inspringing per regel, geen hangende inspringing van het Psalter);
    liturgische aanwijzingen kleiner en in rood (--pm-rood), zodat niemand ze hardop leest; een witregel na de opening */
