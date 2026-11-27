@@ -106,3 +106,9 @@
 .ism-banner .am-sierlijn { margin: 2px auto 2px; }
 .ism-banner .em-titel { font-size: 34px; }
 .ism-banner .am-onder { font-size: 16px; }
+
+/* Gebedstijden (InstellingenMobiel, scherm Gebedsuren): per dienst een tijdveld rechts op de regel */
+.ism-tijd { flex: none; min-height: 44px; padding: 0 8px; border: 1px solid rgba(176, 126, 37, .6); border-radius: 6px; background: rgba(255, 249, 235, .8); font: inherit; font-size: 18px; color: var(--inkt); }
+.ism-tijd:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top label.ism-regel { cursor: pointer; }
+#top#top#top#top#top#top#top#top .ism-herstel { display: block; min-height: 44px; margin: 6px auto 14px; padding: 0 16px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #6e4a20; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

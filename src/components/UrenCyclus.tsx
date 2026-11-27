@@ -6,7 +6,8 @@ import { vergrendelScroll } from '../lib/scrollLock';
 import { OPEN_DIENST_EVENT } from '../lib/events';
 import { CycleTransition, LiturgicalPopup, TimeSanctificationTimeline } from './CycleSections';
 import { ETMAAL_INFO, ETMAAL_INLEIDING } from '../lib/cyclusTeksten';
-import { dienstVanHetUur, serviceConfig, type PsalmMapping } from '../lib/etmaal';
+import { serviceConfig, type PsalmMapping } from '../lib/etmaal';
+import { dienstOp, useGebedstijden } from '../lib/gebedstijden';
 import EtmaalOverzicht from './EtmaalOverzicht';
 import EtmaalMobiel from './EtmaalMobiel';
 import { useMobiel } from '../lib/desktop';
@@ -52,6 +53,7 @@ export default function UrenCyclus() {
   const currentService = serviceConfig[modalState?.serviceIndex ?? open ?? 0];
   // De dienst van nu volgt de klok; elke minuut opnieuw bekijken.
   const [nu, setNu] = useState(() => new Date());
+  const gebedstijden = useGebedstijden();
   useEffect(() => {
     const t = window.setInterval(() => setNu(new Date()), 60_000);
     return () => window.clearInterval(t);
@@ -143,7 +145,7 @@ export default function UrenCyclus() {
     setModalState(null);
   };
 
-  const nuDienst = dienstVanHetUur(nu);
+  const nuDienst = dienstOp(nu, gebedstijden);
   const nuIndex = serviceConfig.indexOf(nuDienst);
 
   if (mobiel) return <EtmaalMobiel />;

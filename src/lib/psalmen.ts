@@ -1,4 +1,5 @@
-import { dienstVanHetUur, serviceConfig } from './etmaal';
+import { serviceConfig } from './etmaal';
+import { dienstOp, huidigeGebedstijden } from './gebedstijden';
 
 // Centrale psalmendata voor Psalmen, en later Vandaag, Etmaal, het zoeken, favorieten en de app.
 // Nummering: Septuagint (primair). Er wordt niets omgerekend of aangevuld zonder gecontroleerde bron.
@@ -207,9 +208,9 @@ export const PSALMEN: Psalm[] = Array.from({ length: 150 }, (_, i) => {
   };
 });
 
-/** Psalm van de dienst die nu aan de beurt is (dienst met het laatste begintijdstip vóór of op dit uur). */
+/** Psalm van de dienst die nu aan de beurt is (volgens de eigen gebedstijden, lib/gebedstijden.ts). */
 export function psalmVanHetUur(nu: Date): number {
-  return Number(dienstVanHetUur(nu).psalms[0].title.replace(/^Psalm /, ''));
+  return Number(dienstOp(nu, huidigeGebedstijden()).psalms[0].title.replace(/^Psalm /, ''));
 }
 
 /* ---------- Teksten (apart geladen, ±40 KB) ---------- */

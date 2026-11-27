@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { BookOpen, ChevronRight, Search, Star } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { usePaginaOpen } from '../lib/paginaOpen';
@@ -6,7 +6,8 @@ import { usePijlgebed } from '../lib/pijlgebed';
 import { KruisTeken, VastenSymbool } from './ui';
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
 import { kerkRegel, dagInfo, formatDag, hoofdletter } from '../lib/kalender';
-import { dienstVanHetUur, slugVan } from '../lib/etmaal';
+import { slugVan } from '../lib/etmaal';
+import { useDienstNu } from '../lib/gebedstijden';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, type HtcLezingRef } from '../lib/htc';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { vastenGroep } from '../lib/vasten';
@@ -46,14 +47,7 @@ export default function Vandaag() {
   const open = usePaginaOpen('vandaag');
   const { mode, vandaag, vandaagYmd, rooster, heiligen, openDag, openLezing, openDagLezingen, openDagHeiligen, openDagPascha, openZoeken } = useApp();
   const pijlgebed = usePijlgebed();
-  const [uurMoment, setUurMoment] = useState(() => dienstVanHetUur(new Date()));
-
-  useEffect(() => {
-    const update = () => setUurMoment(dienstVanHetUur(new Date()));
-    update();
-    const timer = window.setInterval(update, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const uurMoment = useDienstNu(); // volgens de eigen gebedstijden (lib/gebedstijden.ts)
 
   const dag = useMemo(() => dagInfo(vandaag, mode, vandaagYmd), [vandaag, mode, vandaagYmd]);
   const weekthema = WEEKTHEMAS[dag.weekdag];

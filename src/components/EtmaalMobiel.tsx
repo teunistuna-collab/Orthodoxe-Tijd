@@ -2,7 +2,8 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { ETMAAL_INFO, ETMAAL_INLEIDING } from '../lib/cyclusTeksten';
-import { dienstVanHetUur, naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
+import { useDienstNu } from '../lib/gebedstijden';
+import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { OPEN_DIENST_EVENT } from '../lib/events';
 import { gaNaar, terugNaarGroep } from '../lib/navigatie';
 import { herkomstVan, vorigeAdres } from '../lib/vorigAdres';
@@ -49,15 +50,6 @@ const volgHash = (f: () => void) => {
   return () => window.removeEventListener('hashchange', f);
 };
 const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#etmaal\/(.+)$/)?.[1] ?? '');
-
-function useNuDienst() {
-  const [nu, setNu] = useState(() => dienstVanHetUur(new Date()));
-  useEffect(() => {
-    const t = window.setInterval(() => setNu(dienstVanHetUur(new Date())), 60_000);
-    return () => window.clearInterval(t);
-  }, []);
-  return nu;
-}
 
 // 1. Overzicht
 function Overzicht({ nu }: { nu: ServiceMapping }) {
@@ -252,7 +244,7 @@ function EtmaalLees({ info }: { info: InfoKey }) {
 
 export default function EtmaalMobiel() {
   const onderdeel = useOnderdeel();
-  const nu = useNuDienst();
+  const nu = useDienstNu();
   // Vandaag opent het gebedsuur van nu: op mobiel direct het begin van de gebedsweg.
   useEffect(() => {
     const opDienst = (e: Event) => {

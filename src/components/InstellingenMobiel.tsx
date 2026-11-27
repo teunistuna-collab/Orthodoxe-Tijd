@@ -7,6 +7,7 @@ import { useLeesvoorkeur, zetKleur, zetStap, type Kleurweergave } from '../lib/l
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { HANDEN } from './symbolen';
 import { naamVan, serviceConfig } from '../lib/etmaal';
+import { herstelTijden, tijdVan, useGebedstijden, zetSamen, zetTijd } from '../lib/gebedstijden';
 import { DERTIEN } from '../lib/feesten';
 import { AVOND, OCHTEND, ietsAan, toestemming, toon, useHerinneringen, usePushStatus, volgendeMelding, vraagToestemming, zetHerinneringen, type Herinneringen as HerinneringKeuzes, type PushStatus, type Toestemming } from '../lib/herinneringen';
 import './etmaal-mobiel.css';
@@ -236,10 +237,29 @@ function Kalender() {
   );
 }
 
+// Eigen gebedstijden (lib/gebedstijden.ts): ze bepalen het actuele uur, de herinneringen en vanaf wanneer liturgisch de
+// volgende dag begint (de tijd van de Vespers).
 function Gebedsuren() {
+  const g = useGebedstijden();
   return (
-    <Scherm titel="Gebedsuren" onder="Weergave en herinneringen" label="Gebedsuren" beeld="80% 40%">
-      <p className="ism-uitleg">Het actuele gebedsuur op Vandaag en Bidden volgt de klok van je apparaat: van de Middernacht tot de Completen.</p>
+    <Scherm titel="Gebedsuren" onder="Tijden en herinneringen" label="Gebedsuren" beeld="80% 40%">
+      <p className="ism-uitleg">Kies de tijden die bij je leven passen. Ze bepalen het actuele gebedsuur op Vandaag en Bidden en je herinneringen. Vanaf de tijd van de Vespers begint liturgisch de volgende dag: dan staan de lezingen en de heiligen van morgen klaar.</p>
+      <h2 className="ism-label">Tijden</h2>
+      <ul className="ism-lijst">
+        {serviceConfig.map((s) => (
+          <li key={s.title}>
+            <label className="ism-regel">
+              <span className="ism-tekst"><b>{naamVan(s)}</b>{s.title === 'Vespers' && <span>Begin van de liturgische dag</span>}</span>
+              <input className="ism-tijd" type="time" value={tijdVan(s.title, g)} min={s.title === 'Vespers' ? '12:00' : undefined} onChange={(e) => e.target.value && zetTijd(s.title, e.target.value)} />
+            </label>
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="ism-herstel" onClick={herstelTijden}>Standaardtijden herstellen</button>
+      <ul className="ism-lijst">
+        <Schakel titel="Derde en zesde uur samen" onder="Eén gebedsuur van het Derde tot het Negende uur" aan={g.derdeZesdeSamen} onWissel={() => zetSamen(!g.derdeZesdeSamen)} />
+      </ul>
+      <h2 className="ism-label">Meer</h2>
       <ul className="ism-lijst">
         <Regel href="#etmaal" symbool={<Clock strokeWidth={1.4} />} titel="De uren van de dag" onder="Bekijk alle gebedsuren op Etmaal" />
         <Regel href="#instellingen/herinneringen" symbool={<Bell strokeWidth={1.4} />} titel="Herinneringen" onder="Een melding bij de gebedsuren" />
@@ -319,6 +339,7 @@ const STATUS: Partial<Record<Toestemming, { titel: string; tekst: string }>> = {
 
 function HerinneringScherm() {
   const h = useHerinneringen();
+  const gt = useGebedstijden();
   const { mode } = useApp();
   const pushStatus = usePushStatus();
   const [status, setStatus] = useState(toestemming);
@@ -400,7 +421,7 @@ function HerinneringScherm() {
       <h2 className="ism-label">Gebedsuren</h2>
       <ul className="ism-lijst">
         {serviceConfig.map((s) => (
-          <Schakel key={s.title} titel={naamVan(s)} onder={`${s.time.replace(':', '.')} uur`} aan={h.uren.includes(s.title)} uit={uit} onWissel={() => wisselUur(s.title)} />
+          <Schakel key={s.title} titel={naamVan(s)} onder={gt.derdeZesdeSamen && s.title === 'Zesde Uur' ? 'Samen met het Derde uur' : `${tijdVan(s.title, gt).replace(':', '.')} uur`} aan={h.uren.includes(s.title)} uit={uit || (gt.derdeZesdeSamen && s.title === 'Zesde Uur')} onWissel={() => wisselUur(s.title)} />
         ))}
       </ul>
       <p className="ism-veldlabel ism-sublabel">Wanneer</p>
@@ -473,6 +494,7 @@ function Overzicht() {
   const { stap, kleur } = useLeesvoorkeur();
   const { mode } = useApp();
   const h = useHerinneringen();
+  const gt = useGebedstijden();
   const actief = [h.uren.length > 0 && 'Gebedsuren', h.vasten && 'Vastendagen', h.feesten && 'Feesten', h.naamdagen && 'Naamdagen'].filter(Boolean).join(' · ');
   const geblokkeerd = ['denied', 'niet-ondersteund'].includes(toestemming());
   return (
@@ -490,7 +512,7 @@ function Overzicht() {
         <h2 className="ism-label">Gebed en beleving</h2>
         <ul className="ism-lijst">
           <Regel href="#instellingen/pijlgebed" symbool={HANDEN} titel="Mijn pijlgebed" onder={eigen.trim() || STANDAARD_PIJLGEBED} />
-          {/* Rechtstreeks naar de herinneringen; het scherm Gebedsuren blijft bereikbaar via #instellingen/gebedsuren */}
+          <Regel href="#instellingen/gebedsuren" symbool={<Clock strokeWidth={1.4} />} titel="Gebedstijden" onder={`Vespers ${tijdVan('Vespers', gt).replace(':', '.')} uur${gt.derdeZesdeSamen ? ' · derde en zesde uur samen' : ''}`} />
           <Regel href="#instellingen/herinneringen" symbool={<Bell strokeWidth={1.4} />} titel="Herinneringen" onder={geblokkeerd ? 'Meldingen zijn niet toegestaan' : actief || 'Gebedsuren, vastendagen en feesten'} waarde={geblokkeerd ? 'Geblokkeerd' : actief ? undefined : 'Uit'} />
         </ul>
         <h2 className="ism-label">Weergave</h2>

@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { usePaginaOpen } from '../lib/paginaOpen';
-import { dienstVanHetUur, naamVan, slugVan } from '../lib/etmaal';
+import { naamVan, slugVan } from '../lib/etmaal';
+import { useDienstNu } from '../lib/gebedstijden';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { Sierlijn } from './MobielLaag';
 import './bidden.css';
@@ -33,15 +33,8 @@ const Rond = ({ src, positie }: { src: string; positie?: string }) => (
 
 export default function Bidden() {
   const open = usePaginaOpen('bidden');
-  // Het gebedsuur van nu (lib/etmaal.ts), elke minuut bijgewerkt zolang de pagina open is.
-  const [uur, setUur] = useState(() => dienstVanHetUur(new Date()));
-  useEffect(() => {
-    if (!open) return;
-    const bij = () => setUur(dienstVanHetUur(new Date()));
-    bij();
-    const t = setInterval(bij, 60_000);
-    return () => clearInterval(t);
-  }, [open]);
+  // Het gebedsuur van nu, volgens de eigen gebedstijden (lib/gebedstijden.ts)
+  const uur = useDienstNu();
 
   return (
     <section id="bidden" className="am bd">
