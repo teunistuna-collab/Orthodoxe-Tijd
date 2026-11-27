@@ -5,6 +5,7 @@ import { naamVan, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, luisterLijst, onderdelenVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
+import { useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
 import { dagInfo, formatDag, hoofdletter } from '../lib/kalender';
 import { useLeesvoorkeur, vergroot, verklein, zetKleur } from '../lib/leesvoorkeur';
@@ -87,7 +88,11 @@ function Kernvers({ kernvers }: { kernvers: ServiceMapping['kernvers'] }) {
 // 1. Het begin van het uur
 function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: Onderdeel[] | null; terug: string; slim: boolean; extra?: ReactNode }) {
   const { vandaag, vandaagYmd, mode, heiligen } = useApp();
-  const dag = useMemo(() => dagInfo(vandaag, mode, vandaagYmd), [vandaag, mode, vandaagYmd]);
+  const burgerDag = useMemo(() => dagInfo(vandaag, mode, vandaagYmd), [vandaag, mode, vandaagYmd]);
+  // De Kerk vandaag volgt de liturgische dag (vanaf de vespers de volgende); het vasten blijft bij de gewone dag
+  const litDatum = useLiturgischeDatum();
+  const dag = useMemo(() => dagInfo(litDatum, mode, vandaagYmd), [litDatum, mode, vandaagYmd]);
+  const vanafVespers = dag.ymd !== burgerDag.ymd;
   const slug = slugVan(d);
   // Zelfde afleiding als de kaart "Feesten & heiligen" op Vandaag
   const hoofdFeest = dag.feesten[0];
@@ -99,7 +104,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
     : heilige
       ? `${heiligeTitel(heilige.naam)}${meer > 0 ? ` en nog ${meer} ${meer === 1 ? 'heilige' : 'heiligen'}` : ''}`
       : null;
-  const ritme = [dag.toon ? `Toon ${dag.toon}` : null, dag.seizoen, dag.vasten.label.toLowerCase()].filter(Boolean).join(' · ');
+  const ritme = [dag.toon ? `Toon ${dag.toon}` : null, dag.seizoen, burgerDag.vasten.label.toLowerCase()].filter(Boolean).join(' · ');
   const tebidden = delen?.filter((o) => o.beschikbaar) ?? [];
   const kort = delen ? kortVan(d, delen).filter((s) => s.soort === 'kernvers').length : 1; // aantal kernverzen in Kort
   const luister = delen ? luisterLijst(delen, heeftOpname) : [];
@@ -116,8 +121,8 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
       </div>
       <div className="gw-papier">
         {/* Kaartvorm van het pijlgebed op Vandaag (.m-kader), maar compact en ingetogen: wie hier komt, komt om te bidden */}
-        <section className="gw-kerk m-kader" aria-label="De Kerk vandaag">
-          <p className="gw-label">De Kerk vandaag</p>
+        <section className="gw-kerk m-kader" aria-label={vanafVespers ? 'De Kerk vanaf de vespers' : 'De Kerk vandaag'}>
+          <p className="gw-label">{vanafVespers ? 'De Kerk vanaf de vespers' : 'De Kerk vandaag'}</p>
           <b className="m-kader-titel">{hoofdletter(dag.weekdagNaam)} {formatDag(mode === 'oud' ? dag.kerk : dag.civil)}</b>
           {gedachtenis && <span className="m-kader-onder">{gedachtenis}</span>}
           <span className="m-kader-onder">{ritme}</span>

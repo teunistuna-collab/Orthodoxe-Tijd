@@ -68,6 +68,10 @@ function PijlgebedBidden({ pijlgebed }: { pijlgebed: string }) {
 
 export interface VandaagMobielProps {
   dag: DagInfo;
+  /** De liturgische dag (vanaf de vespers de volgende): voor de toon, de periode en de melding bij de lezingen */
+  kerkDag: DagInfo;
+  /** "Vanaf de vespers: zondag 30 november", of null als de liturgische dag de gewone dag is */
+  kerkLabel: string | null;
   pijlgebed: string;
   uur: { titel: string; href: string; onder: string; kernvers: string; open: () => void };
   vasten: { groep: VastenGroep | null; open: () => void };
@@ -82,7 +86,7 @@ export interface VandaagMobielProps {
   betekenis?: ReactNode;
 }
 
-export default function VandaagMobiel({ dag, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus }: VandaagMobielProps) {
+export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus }: VandaagMobielProps) {
   const refs = (lezingen.lijst ?? []).slice(0, 2).map((l) => vertaalRef(l.ref));
   const bidden = usePijlgebedOpen();
   const aftelRegel = aftelling.dagen > 0 ? `Nog ${aftelling.dagen} ${aftelling.dagen === 1 ? 'dag' : 'dagen'} tot ${aftelling.cyclus === 'pascha' ? 'Pascha' : 'de Geboorte'}` : (aftelling.groet?.[0] ?? aftelling.label);
@@ -129,6 +133,7 @@ export default function VandaagMobiel({ dag, pijlgebed, uur, vasten, feest, lezi
 
       {/* De liturgische dag als rustige lijst (mock-up 13-11-2026): per regel het icoon, een klein label, de hoofdregel en zo
           nodig een onderregel, met een pijl; dunne lijnen ertussen in plaats van losse kaarten */}
+      {kerkLabel && <p className="vm2-kerklabel">{kerkLabel}</p>}
       <ul className="vm2-rijen">
         <li>
           <Kaart className="vm2-rij" href="#vasten" onClick={vasten.open}>
@@ -165,7 +170,7 @@ export default function VandaagMobiel({ dag, pijlgebed, uur, vasten, feest, lezi
             </span>
             <span className="vm2-tekst">
               <h2 className="vm2-label">Schriftlezingen van vandaag</h2>
-              {refs.length ? refs.map((r) => <b key={r}>{r.replace(/(\d)-(\d)/g, '$1–$2')}</b>) : <span>{lezingen.geladen ? roosterMelding(dag.ymd) : 'Lezingen worden geladen…'}</span>}
+              {refs.length ? refs.map((r) => <b key={r}>{r.replace(/(\d)-(\d)/g, '$1–$2')}</b>) : <span>{lezingen.geladen ? roosterMelding(kerkDag.ymd) : 'Lezingen worden geladen…'}</span>}
             </span>
             <ChevronRight className="vm2-pijl" aria-hidden="true" />
           </Kaart>
@@ -178,8 +183,8 @@ export default function VandaagMobiel({ dag, pijlgebed, uur, vasten, feest, lezi
             </span>
             <span className="vm2-tekst">
               <h2 className="vm2-label">Het kerkelijk jaar</h2>
-              <b>{dag.seizoen}</b>
-              {(dag.toon || !cyclus) && <span>{[dag.toon ? `Toon ${dag.toon}` : '', cyclus ? '' : aftelRegel].filter(Boolean).join(' · ')}</span>}
+              <b>{kerkDag.seizoen}</b>
+              {(kerkDag.toon || !cyclus) && <span>{[kerkDag.toon ? `Toon ${kerkDag.toon}` : '', cyclus ? '' : aftelRegel].filter(Boolean).join(' · ')}</span>}
             </span>
             <ChevronRight className="vm2-pijl" aria-hidden="true" />
           </Kaart>

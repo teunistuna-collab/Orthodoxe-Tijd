@@ -1,13 +1,13 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BookOpen, ChevronRight, Search, Star } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import { usePijlgebed } from '../lib/pijlgebed';
 import { KruisTeken, VastenSymbool } from './ui';
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
-import { kerkRegel, dagInfo, formatDag, hoofdletter } from '../lib/kalender';
+import { kerkRegel, dagInfo, formatDag, hoofdletter, ymd } from '../lib/kalender';
 import { slugVan } from '../lib/etmaal';
-import { useDienstNu } from '../lib/gebedstijden';
+import { useDienstNu, useLiturgischeDatum } from '../lib/gebedstijden';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, type HtcLezingRef } from '../lib/htc';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { vastenGroep } from '../lib/vasten';
@@ -45,17 +45,23 @@ const FOTO_KOP = { naam: 'kaarslicht', srcSet: '/images/vandaag/christus-kaarsli
 
 export default function Vandaag() {
   const open = usePaginaOpen('vandaag');
-  const { mode, vandaag, vandaagYmd, rooster, heiligen, openDag, openLezing, openDagLezingen, openDagHeiligen, openDagPascha, openZoeken } = useApp();
+  const { mode, vandaag, vandaagYmd, rooster, vraagRooster, heiligen, openDag, openLezing, openDagLezingen, openDagHeiligen, openDagPascha, openZoeken } = useApp();
   const pijlgebed = usePijlgebed();
   const uurMoment = useDienstNu(); // volgens de eigen gebedstijden (lib/gebedstijden.ts)
 
   const dag = useMemo(() => dagInfo(vandaag, mode, vandaagYmd), [vandaag, mode, vandaagYmd]);
+  // De liturgische dag (spec gebedstijden-avondwissel): vanaf de vespers de volgende dag voor de feesten, heiligen,
+  // lezingen en de toon; de datum bovenaan en het vasten blijven bij de gewone dag.
+  const litDatum = useLiturgischeDatum();
+  const kerkDag = useMemo(() => (ymd(litDatum) === dag.ymd ? dag : dagInfo(litDatum, mode, vandaagYmd)), [litDatum, dag, mode, vandaagYmd]);
+  const kerkLabel = kerkDag === dag ? null : `Vanaf de vespers: ${kerkDag.weekdagNaam} ${formatDag(kerkDag.civil)}`;
+  useEffect(() => vraagRooster(kerkDag.ymd), [kerkDag.ymd, vraagRooster]);
   const weekthema = WEEKTHEMAS[dag.weekdag];
   // Op Vandaag alleen de lezingen van de paschacyclus; alle lezingen van de dag staan achter "Lezingen van vandaag".
-  const lezingen = rooster?.[dag.ymd]?.filter(isPaascyclus);
-  const hoofdFeest = dag.feesten[0];
+  const lezingen = rooster?.[kerkDag.ymd]?.filter(isPaascyclus);
+  const hoofdFeest = kerkDag.feesten[0];
   // De eerste echte heilige van de dag (geen voorfeest, "Zaterdag vóór …" of icoon) die niet al het feest van de dag is.
-  const heilige = heiligen?.HEILIGEN[dag.kerkKey]?.find((h) => h.type === 'saint' && !(hoofdFeest && zelfdeGedachtenis(h.naam, hoofdFeest.naam)));
+  const heilige = heiligen?.HEILIGEN[kerkDag.kerkKey]?.find((h) => h.type === 'saint' && !(hoofdFeest && zelfdeGedachtenis(h.naam, hoofdFeest.naam)));
   // Feestdagen (lib/feestdagen.ts): tijdens Pascha en de Geboorte van Christus vervangt het feesticoon het Christusicoon
   // in de kop, met de begroeting en een feestlink eronder. Bij een dagwisseling of andere kalenderkeuze opnieuw bepaald.
   const feest = useMemo(() => feestVoorDag(vandaag, mode), [vandaag, mode]);
@@ -65,12 +71,12 @@ export default function Vandaag() {
   // Onze heiligen: "Naamdag van Sofia" in de kaart Feesten & heiligen (zonder voor wie: de naam van de heilige)
   const onze = useOnzeHeiligen();
   const naamdagen = useMemo(
-    () => [...new Set(naamdagenOp(onze, vandaag, mode).map((n) => (n.voor ? `Naamdag van ${n.voor}` : `Naamdag: ${heiligeTitel(n.heilige)}`)))],
-    [onze, vandaag, mode],
+    () => [...new Set(naamdagenOp(onze, litDatum, mode).map((n) => (n.voor ? `Naamdag van ${n.voor}` : `Naamdag: ${heiligeTitel(n.heilige)}`)))],
+    [onze, litDatum, mode],
   );
   const fotoKop = FOTO_KOP;
   // Het feest van vandaag als klein icoon in de kop; een tik opent het tropaar (of de korte betekenis)
-  const feestIcoon = useMemo(() => feestIcoonVanDag(vandaag, mode), [vandaag, mode]);
+  const feestIcoon = useMemo(() => feestIcoonVanDag(litDatum, mode), [litDatum, mode]);
   const [tropaarOpen, setTropaarOpen] = useState(false);
   const feestIcoonKnop = feestIcoon && (
     <button type="button" className="vg-feest-icoon" onClick={() => setTropaarOpen(true)} aria-haspopup="dialog" aria-label={`${feestIcoon.naam}: ${feestIcoon.troparion ? 'lees het tropaar' : 'over deze dag'}`}>
@@ -86,7 +92,7 @@ export default function Vandaag() {
   // De kerkelijke datum met hetzelfde label als op Kalender (lib/kalender.ts kerkRegel)
   const kerkDatumTekst = kerkRegel(dag.civil, mode);
   const heiligenRegel = heilige ? heiligeTitel(heilige.naam) : heiligen ? 'Bekijk de heiligen van vandaag' : 'Heiligen worden geladen…';
-  const aantalHeiligen = heiligen?.HEILIGEN[dag.kerkKey]?.filter((h) => h.type === 'saint').length ?? 0;
+  const aantalHeiligen = heiligen?.HEILIGEN[kerkDag.kerkKey]?.filter((h) => h.type === 'saint').length ?? 0;
   const feestLabel = hoofdFeest && (hoofdFeest.groot || hoofdFeest.soort === 'pascha' || (hoofdFeest.rang ?? 0) >= 4) ? 'Feest van vandaag' : 'Gedachtenis van vandaag';
   const groep = vastenGroep(dag.vasten.niveau);
   const betekenis = useMemo(() => actieveCyclus(dag.civil, mode) !== null, [dag, mode]);
@@ -95,11 +101,13 @@ export default function Vandaag() {
   const mobiel = useMobiel();
   const cyclusNu = actieveCyclus(dag.civil, mode);
   const aftelling = useMemo(() => aftellingVoor(vandaag, mode), [vandaag, mode]);
-  const alleLezingen = rooster?.[dag.ymd];
+  const alleLezingen = rooster?.[kerkDag.ymd];
   const mobielKaarten = (
     <VandaagMobiel
       cyclus={thema?.cyclus ?? null}
       dag={dag}
+      kerkDag={kerkDag}
+      kerkLabel={kerkLabel}
       pijlgebed={pijlgebed}
       uur={{
         titel: uurMoment.title,
@@ -116,11 +124,11 @@ export default function Vandaag() {
       vasten={{ groep, open: () => openPopup({ pagina: 'vasten', sleutel: dag.ymd }) }}
       feest={{
         ...(hoofdFeest
-          ? { label: 'Feesten & heiligen', naam: hoofdFeest.naam, meer: 0, open: () => openDag(dag.ymd) }
-          : { label: 'Feesten & heiligen', naam: heiligenRegel, meer: heilige ? aantalHeiligen - 1 : 0, open: () => openDagHeiligen(dag.ymd) }),
+          ? { label: 'Feesten & heiligen', naam: hoofdFeest.naam, meer: 0, open: () => openDag(kerkDag.ymd) }
+          : { label: 'Feesten & heiligen', naam: heiligenRegel, meer: heilige ? aantalHeiligen - 1 : 0, open: () => openDagHeiligen(kerkDag.ymd) }),
         naamdagen,
       }}
-      lezingen={{ lijst: lezingen?.length ? lezingen : alleLezingen, geladen: !!rooster, open: () => openDagLezingen(dag.ymd) }}
+      lezingen={{ lijst: lezingen?.length ? lezingen : alleLezingen, geladen: !!rooster, open: () => openDagLezingen(kerkDag.ymd) }}
       ritme={cyclusNu === 'pascha' ? { href: '#pascha', onClick: () => openDagPascha(dag.ymd) } : { href: cyclusNu === 'geboorte' ? '#geboorte' : '#jaar' }}
       aftelling={aftelling}
       betekenis={betekenis && !feest ? <BetekenisVanVandaag dag={dag} /> : undefined}
@@ -131,7 +139,7 @@ export default function Vandaag() {
     const soort = lezingSoort(ref);
     return (
       <li key={`${l.ref}-${i}`}>
-        <button type="button" className="vg-rij" onClick={() => openLezing({ ref: l.ref, tag: l.tag, julianKey: dag.julianKey, civil: vandaag })}>
+        <button type="button" className="vg-rij" onClick={() => openLezing({ ref: l.ref, tag: l.tag, julianKey: kerkDag.julianKey, civil: kerkDag.civil })}>
           <span className="sr-only">{soort === 'evangelie' ? 'Evangelie' : soort === 'oud' ? 'Oude Testament' : 'Apostel'}: </span>
           {ref}
           <ChevronRight aria-hidden="true" />
@@ -267,7 +275,7 @@ export default function Vandaag() {
                   <ChevronRight aria-hidden="true" />
                 </button>
                 <Actie className="vg-cyclusregel vg-cyclus-link" href="#pascha" onClick={() => openDagPascha(dag.ymd)}>
-                  <span>{dag.seizoen}{dag.toon ? ` · Toon ${dag.toon}` : ''}</span>
+                  <span>{kerkDag.seizoen}{kerkDag.toon ? ` · Toon ${kerkDag.toon}` : ''}</span>
                   <ChevronRight aria-hidden="true" />
                 </Actie>
                 </div>
@@ -278,7 +286,7 @@ export default function Vandaag() {
                 <div className="vg-ingang vg-feestdag">
                   <Star className="vg-ingang-icoon vg-ster" aria-hidden="true" />
                   <div>
-                    <h3><Actie className="vg-ingang-link" href="#kalender" onClick={() => openDag(dag.ymd)}>{feestLabel}<ChevronRight aria-hidden="true" /></Actie></h3>
+                    <h3><Actie className="vg-ingang-link" href="#kalender" onClick={() => openDag(kerkDag.ymd)}>{feestLabel}<ChevronRight aria-hidden="true" /></Actie></h3>
                     <p className="vg-sub">{hoofdFeest.naam}</p>
                   </div>
                   <ChevronRight className="vg-ingang-pijl" aria-hidden="true" />
@@ -290,7 +298,7 @@ export default function Vandaag() {
                 <div className="vg-ingang">
                   <span className="vg-ingang-icoon" aria-hidden="true"><KruisTeken /><img className="vg-icoon-m" src="/images/vandaag/iconen/03_heiligen_kruis.webp" alt="" width={69} height={77} decoding="async" /></span>
                   <div>
-                    <h3><Actie className="vg-ingang-link" href="#heiligen" onClick={() => openDagHeiligen(dag.ymd)}>Heiligen van <span className="vg-nw">vandaag<ChevronRight aria-hidden="true" /></span></Actie></h3>
+                    <h3><Actie className="vg-ingang-link" href="#heiligen" onClick={() => openDagHeiligen(kerkDag.ymd)}>Heiligen van <span className="vg-nw">vandaag<ChevronRight aria-hidden="true" /></span></Actie></h3>
                     <p className="vg-sub">{heiligenRegel}</p>
                   </div>
                   <ChevronRight className="vg-ingang-pijl" aria-hidden="true" />
