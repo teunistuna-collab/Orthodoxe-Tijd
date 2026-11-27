@@ -80,8 +80,8 @@ assert.deepEqual(zoekPsalmen(PSALMEN, 'vespers', null).map((p) => p.septuagintNu
 assert.ok(zoekPsalmen(PSALMEN, 'allerhoogste', teksten).some((p) => p.septuagintNumber === 90));
 assert.equal(zoekPsalmen(PSALMEN, '', null).length, 150);
 
-// Opnames (aangeleverd 27-11-2026): naamgeving psalm-NNN.mp3 en precies deze 21 psalmen
-const OPNAMES = [24, 37, 50, 62, 69, 83, 84, 85, 87, 89, 90, 100, 102, 103, 116, 120, 129, 140, 142, 148, 149];
+// Opnames (aangeleverd 27-11-2026, twee zendingen): naamgeving psalm-NNN.mp3 en precies deze 33 psalmen
+const OPNAMES = [3, 5, 16, 19, 20, 24, 37, 50, 53, 54, 62, 69, 83, 84, 85, 87, 89, 90, 100, 102, 103, 116, 118, 120, 129, 134, 135, 140, 141, 142, 148, 149, 150];
 assert.deepEqual(PSALMEN.filter((p) => p.audioSrc).map((p) => p.septuagintNumber), OPNAMES);
 for (const p of PSALMEN.filter((x) => x.audioSrc)) assert.equal(p.audioSrc, `/audio/psalmen/psalm-${String(p.septuagintNumber).padStart(3, '0')}.mp3`);
 

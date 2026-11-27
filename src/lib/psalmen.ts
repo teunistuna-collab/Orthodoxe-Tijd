@@ -42,11 +42,17 @@ const SPOTIFY = 'https://open.spotify.com/episode/';
 const A = (n: number) => `/audio/psalmen/psalm-${String(n).padStart(3, '0')}.mp3`;
 export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: string; spotify?: string }> = {
   // Psalm 3, 37, 87 en 142: de tekst uit de Hexapsalm (parochie, 20-11-2026), zonder aanwijzingen (scripts/psalmen-uit-pdf.mjs)
-  3: { tekst: true, mt: 3 },
-  // Opnames: aangeleverd 27-11-2026 (public/audio/psalmen); psalmen met alleen een opname hebben geen "tekst"
+  // Opnames: aangeleverd 27-11-2026 in twee zendingen (public/audio/psalmen); psalmen met alleen een opname hebben geen "tekst"
+  3: { tekst: true, mt: 3, audio: A(3) },
+  5: { mt: 5, audio: A(5) },
+  16: { mt: 17, audio: A(16) },
+  19: { mt: 20, audio: A(19) },
+  20: { mt: 21, audio: A(20) },
   24: { tekst: true, mt: 25, audio: A(24), spotify: SPOTIFY + '0NKuEgEoj22Zh19LJezfgo' },
   37: { tekst: true, mt: 38, audio: A(37) },
   50: { tekst: true, mt: 51, audio: A(50), spotify: SPOTIFY + '4KurhPj7vA2GyMIz2fz077' },
+  53: { mt: 54, audio: A(53) },
+  54: { mt: 55, audio: A(54) },
   62: { tekst: true, mt: 63, audio: A(62), spotify: SPOTIFY + '5tq6vbtT4hJEyVW4z3Nu4D' },
   69: { mt: 70, audio: A(69) },
   83: { mt: 84, audio: A(83) },
@@ -59,13 +65,17 @@ export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: 
   102: { tekst: true, mt: 103, audio: A(102) },
   103: { tekst: true, mt: 104, audio: A(103), spotify: SPOTIFY + '14xz55Rz248tCs0V2kK6zY' },
   116: { mt: 117, audio: A(116) },
-  118: { tekst: true, spotify: SPOTIFY + '3XVIwDOok000qHWsBRik2W' },
+  118: { tekst: true, audio: A(118), spotify: SPOTIFY + '3XVIwDOok000qHWsBRik2W' },
   120: { mt: 121, audio: A(120) },
   129: { mt: 130, audio: A(129) },
+  134: { mt: 135, audio: A(134) },
+  135: { mt: 136, audio: A(135) },
   140: { tekst: true, mt: 141, audio: A(140) },
+  141: { mt: 142, audio: A(141) },
   142: { tekst: true, mt: 143, audio: A(142) },
   148: { audio: A(148) },
   149: { audio: A(149) },
+  150: { audio: A(150) },
 };
 
 /**
