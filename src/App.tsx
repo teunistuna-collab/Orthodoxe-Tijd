@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from './lib/events';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
+import Speler from './components/Speler';
 import { KopBalk } from './components/NisKop';
 import { Kop } from './components/MobielLaag';
 import { useMobiel } from './lib/desktop';
@@ -331,6 +332,7 @@ export default function App() {
           {blad('bronnen', INHOUD.bronnen)}
         </main>
         <BottomNav pagina={pagina} />
+        <Speler />
         <DagModal ymd={dagOpen} onClose={sluitDag} onNavigate={openDag} />
         <DagLezingen ymd={lezingenDag} onClose={sluitDagLezingen} />
         <DagHeiligen ymd={heiligenDag} onClose={sluitDagHeiligen} />

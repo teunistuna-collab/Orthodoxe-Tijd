@@ -1,0 +1,21 @@
+/* Spelerbalk (Speler.tsx): direct boven de onderbalk, in de kleuren van de onderbalk. --speler-hoogte (lib/speler.ts)
+   schuift pagina's en lagen op, zodat de balk niets bedekt. */
+:root { --speler-hoogte: 0px; }
+.speler { position: fixed; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 140; display: flex; align-items: center; gap: 2px; height: 56px; padding: 0 4px 0 14px; border-top: 1px solid rgba(216, 173, 99, .45); background: linear-gradient(180deg, #1c4b68, #103b59 60%, #09283d); box-shadow: 0 -4px 14px rgba(5, 18, 28, .35); color: #f6ead2; }
+.speler-tekst { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.2; }
+.speler-tekst b { overflow: hidden; font-family: var(--font-lees); font-size: 17px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.speler-tekst span { overflow: hidden; font-family: var(--font-lees); font-size: 14px; white-space: nowrap; text-overflow: ellipsis; color: rgba(246, 234, 210, .85); }
+#top .speler button, .speler button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #f0c977; cursor: pointer; }
+.speler button svg { width: 22px; height: 22px; stroke-width: 1.8; }
+.speler .speler-hoofd svg { width: 26px; height: 26px; }
+.speler button:disabled { opacity: .35; cursor: default; }
+.speler button:focus-visible { outline: 3px solid #e8cf7a; outline-offset: -3px; }
+
+/* Ruimte voor de balk: onderaan de pagina's, de lagen boven de onderbalk (Etmaal) en de volledige lagen (gebed, Psalter) */
+@media (max-width: 767.98px) {
+  #top#top { padding-bottom: calc(60px + var(--speler-hoogte) + env(safe-area-inset-bottom)) !important; }
+  #top .em-laag { bottom: calc(60px + var(--speler-hoogte) + env(safe-area-inset-bottom)) !important; }
+  .am-laag:not(.em-laag) { padding-bottom: var(--speler-hoogte); }
+  /* In een volledige laag (die de onderbalk bedekt) zit de balk helemaal onderaan */
+  html:has(.am-laag:not(.em-laag)) .speler { bottom: env(safe-area-inset-bottom); }
+}
