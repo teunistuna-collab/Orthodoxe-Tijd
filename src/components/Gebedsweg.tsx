@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { naamVan, slugVan, type ServiceMapping } from '../lib/etmaal';
+import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, luisterLijst, onderdelenVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
-import { useLiturgischeDatum } from '../lib/gebedstijden';
+import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
 import { dagInfo, formatDag, hoofdletter } from '../lib/kalender';
 import { useLeesvoorkeur, vergroot, verklein, zetKleur } from '../lib/leesvoorkeur';
@@ -34,6 +34,8 @@ export function Doorsturen({ adres }: { adres: string }) {
 }
 
 /** De onderdelen van het uur, of null zolang het aangeleverde bestand (public/data/uren/<slug>.json) nog laadt. */
+const ZESDE = serviceConfig.find((s) => s.title === 'Zesde Uur')!;
+
 function useOnderdelen(d: ServiceMapping): Onderdeel[] | null {
   const slug = slugVan(d);
   const { vandaag, vandaagYmd, mode } = useApp();
@@ -107,8 +109,12 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
   const ritme = [dag.toon ? `Toon ${dag.toon}` : null, dag.seizoen, burgerDag.vasten.label.toLowerCase()].filter(Boolean).join(' · ');
   const tebidden = delen?.filter((o) => o.beschikbaar) ?? [];
   const kort = delen ? kortVan(d, delen).filter((s) => s.soort === 'kernvers').length : 1; // aantal kernverzen in Kort
-  const luister = delen ? luisterLijst(delen, heeftOpname) : [];
-  const aantalPsalmen = delen?.filter((o) => o.soort === 'psalm' || o.soort === 'hexapsalm').length ?? 0;
+  // Derde en zesde uur samen: bij het Derde uur ook de psalmen van het Zesde uur beluisteren
+  const samen = useGebedstijden().derdeZesdeSamen && d.title === 'Derde Uur';
+  const zesdeDelen = useOnderdelen(ZESDE);
+  const alle = [...(delen ?? []), ...(samen && zesdeDelen ? zesdeDelen : [])];
+  const luister = delen ? luisterLijst(alle, heeftOpname) : [];
+  const aantalPsalmen = alle.filter((o) => o.soort === 'psalm' || o.soort === 'hexapsalm').length;
   return (
     <Laag className="gw gw-begin" label={gebedTitel(d)}>
       <div className="gw-banner">
@@ -149,7 +155,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
           </a>
           {/* Beluister dit uur: de psalmen van dit uur met een opname achter elkaar (spelerbalk onderaan) */}
           {luister.length > 0 && (
-            <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, naamVan(d))}>
+            <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, samen ? 'Derde en zesde uur' : naamVan(d))}>
               <b>Beluister dit uur</b>
               <span className="gw-keuze-onder">{`${luister.length} van ${aantalPsalmen} psalmen als opname`}</span>
               <Headphones className="gw-keuze-pijl" aria-hidden="true" />
@@ -337,11 +343,14 @@ const terugTekst = (terug: string) => (INGANG[terug] ? `Terug naar ${INGANG[teru
 // 3. De afsluiting
 function Afsluiting({ d, nacht, terug }: { d: ServiceMapping; nacht: boolean; terug: string }) {
   useSchermAan(true);
+  const samen = useGebedstijden().derdeZesdeSamen;
   return (
     <Laag className={`gw gw-einde${nacht ? ' is-nacht' : ''}`} label={`${gebedTitel(d)}: einde`}>
       <h1 className="sr-only" tabIndex={-1}>Einde van {gebedTitel(d).toLowerCase()}</h1>
       <span className="gw-kruis">{SIERKRUIS}</span>
       <Kernvers kernvers={d.kernvers} />
+      {/* Derde en zesde uur samen (lib/gebedstijden.ts): verder met het Zesde uur */}
+      {samen && d.title === 'Derde Uur' && <a className="gw-verder" href={bidPad('zesde-uur', 'heel', 1)}>Verder met het Zesde uur</a>}
       <a className="gw-verder" href={terug}>{terugTekst(terug)}</a>
     </Laag>
   );

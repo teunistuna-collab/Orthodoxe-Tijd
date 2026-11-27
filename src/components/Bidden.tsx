@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import { naamVan, slugVan } from '../lib/etmaal';
-import { useDienstNu } from '../lib/gebedstijden';
+import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { Sierlijn } from './MobielLaag';
 import './bidden.css';
@@ -35,6 +35,7 @@ export default function Bidden() {
   const open = usePaginaOpen('bidden');
   // Het gebedsuur van nu, volgens de eigen gebedstijden (lib/gebedstijden.ts)
   const uur = useDienstNu();
+  const samen = useGebedstijden().derdeZesdeSamen;
 
   return (
     <section id="bidden" className="am bd">
@@ -65,7 +66,7 @@ export default function Bidden() {
             <span className="ov-tekst">
               <span className="bd-label">Het gebedsuur van nu</span>
               <b>{naamVan(uur)}</b>
-              <span>{uur.hoofdgedachtenis}</span>
+              <span>{samen && uur.title === 'Derde Uur' ? `${uur.hoofdgedachtenis} · samen met het Zesde uur` : uur.hoofdgedachtenis}</span>
             </span>
             <ChevronRight className="ov-pijl" aria-hidden="true" />
           </a>
