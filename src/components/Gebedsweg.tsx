@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ChevronRight, Moon, Sun } from 'lucide-react';
+import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
+import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, luisterLijst, onderdelenVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGekozenVorm } from '../lib/jezusgebed';
 import { dagInfo, formatDag, hoofdletter } from '../lib/kalender';
@@ -14,6 +14,7 @@ import { Gebedsregels } from './AdemMobiel';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { Verzen } from './PsalterMobiel';
 import { useHexaPsalm, type HexaStrofe } from '../lib/hexapsalm';
+import { heeftOpname, speel } from '../lib/speler';
 import { SIERKRUIS } from './symbolen';
 import './gebedsweg.css';
 
@@ -100,6 +101,8 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
   const ritme = [dag.toon ? `Toon ${dag.toon}` : null, dag.seizoen, dag.vasten.label.toLowerCase()].filter(Boolean).join(' · ');
   const tebidden = delen?.filter((o) => o.beschikbaar) ?? [];
   const kort = delen ? kortVan(d, delen).filter((s) => s.soort === 'kernvers').length : 1; // aantal kernverzen in Kort
+  const luister = delen ? luisterLijst(delen, heeftOpname) : [];
+  const aantalPsalmen = delen?.filter((o) => o.soort === 'psalm' || o.soort === 'hexapsalm').length ?? 0;
   return (
     <Laag className="gw gw-begin" label={gebedTitel(d)}>
       <div className="gw-banner">
@@ -138,6 +141,14 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
             <span className="gw-keuze-onder">{kort > 1 ? `${kort} kernverzen en het Jezusgebed` : 'Het kernvers en het Jezusgebed'}</span>
             <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
           </a>
+          {/* Beluister dit uur: de psalmen van dit uur met een opname achter elkaar (spelerbalk onderaan) */}
+          {luister.length > 0 && (
+            <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, naamVan(d))}>
+              <b>Beluister dit uur</b>
+              <span className="gw-keuze-onder">{`${luister.length} van ${aantalPsalmen} psalmen als opname`}</span>
+              <Headphones className="gw-keuze-pijl" aria-hidden="true" />
+            </button>
+          )}
         </div>
         <h2 className="gw-label gw-inhoud-kop">Inhoud van dit uur</h2>
         <ul className="gw-inhoud">

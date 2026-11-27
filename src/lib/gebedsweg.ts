@@ -131,3 +131,9 @@ export function heelUurLabel(delen: Onderdeel[]): string {
   if (beschikbaar.every((o) => o.soort === 'psalm' || o.soort === 'hexapsalm')) return beschikbaar.length === 1 ? 'Bid de beschikbare psalm' : 'Bid de beschikbare psalmen';
   return 'Bid de beschikbare delen';
 }
+
+/** "Beluister dit uur" (spec psalmaudio): de psalmen van het uur (ook de Hexapsalm) die een opname hebben, in de volgorde
+ *  van het uur. */
+export function luisterLijst(onderdelen: Onderdeel[], heeftOpname: (nr: number) => boolean): number[] {
+  return onderdelen.flatMap((o) => ((o.soort === 'psalm' || o.soort === 'hexapsalm') && heeftOpname(o.nr) ? [o.nr] : []));
+}

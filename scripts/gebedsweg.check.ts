@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { serviceConfig, slugVan } from '../src/lib/etmaal';
-import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, stapIndex } from '../src/lib/gebedsweg';
+import { heeftOpname } from '../src/lib/speler';
+import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, stapIndex } from '../src/lib/gebedsweg';
 
 const uur = (titel: string) => serviceConfig.find((d) => d.title === titel)!;
 const alles = () => true;
@@ -129,5 +130,12 @@ assert.equal(leesUurBestand({ onderdelen: [{ hexapsalm: 50 }] }), null);
 assert.equal(AANBIDDING.length, 3);
 assert.ok(AANBIDDING.every((r) => r.includes('neerknielen') && !r.includes('neer knielen')));
 assert.ok(AANBIDDING[1].includes('voor Christus, onze Koning en God'));
+
+// Beluister dit uur: de psalmen met een opname, in de volgorde van het uur
+assert.deepEqual(luisterLijst(uurMet('Negende Uur', 'negende-uur'), heeftOpname), [83, 84, 85]);
+assert.deepEqual(luisterLijst(uurMet('Vespers', 'vespers'), heeftOpname), [103, 140, 141, 129, 116]);
+assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, false), heeftOpname), [19, 20, 3, 37, 62, 87, 102, 142, 148, 149, 150]);
+assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, true), heeftOpname), [19, 20, 3, 37, 62, 87, 102, 142, 134, 135, 148, 149, 150]); // op zondag ook 134 en 135
+assert.deepEqual(luisterLijst(uurMet('Vespers', 'vespers'), () => false), []);
 
 console.log('gebedsweg: alle controles geslaagd');
