@@ -3,7 +3,7 @@ import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, luisterLijst, onderdelenVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
+import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
@@ -113,8 +113,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
   const samen = useGebedstijden().derdeZesdeSamen && d.title === 'Derde Uur';
   const zesdeDelen = useOnderdelen(ZESDE);
   const alle = [...(delen ?? []), ...(samen && zesdeDelen ? zesdeDelen : [])];
-  const luister = delen ? luisterLijst(alle, heeftOpname) : [];
-  const aantalPsalmen = alle.filter((o) => o.soort === 'psalm' || o.soort === 'hexapsalm').length;
+  const { lijst: luister, totaal: aantalPsalmen } = opnamesVan(alle, heeftOpname);
   return (
     <Laag className="gw gw-begin" label={gebedTitel(d)}>
       <div className="gw-banner">

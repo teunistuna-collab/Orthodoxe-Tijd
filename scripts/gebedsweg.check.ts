@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { serviceConfig, slugVan } from '../src/lib/etmaal';
 import { heeftOpname } from '../src/lib/speler';
-import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, stapIndex } from '../src/lib/gebedsweg';
+import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, opnamesVan, stapIndex } from '../src/lib/gebedsweg';
 
 const uur = (titel: string) => serviceConfig.find((d) => d.title === titel)!;
 const alles = () => true;
@@ -137,5 +137,15 @@ assert.deepEqual(luisterLijst(uurMet('Vespers', 'vespers'), heeftOpname), [103, 
 assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, false), heeftOpname), [19, 20, 3, 37, 62, 87, 102, 142, 148, 149, 150]);
 assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, true), heeftOpname), [19, 20, 3, 37, 62, 87, 102, 142, 134, 135, 148, 149, 150]); // op zondag ook 134 en 135
 assert.deepEqual(luisterLijst(uurMet('Vespers', 'vespers'), () => false), []);
+
+// Opnames per dienst (keuzelijst in de spelerbalk): dezelfde lijst als "Beluister dit uur", plus het aantal psalmen
+for (const d of serviceConfig) {
+  const delen = onderdelenVan(d, leesUurBestand(JSON.parse(readFileSync(`public/data/uren/${slugVan(d)}.json`, 'utf8'))), alles, true);
+  const o = opnamesVan(delen, heeftOpname);
+  assert.deepEqual(o.lijst, luisterLijst(delen, heeftOpname), d.title);
+  assert.equal(o.totaal, delen.filter((x) => x.soort === 'psalm' || x.soort === 'hexapsalm').length, d.title);
+  assert.ok(o.totaal > 0 && o.lijst.length <= o.totaal, d.title);
+}
+assert.deepEqual(opnamesVan(uurMet('Negende Uur', 'negende-uur'), () => false).lijst, []);
 
 console.log('gebedsweg: alle controles geslaagd');

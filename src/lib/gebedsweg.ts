@@ -1,5 +1,5 @@
 import { GEBEDEN } from './gebeden';
-import { naamVan, serviceConfig, type ServiceMapping } from './etmaal';
+import { naamVan, serviceConfig, slugVan, type ServiceMapping } from './etmaal';
 import type { Feest } from './feesten';
 
 /** De psalmen van de Hexapsalm in de Metten (de tekst zelf: lib/hexapsalm.ts). */
@@ -137,3 +137,12 @@ export function heelUurLabel(delen: Onderdeel[]): string {
 export function luisterLijst(onderdelen: Onderdeel[], heeftOpname: (nr: number) => boolean): number[] {
   return onderdelen.flatMap((o) => ((o.soort === 'psalm' || o.soort === 'hexapsalm') && heeftOpname(o.nr) ? [o.nr] : []));
 }
+
+/** De psalmen met een opname (lijst) en het aantal psalmen van het uur (totaal): "2 van 3 psalmen als opname". */
+export function opnamesVan(onderdelen: Onderdeel[], heeftOpname: (nr: number) => boolean) {
+  return { lijst: luisterLijst(onderdelen, heeftOpname), totaal: onderdelen.filter((o) => o.soort === 'psalm' || o.soort === 'hexapsalm').length };
+}
+
+/** De opnames van een uur, uit het aangeleverde uurbestand (zoals "Beluister dit uur"); voor de keuzelijst in de speler. */
+export const uurOpnames = (d: ServiceMapping, zonOfFeest: boolean, heeftOpname: (nr: number) => boolean) =>
+  laadUurBestand(slugVan(d)).then((b) => opnamesVan(onderdelenVan(d, b, () => true, true, zonOfFeest), heeftOpname));
