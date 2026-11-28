@@ -88,13 +88,16 @@ for (const p of hexa.psalmen) {
 
 // Psalmen uit "Bidden met de Vroege Kerk" (public/data/vroege-kerk-psalmen.json, gecontroleerd tegen de docx 28-11-2026)
 // waarvan geen PDF of Hexapsalm-tekst is: alleen de psalmtekst, elke strofe een blok, geen versnummers.
-const MT_VK = { 5: 5, 69: 70, 100: 101, 116: 117, 129: 130, 141: 142 };
-const vk = JSON.parse(readFileSync('public/data/vroege-kerk-psalmen.json', 'utf8'));
-for (const p of vk.psalmen) {
-  if (uit[p.nr]) continue;
-  const verzen = p.strofen.map((s) => ({ regels: s.regels.map((r) => r.tekst) }));
-  uit[p.nr] = { lxx: p.nr, ...(MT_VK[p.nr] ? { mt: MT_VK[p.nr] } : {}), bron: '/data/vroege-kerk-psalmen.json', verzen };
-  console.log(`Psalm ${p.nr}: ${verzen.length} blokken uit Bidden met de Vroege Kerk`);
+// Daarna losse, door de gebruiker aangeleverde psalmen (public/data/psalmen-los.json, 28-11-2026), in hetzelfde formaat.
+const MT_VK = { 5: 5, 16: 17, 53: 54, 69: 70, 100: 101, 116: 117, 129: 130, 141: 142 };
+for (const bestand of ['vroege-kerk-psalmen.json', 'psalmen-los.json']) {
+  const bron = JSON.parse(readFileSync(`public/data/${bestand}`, 'utf8'));
+  for (const p of bron.psalmen) {
+    if (uit[p.nr]) continue;
+    const verzen = p.strofen.map((s) => ({ regels: s.regels.map((r) => r.tekst) }));
+    uit[p.nr] = { lxx: p.nr, ...(MT_VK[p.nr] ? { mt: MT_VK[p.nr] } : {}), bron: `/data/${bestand}`, verzen };
+    console.log(`Psalm ${p.nr}: ${verzen.length} blokken uit ${bron.titel}`);
+  }
 }
 
 const gesorteerd = Object.fromEntries(Object.keys(uit).map(Number).sort((a, b) => a - b).map((n) => [n, uit[n]]));

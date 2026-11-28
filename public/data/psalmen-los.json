@@ -1,0 +1,92 @@
+{
+ "titel": "Losse psalmen",
+ "bron": "Aangeleverd door de gebruiker 28-11-2026 (Psalm 16 en 53); alleen psalmtekst, zonder opschrift; afgebroken regels samengevoegd; typfouten hersteld: 16 'zaakm' → 'zaak,', 'u barmhartigheid' → 'uw barmhartigheid', 'tijden hun leven' → 'tijdens hun leven', punt aan het eind van strofen; 53 'van mij leven' → 'van mijn leven'",
+ "psalmen": [
+  {
+   "nr": 16,
+   "strofen": [
+    { "regels": [
+     { "tekst": "Luister, Heer, naar mijn rechtvaardige zaak," },
+     { "tekst": "sla acht op mijn smeekbede," },
+     { "tekst": "hoor mijn gebed," },
+     { "tekst": "geen bedrog komt over mijn lippen." }
+    ] },
+    { "regels": [
+     { "tekst": "Laat het besluit over mij van U komen;" },
+     { "tekst": "laat mijn ogen oprechtheid aanschouwen." },
+     { "tekst": "U toetste mijn hart, bezocht mij in de nacht;" },
+     { "tekst": "U hebt mij gelouterd" },
+     { "tekst": "en ongerechtigheid is bij mij niet gevonden." }
+    ] },
+    { "regels": [
+     { "tekst": "Om niet de daden van mensen te verkondigen," },
+     { "tekst": "volg ik de moeilijke weg van de woorden van uw lippen." },
+     { "tekst": "Leid mijn voetstappen op uw paden," },
+     { "tekst": "opdat zij niet wankelen." }
+    ] },
+    { "regels": [
+     { "tekst": "Ik roep U, want U verhoort mij, God," },
+     { "tekst": "neig uw oor naar mij en luister naar mijn woorden." },
+     { "tekst": "Toon het wonder van uw barmhartigheid." },
+     { "tekst": "Wie op U hopen, redt U" },
+     { "tekst": "van hen die zich verzetten tegen uw rechterhand." },
+     { "tekst": "Behoud mij als uw oogappel." },
+     { "tekst": "U zult mij beschutten onder uw beschermende vleugels," },
+     { "tekst": "voor de blikken van de goddelozen die mij in ellende storten." },
+     { "tekst": "Mijn vijanden hebben mijn ziel omgeven." }
+    ] },
+    { "regels": [
+     { "tekst": "Zij hebben hun hart met vet gesloten" },
+     { "tekst": "en hun mond spreekt hoogmoedig." },
+     { "tekst": "Waar ze mij eerst hadden verstoten, daar omsingelen ze mij nu;" },
+     { "tekst": "hun ogen zijn erop gericht me op de grond te werpen." },
+     { "tekst": "Ze lagen op de loer voor mij, als een leeuw klaar voor zijn prooi," },
+     { "tekst": "als een leeuwenwelp die zich schuilhoudt." }
+    ] },
+    { "regels": [
+     { "tekst": "Sta op, Heer, wees hun voor een overweldig hen." },
+     { "tekst": "Red mijn ziel van de goddelozen," },
+     { "tekst": "ontruk uw zwaard aan de vijanden van uw hand." }
+    ] },
+    { "regels": [
+     { "tekst": "Heer, zonder hen af van de geringen," },
+     { "tekst": "verstrooi hen tijdens hun leven." },
+     { "tekst": "Met wat U verborgen hebt, hebben zij hun buik gevuld;" },
+     { "tekst": "ze hebben zich verzadigd met onreinheden" },
+     { "tekst": "en hebben de brokken overgelaten voor hun kinderen." },
+     { "tekst": "Maar ik zal in gerechtigheid voor uw aangezicht treden," },
+     { "tekst": "ik zal voldaan zijn wanneer uw glorie mij verschijnt." }
+    ] }
+   ]
+  },
+  {
+   "nr": 53,
+   "strofen": [
+    { "regels": [
+     { "tekst": "God, in uw naam, red mij," },
+     { "tekst": "en door uw macht, doe mij recht." },
+     { "tekst": "God, luister naar mijn gebed," },
+     { "tekst": "geef gehoor aan de woorden van mijn mond." }
+    ] },
+    { "regels": [
+     { "tekst": "Want vreemden staan tegen mij op," },
+     { "tekst": "geweldenaars staan mij naar het leven;" },
+     { "tekst": "zij houden God niet voor ogen." }
+    ] },
+    { "regels": [
+     { "tekst": "Zie: God helpt mij." },
+     { "tekst": "De Heer is de hoeder van mijn leven." },
+     { "tekst": "Hij laat het kwaad terugkeren naar mijn vijanden." },
+     { "tekst": "Roei hen uit door uw waarheid." }
+    ] },
+    { "regels": [
+     { "tekst": "Vrijwillig zal ik U een offer brengen" },
+     { "tekst": "en uw naam belijden, Heer," },
+     { "tekst": "want dat is goed." },
+     { "tekst": "Ja uit elke verdrukking hebt U mij bevrijd" },
+     { "tekst": "en mijn oog keek neer op mijn vijanden." }
+    ] }
+   ]
+  }
+ ]
+}
