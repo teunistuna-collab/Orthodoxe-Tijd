@@ -33,7 +33,9 @@ export function Laag({ className, label, children }: { className: string; label:
     // De rest van de pagina achter het venster is niet bereikbaar met Tab of een schermlezer (aria-modal alleen is niet genoeg)
     // Ook de onderbalk (die onder het venster ligt). Geen aria-modal: dan zou een schermlezer ook de spelerbalk (Speler.tsx,
     // buiten het venster) verbergen; inert houdt de rest al onbereikbaar.
-    const nav = document.querySelector<HTMLElement>('.bottom-nav');
+    // Alleen als het venster de onderbalk ook bedekt: een laag boven de onderbalk (.em-laag: Etmaal, Instellingen, Feesten,
+    // Boeken, …) laat hem zichtbaar en bruikbaar.
+    const nav = ref.current?.classList.contains('em-laag') ? null : document.querySelector<HTMLElement>('.bottom-nav');
     const achter = [...(ref.current?.parentElement?.children ?? []), ...(nav ? [nav] : [])].filter((e): e is HTMLElement => e !== ref.current && e instanceof HTMLElement && !e.inert);
     achter.forEach((e) => (e.inert = true));
     return () => {
