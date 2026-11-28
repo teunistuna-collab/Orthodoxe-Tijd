@@ -90,9 +90,7 @@ const ETMAAL_PSALMEN: Record<string, { onderdeel?: string; psalmen: number[] }[]
   Completen: [{ psalmen: [50, 69, 142] }],
   Middernachtdienst: [{ psalmen: [50, 118] }],
   Metten: [
-    { onderdeel: 'Koninklijk officie', psalmen: [19, 20] },
     { onderdeel: 'Hexapsalm', psalmen: [3, 37, 62, 87, 102, 142] },
-    { onderdeel: 'Polyeleos · alleen op zon- en feestdagen', psalmen: [134, 135] },
     { onderdeel: 'Lofpsalmen', psalmen: [148, 149, 150] },
   ],
   'Eerste Uur': [{ psalmen: [5, 89, 100] }],

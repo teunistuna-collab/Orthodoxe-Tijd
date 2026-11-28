@@ -93,12 +93,12 @@ assert.equal(isZonOfFeestdag({ weekdag: 3, feesten: [{ rang: 4 }] }), true);
 assert.equal(isZonOfFeestdag({ weekdag: 3, feesten: [{ rang: 3 }] }), false);
 assert.equal(isZonOfFeestdag({ weekdag: 3, feesten: [{ groot: true }] }), true);
 
-// Het aangeleverde metten.json: 134 en 135 na de hexapsalm, alleen op zon- en feestdagen
+// Het aangeleverde metten.json, zonder koninklijk officie (19, 20) en polyeleos (134, 135) (gebruiker, 28-11-2026)
 const mettenBestand = leesUurBestand(JSON.parse(readFileSync('public/data/uren/metten.json', 'utf8')));
 assert.ok(mettenBestand);
 const metten = (zonOfFeest: boolean) => onderdelenVan(uur('Metten'), mettenBestand, alles, true, zonOfFeest).map((o) => o.titel);
-assert.ok(!metten(false).includes('Psalm 134') && !metten(false).includes('Psalm 135'));
-assert.deepEqual(metten(true).slice(8, 11), ['Hexapsalm: Psalm 142', 'Psalm 134', 'Psalm 135']);
+for (const zf of [false, true]) for (const n of [19, 20, 134, 135]) assert.ok(!metten(zf).includes(`Psalm ${n}`), `Psalm ${n} in de Metten`);
+assert.deepEqual(metten(true).filter((t) => t.startsWith('Psalm')), ['Psalm 148', 'Psalm 149', 'Psalm 150']);
 // De Hexapsalm: de zes psalmen met de eigen tekst, altijd beschikbaar, en de hoofdknop telt ze als psalmen
 assert.deepEqual(metten(false).filter((t) => t.startsWith('Hexapsalm')), [3, 37, 62, 87, 102, 142].map((n) => `Hexapsalm: Psalm ${n}`));
 assert.equal(leesUurBestand({ onderdelen: [{ hexapsalm: 50 }] }), null);
@@ -134,8 +134,8 @@ assert.ok(AANBIDDING[1].includes('voor Christus, onze Koning en God'));
 // Beluister dit uur: de psalmen met een opname, in de volgorde van het uur
 assert.deepEqual(luisterLijst(uurMet('Negende Uur', 'negende-uur'), heeftOpname), [83, 84, 85]);
 assert.deepEqual(luisterLijst(uurMet('Vespers', 'vespers'), heeftOpname), [103, 140, 141, 129, 116]);
-assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, false), heeftOpname), [19, 20, 3, 37, 62, 87, 102, 142, 148, 149, 150]);
-assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, true), heeftOpname), [19, 20, 3, 37, 62, 87, 102, 142, 134, 135, 148, 149, 150]); // op zondag ook 134 en 135
+assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, false), heeftOpname), [3, 37, 62, 87, 102, 142, 148, 149, 150]);
+assert.deepEqual(luisterLijst(onderdelenVan(uur('Metten'), mettenBestand, alles, true, true), heeftOpname), [3, 37, 62, 87, 102, 142, 148, 149, 150]); // op zondag ook 134 en 135
 assert.deepEqual(luisterLijst(uurMet('Vespers', 'vespers'), () => false), []);
 
 // Opnames per dienst (keuzelijst in de spelerbalk): dezelfde lijst als "Beluister dit uur", plus het aantal psalmen
