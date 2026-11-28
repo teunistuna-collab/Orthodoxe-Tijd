@@ -44,7 +44,7 @@ const A = (n: number) => `/audio/psalmen/psalm-${String(n).padStart(3, '0')}.mp3
 export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: string; spotify?: string }> = {
   // Psalm 3, 37, 87 en 142: de tekst uit de Hexapsalm (parochie, 20-11-2026), zonder aanwijzingen (scripts/psalmen-uit-pdf.mjs)
   // Psalm 5, 69, 100, 116, 129, 141, 148, 149 en 150: uit "Bidden met de Vroege Kerk" (public/data/vroege-kerk-psalmen.json,
-  // gecontroleerd 28-11-2026); Psalm 16 en 53: aangeleverd 28-11-2026 (public/data/psalmen-los.json)
+  // gecontroleerd 28-11-2026); Psalm 16, 53, 54, 83 en 85: aangeleverd 28-11-2026 (public/data/psalmen-los.json)
   // Opnames: aangeleverd 27-11-2026 in twee zendingen (public/audio/psalmen); psalmen met alleen een opname hebben geen "tekst"
   3: { tekst: true, mt: 3, audio: A(3) },
   5: { tekst: true, mt: 5, audio: A(5) },
@@ -55,12 +55,12 @@ export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: 
   37: { tekst: true, mt: 38, audio: A(37) },
   50: { tekst: true, mt: 51, audio: A(50), spotify: SPOTIFY + '4KurhPj7vA2GyMIz2fz077' },
   53: { tekst: true, mt: 54, audio: A(53) },
-  54: { mt: 55, audio: A(54) },
+  54: { tekst: true, mt: 55, audio: A(54) },
   62: { tekst: true, mt: 63, audio: A(62), spotify: SPOTIFY + '5tq6vbtT4hJEyVW4z3Nu4D' },
   69: { tekst: true, mt: 70, audio: A(69) },
-  83: { mt: 84, audio: A(83) },
+  83: { tekst: true, mt: 84, audio: A(83) },
   84: { tekst: true, mt: 85, audio: A(84), spotify: SPOTIFY + '4DShQW0DArd2zNMJ18gypx' },
-  85: { mt: 86, audio: A(85) },
+  85: { tekst: true, mt: 86, audio: A(85) },
   87: { tekst: true, mt: 88, audio: A(87) },
   89: { tekst: true, mt: 90, audio: A(89), spotify: SPOTIFY + '4FgFvTxwWpFrED5Mh6Liud' },
   90: { tekst: true, mt: 91, audio: A(90), spotify: SPOTIFY + '5YMsHG3SUGN8Y7FrCDvdxo' },
