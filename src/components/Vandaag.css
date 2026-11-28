@@ -290,7 +290,7 @@
 .lk-reden { font-weight: 400; color: var(--gedempt); }
 .lk-betekenis { display: block; margin-top: 1px; font-size: 15px; font-style: italic; color: var(--gedempt); }
 .lk-uitleg { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--gedempt); }
-.lk-info { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -4px -6px 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--goud-pijl); cursor: pointer; }
+.lk-info { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -4px 0 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--goud-pijl); cursor: pointer; }
 .lk-info svg { width: 17px; height: 17px; stroke-width: 1.7; }
 .lk-info[aria-expanded="true"] { color: var(--bordeaux-diep); }
 .lk-info:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
@@ -322,7 +322,7 @@
 .bv-rij-tekst { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
 .bv-rij-tekst b { font-family: var(--font-lees); font-size: 18px; font-weight: 600; line-height: 1.2; }
 .bv-rij-tekst small { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt); }
-.bv-meer { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--goud-pijl); }
+.bv-meer { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--goud-pijl); }
 /* Pascha: op de breedte van de kolom, onder "Vandaag binnen deze periode" */
 :is(#pascha, #geboorte) .bv { margin-top: 22px; }
 

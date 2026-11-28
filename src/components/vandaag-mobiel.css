@@ -175,7 +175,7 @@
 #top#top#top#top#top#top#top#top#top .vm2-uur::after { content: ""; position: absolute; inset: 5px; border: 1.5px solid #c49332; border-radius: 3px; pointer-events: none; }
 
 /* Pijlgebed: het label bovenaan in dezelfde stijl als de andere kaarten (klein, hoofdletters), geen onderstreepte tekst onderaan */
-#top#top#top#top#top#top#top#top#top#top#top .vm2 .m-kader h2.vm2-kader-label { order: 0; margin: 0 0 4px; font-size: 11px; letter-spacing: .12em; color: #7a6248 !important; }
+#top#top#top#top#top#top#top#top#top#top#top .vm2 .m-kader h2.vm2-kader-label { order: 0; margin: 0 0 4px; font-size: 12px; letter-spacing: .12em; color: #7a6248 !important; }
 
 /* Ademruimte (04-11-2026): 12 px tussen de kaarten, 16 px na het pijlgebed en het gebedsuur; in die twee kaarten ook
    meer ruimte rond de tekst */
@@ -298,5 +298,4 @@
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst :is(b, span) { max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
 
 /* Vanaf de vespers: de liturgische dag wijkt af van de datum bovenaan (Vandaag.tsx, kerkLabel) */
-.vm2-rijen li.vm2-kerklabel + li { border-top: 0; }
-.vm2-kerklabel { padding: 10px 0 2px; margin: 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; text-align: center; color: #6a4a24; }
+.vm2-kerklabel { padding: 10px 0 2px; margin: -8px 0 0; border-top: 1px solid rgba(185, 148, 85, .45); font-family: var(--font-lees); font-size: 15px; font-style: italic; text-align: center; color: #6a4a24; }

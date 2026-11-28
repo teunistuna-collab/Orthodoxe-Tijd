@@ -90,6 +90,54 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
   const refs = (lezingen.lijst ?? []).slice(0, 2).map((l) => vertaalRef(l.ref));
   const bidden = usePijlgebedOpen();
   const aftelRegel = aftelling.dagen > 0 ? `Nog ${aftelling.dagen} ${aftelling.dagen === 1 ? 'dag' : 'dagen'} tot ${aftelling.cyclus === 'pascha' ? 'Pascha' : 'de Geboorte'}` : (aftelling.groet?.[0] ?? aftelling.label);
+  // De rijen na het vasten: vanaf de vespers in een eigen lijst onder de tussenregel "Vanaf de vespers: …" (die zo geen
+  // lijstitem is); anders gewoon in dezelfde lijst
+  const liturgischeRijen = (
+    <>
+      <li>
+        <Kaart className="vm2-rij" href="#heiligen" onClick={feest.open}>
+          <span className="vm2-icoon" aria-hidden="true">
+            <img src={`${ICONEN}/feesten-en-heiligen.webp`} alt="" width={160} height={160} decoding="async" />
+          </span>
+          <span className="vm2-tekst">
+            <h2 className="vm2-label">{feest.label}</h2>
+            {/* Zonder "H." (het label zegt al "heiligen") en hooguit drie namen; alle namen staan bij de heiligen van de dag */}
+            <b>{feest.naam.replace(/^HH?\. /, '').split(', ').slice(0, 3).join(', ')}</b>
+            {feest.meer > 0 && <span>en nog {feest.meer} {feest.meer === 1 ? 'heilige' : 'heiligen'}</span>}
+            {feest.naamdagen?.map((t) => <span key={t} className="vm2-naamdag">{t}</span>)}
+          </span>
+          <ChevronRight className="vm2-pijl" aria-hidden="true" />
+        </Kaart>
+      </li>
+      <li>
+        <Kaart className="vm2-rij" href="#kalender" onClick={lezingen.open}>
+          <span className="vm2-icoon" aria-hidden="true">
+            <img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />
+          </span>
+          <span className="vm2-tekst">
+            <h2 className="vm2-label">Schriftlezingen van vandaag</h2>
+            {refs.length ? refs.map((r) => <b key={r}>{r.replace(/(\d)-(\d)/g, '$1–$2')}</b>) : <span>{lezingen.geladen ? roosterMelding(kerkDag.ymd) : 'Lezingen worden geladen…'}</span>}
+          </span>
+          <ChevronRight className="vm2-pijl" aria-hidden="true" />
+        </Kaart>
+      </li>
+      <li>
+        {/* Het kerkelijk jaar: de periode, met de toon en de aftelling op één regel */}
+        <Kaart className="vm2-rij" {...ritme}>
+          <span className="vm2-icoon" aria-hidden="true">
+            <img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />
+          </span>
+          <span className="vm2-tekst">
+            <h2 className="vm2-label">Het kerkelijk jaar</h2>
+            <b>{kerkDag.seizoen}</b>
+            {(kerkDag.toon || !cyclus) && <span>{[kerkDag.toon ? `Toon ${kerkDag.toon}` : '', cyclus ? '' : aftelRegel].filter(Boolean).join(' · ')}</span>}
+          </span>
+          <ChevronRight className="vm2-pijl" aria-hidden="true" />
+        </Kaart>
+      </li>
+    </>
+  );
+
   return (
     <div className="vm2">
       {/* Het pijlgebed: het stille middelpunt; een tik opent het om te bidden */}
@@ -147,50 +195,15 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             <ChevronRight className="vm2-pijl" aria-hidden="true" />
           </Kaart>
         </li>
-        {/* Vanaf de vespers: het vasten hierboven blijft bij vandaag, de rijen hieronder zijn van de volgende dag */}
-        {kerkLabel && <li className="vm2-kerklabel">{kerkLabel}</li>}
-        <li>
-          <Kaart className="vm2-rij" href="#heiligen" onClick={feest.open}>
-            <span className="vm2-icoon" aria-hidden="true">
-              <img src={`${ICONEN}/feesten-en-heiligen.webp`} alt="" width={160} height={160} decoding="async" />
-            </span>
-            <span className="vm2-tekst">
-              <h2 className="vm2-label">{feest.label}</h2>
-              {/* Zonder "H." (het label zegt al "heiligen") en hooguit drie namen; alle namen staan bij de heiligen van de dag */}
-              <b>{feest.naam.replace(/^HH?\. /, '').split(', ').slice(0, 3).join(', ')}</b>
-              {feest.meer > 0 && <span>en nog {feest.meer} {feest.meer === 1 ? 'heilige' : 'heiligen'}</span>}
-              {feest.naamdagen?.map((t) => <span key={t} className="vm2-naamdag">{t}</span>)}
-            </span>
-            <ChevronRight className="vm2-pijl" aria-hidden="true" />
-          </Kaart>
-        </li>
-        <li>
-          <Kaart className="vm2-rij" href="#kalender" onClick={lezingen.open}>
-            <span className="vm2-icoon" aria-hidden="true">
-              <img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />
-            </span>
-            <span className="vm2-tekst">
-              <h2 className="vm2-label">Schriftlezingen van vandaag</h2>
-              {refs.length ? refs.map((r) => <b key={r}>{r.replace(/(\d)-(\d)/g, '$1–$2')}</b>) : <span>{lezingen.geladen ? roosterMelding(kerkDag.ymd) : 'Lezingen worden geladen…'}</span>}
-            </span>
-            <ChevronRight className="vm2-pijl" aria-hidden="true" />
-          </Kaart>
-        </li>
-        <li>
-          {/* Het kerkelijk jaar: de periode, met de toon en de aftelling op één regel */}
-          <Kaart className="vm2-rij" {...ritme}>
-            <span className="vm2-icoon" aria-hidden="true">
-              <img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />
-            </span>
-            <span className="vm2-tekst">
-              <h2 className="vm2-label">Het kerkelijk jaar</h2>
-              <b>{kerkDag.seizoen}</b>
-              {(kerkDag.toon || !cyclus) && <span>{[kerkDag.toon ? `Toon ${kerkDag.toon}` : '', cyclus ? '' : aftelRegel].filter(Boolean).join(' · ')}</span>}
-            </span>
-            <ChevronRight className="vm2-pijl" aria-hidden="true" />
-          </Kaart>
-        </li>
+        {!kerkLabel && liturgischeRijen}
       </ul>
+      {/* Vanaf de vespers: het vasten hierboven blijft bij vandaag, de rijen hieronder zijn van de volgende dag */}
+      {kerkLabel && (
+        <>
+          <p className="vm2-kerklabel">{kerkLabel}</p>
+          <ul className="vm2-rijen vm2-rijen-morgen">{liturgischeRijen}</ul>
+        </>
+      )}
 
       {betekenis && <div className="vm2-betekenis">{betekenis}</div>}
 
