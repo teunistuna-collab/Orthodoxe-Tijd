@@ -1,7 +1,7 @@
 // Controle van de meldingenserver (server/pushserver.ts) met een nep-pushdienst: aanmelden, weigeren, versturen zonder
 // dubbele meldingen, opruimen van verlopen abonnementen, opzeggen en bewaren na een herstart. Draaien: npm run check:pushserver
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
@@ -98,6 +98,23 @@ try {
   assert.equal(opnieuw.abonnementen.size, 0);
   await opnieuw.klaar();
   opnieuw.server.close();
+
+  // Beveiliging (review 28-11-2026)
+  // Abonnementen (persoonsgegevens) alleen leesbaar voor de eigenaar (Windows kent geen Unix-rechten)
+  if (process.platform !== 'win32') assert.equal((await stat(path.join(map, 'abonnementen.json'))).mode & 0o777, 0o600);
+  // Trage of eindeloze verzoeken worden afgebroken (slowloris)
+  assert.ok(opnieuw.server.requestTimeout > 0 && opnieuw.server.requestTimeout <= 15_000);
+  assert.ok(opnieuw.server.headersTimeout > 0 && opnieuw.server.headersTimeout <= 10_000);
+  // Achter een eigen proxy: de limiet per IP gebruikt het adres dat de proxy zelf toevoegt (het laatste in
+  // X-Forwarded-For); een zelfverzonnen eerste adres omzeilt de limiet niet.
+  const achterProxy = await maakApp({ ...opties, dataMap: path.join(map, 'proxy'), vertrouwProxy: true });
+  await new Promise<void>((r) => achterProxy.server.listen(0, '127.0.0.1', r));
+  const basis3 = `http://127.0.0.1:${(achterProxy.server.address() as AddressInfo).port}`;
+  const viaProxy = (i: number) => fetch(`${basis3}/api/push/opzeggen`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE, 'X-Forwarded-For': `10.0.${i >> 8}.${i & 255}, 203.0.113.7` }, body: '{}' });
+  const codes: number[] = [];
+  for (let i = 0; i < 61; i++) codes.push((await viaProxy(i)).status);
+  assert.equal(codes.at(-1), 429, 'limiet per IP omzeild met een vervalst X-Forwarded-For');
+  achterProxy.server.close();
   console.log('pushserver: alle controles geslaagd');
 } finally {
   await rm(map, { recursive: true, force: true });

@@ -85,7 +85,8 @@ export async function maakApp(o: Opties) {
   const bewaar = () =>
     (rij = rij.then(async () => {
       const tijdelijk = `${bestand}.${process.pid}.tmp`;
-      await writeFile(tijdelijk, JSON.stringify([...abonnementen.values()]));
+      // Alleen leesbaar voor de eigenaar: de abonnementen zijn persoonsgegevens (push-adres, voorkeuren, naamdagen)
+      await writeFile(tijdelijk, JSON.stringify([...abonnementen.values()]), { mode: 0o600 });
       await rename(tijdelijk, bestand);
     }).catch((e) => log('opslaan mislukt', e)));
 
@@ -169,7 +170,8 @@ export async function maakApp(o: Opties) {
       res.writeHead(status, kop).end(body === undefined ? undefined : JSON.stringify(body));
     };
     const pad = (req.url ?? '').split('?')[0];
-    const ip = (o.vertrouwProxy && typeof req.headers['x-forwarded-for'] === 'string' ? req.headers['x-forwarded-for'].split(',')[0].trim() : req.socket.remoteAddress) ?? '?';
+    // Achter een eigen proxy het adres dat die proxy zelf achteraan toevoegt; de eerdere adressen kan de bezoeker verzinnen
+    const ip = (o.vertrouwProxy && typeof req.headers['x-forwarded-for'] === 'string' ? req.headers['x-forwarded-for'].split(',').at(-1)?.trim() : req.socket.remoteAddress) || '?';
 
     try {
       if (req.method === 'OPTIONS') return stuur(toegestaan ? 204 : 403);
@@ -205,6 +207,10 @@ export async function maakApp(o: Opties) {
       return stuur(e instanceof TeGroot ? 413 : 400, { fout: e instanceof Error ? e.message : 'fout' });
     }
   });
+
+  // Trage of eindeloze verzoeken afbreken (slowloris): de berichten zijn klein
+  server.headersTimeout = 10_000;
+  server.requestTimeout = 15_000;
 
   return { server, tik, abonnementen, klaar: () => rij };
 }
