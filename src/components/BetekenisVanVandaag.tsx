@@ -71,11 +71,15 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true 
         {!opPascha && (
           <a className="bv-fase" href={b.link}>
             <span className="bv-fase-tekst">
-              <span className="bv-fase-label">{b.cyclus === 'pascha' ? 'Paschacyclus' : 'Geboortecyclus'}</span> {b.periode.label}
-              <span className="bv-fase-bereik">
-                {' · '}
-                {formatKort(b.periode.van)}
-                {b.periode.van.getTime() !== b.periode.tot.getTime() && ` – ${formatKort(b.periode.tot)}`}
+              <span className="bv-fase-label">{b.cyclus === 'pascha' ? 'Paschacyclus' : 'Geboortecyclus'}</span>{' '}
+              {/* Naam en periode breken samen af ("De Geboortevasten · 28 nov – 6 jan"), niet na "De" */}
+              <span className="bv-fase-naam">
+                {b.periode.label}
+                <span className="bv-fase-bereik">
+                  {' · '}
+                  {formatKort(b.periode.van)}
+                  {b.periode.van.getTime() !== b.periode.tot.getTime() && ` – ${formatKort(b.periode.tot)}`}
+                </span>
               </span>
             </span>
             <ChevronRight aria-hidden="true" />

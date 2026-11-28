@@ -308,7 +308,8 @@
 .bv-direct > .lk { padding: 10px 2px; border-bottom: 1px solid var(--lijn-zacht); }
 .bv-fase { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 2px; border-bottom: 1px solid var(--lijn-zacht); font-family: var(--font-lees); font-size: 17px; color: var(--inkt) !important; text-decoration: none !important; }
 .bv-fase-label { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud-pijl); }
-.bv-fase-bereik { color: var(--gedempt); }
+.bv-fase-naam { display: inline-block; } /* naam en periode samen naar de volgende regel; past het niet, dan breekt het binnenin af */
+.bv-fase-bereik { color: var(--gedempt); white-space: nowrap; } /* "· 28 nov – 6 jan" nooit midden in de datums */
 .bv-fase svg, .bv-rij svg { flex: none; width: 18px; height: 18px; color: var(--goud-pijl); stroke-width: 1.8; }
 .bv-lijst { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(172, 121, 47, .55); }
 .bv-lijst li + li { border-top: 1px solid var(--lijn-zacht); }

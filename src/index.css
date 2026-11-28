@@ -184,6 +184,9 @@ section[id] {
 
 /* Orthodoxe Tijd — sitebrede editorial polish */
 :root { color-scheme: light; }
+/* Ook wat de browser zelf tekent hoort bij het perkament: tekstselectie in goud, de cursor in diep goud */
+::selection { background: rgba(196, 147, 50, .32); color: inherit; }
+:root { caret-color: #7d5218; }
 main > section[id] > img {
   width:100%;
   max-height:560px;
