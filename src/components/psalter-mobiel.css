@@ -22,11 +22,6 @@
 /* Kathisma's: een kleine tekstlink links, direct onder Verder lezen (box-sizing/padding herstellen tegen de regel voor icoonlinks) */
 #top#top#top#top#top#top#top#top#top .pm-alle.pm-naar-kathismas { justify-content: flex-start; box-sizing: border-box; min-height: 36px; margin: 2px 0 6px; padding: 0 4px; }
 /* Luisteren in de lezer: een sobere regel met lijn, ook in de avondweergave leesbaar (currentColor) */
-#top#top#top#top#top#top#top#top .pm-podcast { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 0 16px; padding: 6px 10px 6px 12px; border: 1px solid rgba(172, 121, 47, .45); border-radius: 5px; background: rgba(255, 250, 238, .35); font-family: var(--font-lees); font-size: 17px; line-height: 1.3; color: inherit !important; text-decoration: none; }
-.pm-podcast > svg:first-child { flex: none; width: 24px; height: 24px; color: var(--goud-pijl, #8a5f2c); stroke-width: 1.5; }
-.pm-podcast > span { flex: 1; }
-html.lees-nacht .pm-podcast { background: rgba(255, 250, 238, .06); }
-#top#top#top#top#top#top#top#top .pm-podcast:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .pm-verder-boek svg { width: 30px; height: 30px; }
 .pm-tegel svg { width: 28px; height: 28px; }
 .pm-rij-tekst { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }

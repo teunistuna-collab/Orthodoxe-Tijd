@@ -27,8 +27,6 @@ export interface Psalm {
   liturgicalUses: PsalmGebruik[];
   /** Aangeleverde opname (bijvoorbeeld /audio/psalmen/psalm-050.mp3). Zonder bestand: geen audioknop. */
   audioSrc?: string;
-  /** Podcastaflevering op Spotify (extern; opent in een nieuw venster). */
-  spotify?: string;
 }
 
 /**
@@ -36,12 +34,10 @@ export interface Psalm {
  * - tekst: er is een Septuagint-tekst in public/data/psalmen.json (gemaakt met scripts/psalmen-uit-pdf.mjs);
  * - mt: Hebreeuws nummer uit de kopregel van de bron-PDF (Psalm 118 vermeldt er geen);
  * - audio: pad naar een aangeleverde opname in public/, bijvoorbeeld '/audio/psalmen/psalm-050.mp3';
- * - spotify: aflevering van de podcast "Psalmen van de Vroege Kerk" (NBG) over deze psalm, aangeleverd door de redactie.
  * scripts/psalmen.check.ts controleert dit tegen psalmen.json en of de audiobestanden echt bestaan.
  */
-const SPOTIFY = 'https://open.spotify.com/episode/';
 const A = (n: number) => `/audio/psalmen/psalm-${String(n).padStart(3, '0')}.mp3`;
-export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: string; spotify?: string }> = {
+export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: string }> = {
   // Psalm 3, 37, 87 en 142: de tekst uit de Hexapsalm (parochie, 20-11-2026), zonder aanwijzingen (scripts/psalmen-uit-pdf.mjs)
   // Psalm 5, 69, 100, 116, 129, 141, 148, 149 en 150: uit "Bidden met de Vroege Kerk" (public/data/vroege-kerk-psalmen.json,
   // gecontroleerd 28-11-2026); Psalm 16, 53, 54, 83 en 85: aangeleverd 28-11-2026 (public/data/psalmen-los.json)
@@ -51,24 +47,24 @@ export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: 
   16: { tekst: true, mt: 17, audio: A(16) },
   19: { mt: 20, audio: A(19) },
   20: { mt: 21, audio: A(20) },
-  24: { tekst: true, mt: 25, audio: A(24), spotify: SPOTIFY + '0NKuEgEoj22Zh19LJezfgo' },
+  24: { tekst: true, mt: 25, audio: A(24) },
   37: { tekst: true, mt: 38, audio: A(37) },
-  50: { tekst: true, mt: 51, audio: A(50), spotify: SPOTIFY + '4KurhPj7vA2GyMIz2fz077' },
+  50: { tekst: true, mt: 51, audio: A(50) },
   53: { tekst: true, mt: 54, audio: A(53) },
   54: { tekst: true, mt: 55, audio: A(54) },
-  62: { tekst: true, mt: 63, audio: A(62), spotify: SPOTIFY + '5tq6vbtT4hJEyVW4z3Nu4D' },
+  62: { tekst: true, mt: 63, audio: A(62) },
   69: { tekst: true, mt: 70, audio: A(69) },
   83: { tekst: true, mt: 84, audio: A(83) },
-  84: { tekst: true, mt: 85, audio: A(84), spotify: SPOTIFY + '4DShQW0DArd2zNMJ18gypx' },
+  84: { tekst: true, mt: 85, audio: A(84) },
   85: { tekst: true, mt: 86, audio: A(85) },
   87: { tekst: true, mt: 88, audio: A(87) },
-  89: { tekst: true, mt: 90, audio: A(89), spotify: SPOTIFY + '4FgFvTxwWpFrED5Mh6Liud' },
-  90: { tekst: true, mt: 91, audio: A(90), spotify: SPOTIFY + '5YMsHG3SUGN8Y7FrCDvdxo' },
+  89: { tekst: true, mt: 90, audio: A(89) },
+  90: { tekst: true, mt: 91, audio: A(90) },
   100: { tekst: true, mt: 101, audio: A(100) },
   102: { tekst: true, mt: 103, audio: A(102) },
-  103: { tekst: true, mt: 104, audio: A(103), spotify: SPOTIFY + '14xz55Rz248tCs0V2kK6zY' },
+  103: { tekst: true, mt: 104, audio: A(103) },
   116: { tekst: true, mt: 117, audio: A(116) },
-  118: { tekst: true, audio: A(118), spotify: SPOTIFY + '3XVIwDOok000qHWsBRik2W' },
+  118: { tekst: true, audio: A(118) },
   120: { mt: 121, audio: A(120) },
   129: { tekst: true, mt: 130, audio: A(129) },
   134: { mt: 135, audio: A(134) },
@@ -204,7 +200,6 @@ export const PSALMEN: Psalm[] = Array.from({ length: 150 }, (_, i) => {
     themes: THEMAS.filter((t) => t.psalmen.includes(n)).map((t) => (t.verzen?.[n] ? `${t.naam} (vers ${t.verzen[n]})` : t.naam)),
     liturgicalUses: GEBRUIK.get(n) ?? [],
     ...(bron.audio ? { audioSrc: bron.audio } : {}),
-    ...(bron.spotify ? { spotify: bron.spotify } : {}),
   };
 });
 

@@ -58,7 +58,7 @@ export default function UrenCyclus() {
     const t = window.setInterval(() => setNu(new Date()), 60_000);
     return () => window.clearInterval(t);
   }, []);
-  // Een psalm komt uit het psalter (psalmen.json, ±40 KB, met de podcast) in plaats van uit de PDF: veel sneller dan pdf.js.
+  // Een psalm komt uit het psalter (psalmen.json) in plaats van uit de PDF: veel sneller dan pdf.js.
   const psalmNr = modalState?.selectedPsalm ? Number(modalState.selectedPsalm.title.replace('Psalm ', '')) : null;
   const [psalmTeksten, setPsalmTeksten] = useState<PsalmTeksten | null>(null);
   const [psalmFout, setPsalmFout] = useState(false);

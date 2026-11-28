@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Headphones, Search } from 'lucide-react';
+import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik, verzenVanStuk, zoekPsalmen, type Kathisma, type KathismaStap, type Psalm, type PsalmBlok, type PsalmTekst, type PsalmTeksten } from '../lib/psalmen';
 import DeelKnop from './DeelKnop';
@@ -318,16 +318,6 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
           {/* Luisteren naar de aangeleverde opname (ook als de tekst nog volgt); via de ene speler van de app */}
           <LuisterKnop nr={psalm.septuagintNumber} titel="Psalter" />
         </header>
-        {/* Luisteren, zoals op de webversie: de aflevering van de podcast "Psalmen van de Vroege Kerk" (NBG) over deze
-            psalm; op een telefoon opent die in de Spotify-app (de ingesloten speler speelt daar zonder login alleen een
-            voorbeeld) */}
-        {psalm.spotify && (
-          <a className="pm-podcast" href={psalm.spotify} target="_blank" rel="noopener noreferrer">
-            <Headphones aria-hidden="true" />
-            <span>Beluister de podcast <i>Psalmen van de Vroege Kerk</i></span>
-            <ChevronRight className="am-pijl" aria-hidden="true" />
-          </a>
-        )}
         {deelVerzen === null && <p className="pm-melding">De afzonderlijke versgedeelten zijn nog niet beschikbaar; hieronder staat de volledige {psalm.title}.</p>}
         {verzen ? (
           <Verzen verzen={verzen} idVoorvoegsel="pm-vers" />

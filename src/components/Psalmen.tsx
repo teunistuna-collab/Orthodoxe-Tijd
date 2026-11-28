@@ -662,9 +662,6 @@ function Lezer({ nr, vers, tekst, laadFout, kathisma }: { nr: number; vers: numb
 export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zonderTekst = 'Tekst wordt toegevoegd.' }: { psalm: Psalm; tekst?: PsalmTekst; laadFout: boolean; idVoorvoegsel: string; ontwerp?: boolean; zonderTekst?: string }) {
   const gebedstijden = useGebedstijden();
   const [tab, setTab] = useState<'tekst' | 'themas' | 'gebruik'>('tekst');
-  // De Spotify-speler pas laden na een tik (geen Spotify-cookies zolang niemand luistert).
-  const [speler, setSpeler] = useState(false);
-  const aflevering = psalm.spotify?.split('/episode/')[1];
   const id = (s: string) => `${idVoorvoegsel}-${s}`;
 
   return (
@@ -723,34 +720,6 @@ export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zon
           <p className="ps-leeg">{laadFout ? 'De tekst kon niet worden geladen.' : 'Tekst wordt geladen…'}</p>
         ) : (
           <>
-            {aflevering &&
-              (speler ? (
-                <div className="ps-speler-vak">
-                <iframe
-                  className="ps-speler"
-                  title={`Podcast over ${psalm.title} op Spotify`}
-                  src={`https://open.spotify.com/embed/episode/${aflevering}`}
-                  width="100%"
-                  height="80"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"
-                />
-                {/* Speelt de speler niet (bijvoorbeeld op een telefoon zonder Spotify-login in de browser), dan via de app */}
-                <a className="ps-spotify-app" href={psalm.spotify} target="_blank" rel="noopener noreferrer">
-                  Speelt hij niet? Open in Spotify ›
-                </a>
-                </div>
-              ) : (
-                <>
-                  {/* Op een telefoon speelt de ingesloten Spotify-speler zonder Spotify-login alleen een voorbeeld: daar opent de knop de aflevering in de Spotify-app */}
-                  <a className="ps-spotify ps-spotify-mobiel" href={psalm.spotify} target="_blank" rel="noopener noreferrer">
-                    Beluister de podcast in Spotify ›
-                  </a>
-                  <button type="button" className="ps-spotify ps-spotify-web" onClick={() => setSpeler(true)}>
-                    Beluister de podcast „Psalmen van de Vroege Kerk” ›
-                  </button>
-                </>
-              ))}
             <div className={`ps-verzen lees-tekst${ontwerp ? ' ot-verzen' : ''}`}>
               {tekst.verzen.map((v, k) =>
                 v.kop ? (
