@@ -43,9 +43,11 @@ const SPOTIFY = 'https://open.spotify.com/episode/';
 const A = (n: number) => `/audio/psalmen/psalm-${String(n).padStart(3, '0')}.mp3`;
 export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: string; spotify?: string }> = {
   // Psalm 3, 37, 87 en 142: de tekst uit de Hexapsalm (parochie, 20-11-2026), zonder aanwijzingen (scripts/psalmen-uit-pdf.mjs)
+  // Psalm 5, 69, 100, 116, 129, 141, 148, 149 en 150: uit "Bidden met de Vroege Kerk" (public/data/vroege-kerk-psalmen.json,
+  // gecontroleerd 28-11-2026)
   // Opnames: aangeleverd 27-11-2026 in twee zendingen (public/audio/psalmen); psalmen met alleen een opname hebben geen "tekst"
   3: { tekst: true, mt: 3, audio: A(3) },
-  5: { mt: 5, audio: A(5) },
+  5: { tekst: true, mt: 5, audio: A(5) },
   16: { mt: 17, audio: A(16) },
   19: { mt: 20, audio: A(19) },
   20: { mt: 21, audio: A(20) },
@@ -55,28 +57,28 @@ export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: 
   53: { mt: 54, audio: A(53) },
   54: { mt: 55, audio: A(54) },
   62: { tekst: true, mt: 63, audio: A(62), spotify: SPOTIFY + '5tq6vbtT4hJEyVW4z3Nu4D' },
-  69: { mt: 70, audio: A(69) },
+  69: { tekst: true, mt: 70, audio: A(69) },
   83: { mt: 84, audio: A(83) },
   84: { tekst: true, mt: 85, audio: A(84), spotify: SPOTIFY + '4DShQW0DArd2zNMJ18gypx' },
   85: { mt: 86, audio: A(85) },
   87: { tekst: true, mt: 88, audio: A(87) },
   89: { tekst: true, mt: 90, audio: A(89), spotify: SPOTIFY + '4FgFvTxwWpFrED5Mh6Liud' },
   90: { tekst: true, mt: 91, audio: A(90), spotify: SPOTIFY + '5YMsHG3SUGN8Y7FrCDvdxo' },
-  100: { mt: 101, audio: A(100) },
+  100: { tekst: true, mt: 101, audio: A(100) },
   102: { tekst: true, mt: 103, audio: A(102) },
   103: { tekst: true, mt: 104, audio: A(103), spotify: SPOTIFY + '14xz55Rz248tCs0V2kK6zY' },
-  116: { mt: 117, audio: A(116) },
+  116: { tekst: true, mt: 117, audio: A(116) },
   118: { tekst: true, audio: A(118), spotify: SPOTIFY + '3XVIwDOok000qHWsBRik2W' },
   120: { mt: 121, audio: A(120) },
-  129: { mt: 130, audio: A(129) },
+  129: { tekst: true, mt: 130, audio: A(129) },
   134: { mt: 135, audio: A(134) },
   135: { mt: 136, audio: A(135) },
   140: { tekst: true, mt: 141, audio: A(140) },
-  141: { mt: 142, audio: A(141) },
+  141: { tekst: true, mt: 142, audio: A(141) },
   142: { tekst: true, mt: 143, audio: A(142) },
-  148: { audio: A(148) },
-  149: { audio: A(149) },
-  150: { audio: A(150) },
+  148: { tekst: true, audio: A(148) },
+  149: { tekst: true, audio: A(149) },
+  150: { tekst: true, audio: A(150) },
 };
 
 /**
