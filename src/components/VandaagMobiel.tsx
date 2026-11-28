@@ -133,7 +133,6 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
 
       {/* De liturgische dag als rustige lijst (mock-up 13-11-2026): per regel het icoon, een klein label, de hoofdregel en zo
           nodig een onderregel, met een pijl; dunne lijnen ertussen in plaats van losse kaarten */}
-      {kerkLabel && <p className="vm2-kerklabel">{kerkLabel}</p>}
       <ul className="vm2-rijen">
         <li>
           <Kaart className="vm2-rij" href="#vasten" onClick={vasten.open}>
@@ -148,6 +147,8 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             <ChevronRight className="vm2-pijl" aria-hidden="true" />
           </Kaart>
         </li>
+        {/* Vanaf de vespers: het vasten hierboven blijft bij vandaag, de rijen hieronder zijn van de volgende dag */}
+        {kerkLabel && <li className="vm2-kerklabel">{kerkLabel}</li>}
         <li>
           <Kaart className="vm2-rij" href="#heiligen" onClick={feest.open}>
             <span className="vm2-icoon" aria-hidden="true">

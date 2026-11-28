@@ -62,7 +62,7 @@ export function schoonVoorkeuren(v: unknown): Herinneringen {
     feestMoment: kies(o.feestMoment, ['ervoor', 'dag'] as const, 'ervoor'),
     naamdagen: o.naamdagen === true,
     naamdagLijst: (Array.isArray(o.naamdagLijst) ? o.naamdagLijst : []).map(schoonNaamdag).filter((n): n is Naamdag => !!n).slice(0, MAX_HEILIGEN),
-    tijden: Object.fromEntries(Object.entries(o.tijden && typeof o.tijden === 'object' ? (o.tijden as Record<string, unknown>) : {}).filter((e): e is [string, string] => UREN.has(e[0]) && typeof e[1] === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(e[1]))),
+    tijden: Object.fromEntries(Object.entries(o.tijden && typeof o.tijden === 'object' ? (o.tijden as Record<string, unknown>) : {}).filter((e): e is [string, string] => UREN.has(e[0]) && typeof e[1] === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(e[1]) && !(e[0] === 'Vespers' && e[1] < '12:00'))), // vespersregel zoals schoonGebedstijden (lib/gebedstijden.ts)
     derdeZesdeSamen: o.derdeZesdeSamen === true,
   };
 }

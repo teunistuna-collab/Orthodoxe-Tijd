@@ -33,15 +33,17 @@ export function Doorsturen({ adres }: { adres: string }) {
   return null;
 }
 
-/** De onderdelen van het uur, of null zolang het aangeleverde bestand (public/data/uren/<slug>.json) nog laadt. */
 const ZESDE = serviceConfig.find((s) => s.title === 'Zesde Uur')!;
 
-function useOnderdelen(d: ServiceMapping): Onderdeel[] | null {
-  const slug = slugVan(d);
+/** De onderdelen van het uur, of null zolang het aangeleverde bestand (public/data/uren/<slug>.json) nog laadt (of als
+ *  er geen uur is gevraagd: dan wordt niets geladen). */
+function useOnderdelen(d: ServiceMapping | null): Onderdeel[] | null {
+  const slug = d ? slugVan(d) : null;
   const { vandaag, vandaagYmd, mode } = useApp();
   const zonOfFeest = useMemo(() => isZonOfFeestdag(dagInfo(vandaag, mode, vandaagYmd)), [vandaag, mode, vandaagYmd]);
   const [bestand, setBestand] = useState<{ slug: string; b: UurBestand | null } | null>(null);
   useEffect(() => {
+    if (!slug) return;
     let actief = true;
     laadUurBestand(slug).then((b) => actief && setBestand({ slug, b }));
     return () => {
@@ -49,7 +51,7 @@ function useOnderdelen(d: ServiceMapping): Onderdeel[] | null {
     };
   }, [slug]);
   return useMemo(
-    () => (bestand?.slug === slug ? onderdelenVan(d, bestand.b, (nr) => !!PSALMEN[nr - 1]?.hasText, GEBEDEN_ZICHTBAAR, zonOfFeest) : null),
+    () => (d && bestand?.slug === slug ? onderdelenVan(d, bestand.b, (nr) => !!PSALMEN[nr - 1]?.hasText, GEBEDEN_ZICHTBAAR, zonOfFeest) : null),
     [bestand, slug, d, zonOfFeest],
   );
 }
@@ -111,7 +113,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
   const kort = delen ? kortVan(d, delen).filter((s) => s.soort === 'kernvers').length : 1; // aantal kernverzen in Kort
   // Derde en zesde uur samen: bij het Derde uur ook de psalmen van het Zesde uur beluisteren
   const samen = useGebedstijden().derdeZesdeSamen && d.title === 'Derde Uur';
-  const zesdeDelen = useOnderdelen(ZESDE);
+  const zesdeDelen = useOnderdelen(samen ? ZESDE : null);
   const alle = [...(delen ?? []), ...(samen && zesdeDelen ? zesdeDelen : [])];
   const { lijst: luister, totaal: aantalPsalmen } = opnamesVan(alle, heeftOpname);
   return (

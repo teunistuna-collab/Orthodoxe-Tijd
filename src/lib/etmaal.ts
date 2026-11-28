@@ -112,16 +112,6 @@ export const serviceConfig: ServiceMapping[] = [
   },
 ];
 
-/** De dienst die nu aan de beurt is: die met het laatste begintijdstip vóór of op dit uur (de tijden in serviceConfig). */
-export function dienstVanHetUur(nu: Date): ServiceMapping {
-  const uur = nu.getHours();
-  return (
-    [...serviceConfig]
-      .filter((d) => Number(d.time.slice(0, 2)) <= uur)
-      .sort((a, b) => Number(b.time.slice(0, 2)) - Number(a.time.slice(0, 2)))[0] ?? serviceConfig[0]
-  );
-}
-
 // Weergavenamen zoals in de mock-up van Etmaal (mobiel) en het adres #etmaal/<slug>; de dienst zelf blijft die hierboven.
 const NAMEN: Record<string, string> = { Middernachtdienst: 'Middernacht', 'Eerste Uur': 'Eerste uur', 'Derde Uur': 'Derde uur', 'Zesde Uur': 'Zesde uur', 'Negende Uur': 'Negende uur' };
 export const naamVan = (d: ServiceMapping) => NAMEN[d.title] ?? d.title;

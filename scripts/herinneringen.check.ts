@@ -110,4 +110,7 @@ assert.equal(samen.filter((m) => m.id.startsWith('uur:Zesde Uur')).length, 0);
 assert.deepEqual(schoonVoorkeuren({ tijden: { Vespers: '20:00', Metten: 'x' }, derdeZesdeSamen: true }).tijden, { Vespers: '20:00' });
 assert.equal(schoonVoorkeuren({ derdeZesdeSamen: true }).derdeZesdeSamen, true);
 
+// Ook op de server: een vesperstijd vóór 12.00 uur geldt niet (dan de standaard), net als in lib/gebedstijden.ts
+assert.deepEqual(schoonVoorkeuren({ tijden: { Vespers: '09:00', Completen: '22:00' } }).tijden, { Completen: '22:00' });
+
 console.log('herinneringen: alle controles geslaagd');

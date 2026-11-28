@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ToetsEvent } from 'react';
+import { tijdVan, useGebedstijden } from '../lib/gebedstijden';
 import { BookOpen, Bookmark, ChevronLeft, ChevronRight, MoreHorizontal, Pause, Search, Volume2 } from 'lucide-react';
 import NaarBoven from './NaarBoven';
 import DeelKnop from './DeelKnop';
@@ -85,6 +86,7 @@ const diepte = (adres: string) => {
 
 export default function Psalmen({ actief }: { actief: boolean }) {
   const open = usePaginaOpen('psalmen');
+  const gebedstijden = useGebedstijden();
   const [teksten, setTeksten] = useState<PsalmTeksten | null>(null);
   const [laadFout, setLaadFout] = useState(false);
   const [lezen, setLezen] = useState(psalmUitHash);
@@ -384,7 +386,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
                 ? groepen.map((g) => (
                     <section key={g.dienst} className="ps-groep" aria-label={g.dienst}>
                       <h3>
-                        {g.dienst} <span>{g.tijd}</span>
+                        {g.dienst} <span>{tijdVan(g.dienst, gebedstijden)}</span>
                       </h3>
                       {g.delen.map((d) => (
                         <Fragment key={d.onderdeel ?? ''}>
@@ -658,6 +660,7 @@ function Lezer({ nr, vers, tekst, laadFout, kathisma }: { nr: number; vers: numb
 /** Tabs en tekst van één psalm; gedeeld door de lezer en het dienstvenster van Etmaal. Met `ontwerp` (alleen de lezer op
  *  #psalmen/…) een versierde eerste letter en de opmaak uit ontwerp.css; de tekst en nummering blijven ongewijzigd. */
 export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zonderTekst = 'Tekst wordt toegevoegd.' }: { psalm: Psalm; tekst?: PsalmTekst; laadFout: boolean; idVoorvoegsel: string; ontwerp?: boolean; zonderTekst?: string }) {
+  const gebedstijden = useGebedstijden();
   const [tab, setTab] = useState<'tekst' | 'themas' | 'gebruik'>('tekst');
   // De Spotify-speler pas laden na een tik (geen Spotify-cookies zolang niemand luistert).
   const [speler, setSpeler] = useState(false);
@@ -699,7 +702,7 @@ export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zon
               <li key={g.dienst}>
                 <span>
                   <b>{g.dienst}</b>
-                  {g.onderdeel && ` · ${g.onderdeel}`} · {g.tijd}
+                  {g.onderdeel && ` · ${g.onderdeel}`} · {tijdVan(g.dienst, gebedstijden)}
                 </span>
                 <a
                   href="#etmaal"

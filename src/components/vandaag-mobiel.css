@@ -298,4 +298,5 @@
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst :is(b, span) { max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
 
 /* Vanaf de vespers: de liturgische dag wijkt af van de datum bovenaan (Vandaag.tsx, kerkLabel) */
-.vm2-kerklabel { margin: -4px 0 8px; font-family: var(--font-lees); font-size: 15px; font-style: italic; text-align: center; color: #6a4a24; }
+.vm2-rijen li.vm2-kerklabel + li { border-top: 0; }
+.vm2-kerklabel { padding: 10px 0 2px; margin: 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; text-align: center; color: #6a4a24; }

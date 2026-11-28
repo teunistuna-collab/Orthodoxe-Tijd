@@ -10,7 +10,7 @@ import './Vandaag.css';
 // Bovenkant van Etmaal (UrenCyclus.tsx), volgens het pakket Etmaal, Week en Jaar (ontwerp.png, paneel 2):
 // - de kop toont de banner van de gekozen dienst (public/images/etmaal/banner, scripts/etmaal-banners.mjs): op mobiel
 //   het hele beeld (3:2), op web de brede webbanner (<slug>-web-*.webp, 2,5:1) (Vandaag.css);
-// - de tijdlijn volgt de klok (nuIndex, uit dienstVanHetUur in lib/etmaal.ts) tot iemand zelf een dienst kiest;
+// - de tijdlijn volgt de klok (nuIndex, uit dienstOp en de eigen gebedstijden in lib/gebedstijden.ts) tot iemand zelf een dienst kiest;
 //   "Volg het huidige gebedsuur" zet het volgen weer aan;
 // - "Open het gebed" opent het bestaande dienstvenster (onOpen).
 

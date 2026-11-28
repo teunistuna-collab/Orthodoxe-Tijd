@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { serviceConfig, type ServiceMapping } from './etmaal';
 import { parseYmd, utc, ymd } from './kalender';
 
@@ -80,21 +80,44 @@ const abonneer = (f: () => void) => {
 };
 export const useGebedstijden = (): Gebedstijden => useSyncExternalStore(abonneer, huidigeGebedstijden);
 
-/** De klok, per minuut bijgewerkt en bij terugkeer naar de app (voor het actuele uur en de liturgische dag). */
-function useKlok() {
-  const [nu, setNu] = useState(() => new Date());
-  useEffect(() => {
-    const bij = () => setNu(new Date());
-    const t = window.setInterval(bij, 60_000);
-    const zicht = () => document.visibilityState === 'visible' && bij();
+// Een ander tabblad wijzigt de tijden: hier meteen overnemen
+if (typeof window !== 'undefined')
+  window.addEventListener('storage', (e) => {
+    if (e.key !== SLEUTEL) return;
+    huidig = lees();
+    luisteraars.forEach((f) => f());
+  });
+
+/* ---------- De klok: één gedeelde tik per minuut (en bij terugkeer naar de app), zolang iemand meekijkt ---------- */
+
+let klokNu = new Date();
+const klokLuisteraars = new Set<() => void>();
+let stopKlok: (() => void) | null = null;
+const tik = () => {
+  klokNu = new Date();
+  klokLuisteraars.forEach((f) => f());
+};
+function abonneerKlok(f: () => void) {
+  klokLuisteraars.add(f);
+  if (!stopKlok) {
+    tik();
+    const t = window.setInterval(tik, 60_000);
+    const zicht = () => document.visibilityState === 'visible' && tik();
     document.addEventListener('visibilitychange', zicht);
-    return () => {
+    stopKlok = () => {
       window.clearInterval(t);
       document.removeEventListener('visibilitychange', zicht);
     };
-  }, []);
-  return nu;
+  }
+  return () => {
+    klokLuisteraars.delete(f);
+    if (!klokLuisteraars.size) {
+      stopKlok?.();
+      stopKlok = null;
+    }
+  };
 }
+const useKlok = () => useSyncExternalStore(abonneerKlok, () => klokNu);
 export function useDienstNu(): ServiceMapping {
   const g = useGebedstijden();
   return dienstOp(useKlok(), g);

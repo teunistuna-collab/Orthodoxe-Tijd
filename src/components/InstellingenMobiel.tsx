@@ -249,8 +249,10 @@ function TijdVeld({ waarde, min, onZet }: { waarde: string; min?: string; onZet:
       min={min}
       onChange={(e) => {
         const t = e.target.value;
-        setConcept(t);
-        if (t && (!min || t >= min)) onZet(t);
+        const geldig = !!t && (!min || t >= min);
+        // Een geldige tijd wordt bewaard en het veld toont weer de opgeslagen tijd; alleen een tussenwaarde blijft als concept
+        setConcept(geldig ? null : t);
+        if (geldig) onZet(t);
       }}
       onBlur={() => setConcept(null)}
     />

@@ -327,7 +327,7 @@ export default function Vandaag() {
                 <div>
                   <ul>
                     {lezingen === undefined ? (
-                      <li className="vg-leeg">{rooster ? roosterMelding(dag.ymd) : 'Lezingen worden geladen…'}</li>
+                      <li className="vg-leeg">{rooster ? roosterMelding(kerkDag.ymd) : 'Lezingen worden geladen…'}</li>
                     ) : lezingen.length === 0 ? (
                       <li className="vg-leeg">Vandaag geen lezingen uit de paschacyclus.</li>
                     ) : (
