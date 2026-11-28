@@ -1,6 +1,6 @@
 {
  "titel": "Losse psalmen",
- "bron": "Aangeleverd door de gebruiker 28-11-2026 (Psalm 16 en 53); alleen psalmtekst, zonder opschrift; afgebroken regels samengevoegd; typfouten hersteld: 16 'zaakm' → 'zaak,', 'u barmhartigheid' → 'uw barmhartigheid', 'tijden hun leven' → 'tijdens hun leven', punt aan het eind van strofen; 53 'van mij leven' → 'van mijn leven'",
+ "bron": "Aangeleverd door de gebruiker 28-11-2026 (Psalm 16 en 53); alleen psalmtekst, zonder opschrift; afgebroken regels samengevoegd; typfouten hersteld: 16 'zaakm' → 'zaak,', 'u barmhartigheid' → 'uw barmhartigheid', 'tijden hun leven' → 'tijdens hun leven', punt aan het eind van strofen; 16 'voor een overweldig' → 'voor en overweldig'; 53 'van mij leven' → 'van mijn leven', 'Ja uit' → 'Ja, uit'",
  "psalmen": [
   {
    "nr": 16,
@@ -44,7 +44,7 @@
      { "tekst": "als een leeuwenwelp die zich schuilhoudt." }
     ] },
     { "regels": [
-     { "tekst": "Sta op, Heer, wees hun voor een overweldig hen." },
+     { "tekst": "Sta op, Heer, wees hun voor en overweldig hen." },
      { "tekst": "Red mijn ziel van de goddelozen," },
      { "tekst": "ontruk uw zwaard aan de vijanden van uw hand." }
     ] },
@@ -83,7 +83,7 @@
      { "tekst": "Vrijwillig zal ik U een offer brengen" },
      { "tekst": "en uw naam belijden, Heer," },
      { "tekst": "want dat is goed." },
-     { "tekst": "Ja uit elke verdrukking hebt U mij bevrijd" },
+     { "tekst": "Ja, uit elke verdrukking hebt U mij bevrijd" },
      { "tekst": "en mijn oog keek neer op mijn vijanden." }
     ] }
    ]
