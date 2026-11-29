@@ -42,7 +42,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bottom-nav a.is-ac
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(a, button, [role="switch"], input, summary):focus-visible { outline-color: #e0b95a !important; }
 
 /* ---------- Lijniconen en lichte sfeerfoto's ---------- */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top img[src*="/images/vandaag/iconen/"] { filter: sepia(.6) saturate(1.6) brightness(2.1) contrast(.9); }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top img[src*="/images/vandaag/iconen/"] { filter: sepia(.55) saturate(1.15) brightness(1.8) contrast(.92); }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-stilte-achter { filter: brightness(.42) sepia(.35) saturate(.9); }
 
 /* ---------- Vandaag ---------- */
@@ -52,3 +52,26 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(h2.vm2-lab
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-rijen li + li, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kerklabel { border-color: rgba(201, 160, 82, .35) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-stilte-tekst { color: #e3c787 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bv-kop { color: #d9b56c !important; }
+
+/* ---------- Papier van de overige pagina's ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-papier, .bd-kaarten, .mm-papier, .km) { background-color: #17110d !important; background-blend-mode: multiply !important; }
+
+/* ---------- De gedeelde rijen (Bidden, Ontdek, Meer: .ov-rij uit ontwerp.css) ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ov-rij { color: #efe4cc !important; border-color: rgba(201, 160, 82, .3) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ov-tekst b { color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ov-tekst > span { color: #cdbd9c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ov-label, .ov-pijl, .bd-ander) { color: #d9b56c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ov-lijst > li, .bd-nu, .ov-groep) { border-color: rgba(201, 160, 82, .3) !important; }
+
+/* ---------- Kalender ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.km-maand, .km-dag) { background-color: #2a1f17 !important; background-blend-mode: multiply !important; border-color: rgba(201, 160, 82, .45) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-regel-beeld { background: rgba(217, 181, 108, .1) !important; border-color: rgba(201, 160, 82, .45) !important; color: #d9b56c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.km-maand, .km-dag, .km-maandnav h2, .km-cel, .km-dagtitel, .km-regel, .km-regel-tekst span) { color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.km-weekdag, .km-seizoen, .km-kerkdatum, .km-regel-tekst small, .km-sleutel ul, .km-legenda) { color: #cdbd9c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.km-maandnav button, .km-tekens, .km-tekstknop, .km-legenda-knop, .km-legenda .km-vastenteken, .km-pijl) { color: #d9b56c !important; }
+/* Zondagen en feesten blijven rood, maar lichter zodat ze op donker leesbaar zijn */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.km-cel.is-zondag .km-nr, .km-cel.is-feest .km-nr, .km-teken.is-groot, .km-nr-staal) { color: #e58a7c !important; }
+/* De gekozen dag: goud vlak met donkere cijfers */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen :is(.km-nr, .km-tekens, .km-teken.is-groot) { color: #1b130d !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-staal.is-gekozen { background: #d9b56c !important; box-shadow: 0 1px 4px rgba(0, 0, 0, .5) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen { background: transparent !important; }
