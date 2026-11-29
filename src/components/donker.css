@@ -17,3 +17,38 @@
   #top #vandaag .vg-balk .vg-balk-rechts { display: contents; }
   #top #vandaag .vg-balk .donker-knop { position: absolute; left: calc(var(--rand, 12px) - 10px); top: 50%; transform: translateY(-50%); }
 }
+
+/* ---------- Basis: kleurvariabelen (dekken de meeste tekst, lijnen en vlakken) ---------- */
+html.donker { color-scheme: dark; background: #120d0a; caret-color: #d9b56c; scrollbar-color: #5a4630 #17110d; }
+html.donker :is(:root, body, .vg, .vm2, .am, .am-lees, .ism, .ism-laag, .pm, .pm .psalm-controls, .km, .bd, .mm, .gm, .gw, .em, .em-laag) {
+  --inkt: #efe4cc; --pc-ink: #efe4cc; --gedempt: #cdbd9c; --goud-pijl: #d9b56c; --papyrus: #17110d; --ivoor: #efe4cc;
+  --color-ink: #efe4cc; --color-ink-soft: #cdbd9c; --color-gold-deep: #d9b56c; --ot-ink: #efe4cc;
+  --lijn: rgba(201, 160, 82, .45); --lijn-zacht: rgba(201, 160, 82, .25); --kaartrand: rgba(201, 160, 82, .45); --focus: #e0b95a; --gw-accent: #d9b56c;
+  --knop-vlak: linear-gradient(rgba(42, 31, 23, .92), rgba(42, 31, 23, .92)), url(/images/ui/perkament.webp) center/cover;
+}
+html.donker body { background-color: #17110d; color: #efe4cc; }
+html.donker ::selection { background: rgba(217, 181, 108, .35); color: inherit; }
+
+/* ---------- Papier: het papyrus en perkament worden warm donker, de textuur schemert door ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .min-h-screen::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-papier::before { background-color: #17110d !important; background-blend-mode: multiply !important; }
+/* (een pseudo-element mag niet in :is(), dus apart) */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-pijlgebed::before { background-color: #2a1f17 !important; background-blend-mode: multiply !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart { border-color: rgba(201, 160, 82, .45) !important; }
+
+/* ---------- Onderbalk, focus (overal) ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bottom-nav { background: #14100d linear-gradient(180deg, #221913, #120d0a) !important; border-top-color: rgba(201, 160, 82, .4) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bottom-nav a { color: rgba(230, 214, 182, .72) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bottom-nav a.is-actief { color: #e6c072 !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(a, button, [role="switch"], input, summary):focus-visible { outline-color: #e0b95a !important; }
+
+/* ---------- Lijniconen en lichte sfeerfoto's ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top img[src*="/images/vandaag/iconen/"] { filter: sepia(.6) saturate(1.6) brightness(2.1) contrast(.9); }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-stilte-achter { filter: brightness(.42) sepia(.35) saturate(.9); }
+
+/* ---------- Vandaag ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(.vm2-tekst b, .vm2-groot, .vm2-pijlgebed b) { color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(.vm2-tekst > span:not(.vm2-label), .vm2-kernvers) { color: #cdbd9c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(h2.vm2-label, .vm2-kader-label, .vm2-kerklabel, .vm2-scheiding p, .vm2-pijl, .vm2-kader-actie) { color: #d9b56c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-rijen li + li, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kerklabel { border-color: rgba(201, 160, 82, .35) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-stilte-tekst { color: #e3c787 !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bv-kop { color: #d9b56c !important; }
