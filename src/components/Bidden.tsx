@@ -60,11 +60,11 @@ export default function Bidden() {
 
       <nav className="bd-kaarten is-lijst" aria-label="Ingangen om te bidden">
         {/* Het gebedsuur van nu: beeld, naam en korte uitleg zijn samen één link naar het gebed van dit uur */}
-        <section className="bd-nu" aria-label="Het gebedsuur van nu">
+        <section className="bd-nu" aria-label="Huidige gebedsuur">
           <a className="ov-rij is-rond bd-nu-rij" href={`#etmaal/${slugVan(uur)}/bid`}>
             <Rond src="/images/ontdek/etmaal-kaart.webp" positie="12% 50%" />
             <span className="ov-tekst">
-              <span className="bd-label">Het gebedsuur van nu</span>
+              <span className="bd-label">Huidige gebedsuur</span>
               <b>{naamVan(uur)}</b>
               <span>{samen && uur.title === 'Derde Uur' ? `${uur.hoofdgedachtenis} · samen met het Zesde uur` : uur.hoofdgedachtenis}</span>
             </span>
