@@ -10,6 +10,7 @@ import { OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import { useMobiel } from '../lib/desktop';
 import { actieveCyclus } from '../lib/seizoen';
+import { geboortecyclusVoor } from '../lib/geboortecyclus';
 import { heiligeIcoon } from '../lib/heiligenIconen';
 import type { DagInfo } from '../lib/kalender';
 import { VastenSymbool, KruisTeken } from './ui';
@@ -152,6 +153,9 @@ export default function Kalender() {
     const eerste = heiligenVanDag[0];
     const icoon = eerste ? heiligeIcoon(eerste) : null;
     const cyclus = actieveCyclus(geselecteerd.civil, mode);
+    // De periode binnen de Geboortecyclus (bijv. "De Geboortevasten"), zoals op Vandaag
+    const geboorteStap = cyclus === 'geboorte' ? geboortecyclusVoor(geselecteerd.civil, mode) : null;
+    const geboortePeriode = geboorteStap?.stappen.find((s) => s.key === geboorteStap.huidige)?.label;
     const periode = `${geselecteerd.seizoen}${geselecteerd.toon ? ` · Toon ${geselecteerd.toon}` : ''}`;
     return (
       <section id="kalender" className="am km">
@@ -267,14 +271,14 @@ export default function Kalender() {
               beeld={groepGekozen === 'vis' ? <img src={`${ICONEN}/04_vasten_vis.webp`} alt="" width={70} height={32} decoding="async" /> : groepGekozen ? <VastenSymbool groep={groepGekozen} className="km-regel-vasten" /> : <span className="km-regel-vasten km-geenvasten">{SIERKRUIS}</span>}
               onClick={openVasten}
             >
-              <span>{geselecteerd.vasten.label}{geselecteerd.vasten.periode && !geselecteerd.vasten.label.includes(geselecteerd.vasten.periode) ? ` · ${geselecteerd.vasten.periode}` : ''}</span>
+              <span>{geselecteerd.vasten.label.replace(' — ', ' · ')}{geselecteerd.vasten.periode && !geselecteerd.vasten.label.includes(geselecteerd.vasten.periode) ? ` · ${geselecteerd.vasten.periode}` : ''}</span>
             </MRegel>
             <MRegel titel="Schriftlezingen" beeld={<img src={`${ICONEN}/05_lezingen_boek.webp`} alt="" width={68} height={63} decoding="async" />} onClick={() => openDagLezingen(geselecteerd.ymd)}>
               {lezingen.length ? (
                 <>
                   {lezingenEerst.slice(0, 2).map((l, i) => {
                     const ref = vertaalRef(l.ref);
-                    return <span key={i}>{vertaalTag(l.tag, ref)}: {ref}</span>;
+                    return <span key={i}>{vertaalTag(l.tag, ref)}: {ref.replace(/(\d)-(\d)/g, '$1–$2')}</span>;
                   })}
                   {lezingen.length > 2 && <small>en nog {lezingen.length - 2} {lezingen.length - 2 === 1 ? 'lezing' : 'lezingen'}</small>}
                 </>
@@ -290,7 +294,7 @@ export default function Kalender() {
             ) : (
               <MRegel titel="Het kerkelijk ritme" beeld={<img className="km-chirho" src="/images/Chi-Rho-112.webp" alt="" width={87} height={112} decoding="async" />} href={cyclus === 'geboorte' ? '#geboorte' : '#jaar'}>
                 <span>{cyclus === 'geboorte' ? 'De Geboortecyclus' : 'Het kerkelijk jaar'}</span>
-                <small>{cyclus === 'geboorte' ? 'Naar de Geboortecyclus' : 'Naar het kerkelijk jaar'}</small>
+                <small>{cyclus === 'geboorte' ? (geboortePeriode ?? 'Naar de Geboortecyclus') : 'Naar het kerkelijk jaar'}</small>
               </MRegel>
             )}
           </ul>
