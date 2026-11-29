@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Orthodoxe Tijd — een Nederlandstalige gids door gebed, liturgische kalender, heiligen, Schriftlezingen, vasten, feesten en de Paschale cyclus." />
     <meta name="theme-color" content="#160b08" />
+    <!-- Donkere modus vóór de eerste weergave (geen lichte flits): zelfde keuze als src/lib/leesvoorkeur.ts -->
+    <script>try{var k=localStorage.getItem('kleurweergave'),n=localStorage.getItem('lees-nacht');k=k==='systeem'||k==='licht'||k==='donker'?k:n?'donker':'systeem';var d=k==='donker'||(k==='systeem'&&matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('donker','lees-nacht');document.querySelector('meta[name=theme-color]').setAttribute('content','#0e0a08')}}catch(e){}</script>
     <!-- Beginscherm (Android en iPhone): public/manifest.webmanifest, iconen uit scripts/app-iconen.mjs -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
