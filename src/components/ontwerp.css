@@ -750,7 +750,9 @@ button.vt-tegel-binnen { cursor: pointer; }
   .ov-beeld.is-rond { width: 60px; height: 60px; border: 1px solid rgba(176, 126, 37, .7); border-radius: 50%; box-shadow: 0 1px 3px rgba(40, 20, 6, .25); }
 
   /* Bidden: het gebedsuur van nu bovenaan, daaronder "Kies een ander gebedsuur" en de andere gebedsvormen */
-  #top#top .bd-kaarten.is-lijst { display: block; padding: 14px 12px calc(32px + env(safe-area-inset-bottom)); }
+  /* Onderaan ruimte voor de onderbalk (68 px, waar de pagina onder doorloopt) en eventueel de spelerbalk: anders blijft de
+     laatste regel bij het eind van het scrollen achter de onderbalk */
+  #top#top .bd-kaarten.is-lijst { display: block; padding: 14px 12px calc(100px + var(--speler-hoogte, 0px) + env(safe-area-inset-bottom)); }
   .bd-nu { gap: 0; margin-bottom: 14px; }
   #top#top#top#top#top#top#top#top .bd-ander { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-height: 44px; margin: 0 0 4px; padding: 0 4px; font-family: var(--font-lees); font-size: 16px; color: #6e4a20 !important; text-decoration: underline; text-decoration-color: rgba(176, 126, 37, .6); text-underline-offset: 3px; }
   .bd-ander svg { width: 16px; height: 16px; }

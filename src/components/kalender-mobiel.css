@@ -71,7 +71,7 @@
 
 /* Eén doorlopend perkament: van rand tot rand en tot de onderbalk; alleen de bovenhoeken onder de banner zijn afgerond.
    Maand en dag worden gescheiden door een fijne lijn. */
-.km { margin-bottom: -60px; padding-bottom: 60px; background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
+.km { margin-bottom: -60px; padding-bottom: calc(84px + var(--speler-hoogte, 0px) + env(safe-area-inset-bottom)); /* ruimte boven de onderbalk (60 px, waar de pagina onder doorloopt) */ background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
 .km-maand, .km-dag { margin-left: 0; margin-right: 0; border-left: 0; border-right: 0; box-shadow: none; }
 .km-maand { border-radius: 16px 16px 0 0; border-bottom: 0; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 .km-dag { margin-top: 12px; border-radius: 0; border-bottom: 0; border-top: 1px solid rgba(172, 121, 47, .45); background: none; }
