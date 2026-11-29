@@ -152,7 +152,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
 
       <Kaart className="vm2-kaart vm2-uur" href={uur.href} onClick={uur.open}>
         <span className="vm2-tekst">
-          <h2 className="vm2-label">Het actuele gebedsuur</h2>
+          <h2 className="vm2-label">Huidige gebedsuur</h2>
           <b className="vm2-groot">{uur.titel}</b>
           <span>{uur.onder}</span>
           {uur.kernvers && <i className="vm2-kernvers">“{uur.kernvers}”</i>}

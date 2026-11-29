@@ -18,6 +18,3 @@
 /* De ingangen (het gebedsuur van nu, Psalter, Jezusgebed) op hetzelfde perkament als de andere pagina's, doorlopend tot
    onderaan; de rijen zelf zijn de gedeelde .ov-rij uit ontwerp.css */
 .bd-kaarten { position: relative; z-index: 3; flex: 1; display: grid; align-content: start; gap: 5px; margin-top: -16px; padding: 10px 7px 80px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
-
-/* Het label boven het gebedsuur van nu (verder opgemaakt in ontwerp.css, .bd-nu-rij) */
-.bd-label { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #654c2e; }

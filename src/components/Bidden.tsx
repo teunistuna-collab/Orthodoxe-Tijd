@@ -59,16 +59,17 @@ export default function Bidden() {
       </div>
 
       <nav className="bd-kaarten is-lijst" aria-label="Ingangen om te bidden">
-        {/* Het gebedsuur van nu: beeld, naam en korte uitleg zijn samen één link naar het gebed van dit uur */}
-        <section className="bd-nu" aria-label="Huidige gebedsuur">
-          <a className="ov-rij is-rond bd-nu-rij" href={`#etmaal/${slugVan(uur)}/bid`}>
-            <Rond src="/images/ontdek/etmaal-kaart.webp" positie="12% 50%" />
-            <span className="ov-tekst">
-              <span className="bd-label">Huidige gebedsuur</span>
-              <b>{naamVan(uur)}</b>
+        {/* Het huidige gebedsuur als eigen kaart, dezelfde als op Vandaag (VandaagMobiel, .vm2-kaart): naam, korte uitleg en
+            het kernvers; de hele kaart opent het gebed van dit uur */}
+        <section className="bd-nu vm2">
+          <a className="vm2-kaart vm2-uur" href={`#etmaal/${slugVan(uur)}/bid`}>
+            <span className="vm2-tekst">
+              <h2 className="vm2-label">Huidige gebedsuur</h2>
+              <b className="vm2-groot">{naamVan(uur)}</b>
               <span>{samen && uur.title === 'Derde Uur' ? `${uur.hoofdgedachtenis} · samen met het Zesde uur` : uur.hoofdgedachtenis}</span>
+              <i className="vm2-kernvers">“{uur.kernvers.verses.join(' ')}”</i>
             </span>
-            <ChevronRight className="ov-pijl" aria-hidden="true" />
+            <ChevronRight className="vm2-pijl" aria-hidden="true" />
           </a>
           <a className="bd-ander" href="#etmaal">
             Kies een ander gebedsuur <ChevronRight aria-hidden="true" />
