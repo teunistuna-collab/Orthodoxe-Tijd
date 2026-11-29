@@ -8,7 +8,9 @@
 .donker-knop svg { width: 22px; height: 22px; stroke-width: 1.6; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); }
 .donker-knop:focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
 /* In een banner (Kalender, Bidden, Ontdek, Meer): rechtsboven, op de hoogte van "Orthodoxe Tijd" */
-.donker-knop.is-hoek { position: absolute; top: 4px; right: 6px; z-index: 4; }
+.donker-knop.is-hoek { position: absolute; top: calc(4px + env(safe-area-inset-top)); right: 6px; z-index: 4; } /* onder de iPhone-statusbalk, zoals het merk */
+/* Meer: de kop is het referentiepunt (zoals de banners op de andere pagina's) */
+.mm-kop:has(> .donker-knop) { position: relative; }
 .vg-balk-rechts { display: inline-flex; align-items: center; }
 
 /* Vandaag op mobiel: "Orthodoxe Tijd" in het midden en het vergrootglas rechts (vandaag-mobiel.css). Naast het merk is op
@@ -169,3 +171,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-hl-rij { backgr
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .hm-rij-meta { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-maanden, .vg-hl-categorieen) a { background-color: rgba(42, 31, 23, .85) !important; border-color: rgba(201, 160, 82, .45) !important; color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-maanden, .vg-hl-categorieen) a[aria-current] { background-color: rgba(217, 181, 108, .16) !important; border-color: #d9b56c !important; }
+
+/* ---------- Leesweergaven: geen omkering onder donker, maar het warme palet (spec; index.css Bouw 74 keert .lees-vlak om) ---------- */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak :is(img, .leesbediening) { filter: none !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-lees, .am-lees-vlak, .pm-lees, .wm-tekst, .exact-modal-paper) { background-color: #17110d !important; background-blend-mode: multiply !important; color: #efe4cc; }
