@@ -44,6 +44,20 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   const titelId = labelledBy ?? eigenId;
   useSchermAan(open && lezen);
   useTerugSluit(open, onClose);
+  // Naar een andere pagina (bijv. via de onderbalk): de pop-up hoort bij de vorige pagina en sluit. Binnen dezelfde pagina
+  // (#vasten → #vasten/…) blijft hij open, want sommige pop-ups zetten zelf een adres.
+  const sluitRef = useRef(onClose);
+  useEffect(() => {
+    sluitRef.current = onClose;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const pagina = () => window.location.hash.split('/')[0];
+    const begin = pagina();
+    const opAdres = () => pagina() !== begin && sluitRef.current();
+    window.addEventListener('hashchange', opAdres);
+    return () => window.removeEventListener('hashchange', opAdres);
+  }, [open]);
 
   // Focus naar de pop-up (schermlezer en toetsenbord beginnen in het venster) en bij sluiten terug naar waar hij vandaan kwam.
   const frameRef = useRef<HTMLDivElement | null>(null);
