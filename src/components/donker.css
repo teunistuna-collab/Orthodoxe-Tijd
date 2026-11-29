@@ -80,7 +80,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen 
 
 /* ---------- Lagen en leesweergaven: papier ---------- */
 /* Pagina-papier van de lagen (Adem, Etmaal, gebedsweg) */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-verdieping, .em-kaarten, .gw, .gw-papier) { background-color: #17110d !important; background-blend-mode: multiply !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-verdieping, .em-kaarten, .gw:not(.is-kort), .gw-papier) { background-color: #17110d !important; background-blend-mode: multiply !important; }
 /* Kaarten op papier: de omlijste kaart (.m-kader, ook het pijlgebed) en de hoofdkeuzes */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .m-kader::before { background-color: #2a1f17 !important; background-blend-mode: multiply !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.em-nu, .gw-keuze.is-hoofd) { background-color: #2a1f17 !important; background-blend-mode: multiply !important; border-color: rgba(201, 160, 82, .45) !important; }
@@ -125,7 +125,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.pc-tab[aria-se
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pm-raster a { background: rgba(42, 31, 23, .85) !important; border-color: rgba(201, 160, 82, .45) !important; color: #efe4cc !important; }
 
 /* ---------- Lagen boven de onderbalk: Feesten, Heiligen, Onze heiligen, Vasten, Gebeden, Boeken ---------- */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.em-laag, .mm-kaart) { background-color: #17110d !important; background-blend-mode: multiply !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.em-laag:not(.vm2-bidden), .mm-kaart) { background-color: #17110d !important; background-blend-mode: multiply !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek, .hm-stap, .hm-datum, .hm-kaart, .fm-kaart, .bkm-kaart, .bkm-rij, .gbm-melding, .vsm-kaart, .mm-kaart) { background-color: rgba(42, 31, 23, .85) !important; border-color: rgba(201, 160, 82, .45) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-beeld, .bkm-label) { background-color: rgba(217, 181, 108, .1) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek) input { color: #efe4cc !important; }

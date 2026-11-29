@@ -6,6 +6,7 @@ import { BLAD, HANDEN, KRUIS } from './symbolen';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { herkomstVan, vorigeAdres } from '../lib/vorigAdres';
 import { terugNaarGroep } from '../lib/navigatie';
+import KaarsHoek from './KaarsHoek';
 
 // Adem op mobiel (< 768 px), volgens de goedgekeurde mock-up (mobile/docs/mockups/goedgekeurd/08-adem.png), vier weergaven:
 //   #adem                  1. de gebedshoek met het Jezusgebed, "Begin met bidden" en de vier verdiepingen
@@ -109,6 +110,7 @@ function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
   const [terug] = useState(() => herkomstVan('#adem/bidden', '#adem', (v) => /^#adem\/(bidden|vormen)/.test(v)));
   const [actief, setActief] = useState(false);
   const [hulp, setHulp] = useState(metAdem);
+  const [kaars, setKaars] = useState(false);
   useEffect(() => bewaarVorm(vorm.id), [vorm.id]);
   const [tempo, setTempo] = useState<(typeof TEMPI)[number]>(() => {
     try {
@@ -127,16 +129,9 @@ function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
   };
   return (
     <Laag className="am-bid" label="Het Jezusgebed">
-      <img className="am-bid-beeld" src={`${BEELD}-800.webp`} srcSet={SRCSET} sizes="100vw" alt="" width={941} height={1672} decoding="async" />
-      <Kop
-        terug={terug}
-        slim
-        rechts={
-          <a className="am-knopje am-vormknop" href={`#adem/vormen/${vorm.id}`} aria-label={`Gebedsvorm: ${vorm.titel}. Kies een andere vorm`}>
-            Vorm
-          </a>
-        }
-      />
+      {/* De gebedshoek met een kaars die je zelf aansteekt (KaarsHoek) */}
+      <KaarsHoek aan={kaars} steekAan={() => setKaars(true)} />
+      <Kop terug={terug} slim />
       <div className={`am-bid-tekst adem-ritme${actief ? ' is-actief' : ''}`} style={{ '--adem-duur': `${tempo.sec}s` } as CSSProperties}>
         <h1 className="sr-only" tabIndex={-1}>Het Jezusgebed, {vorm.titel.toLowerCase()}</h1>
         <p className="am-bid-vorm" aria-hidden="true">{vorm.titel}</p>
@@ -147,24 +142,32 @@ function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
           <span className="adem-in">Inademen</span> · <span className="adem-uit">Uitademen</span>
         </p>
         <Sierlijn licht />
-        {/* De ademhulp: bij elke vorm aan te zetten */}
+        {/* Kaars, ademhulp en gebedsvorm naast elkaar; de tempi verschijnen erboven zodra de ademhulp aan staat */}
         <div className="am-steun">
-          {!hulp ? (
-            <button type="button" className="am-start" onClick={() => setHulp(true)}>Ademhulp</button>
-          ) : (
-            <>
-              <div className="am-tempo" role="group" aria-label="Tempo van de ademhulp">
-                {TEMPI.map((t) => (
-                  <button key={t.id} type="button" aria-pressed={tempo.id === t.id} onClick={() => kies(t)}>
-                    {t.label} <span className="am-sec">{t.sec} s</span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="am-start" onClick={() => setActief((a) => !a)}>
-                {actief ? 'Stop de ademhulp' : 'Start de ademhulp'}
-              </button>
-            </>
+          {hulp && (
+            <div className="am-tempo" role="group" aria-label="Tempo van de ademhulp">
+              {TEMPI.map((t) => (
+                <button key={t.id} type="button" aria-pressed={tempo.id === t.id} onClick={() => kies(t)}>
+                  {t.label} <span className="am-sec">{t.sec} s</span>
+                </button>
+              ))}
+            </div>
           )}
+          <div className="am-knoppen">
+            {!kaars && (
+              <button type="button" className="am-start" onClick={() => setKaars(true)}>Steek aan</button>
+            )}
+            {!hulp ? (
+              <button type="button" className="am-start" onClick={() => setHulp(true)}>Ademhulp</button>
+            ) : (
+              <button type="button" className="am-start" onClick={() => setActief((a) => !a)} aria-label={actief ? 'Stop de ademhulp' : 'Start de ademhulp'}>
+                {actief ? 'Stop' : 'Start'}
+              </button>
+            )}
+            <a className="am-start" href={`#adem/vormen/${vorm.id}`} aria-label={`Gebedsvorm: ${vorm.titel}. Kies een andere vorm`}>
+              Vorm
+            </a>
+          </div>
           <p className="sr-only" aria-live="polite">{actief ? `Ademhulp gestart: adem rustig in en uit, ongeveer ${tempo.sec / 2} seconden per fase.` : ''}</p>
         </div>
       </div>
