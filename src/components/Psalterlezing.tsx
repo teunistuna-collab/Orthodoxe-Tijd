@@ -17,10 +17,8 @@ function Lezingen({ lezingen, datum, onKies }: { lezingen: Lezing[]; datum: stri
     l.soort === 'keuze' ? (
       <Fragment key={i}>
         {l.opties.map((o, j) => (
-          <Fragment key={j}>
-            {j > 0 && <span className="psl-of">of</span>}
-            {item(o, j)}
-          </Fragment>
+          // "of Polyeleos (…)" blijft bij elkaar en breekt samen naar de volgende regel
+          j > 0 ? <span key={j} className="psl-optie"><span className="psl-of">of</span>{item(o, j)}</span> : <Fragment key={j}>{item(o, j)}</Fragment>
         ))}
       </Fragment>
     ) : l.soort === 'polyeleos' ? (

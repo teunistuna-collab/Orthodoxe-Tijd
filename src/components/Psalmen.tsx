@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ToetsEvent } from 'react';
 import { tijdVan, useGebedstijden } from '../lib/gebedstijden';
+import { naamVanTitel } from '../lib/etmaal';
 import { BookOpen, Bookmark, ChevronLeft, ChevronRight, MoreHorizontal, Pause, Search, Volume2 } from 'lucide-react';
 import NaarBoven from './NaarBoven';
 import DeelKnop from './DeelKnop';
@@ -384,9 +385,9 @@ export default function Psalmen({ actief }: { actief: boolean }) {
               )}
               {groepen
                 ? groepen.map((g) => (
-                    <section key={g.dienst} className="ps-groep" aria-label={g.dienst}>
+                    <section key={g.dienst} className="ps-groep" aria-label={naamVanTitel(g.dienst)}>
                       <h3>
-                        {g.dienst} <span>{tijdVan(g.dienst, gebedstijden)}</span>
+                        {naamVanTitel(g.dienst)} <span>{tijdVan(g.dienst, gebedstijden)}</span>
                       </h3>
                       {g.delen.map((d) => (
                         <Fragment key={d.onderdeel ?? ''}>
@@ -398,7 +399,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
                   ))
                 : lijst.map((p) => {
                     const verzen = filter === 'themas' ? thema.verzen?.[p.septuagintNumber] : undefined;
-                    return rij(p, verzen ? `Vers ${verzen}` : p.liturgicalUses.length ? `Etmaal · ${p.liturgicalUses.map((g) => g.dienst).join(', ')}` : undefined);
+                    return rij(p, verzen ? `Vers ${verzen}` : p.liturgicalUses.length ? `Etmaal · ${p.liturgicalUses.map((g) => naamVanTitel(g.dienst)).join(', ')}` : undefined);
                   })}
             </div>
           )}
@@ -698,7 +699,7 @@ export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zon
             {psalm.liturgicalUses.map((g) => (
               <li key={g.dienst}>
                 <span>
-                  <b>{g.dienst}</b>
+                  <b>{naamVanTitel(g.dienst)}</b>
                   {g.onderdeel && ` · ${g.onderdeel}`} · {tijdVan(g.dienst, gebedstijden)}
                 </span>
                 <a

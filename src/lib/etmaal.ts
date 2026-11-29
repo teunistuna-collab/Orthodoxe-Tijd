@@ -114,7 +114,8 @@ export const serviceConfig: ServiceMapping[] = [
 
 // Weergavenamen zoals in de mock-up van Etmaal (mobiel) en het adres #etmaal/<slug>; de dienst zelf blijft die hierboven.
 const NAMEN: Record<string, string> = { Middernachtdienst: 'Middernacht', 'Eerste Uur': 'Eerste uur', 'Derde Uur': 'Derde uur', 'Zesde Uur': 'Zesde uur', 'Negende Uur': 'Negende uur' };
-export const naamVan = (d: ServiceMapping) => NAMEN[d.title] ?? d.title;
+export const naamVanTitel = (titel: string) => NAMEN[titel] ?? titel;
+export const naamVan = (d: ServiceMapping) => naamVanTitel(d.title);
 export const slugVan = (d: ServiceMapping) => naamVan(d).toLowerCase().replace(/\s+/g, '-');
 
 /** Versierde initiaal per dienst: de eerste letter van de dienstnaam uit het alfabet (lib/letters.ts). */

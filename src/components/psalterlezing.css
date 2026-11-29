@@ -13,6 +13,7 @@
 .psl a:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
 .psl-polyeleos { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 2px; font-size: 17px; }
 .psl-polyeleos small { margin-left: 4px; font-size: 14px; color: var(--gedempt, #5d5040); }
+.psl-optie { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .psl-of { font-size: 15px; font-style: italic; color: var(--gedempt, #5d5040); }
 .psl p { margin: 0; }
 .psl .psl-hoofd { font-size: 17px; line-height: 1.4; }
