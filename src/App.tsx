@@ -13,6 +13,8 @@ function BronnenBalk() {
 }
 import './components/Vandaag.css';
 import './components/ontwerp.css';
+// Donkere modus: als laatste, zodat de donkere regels voorgaan (components/donker.css)
+import './components/donker.css';
 import { FooterInhoud } from './components/Footer';
 import Vandaag from './components/Vandaag';
 import Kalender from './components/Kalender';

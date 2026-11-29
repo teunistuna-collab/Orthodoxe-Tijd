@@ -24,6 +24,7 @@ import { aftellingVoor } from '../lib/aftellen';
 import { naamdagenOp } from '../lib/onzeHeiligen';
 import { useOnzeHeiligen } from '../lib/onzeHeiligenOpslag';
 import './Vandaag.css';
+import DonkerKnop from './DonkerKnop';
 
 const WEEKDAG_SLEUTELS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 
@@ -167,7 +168,10 @@ export default function Vandaag() {
             <img src="/images/ui/kruis.webp" alt="" width={218} height={256} />
             Orthodoxe Tijd
           </a>
-          <button type="button" onClick={openZoeken} className="vg-zoek" aria-label="Zoeken"><Search aria-hidden="true" /></button>
+          <span className="vg-balk-rechts">
+            <DonkerKnop />
+            <button type="button" onClick={openZoeken} className="vg-zoek" aria-label="Zoeken"><Search aria-hidden="true" /></button>
+          </span>
         </div>
         {/* Feesticoon op de plek en in de maat van het Christusicoon: helemaal zichtbaar (contain), zonder filter */}
         <img className="vg-christus" src="/images/Christus-afbeelding.webp" alt="Christus" width={640} height={633} fetchPriority={open ? 'high' : 'auto'} decoding="async" />

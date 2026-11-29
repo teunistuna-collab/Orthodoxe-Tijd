@@ -49,9 +49,9 @@ function pijlen(e: KeyboardEvent<HTMLElement>) {
 // Eén Tab-stop per groep: de gekozen keuze (of de eerste als er niets gekozen is)
 const tabVan = (gekozen: boolean, index: number, ietsGekozen: boolean) => (gekozen || (!ietsGekozen && index === 0) ? 0 : -1);
 const KLEUREN: Array<{ id: Kleurweergave; label: string; onder: string }> = [
-  { id: 'systeem', label: 'Systeem', onder: 'Volgt de donkere modus van je apparaat' },
+  { id: 'systeem', label: 'Systeem (standaard)', onder: 'Volgt de donkere modus van je apparaat' },
   { id: 'licht', label: 'Licht', onder: 'Warm perkament' },
-  { id: 'donker', label: 'Donker', onder: 'Lichte tekst op een donkere achtergrond, voor de avond' },
+  { id: 'donker', label: 'Donker', onder: 'Ivoor tekst op warm donker, voor de avond' },
 ];
 
 // Dezelfde twee kalenders en uitleg als de desktopversie (Instellingen.tsx).
@@ -185,8 +185,8 @@ function Kleur() {
   const { kleur } = useLeesvoorkeur();
   const [melding, setMelding] = useState('');
   return (
-    <Scherm titel="Kleurweergave" onder="Licht of donker lezen" label="Kleurweergave" beeld="60% 50%">
-      <ul className="ism-lijst ism-keuzes" role="radiogroup" aria-label="Kleurweergave" onKeyDown={pijlen}>
+    <Scherm titel="Licht of donker" onder="Voor de hele app" label="Licht of donker" beeld="60% 50%">
+      <ul className="ism-lijst ism-keuzes" role="radiogroup" aria-label="Licht of donker" onKeyDown={pijlen}>
         {KLEUREN.map((k, i) => (
           <li key={k.id}>
             <button type="button" role="radio" aria-checked={kleur === k.id} tabIndex={tabVan(kleur === k.id, i, true)} className={`ism-regel${kleur === k.id ? ' is-gekozen' : ''}`} onClick={() => { zetKleur(k.id); setMelding(`Kleurweergave: ${k.label}.`); }}>
@@ -208,7 +208,7 @@ function Psalter() {
     <Scherm titel="Psalter leesvoorkeuren" onder="Zo lees je de psalmen" label="Psalter leesvoorkeuren" beeld="30% 50%">
       <p className="ism-uitleg">De Psalter gebruikt dezelfde leesvoorkeuren als de andere leesweergaven. Wat je hier kiest, geldt dus ook voor de gebeden en andere teksten.</p>
       <ul className="ism-lijst">
-        <Regel href="#instellingen/kleur" symbool={<Sun strokeWidth={1.4} />} titel="Licht of donker lezen" waarde={KLEUREN.find((k) => k.id === kleur)?.label} />
+        <Regel href="#instellingen/kleur" symbool={<Sun strokeWidth={1.4} />} titel="Licht of donker" waarde={KLEUREN.find((k) => k.id === kleur)?.label} />
         <Regel href="#instellingen/tekst" symbool={<span className="ism-aa">aA</span>} titel="Tekstgrootte" waarde={grootteLabel(stap)} />
         <Regel href="#psalmen" symbool={<BookOpen strokeWidth={1.4} />} titel="Naar de Psalter" onder="Verder lezen waar je gebleven was" />
       </ul>
@@ -539,10 +539,10 @@ function Overzicht() {
         </ul>
         <h2 className="ism-label">Weergave</h2>
         <ul className="ism-lijst">
-          <Regel href="#instellingen/kleur" symbool={<Sun strokeWidth={1.4} />} titel="Kleurweergave" waarde={KLEUREN.find((k) => k.id === kleur)?.label} />
+          <Regel href="#instellingen/kleur" symbool={<Sun strokeWidth={1.4} />} titel="Licht of donker" waarde={KLEUREN.find((k) => k.id === kleur)?.label} />
           <Regel href="#instellingen/tekst" symbool={<span className="ism-aa">aA</span>} titel="Tekstgrootte" waarde={grootteLabel(stap)} />
         </ul>
-        <p className="ism-klein">Kleur en tekstgrootte gelden voor alle leesweergaven, ook de Psalter.</p>
+        <p className="ism-klein">Licht of donker geldt voor de hele app; de tekstgrootte voor alle leesweergaven, ook de Psalter.</p>
         <h2 className="ism-label">Kerkelijke kalender</h2>
         <ul className="ism-lijst">
           <Regel href="#instellingen/kalender" symbool={<CalendarDays strokeWidth={1.4} />} titel="Kalendertraditie" onder={`${mode === 'oud' ? 'Juliaanse kalender' : 'Gregoriaanse kalender'} · Slavische traditie`} />

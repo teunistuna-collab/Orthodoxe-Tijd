@@ -1,0 +1,19 @@
+/* Donkere modus voor de hele app (spec docs/superpowers/specs/2026-11-29-donkere-modus-design.md). Alles onder html.donker,
+   met het voorvoegsel html.donker #top×12 waar een bestaande #top#top…-regel overschreven moet worden. Het lichte ontwerp
+   staat elders en verandert niet. Als laatste stylesheet geïmporteerd (App.tsx). */
+
+/* ---------- Het maantje (alle standen) ---------- */
+/* Zelfde maat en schaduw als het zoekvergrootglas op Vandaag (.vg-zoek) */
+.donker-knop { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--am-ivoor, #f4e6c8); cursor: pointer; }
+.donker-knop svg { width: 22px; height: 22px; stroke-width: 1.6; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); }
+.donker-knop:focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
+/* In een banner (Kalender, Bidden, Ontdek, Meer): rechtsboven, op de hoogte van "Orthodoxe Tijd" */
+.donker-knop.is-hoek { position: absolute; top: 4px; right: 6px; z-index: 4; }
+.vg-balk-rechts { display: inline-flex; align-items: center; }
+
+/* Vandaag op mobiel: "Orthodoxe Tijd" in het midden en het vergrootglas rechts (vandaag-mobiel.css). Naast het merk is op
+   smalle schermen geen ruimte voor twee knoppen rechts; het maantje staat daarom linksboven, gespiegeld aan het vergrootglas */
+@media (max-width: 767.98px) {
+  #top #vandaag .vg-balk .vg-balk-rechts { display: contents; }
+  #top #vandaag .vg-balk .donker-knop { position: absolute; left: calc(var(--rand, 12px) - 10px); top: 50%; transform: translateY(-50%); }
+}
