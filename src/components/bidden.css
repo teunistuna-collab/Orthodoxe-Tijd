@@ -15,64 +15,9 @@
 .bd-banner .am-sierlijn { width: min(170px, 50%); margin-top: 8px; }
 .bd-banner-onder { margin: 6px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.25; color: var(--am-ivoor); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 
-/* Kaarten: beeld links dat zacht overloopt in perkament, tekst rechts, dezelfde pijl */
-/* Zelfde perkament als de andere pagina's (papyrus-textuur), doorlopend tot onderaan */
+/* De ingangen (het gebedsuur van nu, Psalter, Jezusgebed) op hetzelfde perkament als de andere pagina's, doorlopend tot
+   onderaan; de rijen zelf zijn de gedeelde .ov-rij uit ontwerp.css */
 .bd-kaarten { position: relative; z-index: 3; flex: 1; display: grid; align-content: start; gap: 5px; margin-top: -16px; padding: 10px 7px 80px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
-#top#top#top#top#top#top#top#top .bd-kaart { position: relative; display: flex; align-items: center; min-height: 82px; overflow: hidden; border: 1px solid #b99455; border-radius: 6px; background: #e5cdaf url('/images/bidden/perkament.webp') center / cover; box-shadow: inset 0 0 0 2px rgba(246, 230, 200, .45), 0 2px 5px rgba(60, 35, 15, .22); color: #2b1a0e !important; text-decoration: none; }
-.bd-beeld { position: relative; flex: 0 0 40%; align-self: stretch; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 58%, transparent); mask-image: linear-gradient(90deg, #000 58%, transparent); }
-.bd-beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
-.bd-tekst { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 8px 0 8px 4px; }
-.bd-tekst b { font-family: var(--font-lees); font-size: clamp(20px, 5.65vw, 22px); font-weight: 500; line-height: 1.1; }
-.bd-tekst > span, .bd-hoofd > span { font-family: var(--font-lees); font-size: clamp(14px, 3.85vw, 15px); line-height: 1.35; color: #5d4630; }
-.bd-pijl { flex: none; width: 20px; height: 20px; margin: 0 8px 0 4px; color: #7a5a2a; }
-@media (hover: hover) { #top#top#top#top#top#top#top#top .bd-kaart:hover { background-color: #ecd6b9; } }
 
-/* Uurkaart: hoger, met label, scheidingslijn en de link naar alle gebedsuren. De hele kaart opent de dienst van nu. */
-#top#top#top#top#top#top#top#top .bd-uur { min-height: 122px; }
-.bd-uur .bd-beeld { flex-basis: 35%; }
-#top#top#top#top#top#top#top#top .bd-hoofd { display: flex; flex-direction: column; gap: 2px; color: inherit !important; text-decoration: none; }
-.bd-hoofd:after { content: ""; position: absolute; inset: 0; }
-.bd-hoofd strong { font-weight: 600; color: #2b1a0e; }
+/* Het label boven het gebedsuur van nu (verder opgemaakt in ontwerp.css, .bd-nu-rij) */
 .bd-label { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #654c2e; }
-#top#top#top#top#top#top#top#top .bd-alle { position: relative; z-index: 1; align-self: flex-start; margin-top: 6px; padding: 6px 0 2px; border-top: 1px solid rgba(172, 121, 47, .45); font-family: var(--font-lees); font-size: 15px; color: #6e4a20 !important; text-decoration: none; }
-.bd-uur .bd-tekst { padding-right: 0; }
-.bd-uur .bd-alle { width: calc(100% + 24px); }
-/* Warme focusrand; bij de uurkaart om de hele kaart */
-#top#top#top#top#top#top#top#top :is(.bd-kaart, .bd-alle):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
-#top#top#top#top#top#top#top#top .bd-hoofd:focus-visible { outline: none; }
-#top#top#top#top#top#top#top#top .bd-uur:has(.bd-hoofd:focus-visible) { outline: 3px solid #7d5218; outline-offset: 2px; }
-#top#top#top#top#top#top#top#top .bd-alle { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-top: 4px; padding-bottom: 0; }
-/* Het uur van nu groot, zoals op Etmaal */
-.bd-uur .bd-hoofd b { font-size: clamp(22px, 6.2vw, 25px); }
-.bd-uur .bd-label { line-height: 1.25; }
-
-/* Gebedsuur (04-11-2026): twee zones. Boven één link naar de dienst (beeld, tekst, pijl); onder de dunne lijn een eigen
-   regel naar het overzicht van alle gebedsuren. */
-#top#top#top#top#top#top#top#top#top .bd-uur { flex-direction: column; align-items: stretch; min-height: 0; }
-#top#top#top#top#top#top#top#top#top .bd-uur .bd-hoofd { display: flex; flex-direction: row; align-items: center; gap: 0; min-height: 108px; -webkit-tap-highlight-color: transparent; }
-.bd-uur .bd-hoofd:after { content: none; }
-.bd-uur .bd-hoofd .bd-beeld { flex-basis: 35%; }
-.bd-uur .bd-hoofd .bd-tekst { padding: 10px 0 10px 4px; }
-#top#top#top#top#top#top#top#top#top .bd-uur .bd-alle { width: 100%; margin: 0; padding: 0 14px; justify-content: space-between; -webkit-tap-highlight-color: transparent; }
-#top#top#top#top#top#top#top#top#top .bd-uur .bd-alle > span { margin-right: 4px; font-size: 20px; line-height: 1; color: #7a5a2a; }
-#top#top#top#top#top#top#top#top#top .bd-uur:has(.bd-hoofd:focus-visible) { outline: none; }
-#top#top#top#top#top#top#top#top#top .bd-uur :is(.bd-hoofd, .bd-alle):focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
-@media (hover: hover) { #top#top#top#top#top#top#top#top#top .bd-uur:hover { background-color: transparent; } }
-#top#top#top#top#top#top#top#top#top .bd-uur :is(.bd-hoofd, .bd-alle):active { background: rgba(90, 60, 25, .07); }
-
-/* Gebeden zolang die nog niet beschikbaar zijn: geen link, geen pijl, "Binnenkort" subtiel onder de titel */
-/* Binnenkort (14-11-2026): rustiger dan de beschikbare onderdelen: geen perkament of schaduw, een dunne stippelrand en een
-   gedempt beeld */
-#top#top#top#top#top#top#top#top#top#top#top .bd-kaart.is-binnenkort { min-height: 66px; border: 1px dashed rgba(125, 82, 24, .45); background: rgba(255, 249, 235, .35); box-shadow: none; }
-.bd-kaart.is-binnenkort .bd-beeld { opacity: .5; filter: grayscale(.4); }
-#top#top#top#top#top#top#top#top#top .bd-kaart.is-binnenkort .bd-tekst { padding-right: 14px; }
-#top#top#top#top#top#top#top#top#top .bd-binnenkort { font-size: 13px; font-style: italic; letter-spacing: .02em; color: #7d5218; }
-@media (hover: hover) { #top#top#top#top#top#top#top#top#top .bd-kaart.is-binnenkort:hover { background-color: transparent; } }
-
-/* De hoofdactie van Bidden (19-11-2026): het gebedsuur van nu in een gouden omlijsting met een duidelijke knop "Begin met
-   bidden"; de andere ingangen blijven rustige kaarten eronder */
-#top#top#top#top#top#top#top#top#top#top .bd-uur { border: 2px solid #c49332; box-shadow: 0 0 0 1px rgba(255, 248, 232, .5) inset, 0 4px 14px rgba(40, 20, 6, .3); }
-#top#top#top#top#top#top#top#top#top#top .bd-uur .bd-hoofd .bd-tekst > span:not(.bd-label):not(.bd-start) { font-size: 16px; color: #4a3826; }
-.bd-start { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 40px; margin-top: 8px; padding: 0 16px; border-radius: 999px; background: linear-gradient(180deg, #1c4b68, #103b59 60%, #09283d); font-family: var(--font-lees); font-size: 17px; font-weight: 500; color: #f6ead2; box-shadow: inset 0 0 0 1px rgba(216, 173, 99, .55); }
-.bd-start svg { width: 18px; height: 18px; color: #f0c977; }
-#top#top#top#top#top#top#top#top#top#top .bd-uur .bd-label { font-size: 13px; letter-spacing: .06em; }
