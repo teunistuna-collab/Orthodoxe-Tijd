@@ -62,7 +62,6 @@
 .km-regel-beeld img { width: auto; height: auto; max-width: 48px; max-height: 42px; object-fit: contain; }
 .km-regel-beeld img.km-heilige { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: 50% 22%; }
 .km-regel-beeld img.km-chirho { max-height: 44px; }
-.km-regel-vasten { width: 30px; height: 30px; }
 .km-regel-tekst { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; font-family: var(--font-lees); }
 .km-regel-tekst b { font-size: 17px; font-weight: 600; line-height: 1.2; }
 .km-regel-tekst span { font-size: 16px; line-height: 1.25; color: #3b2a1a; overflow-wrap: anywhere; }
@@ -117,8 +116,6 @@
 .km-kerkdatum { color: #5d4630; }
 #top#top#top#top#top#top#top#top .km-tekstknop { color: #6e4a20; }
 .km-regel-tekst small { font-size: 14px; color: #5d4a36; }
-.km-geenvasten { display: grid; place-items: center; color: #7a5a2a; }
-.km-geenvasten svg { width: 100%; height: 100%; }
 
 /* Dagvensters op mobiel: geen lege donkerblauwe kopbalk als er geen datum in staat; geen dubbel label bij de lezingen */
 @media (max-width: 767.98px) {

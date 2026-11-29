@@ -17,7 +17,7 @@ import { VastenSymbool, KruisTeken } from './ui';
 import { eersteHeilige, heiligeTitel, heiligenVanDag as dagHeiligen } from '../lib/heiligenPopup';
 import NisKop from './NisKop';
 import { BannerBeeld, MaandNav, Sierlijn } from './onderdelen';
-import { BLAD, KERK, KRUIS, SIERKRUIS } from './symbolen';
+import { BLAD, KERK, KRUIS } from './symbolen';
 import './Vandaag.css';
 import './ontwerp.css';
 import './kalender-mobiel.css';
@@ -268,7 +268,8 @@ export default function Kalender() {
             </MRegel>
             <MRegel
               titel="Vasten"
-              beeld={groepGekozen === 'vis' ? <img src={`${ICONEN}/04_vasten_vis.webp`} alt="" width={70} height={32} decoding="async" /> : groepGekozen ? <VastenSymbool groep={groepGekozen} className="km-regel-vasten" /> : <span className="km-regel-vasten km-geenvasten">{SIERKRUIS}</span>}
+              // Dezelfde twee iconen als op Vandaag (aangeleverd 07-11-2026): wel of geen vasten
+              beeld={<img src={`${ICONEN}/${groepGekozen ? 'wel-vasten' : 'geen-vasten'}.webp`} alt="" width={160} height={160} decoding="async" />}
               onClick={openVasten}
             >
               <span>{geselecteerd.vasten.label.replace(' — ', ' · ')}{geselecteerd.vasten.periode && !geselecteerd.vasten.label.includes(geselecteerd.vasten.periode) ? ` · ${geselecteerd.vasten.periode}` : ''}</span>
