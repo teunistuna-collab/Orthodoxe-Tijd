@@ -1,4 +1,5 @@
-import { useSyncExternalStore, type ReactNode } from 'react';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import PijlgebedHoek from './PijlgebedHoek';
 import { ChevronRight } from 'lucide-react';
 import type { DagInfo } from '../lib/kalender';
 import type { HtcLezingRef } from '../lib/htc';
@@ -54,12 +55,15 @@ const usePijlgebedOpen = () => useSyncExternalStore(volgHash, () => window.locat
 
 /** Het pijlgebed bidden: een stil, schermvullend venster met alleen het gebed. */
 function PijlgebedBidden({ pijlgebed }: { pijlgebed: string }) {
+  const [aan, setAan] = useState(false);
   return (
     <Laag className="em-laag vm2-bidden" label="Het pijlgebed">
+      <PijlgebedHoek aan={aan} steekAan={() => setAan(true)} />
       <Kop terug="#vandaag" merk slim />
       <div className="vm2-bidden-vlak">
         <h1 className="vm2-bidden-gebed" tabIndex={-1}>{pijlgebed}</h1>
         <Sierlijn />
+        {!aan && <button type="button" className="vm2-aansteek" onClick={() => setAan(true)}>Steek aan</button>}
         <a className="vm2-bidden-aanpassen" href="#instellingen/pijlgebed">Pas je pijlgebed aan</a>
       </div>
     </Laag>

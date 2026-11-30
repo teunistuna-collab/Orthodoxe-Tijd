@@ -95,7 +95,25 @@
 
 /* Het pijlgebed bidden: stil scherm in warm donker, alleen het gebed */
 /* Achtergrond: de iconenhoek bij kaarslicht (aangeleverd 31-10-2026); onderaan donkerder, zodat het gebed leesbaar blijft */
-.vm2-bidden { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 42%, rgba(21, 11, 6, .82) 66%, rgba(21, 11, 6, .94)), url('/images/vandaag/pijlgebed-hoek.webp') center top / cover no-repeat, #150b06; color: #f6ead2; }
+.vm2-bidden { background: #150b06; color: #f6ead2; }
+/* De gebedshoek met kaarsen om aan te steken (PijlgebedHoek.tsx), met de donkere waas erover */
+.vm2-hoek { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vm2-bidden:before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 42%, rgba(21, 11, 6, .82) 66%, rgba(21, 11, 6, .94)); }
+.vm2-bidden-vlak { position: relative; z-index: 2; pointer-events: none; }
+.vm2-bidden-vlak > * { pointer-events: auto; }
+.vm2-hoek :is(.pk-vlam, .pk-licht) { opacity: 0; }
+.vm2-hoek .pk-vlam { transform-box: view-box; }
+.vm2-hoek rect { cursor: pointer; outline: none; }
+.vm2-hoek.is-aan rect { cursor: default; }
+.vm2-hoek.is-aan .pk-vlam { animation: pk-ontsteek .9s cubic-bezier(.22, 1, .36, 1) both; }
+.vm2-hoek.is-aan .pk-licht { animation: pk-licht 2.6s ease-in-out 1s both; }
+@keyframes pk-ontsteek { from { opacity: 0; transform: scale(.2); } 60% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+@keyframes pk-licht { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .vm2-hoek.is-aan .pk-vlam { animation: none; }
+  .vm2-hoek.is-aan .pk-licht { animation: pk-licht .8s ease both; }
+}
+#top#top#top#top#top#top#top#top .vm2-aansteek { min-height: 44px; margin-top: 4px; padding: 0 14px; border: 1px solid rgba(224, 183, 101, .5); border-radius: 6px; background: rgba(20, 10, 5, .55); color: #f6ead2; font-family: var(--font-lees); font-size: 16px; cursor: pointer; }
 .vm2-bidden-gebed { text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 /* Het gebed onderin het scherm, dicht bij de duim en weg van de kopbalk */
 .vm2-bidden-vlak { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: calc(100dvh - 60px); padding: 40px 28px 72px; text-align: center; }
