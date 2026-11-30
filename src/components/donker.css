@@ -102,7 +102,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .m-kader-pil { colo
 
 /* ---------- Geboorte- en Paschacyclus (.gm, geboorte-mobiel.css) ---------- */
 html.donker :is(.gm, .gm-laag) { --gm-inkt: #efe4cc; --gm-gedempt: #cdbd9c; --gm-goud: #d9b56c; --gm-rood: #e58a7c; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-papier, .gm-laag) { background-color: #17110d !important; background-blend-mode: multiply !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-papier, .gm-laag, .gm-laag-papier, .fm-laag-papier) { background-color: #17110d !important; background-blend-mode: multiply !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-kaart, .gm-knop) { background: rgba(42, 31, 23, .85) !important; border-color: rgba(201, 160, 82, .45) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-laag-titel, .gm-kaart b, .gm-rij b, .gm-knop) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-laag-onder, .gm-tekst, .gm-rij-datum, .gm-datumregel, .gm-kaart span, .gm-rij span) { color: #cdbd9c !important; }

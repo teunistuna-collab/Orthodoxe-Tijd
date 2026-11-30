@@ -4,11 +4,10 @@ import { formatKort, type DagInfo } from '../lib/kalender';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 import { betekenisVoor, type Tekstdeel } from '../lib/betekenisVanVandaag';
 import { LiturgicalPopup } from './CycleSections';
-import KleurVanDeDag from './KleurVanDeDag';
 import { useApp } from '../lib/context';
 
 // "De betekenis van vandaag" (lib/betekenisVanVandaag.ts): alleen tijdens de Paschacyclus of de Geboortecyclus, anders niets. Bovenaan direct
-// zichtbaar de liturgische kleur en (op Vandaag) de periode in de Paschacyclus; daaronder compacte rijen met "Lees meer →",
+// zichtbaar (op Vandaag) de periode in de Paschacyclus; daaronder compacte rijen met "Lees meer →",
 // die de inhoud in het bestaande venster openen. Onderdelen zonder inhoud worden weggelaten. Opmaak: Vandaag.css (.bv).
 
 const I = '/images/vandaag/iconen';
@@ -66,9 +65,8 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true 
   return (
     <section className="bv" {...(kop ? { 'aria-labelledby': opPascha ? 'bv-kop-pascha' : 'bv-kop' } : { 'aria-label': 'De betekenis van vandaag' })}>
       {kop && <h2 id={opPascha ? 'bv-kop-pascha' : 'bv-kop'} className="vg-label bv-kop">De betekenis van vandaag</h2>}
-      <div className="bv-direct">
-        <KleurVanDeDag dag={dag} />
-        {!opPascha && (
+      {!opPascha && (
+        <div className="bv-direct">
           <a className="bv-fase" href={b.link}>
             <span className="bv-fase-tekst">
               <span className="bv-fase-label">{b.cyclus === 'pascha' ? 'Paschacyclus' : 'Geboortecyclus'}</span>{' '}
@@ -84,8 +82,8 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true 
             </span>
             <ChevronRight aria-hidden="true" />
           </a>
-        )}
-      </div>
+        </div>
+      )}
       {kaarten.length > 0 && (
         <ul className="bv-lijst">
           {kaarten.map((k) => (

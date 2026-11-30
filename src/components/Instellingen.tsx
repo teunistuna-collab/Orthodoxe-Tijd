@@ -17,8 +17,8 @@ import './Vandaag.css';
 // - Andere tradities: nog niet beschikbaar.
 
 const KALENDERS: { id: Mode; naam: string; uitleg: string }[] = [
-  { id: 'oud', naam: 'Juliaanse kalender', uitleg: 'Gebruikt in de meeste orthodoxe kerken.' },
-  { id: 'nieuw', naam: 'Gregoriaanse kalender', uitleg: 'Gebruikt door enkele orthodoxe kerken: de vaste feesten op de burgerlijke datum, Pascha blijft juliaans.' },
+  { id: 'oud', naam: 'Juliaanse kalender', uitleg: 'Gebruikt in de meeste Orthodoxe kerken.' },
+  { id: 'nieuw', naam: 'Gregoriaanse kalender', uitleg: 'Gebruikt door enkele Orthodoxe kerken: de vaste feesten op de burgerlijke datum, Pascha blijft juliaans.' },
 ];
 
 const bewaar = (t: string) => {

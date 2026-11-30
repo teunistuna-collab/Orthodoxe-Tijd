@@ -33,7 +33,7 @@ const TRIODION = 'In de week na de Zondag van de Tollenaar en de Farizeeër laat
 const WOENSDAG = 'Op woensdag gedenkt de Kerk het verraad van Christus: op die dag spraken de hogepriesters met Judas af Hem uit te leveren (vgl. Matteüs 26:14–16). Het vasten is een stille daad van trouw aan de Heer en van waakzaamheid over het eigen hart.';
 const VRIJDAG = 'Op vrijdag gedenkt de Kerk het lijden en de kruisdood van Christus. Door te vasten verbindt de gelovige zich met de liefde van Hem die Zijn leven gaf voor het leven van de wereld.';
 const PAASTIJD = ' In de Paastijd wordt het vasten in het licht van de Verrijzenis verlicht.';
-const GEWOON = 'Vandaag schrijft de Kerk geen vasten voor. Ook dan blijven matigheid, het gebed vóór en na de maaltijd en de dankbaarheid voor Gods gaven bij het orthodoxe leven horen.';
+const GEWOON = 'Vandaag schrijft de Kerk geen vasten voor. Ook dan blijven matigheid, het gebed vóór en na de maaltijd en de dankbaarheid voor Gods gaven bij het Orthodoxe leven horen.';
 
 export const PASTORALE_NOOT = 'De vastenregels geven de kerkelijke traditie weer. De persoonlijke toepassing kan verschillen, bijvoorbeeld in overleg met een geestelijk vader.';
 

@@ -12,7 +12,7 @@ import DonkerKnop from './DonkerKnop';
 export default function Meer() {
   const { mode } = useApp();
   const regels = [
-    { id: 'boeken', titel: 'Boeken', onder: 'Een kleine orthodoxe bibliotheek' },
+    { id: 'boeken', titel: 'Boeken', onder: 'Een kleine Orthodoxe bibliotheek' },
     { id: 'instellingen', titel: 'Instellingen', onder: `Kalender (nu: ${mode === 'oud' ? 'juliaans' : 'gregoriaans'}), pijlgebed, herinneringen en tekstweergave` },
     { id: 'bronnen', titel: 'Over de app en bronnen', onder: 'Waar de teksten, de kalender en de lezingen vandaan komen' },
   ];

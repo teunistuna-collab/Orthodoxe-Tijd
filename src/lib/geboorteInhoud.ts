@@ -83,7 +83,7 @@ export const GEBOORTE_VERDIEPING: Array<{ key: GeboorteInfoKey; title: string; i
   { key: 'menswording', title: 'De menswording', intro: 'Waarom God mens werd: het hart van het kerstfeest.' },
   { key: 'iconen', title: 'De iconen', intro: 'De Geboorte en Theofanie in de iconografie, en hun betekenis.' },
   { key: 'liturgie', title: 'Voorbereiding en viering', intro: 'Van de Geboortevasten tot de Grote Waterwijding.' },
-  { key: 'gebruiken', title: 'Gebruiken en symboliek', intro: 'Hoe orthodoxe gezinnen de Geboortecyclus beleven.' },
+  { key: 'gebruiken', title: 'Gebruiken en symboliek', intro: 'Hoe Orthodoxe gezinnen de Geboortecyclus beleven.' },
 ];
 
 /** Aangeleverde iconen in de Geboortecyclus (public/images/feesten/), per kerkelijke datum "M-D". `periode`: past bij de

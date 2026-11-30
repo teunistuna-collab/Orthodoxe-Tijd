@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { kerkRegel, MAANDEN, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang } from '../lib/kalender';
-import { LITURGISCHE_KLEUREN, liturgischeKleur } from '../lib/liturgischeKleur';
 import { useSwipe } from '../lib/swipe';
 import { NIVEAUS, VASTEN_GROEPEN, vastenGroep, type VastenGroep } from '../lib/vasten';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, vertaalTag, type HtcLezingRef } from '../lib/htc';
@@ -127,12 +126,10 @@ export default function Kalender() {
   const celLabel = (c: DagInfo) => {
     const feest = c.feesten[0];
     const heilige = eersteHeilige(heiligen?.HEILIGEN[c.kerkKey]);
-    const lit = LITURGISCHE_KLEUREN[liturgischeKleur(c)];
     return [
       `${hoofdletter(formatLang(c.civil))}${c.isVandaag ? ' (vandaag)' : ''}`,
       feest ? feest.naam : heilige ? heiligeTitel(heilige.naam) : '',
       feest?.soort === 'pascha' ? 'Pascha' : feest?.groot ? 'groot feest' : '',
-      lit.css ? `liturgische kleur ${lit.naam}` : '',
       c.vasten.label === NIVEAUS[c.vasten.niveau].label ? kleineLetter(c.vasten.label) : c.vasten.label,
     ].filter(Boolean).join(', ');
   };
@@ -198,21 +195,18 @@ export default function Kalender() {
               const teken = isPascha ? TEKEN.pascha : groot ? TEKEN.groot : feest ? TEKEN.ander : null;
               const groep = vastenGroep(c.vasten.niveau);
               const buiten = c.maand !== cur.m;
-              const lit = LITURGISCHE_KLEUREN[liturgischeKleur(c)];
               return (
                 <button
                   key={c.ymd}
                   type="button"
                   onClick={() => kies(c)}
                   className={`km-cel${buiten ? ' is-buiten' : ''}${c.isVandaag ? ' is-vandaag' : ''}${c.ymd === geselecteerd.ymd ? ' is-gekozen' : ''}${c.isZondag ? ' is-zondag' : ''}${!buiten && (isPascha || groot) ? ' is-feest' : ''}`}
-                  style={!buiten && lit.css ? ({ '--lit': lit.css } as CSSProperties) : undefined}
                   aria-label={celLabel(c)}
                   aria-pressed={c.ymd === geselecteerd.ymd}
                   aria-current={c.isVandaag ? 'date' : undefined}
                   tabIndex={buiten ? -1 : undefined}
                 >
                   <span className="km-nr">{c.dag}</span>
-                  {!buiten && lit.css && <span className="km-lit" aria-hidden="true" />}
                   <span className="km-tekens" aria-hidden="true">
                     {!buiten && teken && <span className={`km-teken${isPascha || groot ? ' is-groot' : ''}`}>{teken}</span>}
                     {!buiten && groep && <VastenSymbool groep={groep} className="km-vastenteken" />}
@@ -244,9 +238,6 @@ export default function Kalender() {
               <li><span className="km-staal is-gekozen" aria-hidden="true" /> Geselecteerd</li>
               <li><span className="km-staal is-feestcel" aria-hidden="true" /> Pascha en grote feesten</li>
               <li><span className="km-nr-staal" aria-hidden="true">7</span> Zondag</li>
-              {Object.values(LITURGISCHE_KLEUREN).filter((k) => k.css).map((k) => (
-                <li key={k.naam} className="km-legenda-kleur"><span className="km-lijn-staal" style={{ background: k.css }} aria-hidden="true" /> {hoofdletter(k.naam)}: {k.uitleg}</li>
-              ))}
             </ul>
           )}
         </div>
@@ -332,7 +323,6 @@ export default function Kalender() {
               const isPascha = feest?.soort === 'pascha';
               const groot = !!feest?.groot;
               const teken = isPascha ? TEKEN.pascha : groot ? TEKEN.groot : feest ? TEKEN.ander : null;
-              const lit = LITURGISCHE_KLEUREN[liturgischeKleur(c)];
               const groep = vastenGroep(c.vasten.niveau);
               const label = celLabel(c);
               return (
@@ -341,7 +331,6 @@ export default function Kalender() {
                   type="button"
                   onClick={() => setGeselecteerdeYmd(c.ymd)}
                   className={`ot-cel${c.isZondag ? ' is-zondag' : ''}${c.isVandaag ? ' is-vandaag' : ''}${c.ymd === geselecteerd.ymd ? ' is-gekozen' : ''}`}
-                  style={lit.css ? ({ '--lit': lit.css } as CSSProperties) : undefined}
                   aria-label={label}
                   aria-pressed={c.ymd === geselecteerd.ymd}
                   aria-current={c.isVandaag ? 'date' : undefined}
@@ -356,20 +345,12 @@ export default function Kalender() {
             })}
           </div>
 
-          {/* Legenda: liturgische kleuren en tekens */}
+          {/* Legenda: tekens */}
           <button type="button" className="ot-tekstknop" aria-expanded={legendaOpen} onClick={() => setLegendaOpen((o) => !o)}>
             Legenda {legendaOpen ? '‹' : '›'}
           </button>
           {legendaOpen && (
             <div className="ot-legenda">
-              <ul>
-                {Object.entries(LITURGISCHE_KLEUREN).map(([k, l]) => (
-                  <li key={k}>
-                    <span className="ot-staal" style={l.css ? ({ '--lit': l.css } as CSSProperties) : undefined} aria-hidden="true" />
-                    <span>{hoofdletter(l.naam)} <small>· {l.uitleg}</small></span>
-                  </li>
-                ))}
-              </ul>
               <ul>
                 <li><span className="ot-teken" aria-hidden="true">{TEKEN.ander}</span> Feestdag</li>
                 <li><span className="ot-teken is-groot" aria-hidden="true">{TEKEN.groot}</span> Groot feest</li>

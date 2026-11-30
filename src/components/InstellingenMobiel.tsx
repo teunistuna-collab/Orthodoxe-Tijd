@@ -56,8 +56,8 @@ const KLEUREN: Array<{ id: Kleurweergave; label: string; onder: string }> = [
 
 // Dezelfde twee kalenders en uitleg als de desktopversie (Instellingen.tsx).
 const KALENDERS: Array<{ id: Mode; naam: string; uitleg: string }> = [
-  { id: 'oud', naam: 'Juliaanse kalender', uitleg: 'Gebruikt in de meeste orthodoxe kerken. Kerstmis valt dan op 7 januari.' },
-  { id: 'nieuw', naam: 'Gregoriaanse kalender', uitleg: 'Gebruikt door enkele orthodoxe kerken: de vaste feesten op de nieuwe datum, Pascha blijft juliaans. Kerstmis valt dan op 25 december.' },
+  { id: 'oud', naam: 'Juliaanse kalender', uitleg: 'Gebruikt in de meeste Orthodoxe kerken. Kerstmis valt dan op 7 januari.' },
+  { id: 'nieuw', naam: 'Gregoriaanse kalender', uitleg: 'Gebruikt door enkele Orthodoxe kerken: de vaste feesten op de nieuwe datum, Pascha blijft juliaans. Kerstmis valt dan op 25 december.' },
 ];
 
 const volgHash = (f: () => void) => {

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { dagInfo, hoofdletter, type Mode } from '../lib/kalender';
-import { LITURGISCHE_KLEUREN, liturgischeKleur } from '../lib/liturgischeKleur';
+import { dagInfo, type Mode } from '../lib/kalender';
 import { vastenGroep } from '../lib/vasten';
 import { VastenSymbool } from './ui';
 import { SIERKRUIS } from './symbolen';
@@ -10,7 +9,7 @@ import './etmaal-mobiel.css';
 import './geboorte-mobiel.css';
 
 // Gedeelde onderdelen van de mobiele cycli (Geboorte, Pascha) en Vandaag: de aftelkaart (zoals het actuele gebedsuur op
-// Etmaal), de informatieregels (liturgische kleur, vasten, plaats) en een lijstregel. Opmaak: geboorte-mobiel.css (.gm-…)
+// Etmaal), de informatieregels (vasten, plaats) en een lijstregel. Opmaak: geboorte-mobiel.css (.gm-…)
 // en etmaal-mobiel.css (.em-nu).
 
 /** Aftelling naar een feest, of op het feest en in de feesttijd de feestgroet. Eén component voor Vandaag, Geboorte en
@@ -49,19 +48,12 @@ export function AftelKaart({ label, dagen, onder, voet, groet, href, className =
   );
 }
 
-/** Informatieregels: liturgische kleur, vasten en (optioneel) de plaats in de cyclus, voor één datum. */
+/** Informatieregels: vasten en (optioneel) de plaats in de cyclus, voor één datum. */
 export function InfoRegels({ datum, mode, plaats }: { datum: Date; mode: Mode; plaats?: string }) {
   const d = dagInfo(datum, mode);
-  const kleur = LITURGISCHE_KLEUREN[liturgischeKleur(d)];
-  // Wit als ivoor (DESIGN.md); de gouden rand van de stip houdt het zichtbaar op perkament
-  const vlak = liturgischeKleur(d) === 'wit' ? '#f4e6c8' : kleur.hex;
   const groep = vastenGroep(d.vasten.niveau);
   return (
     <ul className="gm-info">
-      <li>
-        <span className="gm-info-teken" aria-hidden="true"><span className="gm-kleur" style={{ background: vlak }} /></span>
-        <span><b>Liturgische kleur</b><span>{hoofdletter(kleur.naam)} ({kleur.uitleg})</span></span>
-      </li>
       <li>
         <span className="gm-info-teken" aria-hidden="true">{groep ? <VastenSymbool groep={groep} className="gm-vasten" /> : SIERKRUIS}</span>
         <span><b>Vasten</b><span>{d.vasten.label}</span></span>

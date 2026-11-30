@@ -68,7 +68,7 @@ function Melding({ terug, titel = 'Dit gebed wordt binnenkort toegevoegd' }: { t
     <div className="gbm-melding">
       <span className="gbm-melding-kruis" aria-hidden="true">{SIERKRUIS}</span>
       <p className="gbm-melding-titel">{titel}</p>
-      <p>We werken aan een zorgvuldige verzameling orthodoxe gebeden.</p>
+      <p>We werken aan een zorgvuldige verzameling Orthodoxe gebeden.</p>
       {terug && <a className="gm-knop gbm-terug" href={terug}>Terug naar gebeden</a>}
       {/* Intussen: wat je nu al kunt bidden */}
       <p className="gbm-intussen">Intussen kun je bidden met</p>

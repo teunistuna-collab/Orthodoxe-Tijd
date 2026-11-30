@@ -127,7 +127,7 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
         <div className="em-banner-tekst">
           <h1 className="em-titel">Boeken</h1>
           <Sierlijn />
-          <p className="am-onder">Een kleine orthodoxe bibliotheek</p>
+          <p className="am-onder">Een kleine Orthodoxe bibliotheek</p>
         </div>
       </div>
       <div className="vg-papier hm-papier">

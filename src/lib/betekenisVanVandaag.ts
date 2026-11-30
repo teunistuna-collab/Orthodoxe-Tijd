@@ -57,7 +57,7 @@ export interface BetekenisVanVandaag {
   weetje?: Tekstdeel;
 }
 
-const BRON_DOCX = '“De orthodoxe Paschale cyclus” (tekst van de site)';
+const BRON_DOCX = '“De Orthodoxe Paschale cyclus” (tekst van de site)';
 const BRON_FEESTEN = 'Toelichting bij het feest (feestenkalender van de site)';
 const BRON_TROPARION = 'Eigen Nederlandse weergave (zie Bronnen)';
 const BRON_TRADITIES = '“Tradities en viering” (Pascha-pagina)';
