@@ -140,3 +140,7 @@
 
 /* "Beluister dit uur" is een knop (geen link): dezelfde vorm als de andere keuzes */
 #top#top#top#top#top#top#top#top#top button.gw-keuze { width: 100%; font: inherit; color: inherit; cursor: pointer; }
+/* Het slotgebed van Kort (5-12-2026): gecentreerd zoals de aanbidding, elke regel op een eigen regel; de aanwijzing "(3x)" goud */
+.gw-gebed.gw-slot { text-align: center; text-wrap: balance; }
+.gw-slot > span { display: block; }
+.gw.is-kort .gw-slot .gw-rubriek { color: var(--gw-zacht); }

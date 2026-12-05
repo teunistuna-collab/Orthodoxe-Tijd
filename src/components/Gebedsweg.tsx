@@ -3,7 +3,7 @@ import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
+import { AANBIDDING, SLOTGEBED, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
@@ -22,7 +22,7 @@ import './gebedsweg.css';
 
 // De gebedsweg op mobiel (spec: docs/superpowers/specs/2026-11-05-gebedsweg-design.md), onder #etmaal/<slug>/bid:
 //   …/bid             het begin van het uur: de Kerk van vandaag, Kort of Het hele uur, de inhoud van het uur
-//   …/bid/kort/<n>    stap n van Kort (kernvers, Jezusgebed)
+//   …/bid/kort/<n>    stap n van Kort (aanbidding, kernverzen, slotgebed)
 //   …/bid/heel/<n>    stap n van Het hele uur (alleen de onderdelen met tekst)
 //   …/bid/einde       de afsluiting
 // Teksten alleen uit lib/etmaal.ts, lib/gebeden.ts en public/data/psalmen.json.
@@ -151,7 +151,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
           )}
           <a className="gw-keuze is-sober" href={bidPad(slug, 'kort', 1)}>
             <b>Bid kort · 2 min</b>
-            <span className="gw-keuze-onder">{kort > 1 ? `${kort} kernverzen en het Jezusgebed` : 'Het kernvers en het Jezusgebed'}</span>
+            <span className="gw-keuze-onder">{kort > 1 ? `${kort} kernverzen en het slotgebed` : 'Het kernvers en het slotgebed'}</span>
             <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
           </a>
           {/* Beluister dit uur: de psalmen van dit uur met een opname achter elkaar (spelerbalk onderaan) */}
@@ -234,7 +234,22 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap; d: ServiceMapping
         <Kernvers kernvers={stap.kernvers} />
       </>
     );
-  if (stap.soort === 'jezusgebed') return <Jezusgebed />;
+  if (stap.soort === 'slotgebed')
+    return (
+      <>
+        <h1 className="sr-only" tabIndex={-1}>Slotgebed</h1>
+        {SLOTGEBED.map((a) => (
+          <p key={a.regels[0]} className="gw-gebed gw-slot">
+            {a.regels.map((r, i) => (
+              <span key={r}>
+                {r}
+                {a.herhaal && i === a.regels.length - 1 && <> <span className="gw-rubriek">{a.herhaal}</span></>}
+              </span>
+            ))}
+          </p>
+        ))}
+      </>
+    );
   if (stap.soort === 'aanbidding')
     return (
       <>

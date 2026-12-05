@@ -47,16 +47,22 @@ for (const kapot of [null, 'tekst', {}, { onderdelen: 'x' }, { onderdelen: [{ ps
 assert.equal(onderdelenVan(uur('Completen'), null, () => false, false).some((o) => o.beschikbaar), false);
 
 // Kort: een pagina per psalm van het uur waarvan een kernvers bekend is (uit alle uren), in de volgorde van het uur,
-// daarna het Jezusgebed
+// daarna het slotgebed
 const refs = (stappen: ReturnType<typeof kortVan>) => stappen.map((s) => (s.soort === 'kernvers' ? s.kernvers.reference.replace('Psalm Kernvers: ', '') : s.soort));
 const uurMet = (titel: string, file: string) => onderdelenVan(uur(titel), leesUurBestand(JSON.parse(readFileSync(`public/data/uren/${file}.json`, 'utf8'))), alles, true);
-assert.deepEqual(refs(kortVan(uur('Derde Uur'), uurMet('Derde Uur', 'derde-uur'))), ['aanbidding', '24:4', '50:12', 'jezusgebed']);
-assert.deepEqual(refs(kortVan(uur('Middernachtdienst'), uurMet('Middernachtdienst', 'middernacht'))), ['aanbidding', '50:12', '118:12', 'jezusgebed']);
-assert.deepEqual(refs(kortVan(uur('Vespers'), uurMet('Vespers', 'vespers'))), ['aanbidding', '103:24', 'jezusgebed']);
+assert.deepEqual(refs(kortVan(uur('Derde Uur'), uurMet('Derde Uur', 'derde-uur'))), ['aanbidding', '16:8', '24:4', '50:12', 'slotgebed']);
+assert.deepEqual(refs(kortVan(uur('Middernachtdienst'), uurMet('Middernachtdienst', 'middernacht'))), ['aanbidding', '50:12', '118:12', 'slotgebed']);
+assert.deepEqual(refs(kortVan(uur('Vespers'), uurMet('Vespers', 'vespers'))), ['aanbidding', '103:24', '140:2', '141:6', '129:1–2', '116:2', 'slotgebed']);
+// Elke psalm van elk uur heeft een kernvers
+for (const [titel, file] of [['Vespers', 'vespers'], ['Completen', 'completen'], ['Middernachtdienst', 'middernacht'], ['Metten', 'metten'], ['Eerste Uur', 'eerste-uur'], ['Derde Uur', 'derde-uur'], ['Zesde Uur', 'zesde-uur'], ['Negende Uur', 'negende-uur']]) {
+  const psalmen = uurMet(titel, file).flatMap((o) => (o.soort === 'psalm' ? [o.nr] : []));
+  const met = refs(kortVan(uur(titel), uurMet(titel, file))).filter((r) => /:/.test(r)).map((r) => Number(r.split(':')[0]));
+  assert.deepEqual(psalmen.filter((nr) => !met.includes(nr)), [], titel);
+}
 // Zonder aangeleverd bestand: de psalmen van het uur zelf
-assert.deepEqual(refs(kortVan(uur('Vespers'), onderdelenVan(uur('Vespers'), null, alles, true))), ['aanbidding', '103:24', 'jezusgebed']);
+assert.deepEqual(refs(kortVan(uur('Vespers'), onderdelenVan(uur('Vespers'), null, alles, true))), ['aanbidding', '103:24', '140:2', 'slotgebed']);
 // Geen psalm met een bekend kernvers: het eigen kernvers van het uur
-assert.deepEqual(refs(kortVan(uur('Vespers'), [])), ['aanbidding', '103:24', 'jezusgebed']);
+assert.deepEqual(refs(kortVan(uur('Vespers'), [])), ['aanbidding', '103:24', 'slotgebed']);
 
 // Stapnummers (1-gebaseerd in het adres, 0-gebaseerd terug)
 assert.equal(stapIndex('1', 2), 0);

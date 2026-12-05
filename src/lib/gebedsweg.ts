@@ -20,7 +20,7 @@ export type Onderdeel =
   /** Een psalm van de Hexapsalm in de Metten, met de eigen aangeleverde tekst en aanwijzingen (lib/hexapsalm.ts) */
   | { soort: 'hexapsalm'; titel: string; nr: number; beschikbaar: boolean };
 
-export type KortStap = { soort: 'aanbidding' } | { soort: 'kernvers'; kernvers: ServiceMapping['kernvers'] } | { soort: 'jezusgebed' };
+export type KortStap = { soort: 'aanbidding' } | { soort: 'kernvers'; kernvers: ServiceMapping['kernvers'] } | { soort: 'slotgebed' };
 
 /** De eerste pagina van Kort: de aanbidding, drie regels (aangeleverd 15-11-2026; "neerknielen" aaneen en de middelste
  *  regel aangevuld op aanwijzing van de gebruiker, 27-11-2026). */
@@ -29,23 +29,31 @@ export const AANBIDDING = [
   'kom laat ons aanbidden en neerknielen voor Christus, onze Koning en God,',
   'kom laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en God.',
 ];
+/** De laatste pagina van Kort: het slotgebed (aangeleverd 5-12-2026, in plaats van het Jezusgebed). `herhaal` is een aanwijzing,
+ *  niet om hardop te lezen. */
+export const SLOTGEBED: { regels: string[]; herhaal?: string }[] = [
+  { regels: ['Eer aan de Vader en de Zoon en de Heilige Geest,', 'nu en altijd en in de eeuwen der eeuwen. Amen.'] },
+  { regels: ['Heer, ontferm U.'], herhaal: '(3x)' },
+  { regels: ['Door de gebeden van onze heilige vaders, Heer Jezus Christus onze God, ontferm U over ons. Amen.'] },
+];
 export type BronOnderdeel = { psalm: number; alleen?: 'zon-en-feestdag' } | { hexapsalm: number } | { gebed: string } | { titel: string; tekst: string | null };
 export interface UurBestand {
   onderdelen: BronOnderdeel[];
 }
 
-/** Psalmnummer → kernvers, uit alle uren (lib/etmaal.ts): "Psalm Kernvers: 103:24" hoort bij Psalm 103. */
-const KERNVERZEN = new Map(serviceConfig.map((s) => [Number(/\d+/.exec(s.kernvers.reference)?.[0]), s.kernvers]));
+/** Psalmnummer → kernvers, uit alle uren (lib/etmaal.ts: het kernvers van de dienst en de psalmKernverzen): "Psalm Kernvers: 103:24"
+ *  hoort bij Psalm 103. */
+const KERNVERZEN = new Map(serviceConfig.flatMap((s) => [s.kernvers, ...(s.psalmKernverzen ?? [])]).map((k) => [Number(/\d+/.exec(k.reference)?.[0]), k]));
 
 /** Kort: eerst de aanbidding, dan een pagina per psalm van het uur waarvan een kernvers bekend is (in de volgorde van het uur), daarna het
- *  Jezusgebed. Zonder zo'n psalm het eigen kernvers van het uur. */
+ *  slotgebed. Zonder zo'n psalm het eigen kernvers van het uur. */
 export function kortVan(d: ServiceMapping, onderdelen: Onderdeel[]): KortStap[] {
   const nrs = [...new Set(onderdelen.flatMap((o) => (o.soort === 'psalm' || o.soort === 'hexapsalm' ? [o.nr] : [])))];
   const verzen = nrs.flatMap((nr): KortStap[] => {
     const k = KERNVERZEN.get(nr);
     return k ? [{ soort: 'kernvers', kernvers: k }] : [];
   });
-  return [{ soort: 'aanbidding' }, ...(verzen.length ? verzen : [{ soort: 'kernvers' as const, kernvers: d.kernvers }]), { soort: 'jezusgebed' }];
+  return [{ soort: 'aanbidding' }, ...(verzen.length ? verzen : [{ soort: 'kernvers' as const, kernvers: d.kernvers }]), { soort: 'slotgebed' }];
 }
 
 const OPENING = 'inleidende-gebeden-pdf';
