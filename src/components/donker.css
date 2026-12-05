@@ -162,6 +162,8 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.zoek-paneel, .
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .dl-rij { background: rgba(42, 31, 23, .85) !important; border-color: rgba(201, 160, 82, .45) !important; }
 /* Kleine labels met een Tailwind-achtergrond (bg-…) in de vensters: zacht goud vlak */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top [role="dialog"] [class*="bg-"]:not(button):not(.exact-modal-paper) { background-color: rgba(217, 181, 108, .12) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is([role="dialog"], [aria-modal="true"]) button[class*="bg-white"] { background-color: rgba(217, 181, 108, .1) !important; border-color: rgba(201, 160, 82, .4) !important; color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is([role="dialog"], [aria-modal="true"]) button[class*="bg-white"]:hover { background-color: rgba(217, 181, 108, .2) !important; border-color: #d9b56c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.dl-type, .dl-groep-kop) { color: #d9b56c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .dl-ref { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top [role="dialog"] span[style*="background"] { background-color: rgba(217, 181, 108, .12) !important; border-color: rgba(201, 160, 82, .45) !important; } /* vastenlabel met eigen kleur (inline): de tekst zegt al welk vasten */
