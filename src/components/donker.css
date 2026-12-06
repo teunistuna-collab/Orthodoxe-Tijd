@@ -45,18 +45,17 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(a, button, [rol
 
 /* ---------- Lijniconen en lichte sfeerfoto's ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top img[src*="/images/vandaag/iconen/"] { filter: sepia(.55) saturate(1.15) brightness(1.8) contrast(.92); }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-stilte-achter { filter: brightness(.42) sepia(.35) saturate(.9); }
+
 
 /* ---------- Vandaag ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(.vm2-tekst b, .vm2-groot, .vm2-pijlgebed b) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(.vm2-tekst > span:not(.vm2-label), .vm2-kernvers) { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(h2.vm2-label, .vm2-kader-label, .vm2-kerklabel, .vm2-scheiding p, .vm2-pijl, .vm2-kader-actie) { color: #d9b56c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-rijen li + li, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kerklabel { border-color: rgba(201, 160, 82, .35) !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-stilte-tekst { color: #e3c787 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bv-kop { color: #d9b56c !important; }
 
 /* ---------- Papier van de overige pagina's ---------- */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-papier, .bd-kaarten, .mm-papier, .km) { background-color: #17110d !important; background-blend-mode: multiply !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-papier:not(.vm2-papier), .bd-kaarten, .mm-papier, .km) { background-color: #17110d !important; background-blend-mode: multiply !important; }
 
 /* ---------- De gedeelde rijen (Bidden, Ontdek, Meer: .ov-rij uit ontwerp.css) ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ov-rij { color: #efe4cc !important; border-color: rgba(201, 160, 82, .3) !important; }
@@ -177,3 +176,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-maanden,
 /* ---------- Leesweergaven: geen omkering onder donker, maar het warme palet (spec; index.css Bouw 74 keert .lees-vlak om) ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak :is(img, .leesbediening) { filter: none !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-lees, .am-lees-vlak, .pm-lees, .wm-tekst, .exact-modal-paper) { background-color: #17110d !important; background-blend-mode: multiply !important; color: #efe4cc; }
+
+/* Vandaag (mobiel): het donkere perkament valt weg tegen de donkere foto; een dunne gouden rand bovenaan laat de afgeronde hoeken zien */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier::before { box-shadow: inset 0 1px 0 rgba(217, 181, 108, .45), 0 -2px 12px rgba(0, 0, 0, .55); }

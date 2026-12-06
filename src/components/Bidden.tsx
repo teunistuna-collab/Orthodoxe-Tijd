@@ -5,6 +5,7 @@ import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { Sierlijn } from './MobielLaag';
 import './bidden.css';
+import KaarsSierlijn from './KaarsSierlijn';
 import DonkerKnop from './DonkerKnop';
 
 // Bidden (#bidden): het overzicht achter Bidden in de onderbalk: de sfeerbanner, het gebedsuur van nu (één klikbare regel
@@ -91,6 +92,7 @@ export default function Bidden() {
             </li>
           ))}
         </ul>
+        <KaarsSierlijn className="kaars-onder" />
       </nav>
     </section>
   );

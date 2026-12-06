@@ -15,6 +15,7 @@ import { dagThema, feestIcoonVanDag, feestVoorDag } from '../lib/feestdagen';
 import { LiturgicalPopup } from './CycleSections';
 import { actieveCyclus } from '../lib/seizoen';
 import { geboorteBannerTitel } from '../lib/geboortecyclus';
+import KaarsSierlijn from './KaarsSierlijn';
 import Kaarsgloed from './Kaarsgloed';
 import BetekenisVanVandaag from './BetekenisVanVandaag';
 import VandaagMobiel from './VandaagMobiel';
@@ -376,19 +377,10 @@ export default function Vandaag() {
         )}
       </div>
 
-      {/* E. Stilte: olijftak en stenen rand, met de lamp van de site erop (ook op mobiel, als rustige afsluiting). */}
-      {(
+      {/* E. Stilte: de kaars met sierlijn (uitgesneden, transparant; aangeleverd 6-12-2026), zodat hij in licht en donker past. */}
       <div className="vg-stilte">
-        <img className="vg-stilte-achter" src={`${BEELD}/stilte-olijftak-900.webp`} srcSet={`${BEELD}/stilte-olijftak-900.webp 900w, ${BEELD}/stilte-olijftak-1774.webp 1774w`} sizes="(min-width: 960px) 960px, 100vw" alt="" aria-hidden="true" width={1774} height={887} loading="lazy" decoding="async" />
-        <span className="vg-lamp">
-          <span className="vg-lampgloed" aria-hidden="true" />
-          <img src="/images/decor/kaars.webp" alt="" width={220} height={200} loading="lazy" decoding="async" />
-          {/* Flakkerende gloed op de vlam, zoals bij de kaarsen in de banners (Kaarsgloed) */}
-          <i className="vg-lamp-vlam" aria-hidden="true" />
-        </span>
-        <p className="vg-stilte-tekst">Een moment van stilte.<img src={`${BEELD}/sierlijn.svg`} alt="" aria-hidden="true" width={480} height={40} /></p>
+        <KaarsSierlijn />
       </div>
-      )}
       {/* Het feest van vandaag: icoon, tropaar (uitgelicht) en de korte betekenis, in het bestaande liturgische venster */}
       <LiturgicalPopup
         lezen

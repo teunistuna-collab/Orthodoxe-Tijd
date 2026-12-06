@@ -328,30 +328,19 @@
 :is(#pascha, #geboorte) .bv { margin-top: 22px; }
 
 /* ---------- E. Stilte ---------- */
-.vg-stilte { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: clamp(160px, 42cqw, 280px); margin-top: 4px; }
-.vg-stilte-achter { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; -webkit-mask: linear-gradient(transparent, #000 34%); mask: linear-gradient(transparent, #000 34%); }
-.vg-lamp { position: relative; width: clamp(130px, 37cqw, 190px); margin-bottom: 3.2%; }
-.vg-lamp img { position: relative; display: block; width: 100%; height: auto; }
-/* Een losse, rustige gloed achter de vlam; de lampafbeelding zelf beweegt niet. */
-.vg-lampgloed { position: absolute; left: 20%; right: 20%; top: -18%; height: 70%; border-radius: 50%; background: radial-gradient(ellipse, #ffc67566, transparent 70%); pointer-events: none; animation: vg-lamplicht 5s ease-in-out infinite alternate; }
-@keyframes vg-lamplicht { from { opacity: .55; } to { opacity: .8; } }
-@media (prefers-reduced-motion: reduce) { .vg-lampgloed { animation: none; opacity: .65; } }
-.vg-stilte-tekst { position: absolute; right: var(--rand); bottom: 30%; width: calc(50% - clamp(65px, 18.5cqw, 95px) - var(--rand) + 6px); font-size: 18px; font-style: italic; line-height: 1.2; text-align: center; color: var(--nachtblauw); }
-.vg-stilte-tekst img { display: block; width: 92%; max-width: 130px; height: auto; margin: 6px auto 0; }
+.vg-stilte { display: flex; flex-direction: column; align-items: center; padding: 18px var(--rand, 16px) 0; }
+.vg-stilte-kaars { display: block; width: 100%; max-width: 730px; height: clamp(76px, 21vw, 110px); object-fit: cover; } /* bijgesneden aan de zijkanten: zo is de kaars groter */
 
 /* ---------- Breedte ---------- */
 @media (max-width: 350px) {
   .vg-duo { grid-template-columns: 1fr; }
   .vg-ingang + .vg-ingang { padding-left: 0; border-left: 0; border-top: 1px solid var(--lijn); }
-  .vg-stilte { flex-direction: column; align-items: center; }
-  .vg-stilte-tekst { position: static; width: auto; margin-bottom: 8px; }
 }
 /* Vanaf 768px staat de vaste kopbalk van de site (merk, navigatie, zoeken) erboven. */
 @media (min-width: 768px) {
   .vg { margin-block: 28px; border: 1px solid var(--lijn); box-shadow: 0 24px 60px rgba(40, 24, 10, .25); }
   .vg-balk { visibility: hidden; min-height: 28px; }
-  .vg-papier, .vg-stilte-tekst { --rand: 64px; }
-  .vg-stilte-tekst { font-size: 22px; }
+  .vg-papier { --rand: 64px; }
   /* Web: elke pagina even breed als het kader eronder (ExactPageFrame: min(1360px, 100% - 48px) binnen 12px marge) */
   .vg { max-width: min(1360px, 100% - 72px); }
   .vg-papier > * { max-width: 640px; margin-left: auto; margin-right: auto; }
@@ -645,9 +634,6 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
 }
 @media (prefers-reduced-motion: reduce) { .kaarsgloed i { animation: none; opacity: .8; } }
 
-/* Kaars bij "Een moment van stilte": dezelfde flakkerende gloed op de vlam (vlam op ±50 % / 22 % van het beeld) */
-.vg-lamp-vlam { position: absolute; left: 50%; top: 22%; z-index: 1; width: 34%; height: 46%; border-radius: 50%; transform: translate(-50%, -52%); background: radial-gradient(ellipse at 50% 50%, rgba(255, 214, 130, .55), rgba(255, 170, 70, .28) 32%, rgba(255, 150, 60, .1) 55%, transparent 72%); pointer-events: none; animation: kaars-flakker 2.9s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .vg-lamp-vlam { animation: none; opacity: .8; } }
 
 /* Etmaal, Week en Jaar op tabletbreedte (768–1023 px): twee kolommen worden te smal voor de titel met beginletter;
    dan zoals op mobiel onder elkaar (eerst de keuze, dan de tijdlijn). Vanaf 1024 px naast elkaar. */
