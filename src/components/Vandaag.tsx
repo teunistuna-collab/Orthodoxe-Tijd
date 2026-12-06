@@ -176,7 +176,8 @@ export default function Vandaag() {
         </div>
         {/* Feesticoon op de plek en in de maat van het Christusicoon: helemaal zichtbaar (contain), zonder filter */}
         <img className="vg-christus" src="/images/Christus-afbeelding.webp" alt="Christus" width={640} height={633} fetchPriority={open ? 'high' : 'auto'} decoding="async" />
-        <h1 className="vg-datum"><span className="sr-only">Vandaag, </span><time dateTime={dag.ymd}>{dag.weekdagNaam}<span aria-hidden="true"> · </span><span className="sr-only">, </span>{formatDag(dag.civil)}</time></h1>
+        {/* Schermlezer: "Vandaag, zondag 6 december"; de zichtbare datum met de middenstip is voor het oog */}
+        <h1 className="vg-datum"><span className="sr-only">{`Vandaag, ${dag.weekdagNaam} ${formatDag(dag.civil)}`}</span><time dateTime={dag.ymd} aria-hidden="true">{dag.weekdagNaam} · {formatDag(dag.civil)}</time></h1>
         {/* Mobiel, bij de oude kalender: de kerkelijke datum klein onder de burgerlijke */}
         {mobiel && <p className="vg-kop-kerkdatum">{kerkDatumTekst}</p>}
         {mobiel && <p className="sr-only">Icoon van Christus Pantocrator in kaarslicht</p>}
