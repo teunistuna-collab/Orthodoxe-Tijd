@@ -13,7 +13,6 @@ mkdirSync(DOEL, { recursive: true });
 const BEELDEN = [
   ['achtergronden/kerk-header.png', 'kerk-header', [800, 1536]],
   ['achtergronden/papyrus-licht.png', 'papyrus-licht', [1024]],
-  ['achtergronden/stilte-olijftak.png', 'stilte-olijftak', [900, 1774]],
   ...['vespers-V', 'completen-C', 'middernacht-M', 'metten-M', 'eerste-uur-E', 'derde-uur-D', 'zesde-uur-Z', 'negende-uur-N'].map((n) => [`initialen/${n}.png`, n, [280]]),
 ];
 
