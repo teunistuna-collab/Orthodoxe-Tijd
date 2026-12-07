@@ -28,7 +28,8 @@
     "check:lezinggroepen": "esbuild scripts/lezinggroepen.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/lezinggroepen.check.mjs --log-level=warning && node node_modules/.cache/lezinggroepen.check.mjs",
     "check:speler": "esbuild scripts/speler.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/speler.check.mjs --log-level=warning && node node_modules/.cache/speler.check.mjs",
     "check:gebedstijden": "esbuild scripts/gebedstijden.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/gebedstijden.check.mjs --log-level=warning && node node_modules/.cache/gebedstijden.check.mjs",
-    "check:leesvoorkeur": "esbuild scripts/leesvoorkeur.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/leesvoorkeur.check.mjs --log-level=warning && node node_modules/.cache/leesvoorkeur.check.mjs"
+    "check:leesvoorkeur": "esbuild scripts/leesvoorkeur.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/leesvoorkeur.check.mjs --log-level=warning && node node_modules/.cache/leesvoorkeur.check.mjs",
+    "check:begrippen": "esbuild scripts/begrippen.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/begrippen.check.mjs --log-level=warning && node node_modules/.cache/begrippen.check.mjs"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.0",

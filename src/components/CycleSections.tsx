@@ -1,4 +1,7 @@
+import { Fragment, type ReactNode } from 'react';
 import Modal from './Modal';
+import { useBegrippen } from './Begrippen';
+import { useMobiel } from '../lib/desktop';
 import type { Deel } from './Leesbediening';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 
@@ -37,7 +40,10 @@ export function CycleTransition({
 
 type PopupContent = PopupInhoud;
 
-export function LiturgicalPopup({ open, onClose, content, lezen = false, deel }: { open: boolean; onClose: () => void; content: PopupContent | null; lezen?: boolean; deel?: Deel }) {
+export function LiturgicalPopup({ open, onClose, content, lezen = false, deel, begrippen = true, eigen, na }: { open: boolean; onClose: () => void; content: PopupContent | null; lezen?: boolean; deel?: Deel; begrippen?: boolean; eigen?: string; na?: ReactNode }) {
+  // Begrippen aantikbaar (spec woordenlijst): alleen op mobiel en niet bij gebeden (begrippen={false})
+  const mobiel = useMobiel();
+  const b = useBegrippen(open ? content : null, begrippen && mobiel, eigen);
   if (!open || !content) return null;
 
   return (
@@ -49,20 +55,38 @@ export function LiturgicalPopup({ open, onClose, content, lezen = false, deel }:
         {content.paragraphs.length > 0 && (
           <div className="exact-popup-prose">
             {content.paragraphs.map((paragraph, index) => (
-              <p key={`${content.title}-${index}`}>{paragraph}</p>
+              <Fragment key={`${content.title}-${index}`}>
+                <p>{b.tekst(`p${index}`, paragraph)}</p>
+                {b.uitklap(`p${index}`)}
+              </Fragment>
             ))}
           </div>
         )}
         {content.sections?.map((sectie, sectieIndex) => (
           <section key={`${content.title}-s${sectieIndex}`} className="exact-popup-sectie">
             {sectie.heading && <h3>{sectie.heading}</h3>}
-            {sectie.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {sectie.paragraphs?.map((paragraph, index) => (
+              <Fragment key={index}>
+                <p>{b.tekst(`s${sectieIndex}p${index}`, paragraph)}</p>
+                {b.uitklap(`s${sectieIndex}p${index}`)}
+              </Fragment>
+            ))}
             {sectie.items && (
               <ul>
-                {sectie.items.map((item, index) => <li key={index}>{item}</li>)}
+                {sectie.items.map((item, index) => (
+                  <li key={index}>
+                    {b.tekst(`s${sectieIndex}i${index}`, item)}
+                    {b.uitklap(`s${sectieIndex}i${index}`)}
+                  </li>
+                ))}
               </ul>
             )}
-            {sectie.after?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {sectie.after?.map((paragraph, index) => (
+              <Fragment key={index}>
+                <p>{b.tekst(`s${sectieIndex}a${index}`, paragraph)}</p>
+                {b.uitklap(`s${sectieIndex}a${index}`)}
+              </Fragment>
+            ))}
             {sectie.note && <p className="exact-popup-note">{sectie.note}</p>}
             {sectie.table && (
               <div className="exact-popup-tabel-wrap">
@@ -80,6 +104,7 @@ export function LiturgicalPopup({ open, onClose, content, lezen = false, deel }:
             )}
           </section>
         ))}
+        {na}
       </div>
     </Modal>
   );

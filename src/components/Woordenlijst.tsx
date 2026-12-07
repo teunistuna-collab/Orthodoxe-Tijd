@@ -1,0 +1,132 @@
+import { useEffect, useState, type MouseEvent } from 'react';
+import { ChevronRight, Search, X } from 'lucide-react';
+import { begripVan, perLetter, zoekBegrippen, type Begrip } from '../lib/begrippen';
+import { LiturgicalPopup } from './CycleSections';
+import { Kop, Sierlijn } from './MobielLaag';
+import './etmaal-mobiel.css';
+import './heiligen-mobiel.css';
+import './feesten-mobiel.css';
+import './meer-mobiel.css';
+import './begrippen.css';
+
+// De woordenlijst (#woordenlijst, spec docs/superpowers/specs/2026-12-07-woordenlijst-design.md): onder Meer, alleen
+// mobiel. Zoeken, per beginletter een tussenkop en per begrip het uitlegvenster; #woordenlijst/<id> opent meteen dat begrip.
+
+const leesId = () => decodeURIComponent(window.location.hash).match(/^#woordenlijst\/(.+)$/)?.[1] ?? '';
+// Het open begrip staat niet in het adres, maar in state: zo krijgt het venster één eigen stap in de geschiedenis
+// (lib/terug.ts) en brengt Terug na sluiten je naar de vorige pagina, niet naar het begrip. Een link van buitenaf
+// (#woordenlijst/<id>, bv. "Meer in de woordenlijst") opent het begrip en zet het adres terug naar #woordenlijst.
+const zetAdresTerug = () => history.replaceState(history.state, '', '#woordenlijst');
+
+function ZieOok({ ids }: { ids: string[] }) {
+  const lijst = ids.map(begripVan).filter((b): b is Begrip => !!b);
+  if (!lijst.length) return null;
+  return (
+    <nav className="wl-zie" aria-label="Zie ook">
+      <h3>Zie ook</h3>
+      <ul>
+        {lijst.map((b) => (
+          <li key={b.id}>
+            <a href={`#woordenlijst/${b.id}`}>{b.woord}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export default function Woordenlijst() {
+  const [zoek, setZoek] = useState('');
+  const [gekozen, setGekozen] = useState(leesId);
+  useEffect(() => {
+    if (leesId()) zetAdresTerug();
+    const opAdres = () => {
+      const id = leesId();
+      if (!id) return;
+      setGekozen(id);
+      zetAdresTerug();
+    };
+    window.addEventListener('hashchange', opAdres);
+    return () => window.removeEventListener('hashchange', opAdres);
+  }, []);
+  // Links naar een begrip binnen deze pagina (lijst, Zie ook, uitklap in het venster) wisselen alleen de state
+  const opKlik = (e: MouseEvent) => {
+    const id = (e.target as HTMLElement).closest('a')?.getAttribute('href')?.match(/^#woordenlijst\/(.+)$/)?.[1];
+    if (!id) return;
+    e.preventDefault();
+    setGekozen(decodeURIComponent(id));
+  };
+  const open = begripVan(gekozen) ?? null;
+  const lijst = zoekBegrippen(zoek);
+  const groepen = perLetter(lijst);
+  const gezocht = zoek.trim();
+  return (
+    <section id="woordenlijst" className="am mm wl" onClickCapture={opKlik}>
+      {/* Banner zoals Meer en Ontdek (zelfde hoogte): het aangeleverde beeld van het open boek met olielamp */}
+      <header className="em-banner vg-ontdek-banner">
+        <img src="/images/woordenlijst/banner.webp" alt="" width={1400} height={583} decoding="async" />
+        <Kop terug="#meer" merk slim />
+        <div className="em-banner-tekst">
+          <h1 className="em-titel">Woordenlijst</h1>
+          <Sierlijn />
+          <p className="am-onder">Begrippen uit de Orthodoxe Kerk</p>
+        </div>
+      </header>
+      <div className="mm-papier wl-papier">
+        <label className="vg-hl-zoek fm-zoek">
+          <Search aria-hidden="true" />
+          <span className="sr-only">Zoek een begrip</span>
+          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een begrip…" autoComplete="off" />
+          {zoek && (
+            <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={() => setZoek('')}>
+              <X aria-hidden="true" />
+            </button>
+          )}
+        </label>
+        <p className="sr-only" aria-live="polite">{gezocht ? `${lijst.length} ${lijst.length === 1 ? 'begrip' : 'begrippen'}` : ''}</p>
+        {lijst.length === 0 ? (
+          <p className="wl-leeg">Geen begrip gevonden voor ‘{gezocht}’.</p>
+        ) : (
+          groepen.map(([l, bs]) => (
+            <section key={l} aria-labelledby={`wl-${l}`}>
+              <h2 id={`wl-${l}`} className="wl-letter">{l}</h2>
+              <ul className="ov-lijst">
+                {bs.map((b) => (
+                  <li key={b.id}>
+                    <a className="ov-rij is-zonder-beeld" href={`#woordenlijst/${b.id}`}>
+                      <span className="ov-tekst">
+                        <b>
+                          {b.woord}
+                          {b.concept && <span className="bg-concept wl-concept">Concept</span>}
+                        </b>
+                        <span>{b.kort}</span>
+                      </span>
+                      <ChevronRight className="ov-pijl" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        )}
+      </div>
+      {/* key: bij Zie ook opent het venster opnieuw voor het nieuwe begrip (bovenaan, uitklap dicht) */}
+      <LiturgicalPopup
+        key={open?.id}
+        lezen
+        open={!!open}
+        onClose={() => setGekozen('')}
+        eigen={open?.id}
+        content={
+          open && {
+            title: open.woord,
+            eyebrow: open.concept ? 'Concept · Woordenlijst' : 'Woordenlijst',
+            paragraphs: open.uitleg,
+            sections: open.concept ? [{ note: 'Deze uitleg is een concept en wordt nog gecontroleerd.' }] : undefined,
+          }
+        }
+        na={open?.zie?.length ? <ZieOok ids={open.zie} /> : null}
+      />
+    </section>
+  );
+}

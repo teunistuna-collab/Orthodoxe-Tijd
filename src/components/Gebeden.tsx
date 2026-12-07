@@ -317,7 +317,7 @@ export default function Gebeden() {
       />
       </ExactPageFrame>
 
-      <LiturgicalPopup lezen open={popupGebed !== null} onClose={() => setPopupGebed(null)} content={popupContent} deel={popupGebed ? { titel: popupGebed.titel, pad: `gebeden/${popupGebed.id}` } : undefined} />
+      <LiturgicalPopup lezen begrippen={false} open={popupGebed !== null} onClose={() => setPopupGebed(null)} content={popupContent} deel={popupGebed ? { titel: popupGebed.titel, pad: `gebeden/${popupGebed.id}` } : undefined} />
     </>
   );
 }

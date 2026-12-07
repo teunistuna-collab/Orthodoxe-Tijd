@@ -121,7 +121,7 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
   const aanbevolen = (boeken ?? []).filter((b) => AANBEVOLEN.includes(b.slug)).sort((a, b) => AANBEVOLEN.indexOf(a.slug) - AANBEVOLEN.indexOf(b.slug));
   return (
     <section id="boeken" className="am hm bkm">
-      <div className="em-banner bkm-banner">
+      <div className="em-banner vg-ontdek-banner bkm-banner">
         <img src="/images/boeken/boeken-banner.webp" alt="" width={1280} height={720} decoding="async" />
         <Kop terug="#meer" merk slim />
         <div className="em-banner-tekst">

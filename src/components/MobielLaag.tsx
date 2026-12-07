@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
 import { huidigAdres, vorigeAdres } from '../lib/vorigAdres';
 import Leesbediening from './Leesbediening';
+import { useBegrippen } from './Begrippen';
 import './adem-mobiel.css';
 
 // Gedeelde onderdelen van de mobiele weergaven volgens de mock-ups (Adem, Etmaal): sierlijn, schermvullende laag en
@@ -126,22 +127,41 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
 
 /** De tekst van een verdieping (lib/cyclusTeksten.ts): citaat, alinea's en secties met koppen, lijsten en tabellen. */
 export function PopupTekst({ inhoud }: { inhoud: PopupInhoud }) {
+  const b = useBegrippen(inhoud);
   return (
     <>
       {inhoud.highlight && <blockquote className="am-lees-citaat">{inhoud.highlight}</blockquote>}
       {inhoud.paragraphs.map((p, i) => (
-        <p key={i}>{p}</p>
+        <Fragment key={i}>
+          <p>{b.tekst(`p${i}`, p)}</p>
+          {b.uitklap(`p${i}`)}
+        </Fragment>
       ))}
       {inhoud.sections?.map((s, i) => (
         <section key={i}>
           {s.heading && <h2>{s.heading}</h2>}
-          {s.paragraphs?.map((p, j) => <p key={j}>{p}</p>)}
+          {s.paragraphs?.map((p, j) => (
+            <Fragment key={j}>
+              <p>{b.tekst(`s${i}p${j}`, p)}</p>
+              {b.uitklap(`s${i}p${j}`)}
+            </Fragment>
+          ))}
           {s.items && (
             <ul>
-              {s.items.map((it, j) => <li key={j}>{it}</li>)}
+              {s.items.map((it, j) => (
+                <li key={j}>
+                  {b.tekst(`s${i}i${j}`, it)}
+                  {b.uitklap(`s${i}i${j}`)}
+                </li>
+              ))}
             </ul>
           )}
-          {s.after?.map((p, j) => <p key={j}>{p}</p>)}
+          {s.after?.map((p, j) => (
+            <Fragment key={j}>
+              <p>{b.tekst(`s${i}a${j}`, p)}</p>
+              {b.uitklap(`s${i}a${j}`)}
+            </Fragment>
+          ))}
           {s.note && <p className="am-noot">{s.note}</p>}
           {s.table && (
             <div className="am-tabel-wrap">

@@ -15,7 +15,7 @@ const ITEMS = [
   { id: 'meer', label: 'Meer', Icon: Menu },
 ];
 // Meer: Boeken, instellingen en informatie; Feesten, Heiligen en Vasten horen bij Ontdek (lib/navigatie.ts)
-const MEER = ['meer', 'boeken', 'instellingen', 'bronnen'];
+const MEER = ['meer', 'boeken', 'woordenlijst', 'instellingen', 'bronnen'];
 
 // Op mobiel staat er één pagina tegelijk in beeld; de actieve knop volgt die pagina.
 export default function BottomNav({ pagina: actief }: { pagina: string }) {

@@ -2,9 +2,9 @@
    adem-mobiel.css (.am-merk, .am-sierlijn). */
 
 .mm { min-height: 100dvh; margin-bottom: -68px; padding-bottom: 68px; background: var(--papyrus, #f5e6c8); text-align: center; }
-/* De kaars (KaarsSierlijn) onderaan het scherm, net boven de onderbalk */
+/* Het perkament loopt door tot onderaan (geen vlak zonder textuur onder de lijst), zoals Bidden */
 .mm { display: flex; flex-direction: column; }
-.mm > .kaars-onder { margin: auto auto -7px; } /* de zichtbare onderbalk is 61px hoog, de opvulling 68px */
+.mm > .mm-papier { flex: 1; }
 .mm-banner img { object-position: 60% 45%; }
 .mm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 36px; padding: 0 20px; }
 .mm-banner .mm-merk { position: absolute; top: 22px; left: 0; right: 0; z-index: 2; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }

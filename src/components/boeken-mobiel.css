@@ -33,6 +33,9 @@
 @media (max-width: 479.98px) { .bkm-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 #top#top#top#top#top#top#top#top .bkm-kaart { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(250, 241, 222, .75); box-shadow: 0 2px 6px rgba(60, 35, 15, .16); color: var(--inkt) !important; text-align: left; text-decoration: none; }
 .bkm-kaart .bkm-omslag { width: 100%; border: 0; border-bottom: 1px solid rgba(185, 148, 85, .5); border-radius: 0; }
+/* Compacter (7-12-2026): vierkant in plaats van 2:3, het hele boek blijft zichtbaar */
+.bkm-kaart .bkm-omslag { aspect-ratio: 1 / 1; }
+.bkm-kaart .bkm-omslag img { inset: 8px 0; height: calc(100% - 16px); object-fit: contain; }
 .bkm-kaart-tekst { display: flex; flex: 1; flex-direction: column; gap: 3px; padding: 8px 8px 10px; font-family: var(--font-lees); }
 .bkm-kaart-tekst b { font-size: 16px; font-weight: 500; line-height: 1.2; }
 .bkm-auteur { font-size: 14px; line-height: 1.35; color: var(--gedempt, #6a5a48); }

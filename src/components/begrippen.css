@@ -1,0 +1,19 @@
+/* Woordenlijst (spec 2026-12-07): aantikbare begrippen in uitlegteksten en de uitklap eronder. #top-voorvoegsel: de
+   knop- en tekstopmaak van index.css en ontwerp.css zijn zeer specifiek. */
+#top#top#top#top#top#top .bg-woord { display: inline; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; text-transform: inherit; cursor: pointer; text-decoration: underline dotted rgba(166, 120, 40, .9); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+#top#top#top#top#top#top .bg-woord[aria-expanded="true"] { text-decoration-style: solid; }
+#top#top#top#top#top#top .bg-woord:focus-visible { outline: 2px solid #b8862f; outline-offset: 2px; border-radius: 2px; }
+#top#top#top#top#top#top .bg-uitklap { display: block; margin: -2px 0 14px; padding: 10px 12px; border-left: 2px solid #b8862f; border-radius: 0 6px 6px 0; background: rgba(184, 134, 47, .1); font-size: .92em; line-height: 1.45; text-align: left; }
+#top#top#top#top#top#top .bg-uitklap b { margin-right: 6px; }
+#top#top#top#top#top#top .bg-concept { margin-right: 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a5a10; }
+#top#top#top#top#top#top .bg-meer { display: inline-block; margin-top: 4px; font-weight: 600; color: #7d5218; text-decoration: none; }
+
+/* De pagina Woordenlijst (#woordenlijst) */
+.wl-papier .fm-zoek { margin: 4px 0 8px; }
+#top#top#top#top#top#top .wl-letter { margin: 16px 4px 2px; font-family: var(--font-titel); font-size: 15px; font-weight: 600; letter-spacing: .12em; color: #7d5218; scroll-margin-top: 16px; }
+.wl-concept { margin-left: 8px; vertical-align: 1px; }
+.wl-leeg { margin: 18px 4px; font-style: italic; text-align: center; }
+.wl-zie { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(185, 148, 85, .45); }
+#top#top#top#top#top#top .wl-zie h3 { margin: 0 0 6px; font-family: var(--font-titel); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #7d5218; }
+.wl-zie ul { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+#top#top#top#top#top#top .wl-zie a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #7d5218; text-decoration: underline; text-underline-offset: 3px; }

@@ -104,12 +104,15 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 @media (max-width: 419.98px) { .pk-nav-woord { display: none; } }
 
 
-/* Leesvensters (17-11-2026): direct achter langere gebeden en lezingen een rustiger, lichter perkamentvlak; de rijkere textuur
-   blijft aan de randen zichtbaar. Leestekst in donker inktbruin. Niet in de nachtweergave (die heeft een eigen donker vlak). */
+/* Leesvensters: het perkament van het venster zelf, even warm als Kalender (geen lichte waas meer, 7-12-2026). Leestekst
+   in donker inktbruin. Niet in de nachtweergave (die heeft een eigen donker vlak). */
 @media (max-width: 767.98px) {
   html:not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk .exact-modal-paper {
-    background: linear-gradient(90deg, rgba(251, 244, 230, 0), rgba(251, 244, 230, .78) 22px, rgba(251, 244, 230, .78) calc(100% - 22px), rgba(251, 244, 230, 0)) !important;
+    background: none !important;
     color: #2b1d12;
   }
   html:not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk .lees-tekst { color: #2b1d12; }
 }
+
+/* Notitie onder een uitleg (bron, concept): klein en rustig, geen vette hoofdletters (7-12-2026) */
+#top#top#top#top#top#top#top#top#top#top .pk .exact-popup-sectie p.exact-popup-note { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid rgba(172, 121, 47, .3); font-size: 14px !important; font-style: italic; font-weight: 400; line-height: 1.45 !important; letter-spacing: 0; text-transform: none; color: #6a5a48 !important; }
