@@ -1,7 +1,7 @@
 // Controle van de woordenlijst (lib/begrippen.ts; spec docs/superpowers/specs/2026-12-07-woordenlijst-design.md): herkennen
 // in tekst, zoeken, groeperen en de lijst zelf. Draaien: npm run check:begrippen
 import assert from 'node:assert/strict';
-import { BEGRIPPEN, controleer, maakHerkenner, markeer, perLetter, zoekBegrippen, type Begrip, type Stuk } from '../src/lib/begrippen';
+import { BEGRIPPEN, begripVan, controleer, maakHerkenner, markeer, perLetter, zoekBegrippen, type Begrip, type Stuk } from '../src/lib/begrippen';
 
 const B = (id: string, woord: string, vormen: string[] = [], zie?: string[]): Begrip => ({ id, woord, vormen, kort: 'Kort.', uitleg: ['Uitleg.'], zie, concept: true });
 const proef = [B('toon', 'Toon'), B('tropaar', 'Tropaar', ['troparen', 'troparion'], ['kontakion']), B('kontakion', 'Kontakion'), B('koninklijke-deuren', 'Koninklijke deuren'), B('deur', 'Deur', ['deuren'])];
@@ -48,8 +48,15 @@ assert.match(controleer([B('Hoofd Letter', 'A')]).join('\n'), /ongeldige id/);
 
 // De echte lijst
 assert.deepEqual(controleer(BEGRIPPEN), []);
-assert.ok(BEGRIPPEN.length >= 40, `te weinig begrippen: ${BEGRIPPEN.length}`);
-assert.ok(BEGRIPPEN.every((b) => b.concept), 'nieuwe begrippen zijn concepten tot de gebruiker ze goedkeurt');
+assert.ok(BEGRIPPEN.length >= 78, `te weinig begrippen: ${BEGRIPPEN.length}`);
+// Verklarende woordenlijst (aangeleverd, 7-12-2026): begrippen uit de bron zijn geen concept; bij bestaande begrippen
+// vervangt de bron de eigen uitleg. Verwijzingen naar bladzijden van het boek horen niet in de app.
+assert.equal(begripVan('akathist')?.concept, false);
+assert.deepEqual(begripVan('vespers')?.uitleg, ['Avonddienst, vormt de eerste dienst van de nieuwe dag, die bij zonsondergang begint.']);
+assert.equal(begripVan('vespers')?.concept, false);
+assert.ok(begripVan('kontakion')?.uitleg.some((a) => a.includes('Romanos de Melode (ca. † 565)')), 'bron bij kontakion');
+assert.ok(begripVan('kontakion')?.uitleg.some((a) => a.startsWith('Gezang dat volgt op de zesde ode')), 'bron kondak bij kontakion');
+assert.ok(BEGRIPPEN.every((b) => !/blz\./.test(b.uitleg.join(' '))), 'geen bladzijdeverwijzingen');
 assert.ok(BEGRIPPEN.every((b) => /[.!?]$/.test(b.kort.trim()) && b.kort.length <= 160), 'kort = één zin');
-assert.ok(BEGRIPPEN.every((b) => !/\borthodox/.test([b.kort, ...b.uitleg].join(' '))), 'Orthodox met hoofdletter');
+assert.ok(BEGRIPPEN.filter((b) => b.concept).every((b) => !/\borthodox/.test([b.kort, ...b.uitleg].join(' '))), 'Orthodox met hoofdletter');
 console.log(`check:begrippen in orde (${BEGRIPPEN.length} begrippen)`);
