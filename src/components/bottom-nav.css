@@ -25,11 +25,10 @@
   .bottom-nav li + li { box-shadow: inset 1px 0 0 rgba(216, 173, 99, .18); }
   #top#top#top#top .bottom-nav a { min-height: 60px !important; padding: 7px 0 8px; color: rgba(216, 173, 99, .82); }
   .bottom-nav svg { width: 24px; height: 24px; color: rgba(216, 173, 99, .82); stroke-width: 1.4; }
-  .bottom-nav span { font-family: var(--font-lees); font-size: 13px; font-weight: 500; letter-spacing: .01em; }
-  /* actief: helder goud, iets prominenter, met een dunne gouden lijn onder het label */
+  .bottom-nav span { font-family: var(--font-lees); font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+  /* actief: helder goud met een dunne gouden lijn onder het label; niet vet (EB Garamond is geladen in 400 en 500, vet zou nagemaakt zijn en het label laten verspringen) */
   #top#top#top#top .bottom-nav .is-actief, .bottom-nav .is-actief svg { color: #f0c977; }
   .bottom-nav .is-actief svg { stroke-width: 1.8; filter: drop-shadow(0 0 4px rgba(240, 201, 119, .35)); }
-  .bottom-nav .is-actief span { font-weight: 700; }
   .bottom-nav .is-actief:after { bottom: 3px; width: 28px; margin-left: -14px; height: 1.5px; background: #f0c977; }
   /* De balk is 60px hoog: ruimte onderaan de pagina en de lagen boven de balk laten eindigen */
   #top { padding-bottom: calc(60px + env(safe-area-inset-bottom)) !important; }
