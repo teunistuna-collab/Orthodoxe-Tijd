@@ -30,6 +30,7 @@ import Meer from './components/Meer';
 import BoekenMobiel from './components/BoekenMobiel';
 import Woordenlijst from './components/Woordenlijst';
 import Gedachtenis from './components/Gedachtenis';
+import Communie from './components/Communie';
 import Cycli from './components/Cycli';
 import Bidden from './components/Bidden';
 import DagModal from './components/DagModal';
@@ -65,13 +66,13 @@ const UITLEG_KEY = 'orthodoxe-kalender-uitleg-gezien';
 
 const STANDAARD_TITEL = document.title;
 
-const PAGINAS = ['vandaag', 'kalender', 'adem', 'etmaal', 'week', 'jaar', 'pascha', 'geboorte', 'gebeden', 'vasten', 'heiligen', 'feesten', 'psalmen', 'bronnen', 'instellingen', 'meer', 'cycli', 'bidden', 'boeken', 'woordenlijst', 'gedachtenis'];
+const PAGINAS = ['vandaag', 'kalender', 'adem', 'etmaal', 'week', 'jaar', 'pascha', 'geboorte', 'gebeden', 'vasten', 'heiligen', 'feesten', 'psalmen', 'bronnen', 'instellingen', 'meer', 'cycli', 'bidden', 'boeken', 'woordenlijst', 'gedachtenis', 'communie'];
 
 // "#psalmen/50" hoort bij de pagina "psalmen" (de Psalmenpagina opent zelf Psalm 50).
 function paginaUitHash(): string | null {
   const id = decodeURIComponent(window.location.hash.slice(1)).split('/')[0];
   // Bidden (#bidden), Ontdek (#cycli) en Verdieping (#meer) horen bij de mobiele onderbalk; op het web staat alles al in de kopbalk.
-  if ((id === 'meer' || id === 'cycli' || id === 'bidden' || id === 'boeken' || id === 'woordenlijst' || id === 'gedachtenis') && window.matchMedia('(min-width: 768px)').matches) return null;
+  if ((id === 'meer' || id === 'cycli' || id === 'bidden' || id === 'boeken' || id === 'woordenlijst' || id === 'gedachtenis' || id === 'communie') && window.matchMedia('(min-width: 768px)').matches) return null;
   return PAGINAS.includes(id) ? id : null;
 }
 
@@ -103,6 +104,7 @@ const INHOUD = {
   boeken: <BoekenMobiel />,
   woordenlijst: <Woordenlijst />,
   gedachtenis: <Gedachtenis />,
+  communie: <Communie />,
   cycli: <Cycli />,
   bidden: <Bidden />,
   instellingen: <Instellingen />,
@@ -333,6 +335,7 @@ export default function App() {
           {blad('boeken', INHOUD.boeken)}
           {blad('woordenlijst', INHOUD.woordenlijst)}
           {blad('gedachtenis', INHOUD.gedachtenis)}
+          {blad('communie', INHOUD.communie)}
           {blad('cycli', INHOUD.cycli)}
           {blad('bidden', INHOUD.bidden)}
           {blad('instellingen', INHOUD.instellingen)}

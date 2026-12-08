@@ -1,0 +1,13 @@
+/* Communie en biecht (#communie, spec 2026-12-08). Lijstkeuze, rijen en gebedsscherm komen uit gedachtenis.css,
+   meer-mobiel.css en Gebedshoek; hier alleen wat eigen is. */
+/* Eigen banner (aangeleverd 8-12): staand beeld, kelk bovenin */
+#communie .em-banner img { object-position: 50% 10%; }
+.cm-papier { text-align: left; }
+.cm-uitleg { margin: 14px 4px 6px; font-family: var(--font-lees); font-size: 17px; line-height: 1.55; color: var(--inkt); }
+.cm-uitleg p { margin: 0 0 10px; }
+.cm-rijen { margin: 8px 0 0; }
+.cm-leeg, .cm-bron { margin: 22px 4px 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; line-height: 1.45; color: #6a5a48; }
+.cm-bid { margin: 4px 0 18px; text-align: center; }
+#top#top#top#top#top#top#top#top#top .cm-bidknop { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; text-decoration: none; }
+.cm-deel h2 { margin: 22px 0 8px; font-family: var(--font-lees); font-size: 20px; font-weight: 600; text-align: center; color: #4b2d20; }
+.cm-deel p { margin: 0 0 12px; }

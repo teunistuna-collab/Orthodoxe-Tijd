@@ -101,7 +101,7 @@
 .ism-keuzes .ism-tekst span, .ism-regel[role="switch"] .ism-tekst span { display: block; -webkit-line-clamp: unset; }
 
 /* Compactere kop (14-11-2026): kleurweergave, tekstgrootte en kalender komen hoger in beeld */
-.em-banner.ism-banner { height: min(62vw, 230px); }
+.em-banner.ism-banner { height: min(56vw, 232px); } /* zelfde hoogte als Bidden (bidden.css, ontwerp.css) */
 .ism-banner .em-banner-tekst { bottom: 18px; }
 .ism-banner .am-sierlijn { margin: 2px auto 2px; }
 .ism-banner .em-titel { font-size: 34px; }

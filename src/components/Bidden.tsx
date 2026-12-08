@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import { naamVan, slugVan } from '../lib/etmaal';
 import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
+import { heeftInhoud } from '../lib/communie';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { Sierlijn } from './MobielLaag';
 import './bidden.css';
@@ -18,13 +19,17 @@ import DonkerKnop from './DonkerKnop';
 // Regels onder het gebedsuur van nu (20-11-2026, referentie): ronde uitsnede van het bestaande kaartbeeld, naam, korte
 // regel en een chevron; de hele regel opent het gebed.
 type Regel = { href: string; titel: string; onder: string; beeld: string; positie?: string };
+// Alleen in de ontwikkelversie (npm run dev), nooit in de live build: rijen die nog in opbouw zijn
+const OPBOUW = import.meta.env.DEV;
 const REGELS: Regel[] = [
   { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
   // Bidden opent het gebed zelf; de uitleg over het Jezusgebed staat onder Ontdek (Adem)
   { href: '#adem/bidden', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
   { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/bidden/banner-800.webp', positie: '50% 40%' },
-  // Gebeden pas zodra die beschikbaar zijn
-  ...(GEBEDEN_ZICHTBAAR ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Gebeden voor verschillende momenten', beeld: '/images/bidden/gebeden-kaart.webp' }] : []),
+  // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
+  ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: 'Communie en biecht', onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
+  // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
+  ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Gebeden voor verschillende momenten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
 ];
 
 const Rond = ({ src, positie }: { src: string; positie?: string }) => (

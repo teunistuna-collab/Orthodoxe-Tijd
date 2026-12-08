@@ -1,0 +1,166 @@
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { BRON, KANTEN, KANT_TITEL, UITLEG, alineas, leesAdres, splitsRubrieken, zichtbaar, type Kant, type Onderdeel } from '../lib/communie';
+import { Gebedshoek } from './Gebedshoek';
+import { Kop, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
+import './etmaal-mobiel.css';
+import './heiligen-mobiel.css';
+import './meer-mobiel.css';
+import './gebedsweg.css';
+import './gedachtenis.css';
+import './communie.css';
+
+// Communie en biecht (#communie; spec docs/superpowers/specs/2026-12-08-communie-biecht-design.md): onder Bidden, alleen
+// mobiel. Kies Communie of Biecht; daar de uitleg en de rijen naar de leesvensters (#communie/<id>). Een gebed kun je
+// ook stap voor stap bidden in de gebedshoek (#communie/<id>/bid/<n>). Alle teksten zijn aangeleverd door de gebruiker.
+
+/** Tekst letterlijk, in alinea's en regels; aanwijzingen tussen haakjes klein en rood (gw-rubriek) */
+function GebedTekst({ tekst, className }: { tekst: string; className?: string }) {
+  return (
+    <>
+      {alineas(tekst).map((regels, i) => (
+        <p key={i} className={className}>
+          {regels.map((regel, j) => (
+            <Fragment key={j}>
+              {j > 0 && <br />}
+              {splitsRubrieken(regel).map((d, k) =>
+                d.rubriek ? (
+                  <span key={k} className="gw-rubriek">
+                    {d.tekst}
+                  </span>
+                ) : (
+                  <Fragment key={k}>{d.tekst}</Fragment>
+                ),
+              )}
+            </Fragment>
+          ))}
+        </p>
+      ))}
+    </>
+  );
+}
+
+const Bron = () => (BRON ? <p className="cm-bron">Bron: {BRON}</p> : null);
+
+// Het leesvenster: titel, wanneer, de delen onder elkaar. Sluiten (× of Escape) doet de Kop (slim): een echte stap terug
+// als je van de pagina kwam.
+function Leesvenster({ o }: { o: Onderdeel }) {
+  return (
+    <LeesWeergave titel={o.titel} ondertitel={o.wanneer} terug="#communie" deelPad={`communie/${o.id}`} className="cm-lees" slim>
+      {o.bidbaar && (
+        <p className="cm-bid">
+          <a className="oh-knop cm-bidknop" href={`#communie/${o.id}/bid/1`}>
+            Bid stap voor stap
+          </a>
+        </p>
+      )}
+      {o.delen.map((d, i) => (
+        <section key={i} className="cm-deel">
+          <h2>{d.titel}</h2>
+          <GebedTekst tekst={d.tekst} />
+        </section>
+      ))}
+      <Bron />
+    </LeesWeergave>
+  );
+}
+
+const lees = () => leesAdres(decodeURIComponent(window.location.hash));
+
+export default function Communie() {
+  const [kant, setKant] = useState<Kant>('communie');
+  const [adres, setAdres] = useState(lees);
+  const [kaars, setKaars] = useState(false);
+  useEffect(() => {
+    const opAdres = () => setAdres(lees());
+    window.addEventListener('hashchange', opAdres);
+    return () => window.removeEventListener('hashchange', opAdres);
+  }, []);
+  // Na het bidden: kaarsen weer uit en de focus op "Bid stap voor stap" (de knop die het opende bestaat na Verder niet meer)
+  const bidden = adres?.stap != null;
+  const wasBidden = useRef(false);
+  useEffect(() => {
+    if (bidden) wasBidden.current = true;
+    else if (wasBidden.current) {
+      wasBidden.current = false;
+      setKaars(false);
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('.cm-lees .cm-bidknop')?.focus({ preventScroll: true }));
+    }
+  }, [bidden]);
+  // Open je een onderdeel rechtstreeks, dan staat de juiste kant al gekozen
+  useEffect(() => {
+    if (adres) setKant(adres.onderdeel.kant);
+  }, [adres]);
+
+  const rijen = zichtbaar(kant);
+  const uitleg = UITLEG[kant];
+  return (
+    <section id="communie" className="am mm cm">
+      <header className="em-banner vg-ontdek-banner">
+        <img src="/images/communie/banner-800.webp" alt="" width={800} height={1307} decoding="async" />
+        <Kop terug="#bidden" merk slim />
+        <div className="em-banner-tekst">
+          <h1 className="em-titel">Communie en biecht</h1>
+          <Sierlijn />
+          <p className="am-onder">Voorbereiding en dankgebeden</p>
+        </div>
+      </header>
+      <div className="mm-papier cm-papier">
+        <div className="gd-lijstkeuze" role="group" aria-label="Onderwerp">
+          {KANTEN.map((k) => (
+            <button key={k} type="button" aria-pressed={kant === k} onClick={() => setKant(k)}>
+              {KANT_TITEL[k]}
+            </button>
+          ))}
+        </div>
+        <h2 className="sr-only">{KANT_TITEL[kant]}</h2>
+        {uitleg.length > 0 && (
+          <div className="cm-uitleg">
+            <PopupTekst inhoud={{ title: KANT_TITEL[kant], paragraphs: uitleg }} />
+          </div>
+        )}
+        {rijen.length > 0 && (
+          <ul className="ov-lijst cm-rijen">
+            {rijen.map((o) => (
+              <li key={o.id}>
+                <a className="ov-rij is-zonder-beeld" href={`#communie/${o.id}`}>
+                  <span className="ov-tekst">
+                    <b>{o.titel}</b>
+                    <span>{o.wanneer}</span>
+                  </span>
+                  <ChevronRight className="ov-pijl" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {!uitleg.length && !rijen.length && <p className="cm-leeg">De teksten worden binnenkort toegevoegd.</p>}
+        <Bron />
+      </div>
+      {/* Tijdens het bidden niet: twee lagen tegelijk maken elkaar inert (Laag) */}
+      {adres && adres.stap == null && <Leesvenster key={adres.onderdeel.id} o={adres.onderdeel} />}
+      {adres?.stap != null && adres.onderdeel.bidbaar && (
+        <Gebedshoek
+          key={adres.stap}
+          context={KANT_TITEL[adres.onderdeel.kant]}
+          label={adres.onderdeel.titel}
+          terug={`#communie/${adres.onderdeel.id}`}
+          terugLabel={`Stoppen en terug naar ${adres.onderdeel.titel.toLowerCase()}`}
+          stap={adres.stap}
+          stapAdres={(n) => `#communie/${adres.onderdeel.id}/bid/${n}`}
+          kaars={kaars}
+          steekAan={() => setKaars(true)}
+          stappen={adres.onderdeel.delen.map((d, i) => (
+            <Fragment key={i}>
+              <h1 className="gw-titel" tabIndex={-1}>
+                {d.titel}
+              </h1>
+              <Sierlijn />
+              <GebedTekst tekst={d.tekst} className="gw-gebed" />
+            </Fragment>
+          ))}
+        />
+      )}
+    </section>
+  );
+}

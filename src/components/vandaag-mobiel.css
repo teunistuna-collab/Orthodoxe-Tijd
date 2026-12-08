@@ -122,9 +122,9 @@
 #top#top#top#top#top#top#top#top .vm2-bidden-aanpassen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-family: var(--font-lees); font-size: 16px; color: #e0c48a !important; text-decoration: underline; text-underline-offset: 3px; }
 #top#top#top#top#top#top#top#top#top .vm2-bidden :is(a, button):focus-visible { outline: 3px solid #e0b95a !important; outline-offset: 2px; }
 
-/* Afsluiting "Een moment van stilte" op mobiel: onder het perkament */
+/* Afsluiting "Een moment van stilte" op mobiel: onder het perkament, zonder eigen vlak (het perkament loopt door) */
 @media (max-width: 767.98px) {
-  #vandaag .vg-stilte { margin-top: 0; background: var(--papyrus, #f5e6c8); }
+  #vandaag .vg-stilte { margin-top: 0; background: none; }
 }
 
 /* ---------- Verfijning 04-11-2026: rustiger kaarten, duidelijkere hiërarchie, kleinere symbolen ---------- */

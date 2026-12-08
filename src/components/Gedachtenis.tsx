@@ -1,12 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { GEBEDEN, LIJSTEN, MAX_NAMEN, MAX_TEKST, WAARLIJK, hoortBij, vulGebed, type Lijst, type Naam } from '../lib/gedachtenis';
 import { useGedachtenis, verwijder, voegToe, wijzig } from '../lib/gedachtenisOpslag';
-import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
-import { useSchermAan } from '../lib/schermAan';
-import { vorigeAdres } from '../lib/vorigAdres';
 import { Aanbidding, Slotgebed } from './Gebedsweg';
-import { Kop, Laag, Sierlijn } from './MobielLaag';
+import { Gebedshoek } from './Gebedshoek';
+import { Kop, Sierlijn } from './MobielLaag';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './meer-mobiel.css';
@@ -141,99 +139,46 @@ function Namen({ namen, lijst: l }: { namen: Naam[]; lijst: Lijst }) {
   );
 }
 
-// Het gebedsscherm in vier stappen, zoals Bid kort: het openingsgebed (aanbidding), het gebed met de namen, Waarlijk, het
-// is waardig, het slotgebed. #gedachtenis/<lijst> is stap 1, daarna /2, /3 en /4.
 type Bid = { lijst: Lijst; stap: number };
 const leesBid = (): Bid | null => {
   const m = decodeURIComponent(window.location.hash).match(/^#gedachtenis\/(levenden|ontslapenen)(?:\/([234]))?$/);
   return m ? { lijst: m[1] as Lijst, stap: Number(m[2] ?? 1) } : null;
 };
-const STAPPEN = 4;
 
-// Gewone klik (geen nieuw tabblad): het adres vervangen of een stap terug, zonder extra plek in de geschiedenis
-const gewoneKlik = (e: MouseEvent<HTMLAnchorElement>) => {
-  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return false;
-  e.preventDefault();
-  return true;
-};
-// Verder vervangt het adres, zodat het gebed één plek in de geschiedenis houdt. Sluiten (×, Amen, Escape): kwam je van de
-// lijst, dan een echte stap terug, zodat de terugknop van de telefoon het gebed niet opnieuw opent; anders het adres vervangen.
-const verder = (e: MouseEvent<HTMLAnchorElement>) => {
-  if (gewoneKlik(e)) window.location.replace(e.currentTarget.href);
-};
-const sluit = (e: MouseEvent<HTMLAnchorElement>) => {
-  if (!gewoneKlik(e)) return;
-  if (vorigeAdres() === '#gedachtenis') window.history.back();
-  else window.location.replace('#gedachtenis');
-};
-
-// Het scherm op de gebedshoek van de gebruiker; de kaarsen steek je zelf aan
+// Het gebedsscherm (Gebedshoek.tsx) in vier stappen, zoals Bid kort: het openingsgebed (aanbidding), het gebed met de
+// namen, Waarlijk, het is waardig, het slotgebed. #gedachtenis/<lijst> is stap 1, daarna /2, /3 en /4.
 function Bidscherm({ lijst, stap, namen, kaars, steekAan }: Bid & { namen: Naam[]; kaars: boolean; steekAan: () => void }) {
-  useSchermAan(true);
-  const lees = useLeesvoorkeur();
-  const laatste = stap === STAPPEN;
   return (
-    <Laag className={`gw gw-bid is-kort gd-bid${kaars ? ' is-aan' : ''}`} label={`Gebed ${GEBEDEN[lijst].titel.toLowerCase()}, ${stap} van ${STAPPEN}`}>
-      <div className="am-kop">
-        <a className="am-terug" href="#gedachtenis" onClick={sluit} aria-label="Stoppen en terug naar de gedachtenislijst">
-          ×
-        </a>
-        <span className="gw-context">Gedachtenis</span>
-        {/* Tekstgrootte zoals bij Bid kort (de leesvoorkeur, --lees-schaal) */}
-        <div className="gw-bediening" role="group" aria-label="Leesweergave">
-          <button type="button" className="gw-nachtknop gw-aa" onClick={verklein} disabled={lees.min} aria-label="Tekst verkleinen" title="Tekst verkleinen">
-            A<sup>−</sup>
-          </button>
-          <button type="button" className="gw-nachtknop gw-aa" onClick={vergroot} disabled={lees.max} aria-label="Tekst vergroten" title="Tekst vergroten">
-            A<sup>+</sup>
-          </button>
-        </div>
-      </div>
-      <div className="gw-vlak">
-        {stap === 1 && <Aanbidding />}
-        {stap === 2 && (
-          <>
-            <h1 className="sr-only" tabIndex={-1}>
-              {GEBEDEN[lijst].titel}
-            </h1>
-            <p className="gw-gebed">{vulGebed(lijst, namen)}</p>
-          </>
-        )}
-        {stap === 3 && (
-          <>
-            <h1 className="sr-only" tabIndex={-1}>
-              Waarlijk, het is waardig
-            </h1>
-            <p className="gw-gebed gw-slot">
-              {WAARLIJK.map((r) => (
-                <span key={r}>{r}</span>
-              ))}
-            </p>
-          </>
-        )}
-        {laatste && <Slotgebed />}
-      </div>
-      <div className="gw-voet">
-        {/* Op het begin: de kaarsen in de gebedshoek aansteken (bij elk gebed opnieuw uit) */}
-        {stap === 1 && !kaars && (
-          <button type="button" className="gw-verder" onClick={steekAan}>
-            Steek de kaarsen aan
-          </button>
-        )}
-        {laatste ? (
-          <a className="gw-verder" href="#gedachtenis" onClick={sluit}>
-            Amen
-          </a>
-        ) : (
-          <a className="gw-verder" href={`#gedachtenis/${lijst}/${stap + 1}`} onClick={verder}>
-            Verder
-          </a>
-        )}
-        <span className="gw-teller">
-          {stap} van {STAPPEN}
-        </span>
-      </div>
-    </Laag>
+    <Gebedshoek
+      context="Gedachtenis"
+      label={`Gebed ${GEBEDEN[lijst].titel.toLowerCase()}`}
+      terug="#gedachtenis"
+      terugLabel="Stoppen en terug naar de gedachtenislijst"
+      stap={stap}
+      stapAdres={(n) => (n === 1 ? `#gedachtenis/${lijst}` : `#gedachtenis/${lijst}/${n}`)}
+      kaars={kaars}
+      steekAan={steekAan}
+      stappen={[
+        <Aanbidding key="1" />,
+        <Fragment key="2">
+          <h1 className="sr-only" tabIndex={-1}>
+            {GEBEDEN[lijst].titel}
+          </h1>
+          <p className="gw-gebed">{vulGebed(lijst, namen)}</p>
+        </Fragment>,
+        <Fragment key="3">
+          <h1 className="sr-only" tabIndex={-1}>
+            Waarlijk, het is waardig
+          </h1>
+          <p className="gw-gebed gw-slot">
+            {WAARLIJK.map((r) => (
+              <span key={r}>{r}</span>
+            ))}
+          </p>
+        </Fragment>,
+        <Slotgebed key="4" />,
+      ]}
+    />
   );
 }
 
