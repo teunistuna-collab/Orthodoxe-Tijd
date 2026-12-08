@@ -226,6 +226,43 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
   );
 }
 
+/** Openingsgebed (aanbidding) en slotgebed van Bid kort; ook gebruikt door het gebedsscherm van de gedachtenislijst */
+export function Aanbidding() {
+  return (
+    <>
+      <h1 className="sr-only" tabIndex={-1}>Aanbidding</h1>
+      {/* Elke regel vast afgebroken vóór "voor", zodat de drie regels gelijk lopen ("… aanbidden en neerknielen" / "voor …") */}
+      {AANBIDDING.map((alinea) => {
+        const i = alinea.indexOf(' voor ');
+        return (
+          <p key={alinea} className="gw-gebed gw-aanbidding">
+            <span>{alinea.slice(0, i)}</span>
+            <span>{alinea.slice(i + 1)}</span>
+          </p>
+        );
+      })}
+    </>
+  );
+}
+
+export function Slotgebed() {
+  return (
+    <>
+      <h1 className="sr-only" tabIndex={-1}>Slotgebed</h1>
+      {SLOTGEBED.map((a) => (
+        <p key={a.regels[0]} className="gw-gebed gw-slot">
+          {a.regels.map((r, i) => (
+            <span key={r}>
+              {r}
+              {a.herhaal && i === a.regels.length - 1 && <> <span className="gw-rubriek">{a.herhaal}</span></>}
+            </span>
+          ))}
+        </p>
+      ))}
+    </>
+  );
+}
+
 function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap; d: ServiceMapping }) {
   if (stap.soort === 'kernvers')
     return (
@@ -234,38 +271,8 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap; d: ServiceMapping
         <Kernvers kernvers={stap.kernvers} />
       </>
     );
-  if (stap.soort === 'slotgebed')
-    return (
-      <>
-        <h1 className="sr-only" tabIndex={-1}>Slotgebed</h1>
-        {SLOTGEBED.map((a) => (
-          <p key={a.regels[0]} className="gw-gebed gw-slot">
-            {a.regels.map((r, i) => (
-              <span key={r}>
-                {r}
-                {a.herhaal && i === a.regels.length - 1 && <> <span className="gw-rubriek">{a.herhaal}</span></>}
-              </span>
-            ))}
-          </p>
-        ))}
-      </>
-    );
-  if (stap.soort === 'aanbidding')
-    return (
-      <>
-        <h1 className="sr-only" tabIndex={-1}>Aanbidding</h1>
-        {/* Elke regel vast afgebroken vóór "voor", zodat de drie regels gelijk lopen ("… aanbidden en neerknielen" / "voor …") */}
-        {AANBIDDING.map((alinea) => {
-          const i = alinea.indexOf(' voor ');
-          return (
-            <p key={alinea} className="gw-gebed gw-aanbidding">
-              <span>{alinea.slice(0, i)}</span>
-              <span>{alinea.slice(i + 1)}</span>
-            </p>
-          );
-        })}
-      </>
-    );
+  if (stap.soort === 'slotgebed') return <Slotgebed />;
+  if (stap.soort === 'aanbidding') return <Aanbidding />;
   if (stap.soort === 'psalm') return <PsalmStap nr={stap.nr} titel={stap.titel} d={d} />;
   if (stap.soort === 'hexapsalm') return <HexapsalmStap nr={stap.nr} d={d} />;
   const tekst = stap.soort === 'gebed' ? GEBEDEN.find((g) => g.id === stap.id)?.tekst : stap.tekst;

@@ -8,7 +8,7 @@ export function gaNaar(pagina: string) {
 // De vijf tabs van de app-mapping (mobile/docs/APP-MAPPING.md): Vandaag · Kalender · Bidden · Ontdek · Meer.
 // Adem en Etmaal horen bij Bidden én Ontdek; ze blijven bij de groep waarvandaan je kwam (standaard Ontdek).
 export type Groep = 'bidden' | 'ontdek';
-export const BIDDEN_PAGINAS = ['bidden', 'gebeden', 'psalmen'];
+export const BIDDEN_PAGINAS = ['bidden', 'gebeden', 'psalmen', 'gedachtenis'];
 export const ONTDEK_PAGINAS = ['cycli', 'week', 'jaar', 'pascha', 'geboorte', 'feesten', 'heiligen', 'vasten'];
 export const GEDEELD = ['adem', 'etmaal'];
 let laatste: Groep = 'ontdek';

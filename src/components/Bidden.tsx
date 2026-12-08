@@ -22,6 +22,7 @@ const REGELS: Regel[] = [
   { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
   // Bidden opent het gebed zelf; de uitleg over het Jezusgebed staat onder Ontdek (Adem)
   { href: '#adem/bidden', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
+  { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/bidden/banner-800.webp', positie: '50% 40%' },
   // Gebeden pas zodra die beschikbaar zijn
   ...(GEBEDEN_ZICHTBAAR ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Gebeden voor verschillende momenten', beeld: '/images/bidden/gebeden-kaart.webp' }] : []),
 ];

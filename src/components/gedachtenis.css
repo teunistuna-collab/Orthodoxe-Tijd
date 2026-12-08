@@ -1,0 +1,32 @@
+/* Gedachtenislijst (#gedachtenis, spec 2026-12-08). Formuliervelden, knoppen en rijen komen uit heiligen-mobiel.css
+   (.oh-*); #top-voorvoegsel: de knop- en tekstopmaak van index.css en ontwerp.css zijn zeer specifiek. */
+.gd-papier { text-align: left; }
+/* Keuze tussen de twee lijsten: naast elkaar, in de stijl van de dagkiezer op Heiligen (.hm-datum, .hm-stap): rechthoekig,
+   licht perkament met gouden rand; de gekozen met een donkerder rand en een warme vulling */
+.gd-lijstkeuze { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 8px; }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 48px; margin: 0; padding: 0 8px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); box-shadow: none; font-family: var(--font-lees); font-size: 16px; font-weight: 400; line-height: 1.2; text-align: center; color: var(--inkt); }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { border-color: #8a5f2c; background: rgba(184, 134, 47, .24); box-shadow: inset 0 -3px 0 #8a5f2c; font-weight: 600; color: #2b1d12; }
+.gd-keuzes { margin: 4px 0 0; }
+.gd-groep h3, .gd-toevoegen { margin: 14px 4px 4px; font-family: var(--font-lees); font-size: 16px; font-weight: 600; color: #5d4630; }
+.gd-naam { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 52px; padding: 6px 4px 6px 12px; font-family: var(--font-lees); overflow-wrap: anywhere; }
+.gd-naam b { font-size: 18px; font-weight: 500; color: var(--inkt); }
+.gd-naam span { font-size: 15px; color: #5d4630; }
+.gd-bewerk { padding: 8px 4px 14px; border-bottom: 1px solid rgba(172, 121, 47, .4); }
+.gd .oh-veld select { min-height: 48px; padding: 0 12px; border: 1px solid #b99455; border-radius: 6px; background: rgba(255, 250, 238, .8); font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
+/* Toevoegen is een eigen deel, geen groep: een dunne gouden lijn en meer ruimte erboven */
+.gd-groep + .gd-toevoegen, .gd-lijst > .gd-toevoegen { margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(172, 121, 47, .4); }
+.gd-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gd-opslag { margin: 22px 4px 0; font-family: var(--font-lees); font-size: 15px; line-height: 1.45; font-style: italic; color: #6a5a48; }
+#top#top#top#top#top#top#top#top#top .gd :is(a, button, input, select):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+
+/* Gebedsscherm (zoals Bid kort): de gebedshoek van de gebruiker (8-12-2026), eerst met gedoofde kaarsen. "Steek de kaarsen
+   aan" laat de foto met brandende kaarsen (::before, dezelfde opbouw) zacht invloeien; de tekst staat onderaan op het
+   donkere deel, zoals bij Bid kort. */
+.gw.is-kort.gd-bid, .gw.is-kort.gd-bid::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-uit.webp') center top / cover no-repeat, #150b06; }
+.gw.is-kort.gd-bid::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-aan.webp'); opacity: 0; transition: opacity 1.6s ease-out; pointer-events: none; }
+.gw.is-kort.gd-bid.is-aan::before { opacity: 1; }
+/* Het gebed met de namen: zelfde letter als de andere stappen (gw-gebed), maar gecentreerd zoals die */
+#top#top#top#top#top#top#top#top#top .gd-bid .gw-gebed { overflow-wrap: anywhere; text-align: center; }
+
+/* "Steek de kaarsen aan" is een knop met de opmaak van Verder; een algemene knopregel zet knoppen op 44px */
+#top#top#top#top#top#top#top#top#top#top#top#top .gd-bid button.gw-verder { min-height: 52px !important; }
