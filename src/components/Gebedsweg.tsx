@@ -134,17 +134,17 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
           {gedachtenis && <span className="m-kader-onder">{gedachtenis}</span>}
           <span className="m-kader-onder">{ritme}</span>
         </section>
-        {/* Het hele uur is de kern en staat bovenaan; Kort eronder, soberder. Een pijltje rechts nodigt uit om te tikken. */}
+        {/* Drie gelijke knoppen (9-12-2026): het hele uur bovenaan, dan Kort en Beluister. Een pijltje rechts nodigt uit om te tikken. */}
         <div className="gw-keuzes">
           {tebidden.length ? (
-            <a className="gw-keuze is-hoofd" href={bidPad(slug, 'heel', 1)}>
+            <a className="gw-keuze is-sober" href={bidPad(slug, 'heel', 1)}>
               {/* Zegt wat de knop werkelijk opent: het hele uur, of alleen de onderdelen die er al zijn */}
               <b>{heelUurLabel(delen ?? [])}</b>
               <span className="gw-keuze-onder">{tebidden.map((o) => o.titel).join(' · ')}</span>
               <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
             </a>
           ) : (
-            <p className="gw-keuze is-hoofd is-uit" aria-disabled="true">
+            <p className="gw-keuze is-sober is-uit" aria-disabled="true">
               <b>Bid het hele uur</b>
               <span className="gw-keuze-onder">{delen ? 'De teksten van dit uur volgen nog' : 'Wordt geladen…'}</span>
             </p>

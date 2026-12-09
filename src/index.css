@@ -2420,3 +2420,15 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 .ku-achter,.zoek-achtergrond{animation:venster-achtergrond .22s ease-out}
 .am-laag.is-sluitend,.exact-modal-frame.is-sluitend,.ku-achter.is-sluitend .ku-venster,.zoek-achtergrond.is-sluitend .zoek-paneel{animation:venster-uit .18s ease-in forwards;pointer-events:none}
 .exact-modal-backdrop.is-sluitend,.ku-achter.is-sluitend,.zoek-achtergrond.is-sluitend{animation:achtergrond-uit .18s ease-in forwards;pointer-events:none}
+
+/* Kaarslicht op alle lijstpagina's, mobiel en donker (9-12-2026): elke lijst of groep op een pagina of laag krijgt hetzelfde
+   licht als de secties op Vandaag (vandaag-mobiel.css, .vm2-gloed): een zachte gloed van honinggoud #E9AE57 vanuit de
+   linkerbovenhoek, ±12% bij de bron en binnen het vlak uitvloeiend naar transparant; bovenaan zacht ingevloeid (mask).
+   De gloed loopt tot aan beide schermranden (100vw, gecentreerd; de lijsten staan symmetrisch op de pagina), wat de
+   zijmarge ook is. Alleen achtergrond: letters, beelden en pijlen blijven scherp; de rechterkant blijft diepbruin.
+   Ontdek, Bidden, Meer, Etmaal, Week, Jaar, Pascha, Geboorte, Feesten, Heiligen, Vasten, Psalmen, Gedachtenis,
+   Instellingen en Woordenlijst. */
+@media (max-width: 767.98px) {
+  html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier > .ov-lijst, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart)) { position: relative; isolation: isolate; }
+  html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier > .ov-lijst, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart))::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none; background: radial-gradient(ellipse 110% 100% at 0 0, rgba(233, 174, 87, .12) 0%, rgba(233, 174, 87, .07) 35%, rgba(233, 174, 87, .025) 65%, rgba(233, 174, 87, 0) 100%); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
+}

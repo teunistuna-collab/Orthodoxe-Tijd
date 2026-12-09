@@ -323,7 +323,7 @@
    gestapelde rijen met één gouden scheidingslijn; per rij beeld 48px, 16px ertussen, tekst en pijl op dezelfde assen.
    Licht: perkamentvlak met donkerbruine tekst; donker: warmbruin met ivoor. */
 .vm2 { --gp-rand: #b8913f; --gp-vlak: linear-gradient(rgba(255, 250, 236, .62), rgba(255, 250, 236, .62)); --gp-inkt: #2b1d12; --gp-zacht: #5d4630; --gp-goud: #7d5218; --gp-lijn: rgba(184, 145, 63, .7); }
-html.donker .vm2 { --gp-rand: #c49332; --gp-vlak: linear-gradient(180deg, #33231a, #251810); --gp-inkt: #f4e6c8; --gp-zacht: #d8c8a8; --gp-goud: #e0b95a; --gp-lijn: rgba(196, 147, 50, .55); }
+html.donker .vm2 { --gp-rand: #d6a540; --gp-vlak: linear-gradient(180deg, #33231a, #251810); --gp-inkt: #f4e6c8; --gp-zacht: #d8c8a8; --gp-goud: #e8b54f; --gp-lijn: rgba(214, 163, 64, .6); } /* voller goud, 9-12-2026 */
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { --hoek: 10px; position: relative; isolation: isolate; display: grid; margin: 0; padding: 0; background: var(--gp-rand); clip-path: polygon(var(--hoek) 0, calc(100% - var(--hoek)) 0, 100% var(--hoek), 100% calc(100% - var(--hoek)), calc(100% - var(--hoek)) 100%, var(--hoek) 100%, 0 calc(100% - var(--hoek)), 0 var(--hoek)); filter: drop-shadow(0 4px 12px rgba(40, 20, 8, .16)); }
 .vm2-gebeden::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--gp-vlak), url('/images/ui/perkament.webp') center / cover; clip-path: polygon(calc(var(--hoek) - .4px) 0, calc(100% - var(--hoek) + .4px) 0, 100% calc(var(--hoek) - .4px), 100% calc(100% - var(--hoek) + .4px), calc(100% - var(--hoek) + .4px) 100%, calc(var(--hoek) - .4px) 100%, 0 calc(100% - var(--hoek) + .4px), 0 calc(var(--hoek) - .4px)); }
 html.donker .vm2-gebeden::before { background: var(--gp-vlak); }
@@ -343,7 +343,7 @@ html.donker .vm2-gebeden::before { background: var(--gp-vlak); }
    "Vanaf de vespers" ertussen), De betekenis van vandaag (twee leesingangen) en de lampada. 8px-raster; tussen de
    secties 24-32 px. */
 .vm2 { --gp-spoor: rgba(125, 82, 24, .18); }
-html.donker .vm2 { --gp-spoor: rgba(224, 185, 90, .2); }
+html.donker .vm2 { --gp-spoor: rgba(232, 181, 79, .22); }
 /* 1. De periode: opschrift, titel, datumbereik met de voortgang, pijl rechts; daaronder een dunne voortgangslijn */
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 16px; margin: 16px 0 0; padding: 8px; color: var(--gp-inkt); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:active { background: rgba(90, 60, 25, .07); }
@@ -359,7 +359,7 @@ html.donker .vm2 { --gp-spoor: rgba(224, 185, 90, .2); }
 /* 3. Vanaf de vespers: de regel tussen twee fijne lijnen, direct boven de eerste rij van de volgende dag */
 #top#top#top#top#top#top#top#top#top #vandaag .vm2-kerklabel { display: flex; align-items: center; gap: 16px; margin: -8px 0 0; padding: 8px 0; border: 0; }
 #vandaag .vm2-kerklabel::before, #vandaag .vm2-kerklabel::after { content: ''; flex: 1 1 16px; border-top: 1px solid rgba(185, 148, 85, .55); }
-html.donker #vandaag .vm2-kerklabel::before, html.donker #vandaag .vm2-kerklabel::after { border-color: rgba(201, 160, 82, .4); }
+html.donker #vandaag .vm2-kerklabel::before, html.donker #vandaag .vm2-kerklabel::after { border-color: rgba(214, 163, 64, .5); }
 
 /* 4. De betekenis van vandaag: twee rustige rijen met één pijltje; de icoon als ronde uitsnede */
 #top#top#top#top#top#top#top#top#top .vm2-betekenis { margin-top: 8px; }
@@ -380,3 +380,17 @@ html.donker #vandaag .vm2-kerklabel::before, html.donker #vandaag .vm2-kerklabel
 #top#top#top#top#top#top#top#top#top .bv-compact .bv-pijl { width: 20px; height: 20px; color: var(--gp-goud); }
 /* Gebedspaneel zonder ronde beelden (9-12-2026): tekst en pijl; de rest van de rij blijft gelijk */
 .vm2 { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* Kaarslicht per sectie (9-12-2026): de periode, De liturgische dag en De betekenis van vandaag krijgen elk een eigen vlak
+   (.vm2-gloed, zelfde tussenruimte als in .vm2) tot aan de schermrand (de 16px zijmarge zit binnen het vlak). In donker
+   per vlak een zachte gloed van honinggoud #E9AE57 vanuit de linkerbovenhoek, ±12% bij de bron en geleidelijk naar
+   transparant binnen het vlak zelf (ellips ter grootte van het vlak), zodat er onder- en rechts geen rand ontstaat; de
+   rechterkant blijft diepbruin. Bovenaan vloeit de gloed zacht in (mask). Alleen achtergrond: letters en iconen scherp. */
+.vm2-gloed { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+html.donker .vm2-gloed::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 110% 100% at 0 0, rgba(233, 174, 87, .12) 0%, rgba(233, 174, 87, .07) 35%, rgba(233, 174, 87, .025) 65%, rgba(233, 174, 87, 0) 100%); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
+
+/* Gebedspaneel in licht (9-12-2026): geen eigen geel vlak meer; het paneel krijgt hetzelfde perkament als de pagina
+   (papyrus-licht, zonder lichte waas erover), zodat alleen de fijne oudgouden omlijsting het paneel aangeeft. Het vlak
+   blijft dicht, omdat het paneel deels over de icoon bovenaan valt. Donker houdt het warmbruine paneel. */
+html:not(.donker) .vm2-gebeden::before { background: #f5e6c8 url('/images/vandaag/papyrus-licht.webp') center / cover; }
+html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { filter: none; }

@@ -169,9 +169,12 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
         </Kaart>
       </div>
 
+      {/* Periode, De liturgische dag en De betekenis van vandaag: elk een eigen vlak (.vm2-gloed) waar in donker een zachte
+          goudgloed over valt, als kaarslicht van linksboven (vandaag-mobiel.css) */}
       {/* De actuele kerkelijke periode (9-12-2026): één keer op de pagina, zonder kader (het goud is voor het gebedspaneel).
           Opschrift, titel, datumbereik met "Dag n van m" en een dunne voortgangslijn als de periode meer dan één dag duurt. */}
       {cyclus && (
+        <div className="vm2-gloed">
         <a className="vm2-periode" href={cyclus.href}>
           <span className="vm2-gebedtekst">
             <h2 className="vm2-gebedlabel">{cyclus.soort === 'pascha' ? 'Paschacyclus' : 'Geboortecyclus'}</h2>
@@ -188,9 +191,11 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             </span>
           )}
         </a>
+        </div>
       )}
 
       {/* Overgang van het gebedsgedeelte (pijlgebed, gebedsuur) naar de liturgische informatie over de dag */}
+      <div className="vm2-gloed">
       <div className="vm2-scheiding" role="separator" aria-label="De liturgische dag">
         <Sierlijn />
         <p aria-hidden="true">De liturgische dag</p>
@@ -221,8 +226,9 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           <ul className="vm2-rijen vm2-rijen-morgen">{liturgischeRijen}</ul>
         </>
       )}
+      </div>
 
-      {betekenis && <div className="vm2-betekenis">{betekenis}</div>}
+      {betekenis && <div className="vm2-betekenis vm2-gloed">{betekenis}</div>}
 
       {bidden && <PijlgebedBidden pijlgebed={pijlgebed} />}
     </div>
