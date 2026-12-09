@@ -2432,3 +2432,17 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
   html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier > .ov-lijst, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart)) { position: relative; isolation: isolate; }
   html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier > .ov-lijst, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart))::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none; background: radial-gradient(ellipse 110% 100% at 0 0, rgba(233, 174, 87, .12) 0%, rgba(233, 174, 87, .07) 35%, rgba(233, 174, 87, .025) 65%, rgba(233, 174, 87, 0) 100%); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
 }
+
+/* Eén perkament, rustiger achter tekst (licht, 9-12-2026): overal dezelfde warme perkamentkleur en papyrus-licht; alleen
+   hoe zichtbaar de papierstructuur is verschilt. Een waas in de papierkleur ligt als extra laag boven de textuur (alleen
+   background-image, dus maat en positie van het papier blijven), onder de tekst.
+   - Kalender: achter de datums bijna egaal, zodat de kleine vasten- en feesttekens ruimte krijgen; aan de rand blijft
+     de structuur zichtbaar.
+   - Bidden: achter het cursieve kernvers van het gebedsuur iets egaler; de rand van de kaart houdt zijn perkament.
+   - Meer, Instellingen, Woordenlijst: zachtere textuur over het hele vlak, voor snel leesbare omschrijvingen.
+   - Langere teksten (leesweergave, een uur bidden): een rustige leeskolom in het midden, structuur alleen langs de zijkant.
+   Ontdek blijft zoals het is. Donker heeft geen perkament en blijft ongemoeid. */
+html:not(.donker) .km-maand { background-image: radial-gradient(ellipse 72% 68% at 50% 52%, rgba(243, 228, 198, .9) 55%, rgba(243, 228, 198, 0) 100%), url('/images/vandaag/papyrus-licht.webp'); }
+html:not(.donker) #top#top#top#top#top#top#top#top#top #bidden .vm2-uur { background-image: radial-gradient(ellipse 85% 80% at 45% 62%, rgba(245, 230, 200, .78) 40%, rgba(245, 230, 200, 0) 100%), url('/images/vandaag/papyrus-licht.webp'); }
+html:not(.donker) :is(.mm-papier, .ism-papier) { background-image: linear-gradient(rgba(245, 230, 200, .5), rgba(245, 230, 200, .5)), url('/images/vandaag/papyrus-licht.webp'); }
+html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-image: linear-gradient(90deg, rgba(245, 230, 200, 0), rgba(245, 230, 200, .7) 12%, rgba(245, 230, 200, .7) 88%, rgba(245, 230, 200, 0)), url('/images/vandaag/papyrus-licht.webp'); }

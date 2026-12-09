@@ -6,6 +6,7 @@
 /* Keuze als de themaknoppen van het Psalter (psalter-mobiel.css .pm-alle-pagina .ot-segmenten): ronde lichte chips, de
    gekozen chip donker met goud */
 .gd-lijstkeuze { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.gd-lijstkeuze:not(.gd-groepkeuze) { justify-content: center; } /* levenden en ontslapenen gecentreerd (9-12-2026); de groepkeuze in het venster blijft links */
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { flex: none; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #8a6a3a; border-radius: 20px; background: rgba(250, 241, 222, .75); box-shadow: none; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; line-height: 1.2; color: var(--inkt); }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { border-color: #2c180f; background: #2c180f; color: #e0b95a; }
 /* Bidden als knop (gedrukt papier, zoals "Bid stap voor stap"), met het aantal namen eronder */
