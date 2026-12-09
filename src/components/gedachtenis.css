@@ -6,7 +6,10 @@
 /* Keuze als de themaknoppen van het Psalter (psalter-mobiel.css .pm-alle-pagina .ot-segmenten): ronde lichte chips, de
    gekozen chip donker met goud */
 .gd-lijstkeuze { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
-.gd-lijstkeuze:not(.gd-groepkeuze) { justify-content: center; } /* levenden en ontslapenen gecentreerd (9-12-2026); de groepkeuze in het venster blijft links */
+/* Wissel tussen twee lijsten (levenden/ontslapenen, communie/biecht) als één gesegmenteerde keuze (9-12-2026): één balk
+   met fijne oudgouden rand en even brede helften; de gekozen helft warmbruin met goud. De groepkeuze in het venster
+   (Naam toevoegen, zeven groepen) gebruikt dezelfde balkstijl als raster van twee kolommen. */
+.gd-lijstkeuze { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; max-width: 360px; margin: 8px auto 16px; padding: 4px; border: 1px solid #b8913f; border-radius: 12px; background: rgba(250, 241, 222, .6); }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { flex: none; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #8a6a3a; border-radius: 20px; background: rgba(250, 241, 222, .75); box-shadow: none; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; line-height: 1.2; color: var(--inkt); }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { border-color: #2c180f; background: #2c180f; color: #e0b95a; }
 /* Bidden als knop (gedrukt papier, zoals "Bid stap voor stap"), met het aantal namen eronder */
@@ -71,3 +74,23 @@
 /* De net toegevoegde naam licht kort op in zacht goud en vervaagt dan (alleen kleur, dus ook bij minder beweging) */
 @keyframes gd-nieuw { from { background-color: rgba(224, 185, 90, .45); } to { background-color: rgba(224, 185, 90, 0); } }
 .gd .oh-rij.is-nieuw { animation: gd-nieuw 1.6s ease-out .25s both; }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { display: grid; place-items: center; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; text-align: center; }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: #2c180f; color: #e0b95a; }
+.gd-lijstkeuze.gd-groepkeuze { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; max-width: none; }
+/* Glijdende keuze (9-12-2026): in de balk met twee helften schuift één warmbruin vlak naar de gekozen helft in plaats van
+   te springen; de knoppen zelf blijven doorzichtig en wisselen alleen van tekstkleur. Zonder overshoot (ease-out), en bij
+   'minder beweging' een directe wissel. De groepkeuze (raster) houdt zijn eigen gevulde vakje. */
+.gd-lijstkeuze:not(.gd-groepkeuze) { position: relative; isolation: isolate; }
+.gd-lijstkeuze:not(.gd-groepkeuze)::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; z-index: -1; width: calc(50% - 4px); border-radius: 8px; background: #2c180f; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.gd-lijstkeuze:not(.gd-groepkeuze):has(> button:nth-child(2)[aria-pressed="true"])::before { transform: translateX(100%); }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button { transition: color .3s; }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button[aria-pressed="true"] { background: none; }
+@media (prefers-reduced-motion: reduce) { .gd-lijstkeuze:not(.gd-groepkeuze)::before, #top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button { transition: none; } }
+/* Zachte selectie (9-12-2026), naar de gesegmenteerde keuze van Apple: geen hard donkerbruin vlak meer, maar een licht
+   opliggend perkamentblad in een iets dieper bakje. De gekozen keuze krijgt donkere inkt, de andere gedempte inkt
+   (#5d4630 op het bakje ±6:1). Geldt voor de balk (glijdend blad) en het groepraster. */
+.gd-lijstkeuze { border-color: rgba(184, 145, 63, .5); background: rgba(185, 148, 85, .16); }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { color: #5d4630; }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 0 0 1px rgba(184, 145, 63, .5); color: #2b1d12; }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button[aria-pressed="true"] { box-shadow: none; }
+.gd-lijstkeuze:not(.gd-groepkeuze)::before { background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 0 0 1px rgba(184, 145, 63, .5); }

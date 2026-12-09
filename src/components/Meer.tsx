@@ -1,5 +1,4 @@
 import { ChevronRight } from 'lucide-react';
-import { useApp } from '../lib/context';
 import { Sierlijn } from './MobielLaag';
 import './etmaal-mobiel.css';
 import './meer-mobiel.css';
@@ -10,12 +9,15 @@ import DonkerKnop from './DonkerKnop';
 // #heiligen, #vasten) blijven gewoon werken.
 
 export default function Meer() {
-  const { mode } = useApp();
-  const regels = [
-    { id: 'boeken', titel: 'Boeken', onder: 'Een kleine Orthodoxe bibliotheek' },
-    { id: 'woordenlijst', titel: 'Woordenlijst', onder: 'Begrippen uit de Orthodoxe Kerk' },
-    { id: 'instellingen', titel: 'Instellingen', onder: `Kalender (nu: ${mode === 'oud' ? 'juliaans' : 'gregoriaans'}), pijlgebed, herinneringen en tekstweergave` },
-    { id: 'bronnen', titel: 'Over de app en bronnen', onder: 'Waar de teksten, de kalender en de lezingen vandaan komen' },
+  const groepen = [
+    { titel: 'Lezen', regels: [
+      { id: 'boeken', titel: 'Boeken', onder: 'Een kleine Orthodoxe bibliotheek' },
+      { id: 'woordenlijst', titel: 'Woordenlijst', onder: 'Begrippen uit de Orthodoxe Kerk' },
+    ] },
+    { titel: 'De app', regels: [
+      { id: 'instellingen', titel: 'Instellingen', onder: 'Kalender, pijlgebed en weergave' },
+      { id: 'bronnen', titel: 'Over de app en bronnen', onder: 'Waar teksten en lezingen vandaan komen' },
+    ] },
   ];
   return (
     <section id="meer" className="am mm">
@@ -31,19 +33,25 @@ export default function Meer() {
         </div>
       </header>
       <nav className="mm-papier" aria-label="Boeken, instellingen en informatie">
-        <ul className="ov-lijst">
-          {regels.map(({ id, titel, onder }) => (
-            <li key={id}>
-              <a className="ov-rij is-zonder-beeld" href={`#${id}`}>
-                <span className="ov-tekst">
-                  <b>{titel}</b>
-                  <span>{onder}</span>
-                </span>
-                <ChevronRight className="ov-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* Twee groepen met een label, zoals op Ontdek (9-12-2026): lezen en de app */}
+        {groepen.map((g, i) => (
+          <section key={g.titel} className="ov-groep" aria-labelledby={`mm-groep-${i}`}>
+            <h2 className="ov-label" id={`mm-groep-${i}`}>{g.titel}</h2>
+            <ul className="ov-lijst">
+              {g.regels.map(({ id, titel, onder }) => (
+                <li key={id}>
+                  <a className="ov-rij is-zonder-beeld" href={`#${id}`}>
+                    <span className="ov-tekst">
+                      <b>{titel}</b>
+                      <span>{onder}</span>
+                    </span>
+                    <ChevronRight className="ov-pijl" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </nav>
     </section>
   );

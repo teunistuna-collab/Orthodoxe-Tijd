@@ -131,3 +131,15 @@
 .hm-kop.is-midden { justify-content: center; text-align: center; }
 .oh > .oh-leeg { text-align: center; }
 #top#top#top#top#top#top#top#top#top .oh .oh-toevoegen { display: flex; justify-content: center; margin-inline: auto; }
+/* Heiligen (9-12-2026): alle kopjes links met de fijne gouden lijn, zoals Ontdek en Meer ("Heiligen van de dag" en
+   "Onze heiligen" stonden gecentreerd zonder lijn); de rij Heiligen der Lage Landen zonder eigen kopje; het maandenraster
+   zonder pijltjes, met de naam in het midden zoals de categorieknoppen. */
+#top#top#top#top#top#top#top#top#top#top #heiligen .hm-kop.is-midden { justify-content: flex-start; margin: 8px 4px 8px; text-align: left; }
+#top#top#top#top#top#top#top#top#top#top #heiligen .hm-kop:has(#oh-kop) { margin-top: 24px; }
+#top#top#top#top#top#top#top#top#top#top #heiligen .hm-kop.is-midden .hm-label { display: flex; flex: 1; align-items: center; gap: 12px; }
+#heiligen .hm-kop.is-midden .hm-label::after { content: ""; flex: 1; height: 1px; background: rgba(172, 121, 47, .5); }
+#top#top#top#top#top#top#top#top #heiligen .hm-ll-lijst { margin-top: 24px; }
+#top#top#top#top#top#top#top#top #heiligen .vg-hl-maanden a { justify-content: center; padding: 0 8px; }
+/* Onze heiligen op de Heiligen-pagina links, gelijk met het kopje erboven (9-12-2026); elders blijft het blok gecentreerd */
+#heiligen .oh > .oh-leeg { text-align: left; }
+#top#top#top#top#top#top#top#top#top#top #heiligen .oh .oh-toevoegen { justify-content: flex-start; margin-inline: 0; padding-left: 4px; }

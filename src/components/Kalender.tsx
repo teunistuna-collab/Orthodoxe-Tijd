@@ -272,7 +272,7 @@ export default function Kalender() {
                 <>
                   {lezingenEerst.slice(0, 2).map((l, i) => {
                     const ref = vertaalRef(l.ref);
-                    return <span key={i}>{vertaalTag(l.tag, ref)}: {ref.replace(/(\d)-(\d)/g, '$1–$2')}</span>;
+                    return <span key={i}>{vertaalTag(l.tag, ref)}: {ref.replace(/(\d)-(\d)/g, '$1\u2060–\u2060$2')}</span>; /* woordverbinder: '4:9–22' breekt niet bij het streepje */
                   })}
                   {lezingen.length > 2 && <small>en nog {lezingen.length - 2} {lezingen.length - 2 === 1 ? 'lezing' : 'lezingen'}</small>}
                 </>

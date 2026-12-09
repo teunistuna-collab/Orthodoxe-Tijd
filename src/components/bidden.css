@@ -18,3 +18,16 @@
 /* De ingangen (het gebedsuur van nu, Psalter, Jezusgebed) op hetzelfde perkament als de andere pagina's, doorlopend tot
    onderaan; de rijen zelf zijn de gedeelde .ov-rij uit ontwerp.css */
 .bd-kaarten { position: relative; z-index: 3; flex: 1; display: grid; align-content: start; gap: 4px; margin-top: -16px; padding: 8px 8px 80px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
+/* Huidige gebedsuur als paneel, gelijk aan het gebedspaneel op Vandaag (9-12-2026): links uitgelijnd zoals de lijst
+   eronder, één fijne oudgouden lijst in plaats van de dubbele, en "Kies een ander gebedsuur" als onderste regel binnen
+   het paneel (gescheiden door een dunne lijn) in plaats van een los linkje eronder. Het paneel (.bd-nu) draagt rand en
+   perkament; de kaart en de regel erin zijn doorzichtig. */
+@media (max-width: 767.98px) {
+  #top#top#top#top#top#top#top#top#top#top #bidden .bd-nu { display: grid; gap: 0; margin: 0 0 8px; overflow: hidden; border: 1px solid rgba(184, 145, 63, .75); border-radius: 6px; background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center / 220% auto; box-shadow: 0 1px 3px rgba(60, 40, 20, .12); }
+  #top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .vm2-kaart.vm2-uur { margin: 0; padding: 16px 12px 16px 16px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  #top#top#top#top#top#top#top#top#top#top #bidden .vm2-uur::after { content: none; }
+  #top#top#top#top#top#top#top#top#top#top #bidden .vm2-uur .vm2-tekst { align-items: flex-start; gap: 4px; padding-left: 0; text-align: left; }
+  #top#top#top#top#top#top#top#top#top#top#top #bidden .vm2 .vm2-uur h2.vm2-label { margin-bottom: 4px; letter-spacing: .1em; }
+  #top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .bd-ander { justify-content: space-between; min-height: 48px; margin: 0; padding: 0 12px 0 16px; border-top: 1px solid rgba(172, 121, 47, .3); text-decoration: none; }
+  #top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .bd-ander svg { width: 20px; height: 20px; }
+}

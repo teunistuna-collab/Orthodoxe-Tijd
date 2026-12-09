@@ -30,7 +30,7 @@ const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: st
     titel: 'Feesten en heiligen',
     regels: [
       { href: '#feesten', titel: 'Feesten', onder: 'De feesten van het kerkelijk jaar', beeld: '/images/feesten/laatste-avondmaal-banner.webp', positie: '50% 30%' },
-      { href: '#heiligen', titel: 'Heiligen', onder: 'De heiligen van elke dag en hun levens', beeld: '/images/meer/heiligen-wijnstok.webp', positie: '50% 28%' },
+      { href: '#heiligen', titel: 'Heiligen', onder: 'Heiligen van elke dag en hun leven', beeld: '/images/meer/heiligen-wijnstok.webp', positie: '50% 28%' },
       { href: '#vasten', titel: 'Vasten', onder: 'Vastenregel en vastenperioden', beeld: '/images/ontwerp/vasten-banner-800.webp', positie: '50% 60%' },
     ],
   },
@@ -48,7 +48,7 @@ export default function Cycli() {
         <div className="em-banner-tekst">
           <h1 className="em-titel">Ontdek</h1>
           <Sierlijn />
-          <p className="am-onder">De kalender en de ritmes van de Kerk</p>
+          <p className="am-onder">De ritmes van de Kerk</p>
         </div>
       </div>
       <nav className="vg-papier vg-ontdek" aria-label="Ontdek">

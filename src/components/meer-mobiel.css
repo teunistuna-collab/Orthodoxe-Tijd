@@ -41,3 +41,6 @@
 #top#top#top#top#top#top#top#top .mm-klein .mm-kaart { min-height: 64px; padding: 8px 12px 8px 16px; } /* sobere tekstregel, zonder pictogram */
 .mm-klein .mm-tekst b { font-size: 20px; }
 .mm-klein .mm-tekst span { font-size: 15px; }
+/* Ruimte tussen de groepen Lezen en De app, zoals op Ontdek (9-12-2026) */
+.mm-papier .ov-groep { position: relative; }
+.mm-papier .ov-groep + .ov-groep { margin-top: 16px; }

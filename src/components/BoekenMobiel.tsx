@@ -76,11 +76,30 @@ function Rij({ boek, filter }: { boek: Boek; filter?: string }) {
 }
 
 // De eerste knop toont op het overzicht de aanbevolen boeken, in de bibliotheek alle boeken
+// De zachte rand verschijnt alleen aan de kant waar nog knoppen buiten beeld staan (data-links / data-rechts), en een
+// gekozen knop die half buiten beeld valt schuift vanzelf helemaal in beeld (9-12-2026)
 function Filters({ filter, setFilter, eerste }: { filter: string; setFilter: (f: string) => void; eerste: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const randen = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.dataset.links = String(el.scrollLeft > 4);
+    el.dataset.rechts = String(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+  useEffect(() => {
+    randen();
+    window.addEventListener('resize', randen);
+    return () => window.removeEventListener('resize', randen);
+  }, [randen]);
+  const kies = (id: string, knop: HTMLButtonElement) => {
+    setFilter(id);
+    const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    knop.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: rustig ? 'auto' : 'smooth' });
+  };
   return (
-    <div className="bkm-filters" role="group" aria-label="Categorie">
+    <div className="bkm-filters" role="group" aria-label="Categorie" ref={ref} onScroll={randen}>
       {FILTERS.map((f) => (
-        <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.id === 'alle' ? eerste : f.label}</button>
+        <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={(e) => kies(f.id, e.currentTarget)}>{f.id === 'alle' ? eerste : f.label}</button>
       ))}
     </div>
   );
@@ -147,26 +166,27 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
           </section>
         ) : (
           <>
+            {/* Geen "Alles bekijken" meer: "De hele bibliotheek" hieronder is de ene ingang naar alle boeken (9-12-2026) */}
             <div className="hm-kop fm-kop">
               <h2 className="hm-label">Aanbevolen boeken</h2>
-              <a href="#boeken/alle">Alles bekijken <ChevronRight aria-hidden="true" /></a>
             </div>
             <ul className="bkm-raster">{aanbevolen.map((b) => <Kaart key={b.slug} boek={b} />)}</ul>
           </>
         )}
         {/* De ingangen blijven, ook tijdens zoeken of filteren */}
         {boeken && (
-            <ul className="bkm-ingangen">
+            /* Zelfde rijen als op Meer (ov-rij zonder beeld), links uitgelijnd (9-12-2026) */
+            <ul className="ov-lijst bkm-ingangen">
               <li>
-                <a className="mm-kaart bkm-ingang" href="#boeken/alle">
-                  <span className="mm-tekst"><b>De hele bibliotheek</b><span>{boeken.length} boeken</span></span>
-                  <ChevronRight className="mm-pijl" aria-hidden="true" />
+                <a className="ov-rij is-zonder-beeld" href="#boeken/alle">
+                  <span className="ov-tekst"><b>De hele bibliotheek</b><span>{boeken.length} boeken</span></span>
+                  <ChevronRight className="ov-pijl" aria-hidden="true" />
                 </a>
               </li>
               <li>
-                <a className="mm-kaart bkm-ingang" href="#boeken/lijst">
-                  <span className="mm-tekst"><b>Mijn boekenlijst</b><span>{lijst === 0 ? 'Nog geen boeken bewaard' : `${aantal(lijst)} bewaard`}</span></span>
-                  <ChevronRight className="mm-pijl" aria-hidden="true" />
+                <a className="ov-rij is-zonder-beeld" href="#boeken/lijst">
+                  <span className="ov-tekst"><b>Mijn boekenlijst</b><span>{lijst === 0 ? 'Nog geen boeken bewaard' : `${aantal(lijst)} bewaard`}</span></span>
+                  <ChevronRight className="ov-pijl" aria-hidden="true" />
                 </a>
               </li>
             </ul>

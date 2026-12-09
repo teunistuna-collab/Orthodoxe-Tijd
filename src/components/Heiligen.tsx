@@ -289,8 +289,8 @@ export default function Heiligen() {
                 {/* Eerst de daglijst direct onder de zoekbalk, dan Onze heiligen (14-11-2026) */}
                 <OnzeHeiligenBlok onLees={leesOnze} />
 
-                <h2 className="hm-label hm-lijnlabel">Heiligen van de Lage Landen</h2>
-                <ul className="ov-lijst">
+                {/* Geen apart kopje meer: de rij zegt het al (9-12-2026) */}
+                <ul className="ov-lijst hm-ll-lijst">
                   <li>
                     <a className="ov-rij is-zonder-beeld" href="#heiligen/lage-landen">
                       <span className="ov-tekst">
@@ -309,7 +309,6 @@ export default function Heiligen() {
                       <li key={m}>
                         <a href={`#heiligen/${i + 1}`} className={i + 1 === huidigeMaand ? 'is-nu' : undefined} aria-current={i + 1 === huidigeMaand ? 'date' : undefined}>
                           <span>{hoofdletter(m)}</span>
-                          <ChevronRight aria-hidden="true" />
                         </a>
                       </li>
                     ))}

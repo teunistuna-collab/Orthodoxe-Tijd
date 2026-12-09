@@ -2429,8 +2429,8 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
    Ontdek, Bidden, Meer, Etmaal, Week, Jaar, Pascha, Geboorte, Feesten, Heiligen, Vasten, Psalmen, Gedachtenis,
    Instellingen en Woordenlijst. */
 @media (max-width: 767.98px) {
-  html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier > .ov-lijst, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart)) { position: relative; isolation: isolate; }
-  html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier > .ov-lijst, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart))::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none; background: radial-gradient(ellipse 110% 100% at 0 0, rgba(233, 174, 87, .12) 0%, rgba(233, 174, 87, .07) 35%, rgba(233, 174, 87, .025) 65%, rgba(233, 174, 87, 0) 100%); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
+  html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier .ov-groep, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart)) { position: relative; isolation: isolate; }
+  html.donker :is(.vg-ontdek .ov-groep, .bd-vormen, .mm-papier .ov-groep, #heiligen .ov-lijst, #woordenlijst .ov-lijst, .em-lijst, .gm-lijst, .fm-rijen, .psr-lijst, .gd-lijst, .oh-lijst, .ism-lijst, .vsm-lijst:not(.vsm-kaart))::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none; background: radial-gradient(ellipse 110% 100% at 0 0, rgba(233, 174, 87, .12) 0%, rgba(233, 174, 87, .07) 35%, rgba(233, 174, 87, .025) 65%, rgba(233, 174, 87, 0) 100%); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
 }
 
 /* Eén perkament, rustiger achter tekst (licht, 9-12-2026): overal dezelfde warme perkamentkleur en papyrus-licht; alleen
@@ -2443,6 +2443,20 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
    - Langere teksten (leesweergave, een uur bidden): een rustige leeskolom in het midden, structuur alleen langs de zijkant.
    Ontdek blijft zoals het is. Donker heeft geen perkament en blijft ongemoeid. */
 html:not(.donker) .km-maand { background-image: radial-gradient(ellipse 72% 68% at 50% 52%, rgba(243, 228, 198, .9) 55%, rgba(243, 228, 198, 0) 100%), url('/images/vandaag/papyrus-licht.webp'); }
-html:not(.donker) #top#top#top#top#top#top#top#top#top #bidden .vm2-uur { background-image: radial-gradient(ellipse 85% 80% at 45% 62%, rgba(245, 230, 200, .78) 40%, rgba(245, 230, 200, 0) 100%), url('/images/vandaag/papyrus-licht.webp'); }
+html:not(.donker) #top#top#top#top#top#top#top#top#top #bidden .bd-nu { background-image: radial-gradient(ellipse 130% 120% at 45% 50%, rgba(245, 230, 200, .72) 30%, rgba(245, 230, 200, 0) 100%), url('/images/vandaag/papyrus-licht.webp'); }
 html:not(.donker) :is(.mm-papier, .ism-papier) { background-image: linear-gradient(rgba(245, 230, 200, .5), rgba(245, 230, 200, .5)), url('/images/vandaag/papyrus-licht.webp'); }
 html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-image: linear-gradient(90deg, rgba(245, 230, 200, 0), rgba(245, 230, 200, .7) 12%, rgba(245, 230, 200, .7) 88%, rgba(245, 230, 200, 0)), url('/images/vandaag/papyrus-licht.webp'); }
+/* Gelijktrekken (9-12-2026), mobiel:
+   - inkt: in licht viel elke pagina zonder eigen inktkleur terug op nachtblauw (var(--inkt, #0b1b2a)); nu overal de warme
+     donkerbruine inkt, zoals Vandaag, Bidden en Boeken. Donker zet zelf --inkt en blijft dus ongewijzigd.
+   - "Naar boven": geen hard donkerbruin vlak meer, maar licht perkament met een fijne gouden rand, zoals de gekozen
+     categorieknop bij Boeken.
+   - de link naar het leesrooster bij de bronnen krijgt een ruimer raakvlak (44 px hoog) zonder dat de tekst verspringt. */
+@media (max-width: 767.98px) {
+  html:not(.donker) { --inkt: #2b1d12; }
+  html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top .opening-titel { color: var(--inkt) !important; } /* stond vast op nachtblauw */
+  html:not(.donker) #top#top#top#top .naar-boven { border-color: rgba(184, 145, 63, .85); background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 4px 12px rgba(60, 40, 20, .12); color: #5d4630; }
+  html:not(.donker) #top#top#top#top .naar-boven:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px rgba(184, 145, 63, .85), 0 4px 12px rgba(60, 40, 20, .16); }
+  .bronnen-lijst dd a { position: relative; }
+  .bronnen-lijst dd a::after { content: ''; position: absolute; inset: -11px -4px; }
+}
