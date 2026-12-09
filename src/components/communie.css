@@ -3,11 +3,14 @@
 /* Eigen banner (aangeleverd 8-12): staand beeld, kelk bovenin */
 #communie .em-banner img { object-position: 50% 10%; }
 .cm-papier { text-align: left; }
-.cm-uitleg { margin: 14px 4px 6px; font-family: var(--font-lees); font-size: 17px; line-height: 1.55; color: var(--inkt); }
-.cm-uitleg p { margin: 0 0 10px; }
+.cm-uitleg { margin: 16px 4px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.55; color: var(--inkt); }
+.cm-uitleg p { margin: 0 0 8px; }
 .cm-rijen { margin: 8px 0 0; }
-.cm-leeg, .cm-bron { margin: 22px 4px 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; line-height: 1.45; color: #6a5a48; }
-.cm-bid { margin: 4px 0 18px; text-align: center; }
-#top#top#top#top#top#top#top#top#top .cm-bidknop { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; text-decoration: none; }
-.cm-deel h2 { margin: 22px 0 8px; font-family: var(--font-lees); font-size: 20px; font-weight: 600; text-align: center; color: #4b2d20; }
+.cm-leeg, .cm-bron { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; line-height: 1.45; color: #6a5a48; }
+.cm-bid { margin: 4px 0 16px; text-align: center; }
+#top#top#top#top#top#top#top#top#top .cm-bidknop { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; text-decoration: none; }
+.cm-deel h2 { margin: 24px 0 8px; font-family: var(--font-lees); font-size: 20px; font-weight: 600; text-align: center; color: #4b2d20; }
 .cm-deel p { margin: 0 0 12px; }
+/* Stap voor stap bij de biecht: de lezenaar met evangelieboek en kruis (aangeleverd 9-12) in plaats van de gebedshoek, zonder kaarsen */
+.gw.is-kort.gd-bid.is-biecht { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/communie/biecht-800.webp') center top / cover no-repeat, #150b06; }
+.gw.is-kort.gd-bid.is-biecht::before { content: none; }

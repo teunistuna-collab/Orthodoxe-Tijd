@@ -116,7 +116,9 @@ Self-hosted via `@fontsource` (`src/main.tsx`); tokens `--font-titel`, `--font-d
   Oosters Orthodox). A tradition button closes it and opens Vandaag. Reachable later from the footer.
 - **Floating "naar boven" button.** A 44px Bark medallion with a gold ring and a chevron, bottom-right above the
   navigation. It appears only after scrolling far on long pages.
-- **Bottom navigation (mobile).** Five items on Bark, gold active state.
+- **Bottom navigation (mobile).** Five items on a floating warm-dark glass bar (64px, radius 24px, 8px from the
+  edges), gold active state; opaque at reduced transparency or more contrast. The player bar (56px) floats above it in
+  the same style.
 
 ## 5. Layout Principles
 
@@ -126,9 +128,15 @@ Self-hosted via `@fontsource` (`src/main.tsx`); tokens `--font-titel`, `--font-d
   - Dark is reserved for the frame (header, bottom navigation), the site search panel, the Bronnen page and at most
     one accent block per page.
 - Pages are one continuous flow. Avoid alternating light and dark bands more than once.
-- Tap targets are at least 44px. There is never horizontal scroll on a page (horizontal scroll inside a tab bar
+- **8px grid (9-12-2026).** Spacing (padding, margin, gap) uses 4, 8, 12, 16, then multiples of 8 (24, 32, 40 …);
+  0 and 1px hairlines are allowed, and a negative half-margin that centres something next to `left/top: 50%`.
+  Heights of controls, rows and bars are multiples of 8 (tap targets 48px, bottom navigation 64px, player 56px).
+  Icons, images, lines and banners are outside the grid. `npm run check:grid` guards it.
+- Tap targets are at least 48px. There is never horizontal scroll on a page (horizontal scroll inside a tab bar
   is allowed).
-- Keep empty space tight on mobile: panels start 20–24px below the banner and lists 18px below their heading.
+- Keep empty space tight on mobile: panels start 24px below the banner and lists 16px below their heading.
+- Bottom navigation and player float 8px from the screen edges with rounded corners; `--nav-ruimte` is the space
+  they take at the bottom of pages and layers.
 
 ## 6. Motion & Interaction
 
@@ -159,7 +167,7 @@ Self-hosted via `@fontsource` (`src/main.tsx`); tokens `--font-titel`, `--font-d
   - no rounded "SaaS" cards or pills (printed, square edges) and no floating pastel UI;
   - no round icons or medallions inside buttons;
   - no 3-equal-card marketing rows;
-  - no glassmorphism;
+  - no glassmorphism, except the floating bottom navigation and player bar (9-12-2026);
   - no custom cursors.
 - **Copy and behavior:**
   - no animations that loop by themselves (except today's pulse and the candle);

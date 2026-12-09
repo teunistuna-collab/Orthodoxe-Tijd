@@ -2,8 +2,8 @@
 
 /* Overzicht */
 .wm-banner img { object-position: 50% 32%; }
-.wm-lijst a { min-height: 54px !important; }
-.wm-dag { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 6px 0; }
+.wm-lijst a { min-height: 56px !important; }
+.wm-dag { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 8px 0; }
 .wm-dag b { font-size: 18px; font-weight: 400; line-height: 1.2; }
 .wm-dag > span { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top .wm-verdieping a { justify-content: flex-start; gap: 12px; }
@@ -16,15 +16,15 @@
 .wm-dagweergave .em-dienst-tekst { text-align: center; }
 .wm-dagweergave .am-sierlijn { margin-inline: auto; }
 .wm-lb { position: relative; z-index: 6; }
-.wm-tekst { position: relative; z-index: 3; margin-top: -16px; padding: 18px 22px 40px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
-.wm-tekst section + section { margin-top: 6px; }
-.wm-tekst .am-sierlijn { margin: 16px auto 14px; color: rgba(172, 121, 47, .75); }
-#top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { margin: 0 0 6px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
-.wm-tekst p { margin: 0 0 10px; font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: var(--inkt); }
+.wm-tekst { position: relative; z-index: 3; margin-top: -16px; padding: 16px 24px 40px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
+.wm-tekst section + section { margin-top: 8px; }
+.wm-tekst .am-sierlijn { margin: 16px auto 16px; color: rgba(172, 121, 47, .75); }
+#top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { margin: 0 0 8px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
+.wm-tekst p { margin: 0 0 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: var(--inkt); }
 #top#top#top#top#top#top#top#top .wm-kalender { width: 100%; margin-top: 4px; font: inherit; text-align: left; }
-.wm .em-nu-tekst { align-items: center; padding-left: 26px; text-align: center; } /* gecentreerd op de kaart; 26px weegt de pijl rechts op */
+.wm .em-nu-tekst { align-items: center; padding-left: 24px; text-align: center; } /* gecentreerd op de kaart; 26px weegt de pijl rechts op */
 .wm .em-nu-tekst .am-label { font-size: 11px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wm-inleiding { margin: 0 10px 10px; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gedempt); text-align: left; }
+.wm-inleiding { margin: 0 8px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gedempt); text-align: left; }
 
 /* ---------- Kritiek 30-10-2026: avondweergave, kopbalk, ritme en afwerking ---------- */
 /* Verdieping: de titel begint links */
@@ -33,12 +33,12 @@
 /* Overzicht: het label op de kaart van vandaag en de onderregels groter; een rustig label op vastendagen */
 #top#top#top#top#top#top#top#top .wm .em-nu-tekst .am-label { font-size: 12px; white-space: normal; }
 #top#top#top#top#top#top#top#top .wm-dag > span { font-size: 15px; }
-.em-lijst a > .wm-vastendag { flex: none; align-self: center; margin-right: 6px; padding: 0; border: 0; font-style: italic; font-family: var(--font-lees); font-size: 13.5px; color: #6e4a20; }
+.em-lijst a > .wm-vastendag { flex: none; align-self: center; margin-right: 8px; padding: 0; border: 0; font-style: italic; font-family: var(--font-lees); font-size: 13.5px; color: #6e4a20; }
 .wm-banner .am-merk { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .7); }
 
 /* Een dag: de kopbalk blijft bovenaan staan (donker, ook boven het perkament); het paneel Aa ligt eronder, zonder de
    banner te verschuiven */
-#top#top#top#top#top#top#top#top .wm-dagweergave > .am-kop { position: sticky; top: 0; margin-bottom: -52px; background: linear-gradient(rgba(20, 10, 5, .9), rgba(20, 10, 5, .72)); }
+#top#top#top#top#top#top#top#top .wm-dagweergave > .am-kop { position: sticky; top: 0; margin-bottom: -48px; background: linear-gradient(rgba(20, 10, 5, .9), rgba(20, 10, 5, .72)); }
 .wm-lb-houder { position: sticky; top: 52px; z-index: 6; height: 0; overflow: visible; }
 #top#top#top#top#top#top#top#top .wm-lb { width: fit-content; margin: 0 auto; padding: 4px 8px; border-radius: 0 0 8px 8px; background: rgba(20, 10, 5, .85); }
 .wm-dag-beeld { background: radial-gradient(80% 70% at 50% 40%, #3a2414, #1d1009 70%); }
@@ -48,8 +48,8 @@
 
 /* Toon van deze week en verder bladeren */
 .wm-toon a { color: #6e4a20; text-decoration: underline; text-decoration-color: rgba(172, 121, 47, .5); text-underline-offset: 3px; }
-.wm-blader { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 12px; border-top: 1px solid rgba(172, 121, 47, .35); }
-#top#top#top#top#top#top#top#top .wm-blader a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-family: var(--font-lees); font-size: 17px; color: #4a3220 !important; text-decoration: none; }
+.wm-blader { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(172, 121, 47, .35); }
+#top#top#top#top#top#top#top#top .wm-blader a { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; font-family: var(--font-lees); font-size: 17px; color: #4a3220 !important; text-decoration: none; }
 .wm-blader svg { width: 20px; height: 20px; color: #7a5a2a; }
 #top#top#top#top#top#top#top#top#top :is(.wm, .wm-dagweergave) :is(a, button):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top .wm-dagweergave .am-kop :is(a, button):focus-visible { outline-color: #e0b95a; }
@@ -67,8 +67,8 @@ html.lees-nacht #top#top#top#top#top#top#top#top .wm-kalender :is(b, span) { col
 
 /* Jaar: een tijd. Datum en plaats onder de titel, de feesten als rustige lijst; de eerste sectie zonder sierlijn
    (die staat al onder de titel) */
-.jm-nu { margin-right: .6em; padding: 1px 7px; border: 1px solid rgba(236, 201, 126, .7); border-radius: 10px; }
-.jm-plaats { margin: 6px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--am-ivoor, #f6ead2); opacity: .85; }
+.jm-nu { margin-right: .6em; padding: 1px 8px; border: 1px solid rgba(236, 201, 126, .7); border-radius: 10px; }
+.jm-plaats { margin: 8px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--am-ivoor, #f6ead2); opacity: .85; }
 .jm-tekst .lees-tekst > section:first-child > .am-sierlijn:first-child { display: none; }
 .jm-feesten { margin: 0; padding: 0; list-style: none; }
 #top#top#top#top#top#top#top#top .jm-feesten li { padding: 8px 0; border-bottom: 1px solid rgba(172, 121, 47, .3); font-family: var(--font-lees); font-size: 18px; line-height: 1.4; color: var(--inkt, #0b1b2a); }
@@ -81,13 +81,13 @@ html.lees-nacht #top#top#top#top#top#top#top#top .jm-datum { color: #e0b765; }
 
 /* Dagpagina: de kathisma's van de dag en, op een vastendag, de vastenregel (met een tik naar de Vasten-pagina) */
 .wm-kathisma { margin-top: 0; }
-.wm-vasten { margin-bottom: 10px; }
+.wm-vasten { margin-bottom: 8px; }
 .wm-vasten-symbool { color: #7a5a2a; }
 .wm-symbool { width: 22px; height: 22px; }
 
 /* Kathisma's van deze dag uitklapbaar: de kop is de knop (zelfde letter als de andere kopjes), met een pijl die meedraait */
 .wm-uitklap-kop { margin: 0; }
-#top#top#top#top#top#top#top#top#top .wm-uitklap { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top .wm-uitklap { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
 .wm-uitklap svg { flex: none; width: 22px; height: 22px; stroke-width: 1.6; transition: transform .25s ease; }
 .wm-uitklap svg.is-open { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .wm-uitklap svg { transition: none; } }
@@ -95,4 +95,4 @@ html.lees-nacht #top#top#top#top#top#top#top#top .jm-datum { color: #e0b765; }
 /* Compact: de sierlijn boven het kader, dicht alleen de kop (kleine binnenruimte) */
 #top#top#top#top#top#top#top#top#top .wm-kathisma { margin-top: 4px; padding: 0 12px; }
 #top#top#top#top#top#top#top#top#top .wm-kathisma .am-label.wm-uitklap-kop { margin: 0; }
-#top#top#top#top#top#top#top#top#top #wm-kathisma-lijst { padding-bottom: 10px; }
+#top#top#top#top#top#top#top#top#top #wm-kathisma-lijst { padding-bottom: 8px; }

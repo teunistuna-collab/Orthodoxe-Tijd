@@ -2,7 +2,7 @@
    adem-mobiel.css (.am-merk). Maten afgeleid van de mock-up op 390 px: lage banner (~150 px), de maand op perkament
    (rijen ~35 px), de gekozen dag als één kaart met vier regels; op diep chocoladebruin. */
 
-.km { min-height: 100dvh; margin-bottom: -68px; padding-bottom: 80px; background: #2a1a0d; text-align: left; }
+.km { min-height: 100dvh; margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: calc(var(--nav-ruimte, 64px) + 16px); background: #2a1a0d; text-align: left; }
 
 /* Banner: laag, met merk en titel als tekst */
 .km-banner { position: relative; height: clamp(140px, 39vw, 180px); overflow: hidden; background: #150b06; color: var(--am-ivoor); }
@@ -13,21 +13,21 @@
 
 /* Perkamentkaarten (maand en dag) */
 .km-maand, .km-dag { position: relative; z-index: 3; margin: 0 4px; border: 1px solid rgba(185, 148, 85, .7); background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .35), 0 2px 6px rgba(10, 5, 2, .35); color: #2b1a0e; }
-.km-maand { margin-top: -16px; padding: 8px 6px 4px; border-radius: 16px 16px 6px 6px; }
-.km-dag { margin-top: 6px; padding: 12px 14px 4px; border-radius: 6px; }
+.km-maand { margin-top: -16px; padding: 8px 8px 4px; border-radius: 16px 16px 6px 6px; }
+.km-dag { margin-top: 8px; padding: 12px 16px 4px; border-radius: 6px; }
 
 /* Maandkop */
 .km-maandnav { display: flex; align-items: center; justify-content: space-between; }
-#top#top#top#top#top#top#top#top .km-maandnav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #4a3220; }
+#top#top#top#top#top#top#top#top .km-maandnav button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #4a3220; }
 .km-maandnav svg { width: 24px; height: 24px; stroke-width: 1.6; }
 #top#top#top#top#top#top#top#top#top#top .km-maandnav h2 { margin: 0; font-family: var(--font-lees) !important; font-size: clamp(25px, 7vw, 29px); font-weight: 500; line-height: 1.1; letter-spacing: 0; text-transform: none; color: #2b1a0e !important; }
 
 /* Raster: zeven gelijke kolommen, geen vakjes */
 .km-raster { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 0; touch-action: pan-y; }
-.km-weekdag { padding: 2px 0 4px; font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-align: center; text-transform: uppercase; color: #4a3220; }
-#top#top#top#top#top#top#top#top .km-cel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 35px; height: 35px; margin: 0 auto; padding: 0; border: 0; border-radius: 50%; background: none; color: #2b1a0e; font-family: var(--font-lees); }
+.km-weekdag { padding: 4px 0 4px; font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-align: center; text-transform: uppercase; color: #4a3220; }
+#top#top#top#top#top#top#top#top .km-cel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 auto; padding: 0; border: 0; border-radius: 50%; background: none; color: #2b1a0e; font-family: var(--font-lees); }
 .km-nr { font-size: 17px; line-height: 1; font-variant-numeric: lining-nums; }
-.km-tekens { display: flex; gap: 2px; align-items: center; height: 9px; margin-top: 1px; color: #8a5f2c; }
+.km-tekens { display: flex; gap: 4px; align-items: center; height: 9px; margin-top: 1px; color: #8a5f2c; }
 .km-teken { font-size: 9px; line-height: 1; }
 .km-teken.is-groot { font-size: 10px; color: #850d17; }
 .km-teken svg { width: 9px; height: 9px; }
@@ -40,11 +40,11 @@
 #top#top#top#top#top#top#top#top .km-cel:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 1px; }
 
 /* Naar vandaag en legenda: kleine tekstknoppen */
-#top#top#top#top#top#top#top#top .km-tekstknop { display: block; min-height: 30px; margin: 0 auto; padding: 4px 10px; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; color: #8a5f2c; }
+#top#top#top#top#top#top#top#top .km-tekstknop { display: block; min-height: 30px; margin: 0 auto; padding: 4px 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; color: #8a5f2c; }
 #top#top#top#top#top#top#top#top .km-naar-vandaag { margin-top: -4px; }
-#top#top#top#top#top#top#top#top .km-legenda-knop { margin: -2px 4px 0 auto; font-size: 14px; }
-.km-legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 0; padding: 4px 10px 10px; list-style: none; font-family: var(--font-lees); font-size: 14px; }
-.km-legenda li { display: flex; align-items: center; gap: 6px; }
+#top#top#top#top#top#top#top#top .km-legenda-knop { margin: -4px 4px 0 auto; font-size: 14px; }
+.km-legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 0; padding: 4px 8px 8px; list-style: none; font-family: var(--font-lees); font-size: 14px; }
+.km-legenda li { display: flex; align-items: center; gap: 8px; }
 .km-legenda .km-teken { width: 12px; text-align: center; font-size: 11px; }
 .km-legenda .km-vastenteken { width: 11px; height: 11px; color: #8a5f2c; }
 .km-staal { width: 12px; height: 12px; border-radius: 50%; }
@@ -53,9 +53,9 @@
 
 /* De gekozen dag */
 #top#top#top#top#top#top#top#top#top#top .km-dagtitel { margin: 0; font-family: var(--font-lees) !important; font-size: clamp(20px, 5.6vw, 23px); font-weight: 500; line-height: 1.15; letter-spacing: 0; text-transform: none; color: #2b1a0e !important; }
-.km-seizoen { margin: 2px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.25; color: #5d4630; }
+.km-seizoen { margin: 4px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.25; color: #5d4630; }
 .km-kerkdatum { margin: 1px 0 0; font-family: var(--font-lees); font-size: 14px; line-height: 1.3; color: #75624b; }
-.km-regels { margin: 10px 0 0; padding: 0; border-top: 1px solid rgba(172, 121, 47, .45); list-style: none; }
+.km-regels { margin: 8px 0 0; padding: 0; border-top: 1px solid rgba(172, 121, 47, .45); list-style: none; }
 .km-regels > li + li { border-top: 1px solid rgba(172, 121, 47, .3); }
 #top#top#top#top#top#top#top#top .km-regel { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 0; border: 0; background: none; color: #2b1a0e !important; font: inherit; text-align: left; text-decoration: none; }
 .km-regel-beeld { flex: none; display: grid; place-items: center; width: 62px; height: 52px; overflow: hidden; border: 1px solid rgba(185, 148, 85, .65); border-radius: 3px; background: rgba(226, 204, 166, .55); color: #5d4630; }
@@ -71,14 +71,14 @@
 
 /* Eén doorlopend perkament: van rand tot rand en tot de onderbalk; alleen de bovenhoeken onder de banner zijn afgerond.
    Maand en dag worden gescheiden door een fijne lijn. */
-.km { margin-bottom: -60px; padding-bottom: calc(84px + var(--speler-hoogte, 0px) + env(safe-area-inset-bottom)); /* ruimte boven de onderbalk (60 px, waar de pagina onder doorloopt) */ background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
+.km { margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: calc(var(--nav-ruimte, 64px) + 16px + var(--speler-hoogte, 0px)); /* ruimte boven de zwevende onderbalk (--nav-ruimte), waar de pagina onder doorloopt */ background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
 .km-maand, .km-dag { margin-left: 0; margin-right: 0; border-left: 0; border-right: 0; box-shadow: none; }
 .km-maand { border-radius: 16px 16px 0 0; border-bottom: 0; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 .km-dag { margin-top: 12px; border-radius: 0; border-bottom: 0; border-top: 1px solid rgba(172, 121, 47, .45); background: none; }
 
 /* ---------- Kritiek 30-10-2026: liturgische kleur, feesten, gekozen dag en afwerking ---------- */
 /* Tikvlak van 44 px; de ronde markering (gekozen dag, vandaag, feest) is een binnenring van 36 px */
-#top#top#top#top#top#top#top#top#top .km-cel { width: 44px; height: 44px; border-radius: 0; background: none !important; box-shadow: none !important; isolation: isolate; }
+#top#top#top#top#top#top#top#top#top .km-cel { width: 48px; height: 48px; border-radius: 0; background: none !important; box-shadow: none !important; isolation: isolate; }
 .km-cel::before { content: ""; position: absolute; top: 50%; left: 50%; z-index: -1; width: 36px; height: 36px; border-radius: 50%; transform: translate(-50%, -50%); }
 /* Pascha en de twaalf grote feesten: zacht goud gevuld, rood cijfer */
 .km-cel.is-feest::before { background: rgba(224, 185, 90, .38); box-shadow: inset 0 0 0 1px rgba(172, 121, 47, .5); }
@@ -95,7 +95,7 @@
 /* Liturgische kleur: een dun streepje onder het cijfer (het teken blijft, kleur is nooit het enige signaal) */
 .km-lit { position: absolute; left: 50%; bottom: 5px; width: 14px; height: 2.5px; border-radius: 2px; background: var(--lit); transform: translateX(-50%); }
 .km-cel.is-gekozen .km-lit { box-shadow: 0 0 0 1px #fbf1dc; }
-.km-tekens { margin-top: 2px; }
+.km-tekens { margin-top: 4px; }
 /* Dagen buiten de maand: leesbaarder */
 #top#top#top#top#top#top#top#top .km-cel.is-buiten { opacity: .58; }
 /* Focusrand: buiten de cirkel, zodat hij ook op de gekozen dag zichtbaar is */
@@ -103,7 +103,7 @@
 #top#top#top#top#top#top#top#top#top :is(.km-regel, .km-tekstknop, .km-maandnav button):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
 
 /* Legenda: een pijltje omlaag/omhoog; stalen voor feest, zondag en de liturgische kleuren */
-#top#top#top#top#top#top#top#top .km-legenda-knop { display: flex; align-items: center; gap: 2px; min-height: 44px; color: #6e4a20; }
+#top#top#top#top#top#top#top#top .km-legenda-knop { display: flex; align-items: center; gap: 4px; min-height: 48px; color: #6e4a20; }
 .km-legenda-knop svg { width: 16px; height: 16px; transition: transform .2s; }
 .km-legenda-knop svg.is-open { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .km-legenda-knop svg { transition: none; } }
@@ -126,17 +126,17 @@
 .km-lit, .km-lijn-staal { box-shadow: 0 0 0 .75px rgba(90, 60, 30, .45); }
 
 /* Korte tekensleutel direct onder het maandraster (14-11-2026); "Alle tekens" klapt de volledige legenda uit */
-.km-sleutel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 6px 6px 0; }
-.km-sleutel ul { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; padding: 0; list-style: none; font-family: var(--font-lees); font-size: 15px; color: #4a3826; }
-.km-sleutel li { display: inline-flex; align-items: center; gap: 5px; }
+.km-sleutel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 8px 8px 0; }
+.km-sleutel ul { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-family: var(--font-lees); font-size: 15px; color: #4a3826; }
+.km-sleutel li { display: inline-flex; align-items: center; gap: 4px; }
 .km-sleutel .km-teken { font-size: 12px; }
 .km-sleutel .km-vastenteken { width: 12px; height: 12px; }
 #top#top#top#top#top#top#top#top .km-sleutel .km-legenda-knop { margin: 0 0 0 auto; }
 
 /* Schriftlezingen in groepen (DagLezingen.tsx LezingenGroepen): "Lezingen van de dag" en per heilige "Lezingen voor …";
    per lezing het type en de verwijzing, die op smalle schermen netjes afbreken. */
-.dl-groepen { display: grid; gap: 18px; }
-.dl-groep-kop { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: var(--font-display, "Cinzel", serif); font-size: 13px; font-weight: 600; letter-spacing: .12em; line-height: 1.35; text-transform: uppercase; color: #6e4a20; }
+.dl-groepen { display: grid; gap: 16px; }
+.dl-groep-kop { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--font-display, "Cinzel", serif); font-size: 13px; font-weight: 600; letter-spacing: .12em; line-height: 1.35; text-transform: uppercase; color: #6e4a20; }
 .dl-groep-kop::after { content: ""; flex: 1 1 24px; min-width: 24px; height: 1px; background: linear-gradient(90deg, rgba(176, 126, 37, .55), transparent); }
 .dl-tekst { min-width: 0; }
 .dl-type { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; color: #7a5420; }
@@ -144,7 +144,7 @@
 .dl-pijl { flex: none; width: 18px; height: 18px; color: var(--color-gold-deep); stroke-width: 1.8; }
 
 /* Beter herkenbaar (19-11-2026): grotere tekens onder de dagnummers en de gekozen dag met een gouden ring om het donkere vlak */
-.km-tekens { height: 12px; gap: 3px; }
+.km-tekens { height: 12px; gap: 4px; }
 .km-teken { font-size: 12px; }
 .km-teken.is-groot { font-size: 13px; }
 .km-teken svg { width: 12px; height: 12px; }

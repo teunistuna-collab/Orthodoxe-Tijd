@@ -2,7 +2,7 @@
    Het pijlgebed gebruikt .em-nu van Etmaal (etmaal-mobiel.css), de andere kaarten dezelfde afwerking. */
 
 /* Papyrus zoals de rest van Vandaag; de eerste kaart (pijlgebed) ligt over de onderrand van de kop, zoals op Etmaal */
-#vandaag .vg-papier.vm2-papier { position: relative; z-index: 3; margin-top: -32px; padding: 0 14px 24px; }
+#vandaag .vg-papier.vm2-papier { position: relative; z-index: 3; margin-top: -32px; padding: 0 16px 24px; }
 .vm2 { display: grid; gap: 8px; text-align: left; }
 
 /* Pijlgebed: zoals het actuele gebedsuur op Etmaal */
@@ -12,11 +12,11 @@
 .vm2-pijlgebed .em-nu-tekst b { font-size: 24px; line-height: 1.2; }
 
 /* Kaarten */
-#top#top#top#top#top#top#top#top .vm2-kaart { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 76px; padding: 10px 10px 10px 12px; border: 1px solid var(--kaartrand, #b99455); border-radius: 5px; background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .35), 0 4px 12px rgba(20, 10, 4, .45); font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
+#top#top#top#top#top#top#top#top .vm2-kaart { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 80px; padding: 8px 8px 8px 12px; border: 1px solid var(--kaartrand, #b99455); border-radius: 5px; background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .35), 0 4px 12px rgba(20, 10, 4, .45); font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
 .vm2-icoon { display: grid; flex: none; place-items: center; width: 52px; height: 52px; }
 .vm2-icoon img { max-width: 50px; max-height: 46px; width: auto; height: auto; object-fit: contain; }
 .vm2-icoon img.vm2-chirho { max-height: 50px; }
-.vm2-vasten { width: 34px; height: 34px; color: #7a5a2a; }
+.vm2-vasten { width: 40px; height: 40px; color: #7a5a2a; }
 .vm2-tekst { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; font-family: var(--font-lees); }
 .vm2-label { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; color: #5d4630; }
 .vm2-tekst b { font-size: 20px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
@@ -24,12 +24,12 @@
 .vm2-pijl { flex: none; width: 22px; height: 22px; color: #4a3220; }
 
 /* Gecentreerde kaarten: het gebedsuur en de aftelling naar de Geboorte */
-.vm2-midden .vm2-tekst { align-items: center; padding-left: 22px; text-align: center; }
+.vm2-midden .vm2-tekst { align-items: center; padding-left: 24px; text-align: center; }
 .vm2-tekst b.vm2-groot { font-size: 32px; font-weight: 500; line-height: 1.1; }
 
 /* Twee kaarten naast elkaar: vasten en feesten & heiligen */
 .vm2-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { gap: 6px; padding: 10px 6px 10px 8px; }
+#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { gap: 8px; padding: 8px 8px 8px 8px; }
 .vm2-duo .vm2-icoon { width: 36px; height: 44px; }
 .vm2-duo .vm2-icoon img { max-width: 36px; max-height: 40px; }
 .vm2-duo .vm2-tekst b { font-size: 17px; }
@@ -61,9 +61,9 @@
 .vm2 { --inkt: #2b1d12; }
 
 /* Het pijlgebed: het stille middelpunt, groter dan de rest, zonder kruis of kaartrand-tegel */
-#top#top#top#top#top#top#top#top .vm2-pijlgebed { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; padding: 14px 18px 10px; border: 1px solid var(--kaartrand, #b99455); border-radius: 6px; background: #f6ead0 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 3px rgba(255, 248, 232, .45), inset 0 0 0 4px rgba(185, 148, 85, .35), 0 6px 16px rgba(20, 10, 4, .45); color: var(--inkt) !important; text-align: center; text-decoration: none; }
+#top#top#top#top#top#top#top#top .vm2-pijlgebed { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; padding: 16px 16px 8px; border: 1px solid var(--kaartrand, #b99455); border-radius: 6px; background: #f6ead0 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 3px rgba(255, 248, 232, .45), inset 0 0 0 4px rgba(185, 148, 85, .35), 0 6px 16px rgba(20, 10, 4, .45); color: var(--inkt) !important; text-align: center; text-decoration: none; }
 .vm2-pijlgebed b { font-family: var(--font-lees); font-size: clamp(25px, 7.4vw, 29px); font-weight: 500; font-style: italic; line-height: 1.22; }
-.vm2-pijlgebed-onder { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
+.vm2-pijlgebed-onder { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
 .vm2-pijlgebed-onder svg { width: 16px; height: 16px; }
 
 /* Het gebedsuur is informatie, geen middelpunt: kleiner dan het gebed, met het kernvers */
@@ -113,13 +113,13 @@
   .vm2-hoek.is-aan .pk-vlam { animation: none; }
   .vm2-hoek.is-aan .pk-licht { animation: pk-licht .8s ease both; }
 }
-#top#top#top#top#top#top#top#top .vm2-aansteek { min-height: 44px; margin-top: 4px; padding: 0 14px; border: 1px solid rgba(224, 183, 101, .5); border-radius: 6px; background: rgba(20, 10, 5, .55); color: #f6ead2; font-family: var(--font-lees); font-size: 16px; cursor: pointer; }
+#top#top#top#top#top#top#top#top .vm2-aansteek { min-height: 48px; margin-top: 4px; padding: 0 16px; border: 1px solid rgba(224, 183, 101, .5); border-radius: 6px; background: rgba(20, 10, 5, .55); color: #f6ead2; font-family: var(--font-lees); font-size: 16px; cursor: pointer; }
 .vm2-bidden-gebed { text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 /* Het gebed onderin het scherm, dicht bij de duim en weg van de kopbalk */
-.vm2-bidden-vlak { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: calc(100dvh - 60px); padding: 40px 28px 72px; text-align: center; }
+.vm2-bidden-vlak { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: calc(100dvh - 64px); padding: 40px 24px 72px; text-align: center; }
 #top#top#top#top#top#top#top#top#top#top .vm2-bidden-gebed { margin: 0; font-family: var(--font-lees) !important; font-size: clamp(30px, 9vw, 38px); font-style: italic; font-weight: 400; line-height: 1.3; letter-spacing: 0; text-transform: none; color: #f6ead2 !important; outline: none; }
-.vm2-bidden .am-sierlijn { margin: 22px auto 12px; color: rgba(224, 185, 90, .8); }
-#top#top#top#top#top#top#top#top .vm2-bidden-aanpassen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-family: var(--font-lees); font-size: 16px; color: #e0c48a !important; text-decoration: underline; text-underline-offset: 3px; }
+.vm2-bidden .am-sierlijn { margin: 24px auto 12px; color: rgba(224, 185, 90, .8); }
+#top#top#top#top#top#top#top#top .vm2-bidden-aanpassen { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; font-family: var(--font-lees); font-size: 16px; color: #e0c48a !important; text-decoration: underline; text-underline-offset: 3px; }
 #top#top#top#top#top#top#top#top#top .vm2-bidden :is(a, button):focus-visible { outline: 3px solid #e0b95a !important; outline-offset: 2px; }
 
 /* Afsluiting "Een moment van stilte" op mobiel: onder het perkament, zonder eigen vlak (het perkament loopt door) */
@@ -129,8 +129,8 @@
 
 /* ---------- Verfijning 04-11-2026: rustiger kaarten, duidelijkere hiërarchie, kleinere symbolen ---------- */
 /* Lichtere schaduw en een zachtere rand: de kaarten liggen op het perkament in plaats van te zweven */
-#top#top#top#top#top#top#top#top#top .vm2-kaart { gap: 12px; padding: 12px 12px 12px 14px; border-color: rgba(185, 148, 85, .6); box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .3), 0 1px 3px rgba(20, 10, 4, .2); }
-#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { gap: 8px; padding: 12px 8px 12px 10px; }
+#top#top#top#top#top#top#top#top#top .vm2-kaart { gap: 12px; padding: 12px 12px 12px 16px; border-color: rgba(185, 148, 85, .6); box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .3), 0 1px 3px rgba(20, 10, 4, .2); }
+#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { gap: 8px; padding: 12px 8px 12px 8px; }
 /* Het pijlgebed blijft het bijzondere kader, met een zachtere schaduw */
 #top#top#top#top#top#top#top#top#top#top#top .vm2 .m-kader { filter: drop-shadow(0 2px 3px rgba(20, 10, 4, .28)); }
 
@@ -153,9 +153,9 @@
 
 /* Het actuele gebedsuur: gecentreerd (links even veel ruimte als de pijl rechts), de dienst duidelijk, betekenis en kernvers
    kleiner en rustiger */
-.vm2-uur .vm2-tekst { align-items: center; padding-left: 34px; text-align: center; }
+.vm2-uur .vm2-tekst { align-items: center; padding-left: 32px; text-align: center; }
 .vm2-uur .vm2-tekst b.vm2-groot { font-size: 23px; line-height: 1.15; }
-.vm2-uur .vm2-kernvers { margin-top: 3px; font-size: 14.5px; line-height: 1.35; color: #5d4630; }
+.vm2-uur .vm2-kernvers { margin-top: 4px; font-size: 14.5px; line-height: 1.35; color: #5d4630; }
 
 /* Vasten en Feesten & heiligen: even hoog, meer ruimte voor de tekst */
 .vm2-duo { align-items: stretch; }
@@ -163,7 +163,7 @@
 .vm2-duo .vm2-tekst > span:not(.vm2-label) { font-size: 14px; }
 
 /* Schriftlezingen: elke verwijzing op een eigen regel, de soort klein en cursief ernaast */
-.vm2-lezingen { display: flex; flex-direction: column; gap: 2px; margin-top: 1px; }
+.vm2-lezingen { display: flex; flex-direction: column; gap: 4px; margin-top: 1px; }
 .vm2-lezing { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
 .vm2 .vm2-lezing b { font-size: 18px; line-height: 1.25; white-space: nowrap; }
 .vm2-lezing small { font-family: var(--font-lees); font-size: 13.5px; font-style: italic; color: var(--gedempt, #5d5040); }
@@ -171,7 +171,7 @@
 
 /* Vasten en Feesten & heiligen: het label over de volle breedte boven de rij met symbool, tekst en pijl, zodat het op één
    regel past; de inhoud (.vm2-tekst) doet via display: contents mee in hetzelfde raster */
-#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 8px; row-gap: 3px; align-items: center; }
+#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 8px; row-gap: 4px; align-items: center; }
 .vm2-duo .vm2-tekst { display: contents; }
 #top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart h2.vm2-label { grid-column: 1 / -1; grid-row: 1; letter-spacing: .05em; white-space: nowrap; }
 .vm2-duo .vm2-icoon { grid-column: 1; grid-row: 2 / 4; align-self: center; }
@@ -181,8 +181,8 @@
 
 /* Vasten en Feesten & heiligen: titel gecentreerd; symbool, tekst en pijl als één blok verticaal gecentreerd onder de titel
    (geen uitrekkende rij meer, zodat het symbool precies naast de tekst staat) */
-#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { grid-template-rows: auto auto auto; align-content: center; row-gap: 2px; }
-#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart h2.vm2-label { justify-self: center; margin-bottom: 6px; text-align: center; }
+#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { grid-template-rows: auto auto auto; align-content: center; row-gap: 4px; }
+#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart h2.vm2-label { justify-self: center; margin-bottom: 8px; text-align: center; }
 .vm2-duo .vm2-tekst > span:not(.vm2-label) { align-self: start; }
 /* Zonder onderregel (Vasten): symbool en pijl alleen op de rij van de tekst, zodat alles op één lijn staat */
 .vm2-duo .vm2-kaart:not(:has(.vm2-tekst > span:not(.vm2-label))) :is(.vm2-icoon, .vm2-pijl) { grid-row: 2; }
@@ -198,9 +198,9 @@
 /* Ademruimte (04-11-2026): 12 px tussen de kaarten, 16 px na het pijlgebed en het gebedsuur; in die twee kaarten ook
    meer ruimte rond de tekst */
 .vm2 { gap: 12px; }
-.vm2-duo { gap: 10px; }
-#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-pijlgebed.m-kader { margin: 0 0 4px; padding: 8px 12px 6px; }
-#top#top#top#top#top#top#top#top#top .vm2-kaart.vm2-uur { margin-bottom: 4px; padding: 18px 14px 18px 16px; }
+.vm2-duo { gap: 8px; }
+#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-pijlgebed.m-kader { margin: 0 0 4px; padding: 8px 12px 8px; }
+#top#top#top#top#top#top#top#top#top .vm2-kaart.vm2-uur { margin-bottom: 4px; padding: 16px 16px 16px 16px; }
 
 /* Overgang tussen het gebedsgedeelte en de liturgische informatie: de sierlijn met kruis en een klein label, los op het
    perkament (geen kaart, geen grote sectietitel) */
@@ -224,7 +224,7 @@
 #top#top#top#top#top#top#top#top#top .vm2-uur .vm2-kernvers { font-size: 16px; line-height: 1.38; color: #3d2c1c; }
 
 /* Gebedsuur: het kopje compacter gespatieerd en met ademruimte tot de naam van de dienst */
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-uur h2.vm2-label { margin-bottom: 6px; letter-spacing: .06em; text-wrap: balance; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-uur h2.vm2-label { margin-bottom: 8px; letter-spacing: .06em; text-wrap: balance; }
 
 /* Smalle telefoons (onder 360 px): Vasten en Feesten & heiligen onder elkaar, zodat lange woorden niet midden in afbreken */
 @media (max-width: 359.98px) {
@@ -232,9 +232,9 @@
 }
 
 /* Onze heiligen: op een naamdag een regel bovenaan de kaart Feesten & heiligen */
-#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { display: flex; flex-direction: column; align-items: center; margin-bottom: 2px; font-family: var(--font-lees); font-size: 14px; font-style: italic; line-height: 1.25; color: #7d5218; }
+#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { display: flex; flex-direction: column; align-items: center; margin-bottom: 4px; font-family: var(--font-lees); font-size: 14px; font-style: italic; line-height: 1.25; color: #7d5218; }
 /* In de halve kaart (raster: label, naam, onderregel) een eigen rij onderaan over de volle breedte */
-#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-tekst > .vm2-naamdag { grid-column: 1 / -1; grid-row: 5; justify-self: center; margin: 6px 0 0; text-align: center; }
+#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-tekst > .vm2-naamdag { grid-column: 1 / -1; grid-row: 5; justify-self: center; margin: 8px 0 0; text-align: center; }
 
 /* Halve kaarten (07-11-2026): het label in beide kaarten bovenaan op dezelfde hoogte; daaronder de inhoud verticaal
    gecentreerd in de rest van de kaart (rijen: label, ruimte, naam, onderregel, naamdag, ruimte). Ook zonder onderregel. */
@@ -264,28 +264,28 @@
 #top#top#top#top#top#top#top#top#top #vandaag.is-licht .vm2 .vm2-kaart:not(:active) { box-shadow: 0 0 0 1px rgba(201, 162, 39, .35), 0 2px 10px rgba(201, 162, 39, .18); }
 
 /* Vandaag in de cyclus */
-.vm2-cyclus-voortgang { display: block; margin-top: 2px; font-family: var(--font-lees); font-size: 14.5px; color: #7d5218; }
+.vm2-cyclus-voortgang { display: block; margin-top: 4px; font-family: var(--font-lees); font-size: 14.5px; color: #7d5218; }
 /* Gecentreerd zoals het actuele gebedsuur erboven */
 #top#top#top#top#top#top#top#top#top .vm2 .vm2-cyclus .vm2-tekst { align-items: center; text-align: center; }
 
 /* Halve kaarten met de aangeleverde iconen (38 px): iets minder tussenruimte en een iets kleinere naam, zodat een naam
    als "Markianos, Martyrios" alleen bij een spatie afbreekt (nooit midden in een woord of voor een komma) */
-#top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { column-gap: 6px; padding-right: 6px; }
+#top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { column-gap: 8px; padding-right: 8px; }
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-pijl { width: 16px; height: 16px; }
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-tekst b { font-size: 15.5px; overflow-wrap: normal; word-break: normal; }
 
 /* Feesttijd: het label "Vandaag vieren wij" op het perkament, niet in de doorzichtige strook boven de afgeronde rand
    (het perkament begint 16 px lager, zie .vm2-papier:before) */
-@media (max-width: 767.98px) { #vandaag .vg-papier.vm2-papier > .vg-feest { padding-top: 26px; } }
+@media (max-width: 767.98px) { #vandaag .vg-papier.vm2-papier > .vg-feest { padding-top: 24px; } }
 
 /* De liturgische dag als lijst (13-11-2026): icoon links, tekst, pijl rechts; dunne lijnen ertussen, geen kaarten */
 .vm2-rijen { margin: 0 0 8px; padding: 0; list-style: none; }
 .vm2-rijen li + li { border-top: 1px solid rgba(185, 148, 85, .45); }
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij { display: grid; grid-template-columns: 50px minmax(0, 1fr) 20px; align-items: center; column-gap: 14px; min-height: 64px; margin: 0; padding: 14px 6px 14px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij { display: grid; grid-template-columns: 50px minmax(0, 1fr) 20px; align-items: center; column-gap: 16px; min-height: 64px; margin: 0; padding: 16px 8px 16px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij:active { background: rgba(90, 60, 25, .07); }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-icoon { width: 46px; height: 46px; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-icoon img { max-width: 46px; max-height: 46px; }
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst b { font-family: var(--font-lees); font-size: 19px; font-weight: 500; line-height: 1.25; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst > span { font-family: var(--font-lees); font-size: 15px; line-height: 1.3; color: #4a3826; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst > .vm2-naamdag { font-style: italic; color: #7d5218; }
@@ -293,20 +293,20 @@
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij:focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
 
 /* Vandaag mobiel: de kerkelijke datum klein onder de burgerlijke (alleen bij de oude kalender; lib/kalender.ts) */
-#top #vandaag .vg-kop .vg-kop-kerkdatum { position: relative; z-index: 2; margin: 2px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; letter-spacing: .02em; color: #f3e3bf; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
+#top #vandaag .vg-kop .vg-kop-kerkdatum { position: relative; z-index: 2; margin: 4px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; letter-spacing: .02em; color: #f3e3bf; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
 
 /* Pijlgebed: een zichtbare actie onder de sierlijn (de hele kaart is de link) */
-#top#top #vandaag .vm2-pijlgebed .vm2-kader-actie { order: 10; display: inline-flex; align-items: center; justify-content: center; gap: 2px; margin-top: 8px; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #7d5218; }
+#top#top #vandaag .vm2-pijlgebed .vm2-kader-actie { order: 10; display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #7d5218; }
 #top#top #vandaag .vm2-pijlgebed .vm2-kader-actie svg { width: 16px; height: 16px; }
 
 /* Compacter gebedsgedeelte (17-11-2026): minder verticale witruimte rond het pijlgebed en het actuele gebedsuur, zodat op
    een gangbaar mobiel scherm (bijv. 390 × 664, Safari met balken) ook de naam van het uur boven de onderbalk staat. Het
    sierkader, de tekstgrootte en de hele kaart als tikgebied blijven gelijk. */
-#top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-pijlgebed.m-kader { margin: 0; padding: 4px 12px 2px; }
-#top#top#top#top#top#top#top#top#top#top#top#top .vm2 .m-kader h2.vm2-kader-label { margin-bottom: 2px; }
-#top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-pijlgebed .am-sierlijn { margin: 2px auto 0; }
-#top#top#top#top #vandaag .vm2-pijlgebed .vm2-kader-actie { margin-top: 2px; min-height: 28px; }
-#top#top#top#top#top#top#top#top#top#top .vm2-kaart.vm2-uur { padding-top: 12px; padding-bottom: 14px; }
+#top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-pijlgebed.m-kader { margin: 0; padding: 4px 12px 4px; }
+#top#top#top#top#top#top#top#top#top#top#top#top .vm2 .m-kader h2.vm2-kader-label { margin-bottom: 4px; }
+#top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-pijlgebed .am-sierlijn { margin: 4px auto 0; }
+#top#top#top#top #vandaag .vm2-pijlgebed .vm2-kader-actie { margin-top: 4px; min-height: 28px; }
+#top#top#top#top#top#top#top#top#top#top .vm2-kaart.vm2-uur { padding-top: 12px; padding-bottom: 16px; }
 #top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-uur h2.vm2-label { margin-bottom: 4px; }
 
 /* De liturgische dag: icoon, tekst en pijl op vaste verticale lijnen; lange namen en verwijzingen breken netjes af */
@@ -316,4 +316,4 @@
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst :is(b, span) { max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
 
 /* Vanaf de vespers: de liturgische dag wijkt af van de datum bovenaan (Vandaag.tsx, kerkLabel) */
-.vm2-kerklabel { padding: 10px 0 2px; margin: -8px 0 0; border-top: 1px solid rgba(185, 148, 85, .45); font-family: var(--font-lees); font-size: 15px; font-style: italic; text-align: center; color: #6a4a24; }
+.vm2-kerklabel { padding: 8px 0 4px; margin: -8px 0 0; border-top: 1px solid rgba(185, 148, 85, .45); font-family: var(--font-lees); font-size: 15px; font-style: italic; text-align: center; color: #6a4a24; }

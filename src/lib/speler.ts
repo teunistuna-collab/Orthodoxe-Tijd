@@ -35,7 +35,7 @@ let audio: HTMLAudioElement | null = null;
 
 function zet(nieuw: SpelerStaat) {
   staat = nieuw;
-  if (typeof document !== 'undefined') document.documentElement.style.setProperty('--speler-hoogte', staat.lijst.length ? '56px' : '0px');
+  if (typeof document !== 'undefined') document.documentElement.style.setProperty('--speler-hoogte', staat.lijst.length ? '64px' : '0px');
   werkMediaSessionBij();
   luisteraars.forEach((f) => f());
 }

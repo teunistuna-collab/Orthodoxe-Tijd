@@ -1,28 +1,28 @@
 /* Meer (Meer.tsx), volgens de mock-up meer. Bouwt op etmaal-mobiel.css (.em-banner, zelfde bannerhoogte) en
    adem-mobiel.css (.am-merk, .am-sierlijn). */
 
-.mm { min-height: 100dvh; margin-bottom: -68px; padding-bottom: 68px; background: var(--papyrus, #f5e6c8); text-align: center; }
+.mm { min-height: 100dvh; margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: var(--nav-ruimte, 64px); background: var(--papyrus, #f5e6c8); text-align: center; }
 /* Het perkament loopt door tot onderaan (geen vlak zonder textuur onder de lijst), zoals Bidden */
 .mm { display: flex; flex-direction: column; }
 .mm > .mm-papier { flex: 1; }
 .mm-banner img { object-position: 60% 45%; }
-.mm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 36px; padding: 0 20px; }
+.mm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 36px; padding: 0 16px; }
 .mm-banner .mm-merk { position: absolute; top: 22px; left: 0; right: 0; z-index: 2; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 #top#top#top#top#top#top#top#top#top#top#top .mm-banner .em-titel { font-size: 48px; }
-.mm-banner .am-sierlijn { width: min(190px, 56%); margin: 8px auto 6px; }
+.mm-banner .am-sierlijn { width: min(190px, 56%); margin: 8px auto 8px; }
 
-.mm-papier { position: relative; z-index: 3; margin-top: -16px; padding: 10px 12px 24px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
+.mm-papier { position: relative; z-index: 3; margin-top: -16px; padding: 8px 12px 24px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
 
 /* Groepslabel met lijn en klein ruitje aan het eind */
-#top#top#top#top#top#top#top#top#top#top .mm-label { display: flex; align-items: center; gap: 12px; margin: 18px 6px 10px; font-family: var(--font-titel) !important; font-size: 15px; font-weight: 500; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; color: #3b2a1a !important; }
+#top#top#top#top#top#top#top#top#top#top .mm-label { display: flex; align-items: center; gap: 12px; margin: 16px 8px 8px; font-family: var(--font-titel) !important; font-size: 15px; font-weight: 500; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; color: #3b2a1a !important; }
 .mm-label:after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(172, 121, 47, .55) calc(100% - 8px), transparent calc(100% - 8px)); }
 .mm-label:before { content: ""; order: 2; margin-left: -12px; width: 5px; height: 5px; background: rgba(172, 121, 47, .7); transform: rotate(45deg); }
 
 /* Kaarten: verweerd perkament met fijne binnenlijn */
-.mm-lijst { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-#top#top#top#top#top#top#top#top .mm-kaart { display: flex; align-items: center; gap: 12px; min-height: 84px; padding: 12px 14px 12px 18px; border: 1px solid rgba(185, 148, 85, .65); border-radius: 6px; background: rgba(250, 241, 222, .75); box-shadow: inset 0 0 0 3px rgba(250, 241, 222, .85), inset 0 0 0 4px rgba(185, 148, 85, .3), 0 2px 6px rgba(60, 35, 15, .16); color: #2b1a0e !important; text-decoration: none; }
+.mm-lijst { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+#top#top#top#top#top#top#top#top .mm-kaart { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 12px 16px 12px 16px; border: 1px solid rgba(185, 148, 85, .65); border-radius: 6px; background: rgba(250, 241, 222, .75); box-shadow: inset 0 0 0 3px rgba(250, 241, 222, .85), inset 0 0 0 4px rgba(185, 148, 85, .3), 0 2px 6px rgba(60, 35, 15, .16); color: #2b1a0e !important; text-decoration: none; }
 @media (hover: hover) { #top#top#top#top#top#top#top#top .mm-kaart:hover { background: rgba(255, 249, 235, .9); } }
-.mm-tekst { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; font-family: var(--font-lees); }
+.mm-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; font-family: var(--font-lees); }
 .mm-tekst b { font-size: 25px; font-weight: 500; line-height: 1.15; }
 .mm-tekst span { font-size: 17px; line-height: 1.3; color: #5d4630; }
 .mm-pijl { flex: none; width: 24px; height: 24px; color: #4a3220; stroke-width: 1.6; }
@@ -30,14 +30,14 @@
 .mm-kaart:active { background: #f1dcbd; }
 
 /* Verdieping: links een uitsnede van de eigen banner die overloopt in perkament (zoals Bidden en Ontdek) */
-#top#top#top#top#top#top#top#top .mm-met-beeld { position: relative; min-height: 96px; padding: 10px 12px 10px 0; overflow: hidden; }
-.mm-beeld { position: relative; flex: 0 0 34%; align-self: stretch; margin: -10px 0 -10px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
+#top#top#top#top#top#top#top#top .mm-met-beeld { position: relative; min-height: 96px; padding: 8px 12px 8px 0; overflow: hidden; }
+.mm-beeld { position: relative; flex: 0 0 34%; align-self: stretch; margin: -8px 0 -8px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
 .mm-beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mm-met-beeld .mm-tekst b { font-size: 23px; }
 .mm-met-beeld .mm-tekst > span { font-size: 15px; }
 #top#top#top#top#top#top#top#top .mm-tekst .mm-nu { margin-top: 1px; font-size: 15px; font-style: italic; color: #6a4a24; }
 /* Over de app: compacter, met een donker rond icoon (zoals de mock-up) */
 .mm-klein { gap: 8px; }
-#top#top#top#top#top#top#top#top .mm-klein .mm-kaart { min-height: 64px; padding: 8px 12px 8px 18px; } /* sobere tekstregel, zonder pictogram */
+#top#top#top#top#top#top#top#top .mm-klein .mm-kaart { min-height: 64px; padding: 8px 12px 8px 16px; } /* sobere tekstregel, zonder pictogram */
 .mm-klein .mm-tekst b { font-size: 20px; }
 .mm-klein .mm-tekst span { font-size: 15px; }

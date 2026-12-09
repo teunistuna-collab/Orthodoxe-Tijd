@@ -7,40 +7,40 @@
 .hm-banner:before { background: linear-gradient(rgba(10, 5, 2, .78), rgba(10, 5, 2, .45) 30%, rgba(10, 5, 2, .5) 60%, rgba(10, 5, 2, .8)); }
 .hm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
 .hm-banner .am-merk { font-size: 12px; }
-.hm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 20px; }
+.hm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 16px; }
 .hm-banner .em-titel { font-size: 40px; }
-.hm-banner .am-sierlijn { margin: 6px auto 4px; }
+.hm-banner .am-sierlijn { margin: 8px auto 4px; }
 .hm-banner .am-onder { font-size: 18px; }
 
 /* Perkament met afgeronde overgang */
-.hm .hm-papier { position: relative; z-index: 3; margin-top: -16px; padding: 14px 10px 28px; border-radius: 16px 16px 0 0; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
-.hm .vg-hl-zoek { margin: 0 0 14px; border-radius: 4px; background: rgba(255, 249, 235, .7); }
+.hm .hm-papier { position: relative; z-index: 3; margin-top: -16px; padding: 16px 8px 24px; border-radius: 16px 16px 0 0; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+.hm .vg-hl-zoek { margin: 0 0 16px; border-radius: 4px; background: rgba(255, 249, 235, .7); }
 
 /* Labels */
-.hm-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 4px 8px; }
+.hm-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 4px 8px; }
 .hm-kop > span { font-family: var(--font-lees); font-size: 14px; color: var(--gedempt); text-align: right; }
 #top#top#top#top#top#top#top#top#top#top .hm-label { margin: 0; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 500; letter-spacing: .14em; line-height: 1.2; text-transform: uppercase; color: #3b2a1a !important; }
-#top#top#top#top#top#top#top#top#top#top .hm-lijnlabel { display: flex; align-items: center; gap: 12px; margin: 22px 4px 8px; }
+#top#top#top#top#top#top#top#top#top#top .hm-lijnlabel { display: flex; align-items: center; gap: 12px; margin: 24px 4px 8px; }
 .hm-lijnlabel:after { content: ""; flex: 1; height: 1px; background: rgba(172, 121, 47, .5); }
 
 /* Datumbalk: vorige, de datum met kalenderknop (datumkiezer), volgende */
-.hm-dagnav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 10px; }
+.hm-dagnav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 8px; }
 #top#top#top#top#top#top#top#top .hm-stap { display: grid; place-items: center; height: 48px; padding: 0; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); color: #4a3220; }
 .hm-stap svg { width: 22px; height: 22px; stroke-width: 1.6; }
 .hm-datum { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); font-family: var(--font-lees); font-size: 17px; color: var(--inkt); cursor: pointer; }
 .hm-datum svg { flex: none; width: 22px; height: 22px; color: #6a4a24; stroke-width: 1.5; }
 #top#top#top main .hm-datum input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; opacity: 0; cursor: pointer; }
 .hm-datum:focus-within { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
-#top#top#top#top#top#top#top#top .hm-vandaag { display: block; min-height: 36px; margin: -4px auto 8px; padding: 0 10px; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; color: #8a5f2c; }
+#top#top#top#top#top#top#top#top .hm-vandaag { display: block; min-height: 40px; margin: -4px auto 8px; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; color: #8a5f2c; }
 
 /* Heiligenkaarten: icoon (of een sober kader met kruisornament), naam, titel en herdenking */
 .hm-lijst { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-#top#top#top#top#top#top#top#top .hm-kaart { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 100px; padding: 0 12px 0 0; overflow: hidden; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(250, 241, 222, .75); box-shadow: inset 0 0 0 2px rgba(255, 250, 238, .4), 0 2px 6px rgba(60, 35, 15, .18); font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
+#top#top#top#top#top#top#top#top .hm-kaart { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 100px; padding: 0 12px 0 0; overflow: hidden; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(250, 241, 222, .75); box-shadow: inset 0 0 0 2px rgba(255, 250, 238, .4), 0 2px 6px rgba(60, 35, 15, .18); font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
 .hm-beeld { flex: none; align-self: stretch; width: 32%; max-width: 132px; min-height: 100px; overflow: hidden; border-right: 1px solid rgba(185, 148, 85, .5); background: #e8d4ae; }
 .hm-beeld img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .hm-kader { display: grid; place-items: center; width: 100%; height: 100%; padding: 22%; background: #eedcb8 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 4px #eedcb8, inset 0 0 0 5px rgba(172, 121, 47, .45); color: #8a5f2c; }
 .hm-kader svg { width: 100%; height: auto; max-width: 56px; }
-.hm-tekst { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 0; font-family: var(--font-lees); }
+.hm-tekst { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 0; font-family: var(--font-lees); }
 .hm-tekst b { font-size: 19px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
 .hm-tekst span { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 .hm-tekst small { font-size: 14px; line-height: 1.3; color: var(--gedempt); }
@@ -48,7 +48,7 @@
 .hm-ll .hm-beeld { background: #e9d3a8; }
 .hm-ll .hm-beeld img { object-position: 52% 50%; }
 .hm-ll .hm-tekst b { font-size: 23px; }
-#top#top#top#top#top#top#top#top .hm-meer { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: 4px auto 0; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a5f2c; }
+#top#top#top#top#top#top#top#top .hm-meer { display: flex; align-items: center; gap: 4px; min-height: 48px; margin: 4px auto 0; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a5f2c; }
 .hm-meer svg { width: 18px; height: 18px; }
 #top#top#top#top#top#top#top#top :is(.hm-kaart, .hm-stap, .hm-meer, .hm-vandaag):focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
 /* Heiligen van de dag: alleen de naam */
@@ -57,38 +57,38 @@
 
 /* ---------- Kritiek 29-10-2026: lange lijsten, zoeken, leesvenster en afwerking (alleen mobiel) ---------- */
 /* Lijsten (maand, Lage Landen, categorie, zoeken): rijen in de kaartstijl van het overzicht, met ademruimte */
-.hm .vg-hl-uitleg { margin: 0 6px 10px; }
+.hm .vg-hl-uitleg { margin: 0 8px 8px; }
 .hm .vg-hl-dagen { margin: 0; padding: 0; list-style: none; }
-.hm .vg-hl-dagen > li { padding: 0 0 6px; border-top: 0; }
-.hm .vg-hl-dagen ul, .hm .hm-treffers { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hm .vg-hl-dagen > li { padding: 0 0 8px; border-top: 0; }
+.hm .vg-hl-dagen ul, .hm .hm-treffers { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 /* De dagkop blijft bovenaan staan tijdens het scrollen */
-#top#top#top#top#top#top#top#top .hm .vg-hl-dagen h3 { position: sticky; top: 0; z-index: 2; margin: 0 -10px 6px; padding: 10px 16px 6px; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: 0 1px 0 rgba(172, 121, 47, .35); }
+#top#top#top#top#top#top#top#top .hm .vg-hl-dagen h3 { position: sticky; top: 0; z-index: 2; margin: 0 -8px 8px; padding: 8px 16px 8px; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: 0 1px 0 rgba(172, 121, 47, .35); }
 .hm .hm-vandaag-merk { font-family: var(--font-lees); text-transform: none; letter-spacing: 0; }
-#top#top#top#top#top#top#top#top .hm .vg-hl-rij { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 12px 8px 14px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(250, 241, 222, .75); box-shadow: inset 0 0 0 2px rgba(255, 250, 238, .4), 0 1px 4px rgba(60, 35, 15, .14); text-align: left; }
-.hm .vg-hl-rij > span { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+#top#top#top#top#top#top#top#top .hm .vg-hl-rij { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 8px 12px 8px 16px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(250, 241, 222, .75); box-shadow: inset 0 0 0 2px rgba(255, 250, 238, .4), 0 1px 4px rgba(60, 35, 15, .14); text-align: left; }
+.hm .vg-hl-rij > span { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
 #top#top#top#top#top#top#top#top .hm .vg-hl-rij b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 1.32; overflow-wrap: anywhere; }
 #top#top#top#top#top#top#top#top .hm .vg-hl-rij > span > span { font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt, #5d5040); }
 .hm .hm-rij-meta { font-family: var(--font-lees); font-size: 14px; color: #6e4a20; }
 .hm .vg-hl-rij > svg { flex: none; width: 20px; height: 20px; color: #4a3220; }
-#top#top#top#top#top#top#top#top .hm .hm-dag-meer { margin: 2px 0 0 4px; }
+#top#top#top#top#top#top#top#top .hm .hm-dag-meer { margin: 4px 0 0 4px; }
 
 /* Links in licht oranjebruin halen nu AA (≥ 4,5:1) */
 #top#top#top#top#top#top#top#top :is(.hm-meer, .hm-vandaag) { color: #6e4a20; }
-#top#top#top#top#top#top#top#top .hm-vandaag { min-height: 44px; }
+#top#top#top#top#top#top#top#top .hm-vandaag { min-height: 48px; }
 
 /* Eén warme focusrand: diep goud, 3 px (ook op de donkere banner zichtbaar) */
 #top#top#top#top#top#top#top#top#top .hm :is(a, button, input, summary):focus-visible, #top#top#top#top#top#top#top#top#top .hm .hm-datum:focus-within, #top#top#top#top#top#top#top#top#top .hm .vg-hl-zoek:focus-within { outline: 3px solid #7d5218 !important; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top .hm .hm-banner :is(a, button):focus-visible { outline-color: #e0b95a !important; }
 
 /* Het wiskruisje in het zoekveld in de kleur van de app (diep goud) */
-.hm .vg-hl-zoek input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-left: 6px; cursor: pointer; background: center / 18px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d5218' stroke-width='2' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>"); }
+.hm .vg-hl-zoek input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-left: 8px; cursor: pointer; background: center / 18px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d5218' stroke-width='2' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>"); }
 
 /* Leesvenster van een heilige (ook vanaf Vandaag en Kalender): tekst links uitgelijnd en tikvlakken van 44 px */
 @media (max-width: 767.98px) {
   #top#top#top#top#top .synax .exact-popup-prose p, #top#top#top#top#top .synax .exact-popup-sectie p { text-align: left; }
   #top#top#top#top#top .pk-nav { min-width: 44px; justify-content: center; }
-  #top#top#top#top#top#top#top#top#top .pk-lees .leesbediening button { width: 44px !important; height: 44px !important; min-height: 44px !important; }
-  #top#top#top#top#top#top .synax-blok button { min-height: 44px; }
+  #top#top#top#top#top#top#top#top#top .pk-lees .leesbediening button { width: 48px !important; height: 48px !important; min-height: 48px !important; }
+  #top#top#top#top#top#top .synax-blok button { min-height: 48px; }
 }
 /* Meeschuivende dagkoppen: de pagina knipt (clip) in plaats van te verbergen (hidden), anders werkt 'sticky' niet */
 #top#top#top#top#top#top#top#top section.vg.hm { overflow: clip; }
@@ -100,21 +100,21 @@
 
 /* Onze heiligen (OnzeHeiligen.tsx): het blok bovenaan, toevoegen en bewerken; rijen, velden en knoppen in de stijl van
    de rest van Heiligen (perkament, goudbruine lijnen) */
-.oh { margin-bottom: 18px; }
+.oh { margin-bottom: 16px; }
 .oh-lijst { margin: 0 0 8px; padding: 0; list-style: none; border-top: 1px solid rgba(172, 121, 47, .4); }
 .oh-rij { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(172, 121, 47, .4); }
-#top#top#top#top#top#top#top#top#top .oh-open { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; margin: 0; padding: 8px 4px 8px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-align: left; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top .oh-open { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 56px; margin: 0; padding: 8px 4px 8px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-align: left; -webkit-tap-highlight-color: transparent; }
 .oh-open:active { background: rgba(90, 60, 25, .07); }
 .oh-open b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; }
 .oh-open span { font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
-#top#top#top#top#top#top#top#top#top .oh-bewerk { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-family: var(--font-lees); font-size: 15px; color: #7d5218 !important; text-decoration: underline; text-underline-offset: 3px; }
-.oh-leeg { margin: 0 4px 10px; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: #5d4630; }
+#top#top#top#top#top#top#top#top#top .oh-bewerk { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-family: var(--font-lees); font-size: 15px; color: #7d5218 !important; text-decoration: underline; text-underline-offset: 3px; }
+.oh-leeg { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: #5d4630; }
 .oh-laag { background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
-.oh-papier { padding: 8px 14px 36px; text-align: left; }
-#top#top#top#top#top#top#top#top#top .oh-titel { margin: 6px 0 4px; font-family: var(--font-lees) !important; font-size: 28px; font-weight: 400 !important; letter-spacing: normal; text-align: center; text-transform: none; color: var(--inkt); }
+.oh-papier { padding: 8px 16px 32px; text-align: left; }
+#top#top#top#top#top#top#top#top#top .oh-titel { margin: 8px 0 4px; font-family: var(--font-lees) !important; font-size: 28px; font-weight: 400 !important; letter-spacing: normal; text-align: center; text-transform: none; color: var(--inkt); }
 .oh-titel:focus { outline: none; }
 .oh-uitleg { margin: 0 0 12px; font-family: var(--font-lees); font-size: 16px; text-align: center; color: #5d4630; }
-.oh-form { display: grid; gap: 14px; margin-top: 8px; }
+.oh-form { display: grid; gap: 16px; margin-top: 8px; }
 .oh-veld { display: grid; gap: 4px; font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
 .oh-veld input, .oh-datum select { min-height: 48px; padding: 0 12px; border: 1px solid #b99455; border-radius: 6px; background: rgba(255, 250, 238, .8); font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
 .oh-datum { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -122,10 +122,10 @@
 .oh-datum select { width: 100%; }
 .oh-fout { margin: 0; font-family: var(--font-lees); font-size: 15px; color: #8a2a1a; }
 /* Ook in het leesvenster (buiten #top als dat in een eigen laag staat): daarom zonder en met voorvoegsel */
-.oh-knop, #top#top#top#top#top#top#top#top#top .oh-knop { min-height: 52px; padding: 0 20px; border: 1px solid #b99455; border-radius: 6px; background: #ead3a6 url('/images/vandaag/papyrus-licht.webp') center / cover; font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
-#top#top#top#top#top#top#top#top#top .oh-verwijder { display: block; min-height: 44px; margin: 22px auto 0; padding: 0 12px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a2a1a; text-decoration: underline; text-underline-offset: 3px; }
+.oh-knop, #top#top#top#top#top#top#top#top#top .oh-knop { min-height: 56px; padding: 0 16px; border: 1px solid #b99455; border-radius: 6px; background: #ead3a6 url('/images/vandaag/papyrus-licht.webp') center / cover; font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
+#top#top#top#top#top#top#top#top#top .oh-verwijder { display: block; min-height: 48px; margin: 24px auto 0; padding: 0 12px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a2a1a; text-decoration: underline; text-underline-offset: 3px; }
 #top#top#top#top#top#top#top#top#top :is(.oh, .oh-laag) :is(a, button, input, select):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
-.oh-popup { margin-top: 18px; }
+.oh-popup { margin-top: 16px; }
 
 /* Sectiekop gecentreerd, zonder onderregel (Heiligen van de dag, Onze heiligen) */
 .hm-kop.is-midden { justify-content: center; text-align: center; }

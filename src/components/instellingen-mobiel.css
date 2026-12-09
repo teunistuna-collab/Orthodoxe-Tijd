@@ -1,24 +1,24 @@
 /* Instellingen op mobiel (InstellingenMobiel.tsx), volgens de mock-up instellingen. Bouwt op etmaal-mobiel.css (banner,
    lagen) en adem-mobiel.css (kopbalk, sierlijn). */
 
-.ism { min-height: 100dvh; margin-bottom: -60px; padding-bottom: 60px; background: var(--papyrus, #f5e6c8); text-align: center; }
+.ism { min-height: 100dvh; margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: var(--nav-ruimte, 64px); background: var(--papyrus, #f5e6c8); text-align: center; }
 .ism-banner { text-align: center; }
 .ism-banner img { object-position: 88% 50%; }
 .ism-banner:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .15) 30%, rgba(10, 5, 2, .35) 58%, rgba(10, 5, 2, .82)); }
 .ism-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
 .ism-banner .am-merk { font-size: 12px; }
-.ism-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 32px; padding: 0 20px; }
+.ism-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 32px; padding: 0 16px; }
 .ism-banner .em-titel { font-size: 40px; }
-.ism-banner .am-sierlijn { margin: 6px auto 4px; }
+.ism-banner .am-sierlijn { margin: 8px auto 4px; }
 .ism-banner .am-onder { font-size: 18px; }
 
 .ism-papier { position: relative; z-index: 3; margin-top: -16px; padding: 8px 12px 24px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
-#top#top#top#top#top#top#top#top#top#top .ism-label { margin: 18px 6px 6px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #6a4a24 !important; }
+#top#top#top#top#top#top#top#top#top#top .ism-label { margin: 16px 8px 8px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #6a4a24 !important; }
 
 /* Groepen: één perkamentkaart met fijne scheidingen */
 .ism-lijst { margin: 0; padding: 0; list-style: none; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .7); box-shadow: 0 2px 6px rgba(60, 35, 15, .14); }
 .ism-lijst > li + li { border-top: 1px solid rgba(172, 121, 47, .3); }
-#top#top#top#top#top#top#top#top .ism-regel { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 12px; border: 0; background: none; font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
+#top#top#top#top#top#top#top#top .ism-regel { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 8px 12px; border: 0; background: none; font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
 .ism-symbool { display: grid; flex: none; place-items: center; width: 32px; height: 32px; color: #6a4a24; }
 .ism-symbool svg { width: 26px; height: 26px; }
 .ism-aa { font-family: var(--font-lees); font-size: 22px; line-height: 1; }
@@ -34,31 +34,31 @@
 .ism-laag { background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
 .ism-laag > .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 5; background: linear-gradient(rgba(12, 6, 2, .7), rgba(12, 6, 2, 0)); }
 .ism-beeld { flex: none; height: min(50vw, 210px); background: #1d1009 url('/images/ontwerp/instellingen-banner.webp') center / cover; }
-.ism-laag-papier { position: relative; z-index: 3; flex: none; margin-top: -16px; padding: 18px 14px 36px; border-radius: 16px 16px 0 0; background: inherit; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
+.ism-laag-papier { position: relative; z-index: 3; flex: none; margin-top: -16px; padding: 16px 16px 32px; border-radius: 16px 16px 0 0; background: inherit; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
 #top#top#top#top#top#top#top#top#top#top .ism-titel { margin: 0; font-family: var(--font-lees) !important; font-size: clamp(28px, 8vw, 34px); font-weight: 500; line-height: 1.12; letter-spacing: 0; text-align: center; text-transform: none; color: var(--inkt) !important; outline: none; }
 .ism-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.3; text-align: center; color: var(--gedempt, #6a5a48); }
-.ism-laag .am-sierlijn { margin: 10px auto 14px; color: rgba(172, 121, 47, .75); }
-.ism-uitleg { margin: 0 4px 14px; font-family: var(--font-lees); font-size: 18px; line-height: 1.45; color: var(--inkt); }
-.ism-klein { margin: 10px 4px 0; font-family: var(--font-lees); font-size: 15px; line-height: 1.4; color: var(--gedempt, #6a5a48); }
+.ism-laag .am-sierlijn { margin: 8px auto 16px; color: rgba(172, 121, 47, .75); }
+.ism-uitleg { margin: 0 4px 16px; font-family: var(--font-lees); font-size: 18px; line-height: 1.45; color: var(--inkt); }
+.ism-klein { margin: 8px 4px 0; font-family: var(--font-lees); font-size: 15px; line-height: 1.4; color: var(--gedempt, #6a5a48); }
 .ism-midden { text-align: center; }
 .ism-kaart { padding: 12px; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .7); box-shadow: 0 2px 6px rgba(60, 35, 15, .14); }
-.ism-veldlabel { display: block; margin: 0 2px 8px; font-family: var(--font-titel); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #6a4a24; }
+.ism-veldlabel { display: block; margin: 0 4px 8px; font-family: var(--font-titel); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #6a4a24; }
 
 /* Pijlgebed: invoerveld, teller, Opslaan (blauw zoals de onderbalk) */
 .ism-veld { position: relative; }
-#top#top#top main .ism-veld textarea { display: block; width: 100%; min-height: 110px; padding: 12px 14px !important; border: 1px solid rgba(185, 148, 85, .55) !important; border-radius: 4px; background: rgba(255, 251, 242, .9) !important; font-family: var(--font-lees); font-size: 20px; line-height: 1.4; color: var(--inkt); resize: vertical; box-shadow: inset 0 1px 3px rgba(60, 35, 15, .12); }
+#top#top#top main .ism-veld textarea { display: block; width: 100%; min-height: 110px; padding: 12px 16px !important; border: 1px solid rgba(185, 148, 85, .55) !important; border-radius: 4px; background: rgba(255, 251, 242, .9) !important; font-family: var(--font-lees); font-size: 20px; line-height: 1.4; color: var(--inkt); resize: vertical; box-shadow: inset 0 1px 3px rgba(60, 35, 15, .12); }
 .ism-veld textarea:focus { outline: 3px solid #7d5218; outline-offset: 1px; }
-.ism-teller { margin: 6px 2px 0; font-family: var(--font-lees); font-size: 15px; text-align: right; color: var(--gedempt, #6a5a48); }
-#top#top#top#top#top#top#top#top .ism-opslaan { display: block; width: 100%; min-height: 50px; margin-top: 14px; border: 1px solid #09283d; border-radius: 4px; background: linear-gradient(#1c4b68, #103b59 45%, #09283d); font-family: var(--font-lees); font-size: 20px; color: #f3d48e; box-shadow: 0 2px 6px rgba(9, 40, 61, .35); }
-#top#top#top#top#top#top#top#top .ism-herstel { display: block; min-height: 44px; margin: 8px auto 0; padding: 0 10px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a5f2c; text-decoration: underline; text-underline-offset: 3px; }
-.ism-melding { min-height: 20px; margin: 6px 0 0; font-family: var(--font-lees); font-size: 15px; text-align: center; color: #4d6b3c; }
+.ism-teller { margin: 8px 4px 0; font-family: var(--font-lees); font-size: 15px; text-align: right; color: var(--gedempt, #6a5a48); }
+#top#top#top#top#top#top#top#top .ism-opslaan { display: block; width: 100%; min-height: 56px; margin-top: 16px; border: 1px solid #09283d; border-radius: 4px; background: linear-gradient(#1c4b68, #103b59 45%, #09283d); font-family: var(--font-lees); font-size: 20px; color: #f3d48e; box-shadow: 0 2px 6px rgba(9, 40, 61, .35); }
+#top#top#top#top#top#top#top#top .ism-herstel { display: block; min-height: 48px; margin: 8px auto 0; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a5f2c; text-decoration: underline; text-underline-offset: 3px; }
+.ism-melding { min-height: 20px; margin: 8px 0 0; font-family: var(--font-lees); font-size: 15px; text-align: center; color: #4d6b3c; }
 #top#top#top#top#top#top#top#top :is(.ism-opslaan, .ism-herstel, .ism-actie, .ism-hoe summary):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
 
 /* Tekstgrootte: voorbeeld en vier keuzes */
-.ism-voorbeeld-tekst { margin: 0 2px; font-family: var(--font-lees); line-height: 1.4; color: var(--inkt); }
-.ism-voorbeeld-noot { margin: 8px 2px 0; font-family: var(--font-lees); font-style: italic; color: var(--gedempt, #6a5a48); }
-.ism-grootte { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; overflow: hidden; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .7); }
-#top#top#top#top#top#top#top#top .ism-grootte button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 84px; padding: 8px 2px 10px; border: 0; border-left: 1px solid rgba(172, 121, 47, .25); background: none; font-family: var(--font-lees); font-size: 15px; color: var(--gedempt, #6a5a48); }
+.ism-voorbeeld-tekst { margin: 0 4px; font-family: var(--font-lees); line-height: 1.4; color: var(--inkt); }
+.ism-voorbeeld-noot { margin: 8px 4px 0; font-family: var(--font-lees); font-style: italic; color: var(--gedempt, #6a5a48); }
+.ism-grootte { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; overflow: hidden; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .7); }
+#top#top#top#top#top#top#top#top .ism-grootte button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 88px; padding: 8px 4px 8px; border: 0; border-left: 1px solid rgba(172, 121, 47, .25); background: none; font-family: var(--font-lees); font-size: 15px; color: var(--gedempt, #6a5a48); }
 #top#top#top#top#top#top#top#top .ism-grootte button:first-child { border-left: 0; }
 #top#top#top#top#top#top#top#top .ism-grootte button.is-gekozen { background: rgba(222, 186, 120, .45); box-shadow: inset 0 0 0 2px #8a5f2c; color: var(--inkt); }
 #top#top#top#top#top#top#top#top#top .ism-grootte button:focus-visible { outline: 3px solid #7d5218; outline-offset: -5px; }
@@ -79,9 +79,9 @@
 .ism-let-op, .ism-waarschuwing { margin-bottom: 12px; }
 .ism-waarschuwing { border-color: rgba(133, 13, 23, .45); }
 .ism-waarschuwing .ism-veldlabel { color: #850d17; }
-.ism-tekstblok { margin: 0 2px; font-family: var(--font-lees); font-size: 16.5px; line-height: 1.45; color: var(--inkt); }
-.ism-let-op .ism-klein { margin: 8px 2px 0; }
-.ism-sublabel { margin: 12px 6px 6px; }
+.ism-tekstblok { margin: 0 4px; font-family: var(--font-lees); font-size: 16.5px; line-height: 1.45; color: var(--inkt); }
+.ism-let-op .ism-klein { margin: 8px 4px 0; }
+.ism-sublabel { margin: 12px 8px 8px; }
 .ism-feestkeuze { margin-top: 8px; }
 .ism-regel[role="switch"] .ism-tekst span { white-space: normal; }
 @media (prefers-reduced-motion: reduce) { .ism-schakel, .ism-schakel:after { transition: none; } }
@@ -91,24 +91,24 @@
 /* Focus op de donkere banner: goud */
 #top#top#top#top#top#top#top#top#top .ism-banner .am-kop :is(a, button):focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
 /* Meldingen geblokkeerd: uitleg per toestel en opnieuw controleren */
-.ism-hoe { margin: 10px 2px 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: var(--inkt); }
-#top#top#top#top#top#top#top#top .ism-hoe summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: #6a4a24; text-decoration: underline; text-underline-offset: 3px; }
-.ism-hoe ul { margin: 4px 0 0; padding-left: 18px; }
-.ism-hoe li + li { margin-top: 6px; }
-#top#top#top#top#top#top#top#top .ism-actie { display: block; min-height: 44px; margin: 12px auto 0; padding: 0 18px; border: 1px solid rgba(138, 95, 44, .7); border-radius: 4px; background: rgba(255, 250, 236, .85); font-family: var(--font-lees); font-size: 17px; color: var(--inkt); }
-.ism-papier > .ism-klein { margin: 8px 6px 0; }
+.ism-hoe { margin: 8px 4px 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: var(--inkt); }
+#top#top#top#top#top#top#top#top .ism-hoe summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; color: #6a4a24; text-decoration: underline; text-underline-offset: 3px; }
+.ism-hoe ul { margin: 4px 0 0; padding-left: 16px; }
+.ism-hoe li + li { margin-top: 8px; }
+#top#top#top#top#top#top#top#top .ism-actie { display: block; min-height: 48px; margin: 12px auto 0; padding: 0 16px; border: 1px solid rgba(138, 95, 44, .7); border-radius: 4px; background: rgba(255, 250, 236, .85); font-family: var(--font-lees); font-size: 17px; color: var(--inkt); }
+.ism-papier > .ism-klein { margin: 8px 8px 0; }
 /* Keuzes en schakelaars: de uitleg altijd volledig (niet afkappen) */
 .ism-keuzes .ism-tekst span, .ism-regel[role="switch"] .ism-tekst span { display: block; -webkit-line-clamp: unset; }
 
 /* Compactere kop (14-11-2026): kleurweergave, tekstgrootte en kalender komen hoger in beeld */
 .em-banner.ism-banner { height: min(56vw, 232px); } /* zelfde hoogte als Bidden (bidden.css, ontwerp.css) */
 .ism-banner .em-banner-tekst { bottom: 18px; }
-.ism-banner .am-sierlijn { margin: 2px auto 2px; }
+.ism-banner .am-sierlijn { margin: 4px auto 4px; }
 .ism-banner .em-titel { font-size: 34px; }
 .ism-banner .am-onder { font-size: 16px; }
 
 /* Gebedstijden (InstellingenMobiel, scherm Gebedsuren): per dienst een tijdveld rechts op de regel */
-.ism-tijd { flex: none; min-height: 44px; padding: 0 8px; border: 1px solid rgba(176, 126, 37, .6); border-radius: 6px; background: rgba(255, 249, 235, .8); font: inherit; font-size: 18px; color: var(--inkt); }
+.ism-tijd { flex: none; min-height: 48px; padding: 0 8px; border: 1px solid rgba(176, 126, 37, .6); border-radius: 6px; background: rgba(255, 249, 235, .8); font: inherit; font-size: 18px; color: var(--inkt); }
 .ism-tijd:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top label.ism-regel { cursor: pointer; }
-#top#top#top#top#top#top#top#top .ism-herstel { display: block; min-height: 44px; margin: 6px auto 14px; padding: 0 16px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #6e4a20; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#top#top#top#top#top#top#top#top .ism-herstel { display: block; min-height: 48px; margin: 8px auto 16px; padding: 0 16px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #6e4a20; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

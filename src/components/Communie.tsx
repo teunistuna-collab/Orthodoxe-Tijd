@@ -150,6 +150,7 @@ export default function Communie() {
           stapAdres={(n) => `#communie/${adres.onderdeel.id}/bid/${n}`}
           kaars={kaars}
           steekAan={() => setKaars(true)}
+          beeld={adres.onderdeel.kant === 'biecht' ? 'biecht' : undefined}
           stappen={adres.onderdeel.delen.map((d, i) => (
             <Fragment key={i}>
               <h1 className="gw-titel" tabIndex={-1}>
