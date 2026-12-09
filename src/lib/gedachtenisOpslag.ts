@@ -37,9 +37,12 @@ function bewaar(lijst: Naam[]) {
 }
 
 let volgnummer = 0;
-export function voegToe(n: Omit<Naam, 'id'>) {
+/** Voegt een naam toe en geeft het nieuwe id terug (undefined als de lijst vol is) */
+export function voegToe(n: Omit<Naam, 'id'>): string | undefined {
   if (huidig.length >= MAX_NAMEN) return;
-  bewaar([...huidig, { ...n, id: `${Date.now().toString(36)}-${volgnummer++}` }]);
+  const id = `${Date.now().toString(36)}-${volgnummer++}`;
+  bewaar([...huidig, { ...n, id }]);
+  return id;
 }
 export const wijzig = (id: string, w: Partial<Omit<Naam, 'id'>>) => bewaar(huidig.map((n) => (n.id === id ? { ...n, ...w } : n)));
 export const verwijder = (id: string) => bewaar(huidig.filter((n) => n.id !== id));

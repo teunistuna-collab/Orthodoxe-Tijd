@@ -20,10 +20,13 @@ const metBron = (titel: string, d: Tekstdeel, voor: Partial<PopupInhoud> = {}): 
   ...voor,
   sections: [{ note: `Bron: ${d.bron}${d.concept ? '. Deze tekst is een concept en wordt nog gecontroleerd.' : ''}` }],
 });
+const hoofdletter = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const kortVan = (d: Tekstdeel, tekst = d.soort ?? '') => (d.concept ? `Concept · ${tekst}` : tekst);
 const icoon = (bestand: string, b: number, h: number) => <img className="bv-icoon" src={`${I}/${bestand}`} alt="" aria-hidden="true" width={b} height={h} decoding="async" />;
 
-export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true }: { dag: DagInfo; opPascha?: boolean; kop?: boolean }) {
+// compact (Vandaag op mobiel, 9-12-2026): zonder de periode (die staat daar al bovenaan), de icoon als ronde uitsnede met de
+// naam van de voorstelling en per rij alleen een pijltje in plaats van "Lees meer"
+export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true, compact = false }: { dag: DagInfo; opPascha?: boolean; kop?: boolean; compact?: boolean }) {
   const { mode } = useApp();
   const b = useMemo(() => betekenisVoor(dag, mode), [dag, mode]);
   const [open, setOpen] = useState<PopupInhoud | null>(null);
@@ -34,7 +37,8 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true 
     kaarten.push({
       sleutel: 'icoon',
       titel: 'Icoon van de dag',
-      kort: b.icoon.naam,
+      // Compact: "Icoon van de Geboorte van Christus (icoon van de periode)" wordt "De Geboorte van Christus"; het venster zegt het volledig
+      kort: compact ? hoofdletter(b.icoon.naam.replace(/ \(icoon van de periode\)$/, '').replace(/^Icoon van (de |het )?/, (_, l?: string) => l ?? '')) : b.icoon.naam,
       icoon: <img className="bv-icoon bv-icoon-rond" src={b.icoon.beeld} alt="" aria-hidden="true" width={b.icoon.breedte} height={b.icoon.hoogte} decoding="async" />,
       popup: {
         title: b.icoon.naam,
@@ -65,7 +69,7 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true 
   return (
     <section className="bv" {...(kop ? { 'aria-labelledby': opPascha ? 'bv-kop-pascha' : 'bv-kop' } : { 'aria-label': 'De betekenis van vandaag' })}>
       {kop && <h2 id={opPascha ? 'bv-kop-pascha' : 'bv-kop'} className="vg-label bv-kop">De betekenis van vandaag</h2>}
-      {!opPascha && (
+      {!opPascha && !compact && (
         <div className="bv-direct">
           <a className="bv-fase" href={b.link}>
             <span className="bv-fase-tekst">
@@ -85,7 +89,7 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true 
         </div>
       )}
       {kaarten.length > 0 && (
-        <ul className="bv-lijst">
+        <ul className={compact ? 'bv-lijst bv-compact' : 'bv-lijst'}>
           {kaarten.map((k) => (
             <li key={k.sleutel}>
               <button type="button" className="bv-rij" onClick={() => setOpen(k.popup)}>
@@ -94,7 +98,7 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true 
                   <b>{k.titel}</b>
                   {k.kort && <small>{k.kort}</small>}
                 </span>
-                <span className="bv-meer">Lees meer <span aria-hidden="true">›</span></span>
+                {compact ? <ChevronRight className="bv-pijl" aria-hidden="true" /> : <span className="bv-meer">Lees meer <span aria-hidden="true">›</span></span>}
               </button>
             </li>
           ))}

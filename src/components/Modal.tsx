@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useSwipe } from '../lib/swipe';
 import { useTerugSluit } from '../lib/terug';
+import { useSluiten } from '../lib/sluiten';
 import { houdFocusBinnen } from '../lib/focus';
 import Leesbediening, { type Deel } from './Leesbediening';
 import { useSchermAan } from '../lib/schermAan';
@@ -43,7 +44,9 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   const eigenId = useId();
   const titelId = labelledBy ?? eigenId;
   useSchermAan(open && lezen);
-  useTerugSluit(open, onClose);
+  // Sluiten door de gebruiker (×, naast het venster, Escape, terugknop) speelt eerst de uitgang; een paginawissel sluit meteen
+  const [sluitend, sluit] = useSluiten(open, onClose);
+  useTerugSluit(open, sluit);
   // Naar een andere pagina (bijv. via de onderbalk): de pop-up hoort bij de vorige pagina en sluit. Binnen dezelfde pagina
   // (#vasten → #vasten/…) blijft hij open, want sommige pop-ups zetten zelf een adres.
   const sluitRef = useRef(onClose);
@@ -115,14 +118,14 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   if (!open) return null;
 
   return (
-    <div className="exact-modal-backdrop" onClick={onClose}>
+    <div className={`exact-modal-backdrop${sluitend ? ' is-sluitend' : ''}`} onClick={sluit}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titelId}
         ref={frameRef}
         tabIndex={-1}
-        className={`exact-modal-frame pk ${maxWidth}`}
+        className={`exact-modal-frame pk ${maxWidth}${sluitend ? ' is-sluitend' : ''}`}
         onClick={(event) => event.stopPropagation()}
         onKeyDown={houdFocusBinnen}
         {...veeg}
@@ -136,7 +139,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
           <div className="pk-rechts">
             {kopNav && onVolgende && <button type="button" className="pk-nav" onClick={onVolgende} aria-label={volgendeLabel}><span className="pk-nav-woord">volgende </span><span aria-hidden="true">›</span></button>}
             {actions}
-            <button type="button" onClick={onClose} className="exact-modal-close pk-sluit" aria-label="Sluiten"><X /></button>
+            <button type="button" onClick={sluit} className="exact-modal-close pk-sluit" aria-label="Sluiten"><X /></button>
           </div>
         </header>
         <div className="exact-modal-vlak">

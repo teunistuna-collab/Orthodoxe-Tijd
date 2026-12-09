@@ -64,7 +64,7 @@ export interface DagKop {
   icoon: string; troparion?: string; tekst?: string;
 }
 /** "Vandaag in de cyclus" op Vandaag. */
-export interface CyclusKaart { soort: 'pascha' | 'geboorte'; periode: string; dag?: string; betekenis: string; href: string; voortgang?: string }
+export interface CyclusKaart { soort: 'pascha' | 'geboorte'; periode: string; dag?: string; betekenis: string; href: string; voortgang?: string; van: Date; tot: Date }
 export interface DagThema { kop: DagKop | null; toon: Toon | null; cyclus: CyclusKaart | null }
 
 const PASCHA_TOON: Record<StapKey, Toon> = {
@@ -110,11 +110,11 @@ export function dagThema(dag: Date, mode: Mode): DagThema | null {
   if (pc.huidige) {
     const s = pc.stappen.find((x) => x.key === pc.huidige)!;
     toon = PASCHA_TOON[s.key];
-    cyclus = { soort: 'pascha', periode: s.label, dag: dagNaam && !dagNaam.startsWith(s.label) ? dagNaam : undefined, betekenis: s.short, href: `#pascha/${s.key}`, voortgang };
+    cyclus = { soort: 'pascha', periode: s.label, dag: dagNaam && !dagNaam.startsWith(s.label) ? dagNaam : undefined, betekenis: s.short, href: `#pascha/${s.key}`, voortgang, van: s.van, tot: s.tot };
   } else if (gc.huidige) {
     const s = gc.stappen.find((x) => x.key === gc.huidige)!;
     toon = geboorteToon(s.key);
-    cyclus = { soort: 'geboorte', periode: s.label, dag: dagNaam && !dagNaam.startsWith(s.label) ? dagNaam : undefined, betekenis: s.short, href: `#geboorte/${s.key}`, voortgang };
+    cyclus = { soort: 'geboorte', periode: s.label, dag: dagNaam && !dagNaam.startsWith(s.label) ? dagNaam : undefined, betekenis: s.short, href: `#geboorte/${s.key}`, voortgang, van: s.van, tot: s.tot };
   }
   return kop || toon || cyclus ? { kop, toon, cyclus } : null;
 }

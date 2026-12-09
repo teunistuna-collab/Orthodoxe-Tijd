@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
+import { SLUITDUUR, rustig } from '../lib/sluiten';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
 import { huidigAdres, vorigeAdres } from '../lib/vorigAdres';
@@ -69,8 +70,30 @@ export function Laag({ className, label, children }: { className: string; label:
  *  extra stap in de geschiedenis. */
 export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: string; licht?: boolean; merk?: boolean; rechts?: ReactNode; slim?: boolean }) {
   const opKlik = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!slim || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    // In een schermvullende laag (niet het gebedsscherm, dat per stap wisselt): eerst de uitgang spelen (index.css,
+    // .am-laag.is-sluitend), dan pas weg. Escape klikt ook op Terug; de terugknop van de telefoon gaat meteen.
+    const laag = e.currentTarget.closest<HTMLElement>('.am-laag:not(.gw)');
+    if (laag && !rustig()) {
+      e.preventDefault();
+      if (laag.classList.contains('is-sluitend')) return;
+      laag.classList.add('is-sluitend');
+      setTimeout(() => {
+        gaTerug();
+        // Blijft de laag toch staan (zelfde adres), dan weer zichtbaar
+        setTimeout(() => laag.classList.remove('is-sluitend'), 200);
+      }, SLUITDUUR);
+      return;
+    }
+    if (!slim) return;
     e.preventDefault();
+    gaTerug();
+  };
+  const gaTerug = () => {
+    if (!slim) {
+      window.location.href = terug;
+      return;
+    }
     const pagina = (h: string) => h.split('/')[0];
     const vorigAdres = vorigeAdres();
     const nu = huidigAdres();

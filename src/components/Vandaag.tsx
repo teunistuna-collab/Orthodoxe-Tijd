@@ -133,7 +133,7 @@ export default function Vandaag() {
       lezingen={{ lijst: lezingen?.length ? lezingen : alleLezingen, geladen: !!rooster, open: () => openDagLezingen(kerkDag.ymd) }}
       ritme={cyclusNu === 'pascha' ? { href: '#pascha', onClick: () => openDagPascha(dag.ymd) } : { href: cyclusNu === 'geboorte' ? '#geboorte' : '#jaar' }}
       aftelling={aftelling}
-      betekenis={betekenis && !feest ? <BetekenisVanVandaag dag={dag} /> : undefined}
+      betekenis={betekenis && !feest ? <BetekenisVanVandaag dag={dag} compact /> : undefined}
     />
   );
   const lezingRij = (l: HtcLezingRef, i: number) => {

@@ -9,6 +9,7 @@ import { bouwIndex, datumRegel, zoek, type ZoekTreffer } from '../lib/zoeken';
 import { vergrendelScroll } from '../lib/scrollLock';
 import './popup.css';
 import { useTerugSluit } from '../lib/terug';
+import { useSluiten } from '../lib/sluiten';
 import { houdFocusBinnen } from '../lib/focus';
 import { gaNaar } from '../lib/navigatie';
 import { LiturgicalPopup } from './CycleSections';
@@ -25,7 +26,9 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
   const invoerRef = useRef<HTMLInputElement | null>(null);
   const lijstRef = useRef<HTMLDivElement | null>(null);
 
-  useTerugSluit(open, onClose);
+  // ×, naast het paneel, Escape en de terugknop spelen eerst de uitgang; naar een andere pagina sluit meteen
+  const [sluitend, sluit] = useSluiten(open, onClose);
+  useTerugSluit(open, sluit);
 
   // Mobiel blijft de onderbalk zichtbaar onder het zoekscherm: een tik daarop sluit het zoeken.
   // Naar een andere pagina: sluiten ná de paginawissel (hashchange), zodat de stap terug van het zoekscherm de navigatie niet
@@ -114,7 +117,7 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
   return (
     <>
       {open && (
-        <div className="zoek-achtergrond" onClick={onClose}>
+        <div className={`zoek-achtergrond${sluitend ? ' is-sluitend' : ''}`} onClick={sluit}>
           <div role="dialog" aria-modal="true" aria-label="Zoeken" className="zoek-paneel" onClick={(e) => e.stopPropagation()} onKeyDown={onKeyDown}>
             <div className="zoek-veld">
               <Search aria-hidden="true" />
@@ -133,7 +136,7 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
                 autoComplete="off"
                 spellCheck={false}
               />
-              <button type="button" onClick={onClose} className="zoek-sluit" aria-label="Zoeken sluiten">
+              <button type="button" onClick={sluit} className="zoek-sluit" aria-label="Zoeken sluiten">
                 <X aria-hidden="true" />
               </button>
             </div>

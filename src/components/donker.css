@@ -50,9 +50,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top img[src*="/images/v
 /* ---------- Vandaag ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(.vm2-tekst b, .vm2-groot, .vm2-pijlgebed b) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(.vm2-tekst > span:not(.vm2-label), .vm2-kernvers) { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(h2.vm2-label, .vm2-kader-label, .vm2-kerklabel, .vm2-scheiding p, .vm2-pijl, .vm2-kader-actie) { color: #d9b56c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 :is(h2.vm2-label, .vm2-kader-label, .vm2-kerklabel, .vm2-scheiding p, .vm2-pijl, .vm2-kader-actie) { color: #e0b95a !important; /* zelfde goud als het gebedspaneel (--gp-goud), 9-12-2026 */ }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-rijen li + li, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kerklabel { border-color: rgba(201, 160, 82, .35) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bv-kop { color: #d9b56c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-betekenis .bv-kop { color: #e0b95a !important; } /* Vandaag mobiel: zelfde goud als het gebedspaneel */
 
 /* ---------- Papier van de overige pagina's ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-papier:not(.vm2-papier), .bd-kaarten, .mm-papier, .km) { background-color: #17110d !important; background-blend-mode: multiply !important; }
@@ -194,12 +195,19 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pk .exact-popup-se
 /* Gedachtenislijst */
 /* De knop blijft licht papyrus; zonder dit wordt de tekst ivoor op licht (onleesbaar), ook bij Onze heiligen */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .oh-knop { color: #2b1d12 !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gd-groep h3, .gd-toevoegen, .gd-naam span, .gd-opslag, .gd .oh-veld) { color: #cdbd9c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gd-groep h3, .gd-naam span, .gd-opslag, .gd .oh-veld) { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { background: rgba(42, 31, 23, .85) !important; border-color: rgba(201, 160, 82, .45) !important; color: #efe4cc !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: rgba(217, 181, 108, .2) !important; border-color: #d9b56c !important; box-shadow: inset 0 -3px 0 #d9b56c !important; color: #f6ead2 !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: #e0b95a !important; border-color: #e0b95a !important; color: #2c180f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-bidknop b { color: #2b1d12 !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-bidknop span { color: #5a4630 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd :is(.oh-veld input, .oh-veld select) { background: #221912 !important; border-color: #7a6040 !important; color: #efe4cc !important; }
 
 /* Communie en biecht */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.cm-uitleg, .cm-deel p) { color: #e8dcc2 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.cm-leeg, .cm-bron, .cm-deel h2) { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cm-deel .gw-rubriek { color: #d0685a !important; }
+/* Gedachtenis: "+ Naam toevoegen" en het toevoegvenster in de donkere weergave */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-plus { color: #e0b95a !important; text-decoration-color: rgba(224, 185, 90, .45) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-venster { background: #1f1711 !important; border-color: rgba(201, 160, 82, .45) !important; color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-venster-onder { color: #cdbd9c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-venster-sluit { background: rgba(42, 31, 23, .85) !important; border-color: rgba(201, 160, 82, .45) !important; color: #efe4cc !important; }

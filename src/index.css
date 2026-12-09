@@ -1542,7 +1542,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
   background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 15px stretch!important;border-radius:0!important;
   box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important;transition:transform .12s,filter .12s}
 #top#top#top#top#top#top :is(.vm-rij,.dienst-kaart,.ornate-card,.prayer-choice-card,.saints-category-grid>button,.ps-rij,.vandaag-item,.btn-pill,.saints-search-button,.saints-gold-button,.saints-outline-button,.vandaag-main-button,.cyclus-verder):is(:hover,:focus-visible){filter:brightness(1.04)}
-#top#top#top#top#top#top :is(.vm-rij,.dienst-kaart,.ornate-card,.prayer-choice-card,.saints-category-grid>button,.ps-rij,.vandaag-item,.btn-pill,.saints-search-button,.saints-gold-button,.saints-outline-button,.vandaag-main-button,.cyclus-verder):active{transform:translateY(1px);filter:brightness(.98)}
+#top#top#top#top#top#top :is(.vm-rij,.dienst-kaart,.ornate-card,.prayer-choice-card,.saints-category-grid>button,.ps-rij,.vandaag-item,.btn-pill,.saints-search-button,.saints-gold-button,.saints-outline-button,.vandaag-main-button,.cyclus-verder):active{filter:brightness(.98)}
 /* de oude sierlagen (dubbele gouden binnenrand, hoeksier) vallen weg: de gedrukte rand neemt die rol over */
 #top#top#top#top#top#top :is(.vm-rij,.dienst-kaart,.ornate-card,.prayer-choice-card,.vandaag-item)::before{display:none!important}
 /* zoekvensters: het invoerveld zelf doorzichtig in het omlijste vak; tekst en icoon in inkt en goud */
@@ -1563,7 +1563,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 /* Bouw 143 — Ademcyclus, gebedssnoer: de witte pillen (33/50/100, Eén terug, Opnieuw) in de gedrukte perkamentstijl */
 #top#top#top#top#top#top :is(.snoer-acties button,.snoer-keuze){background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 15px stretch!important;border-radius:0!important;box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important}
 #top#top#top#top#top#top .snoer-acties button{font-family:var(--font-titel)!important;font-weight:500!important;letter-spacing:.06em}
-#top#top#top#top#top#top .snoer-acties button:active{transform:translateY(1px)}
+
 #top#top#top#top#top#top .snoer-keuze button{border-radius:0!important;background:transparent!important;color:var(--color-ink)!important;font-family:var(--font-titel)!important}
 #top#top#top#top#top#top .snoer-keuze button[aria-pressed="true"]{background:color-mix(in srgb,var(--color-gold) 45%,transparent)!important;font-weight:600!important}
 /* Bouw 144 — overige knoppen op alle pagina's in de gedrukte perkamentstijl: kalenderpijlen en -keuzes, "Vandaag",
@@ -1574,14 +1574,14 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 #top#top#top#top#top#top :is(.saints-days-grid button,.feast-day-grid button,.kal-knop){border-image-width:11px!important}
 #top#top#top#top#top#top :is(.kal-vandaag,.saints-text-link){font-family:var(--font-titel)!important;font-weight:500!important;letter-spacing:.06em!important}
 #top#top#top#top#top#top :is(.kal-vandaag,.saints-month-grid button.active,.feast-month-grid button.active,.saints-days-grid button.active,.feast-day-grid button.active,.saints-category-grid>button.active,.saints-outline-button.active){background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),url(/images/ui/perkament.webp) center/cover!important;color:var(--color-ink)!important;font-weight:600!important}
-#top#top#top#top#top#top :is(.kal-knop,.kal-vandaag,.saints-text-link,.saints-month-grid button,.feast-month-grid button,.saints-days-grid button,.feast-day-grid button):active{transform:translateY(1px)}
+#top#top#top#top#top#top :is(.kal-knop,.kal-vandaag,.saints-text-link,.saints-month-grid button,.feast-month-grid button,.saints-days-grid button,.feast-day-grid button):active{filter:brightness(.95)}
 /* Bouw 145 — knoppen in de vensters: dagnavigatie, delen, lezingen, "Meer heiligen …" en de leesbediening
    (A+, A−, avond, bladwijzer, delen) in dezelfde gedrukte perkamentstijl, vierkant. */
 #top#top#top#top#top#top :is(.dag-navrij button,.dag-navrij a,.dag-lezing,.dag-meer summary,.leesbediening button,.leesbediening a){
   background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 12px stretch!important;border-radius:0!important;box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important}
 #top#top#top#top#top#top :is(.leesbediening button,.leesbediening a,.dag-deel){border-image-width:10px!important}
 #top#top#top#top#top#top .leesbediening [aria-pressed="true"]{background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),url(/images/ui/perkament.webp) center/cover!important}
-#top#top#top#top#top#top :is(.dag-navrij button,.dag-lezing,.dag-meer summary,.leesbediening button):active{transform:translateY(1px)}
+#top#top#top#top#top#top :is(.dag-navrij button,.dag-lezing,.dag-meer summary,.leesbediening button):active{filter:brightness(.95)}
 /* de balk onder het leesvenster: perkament in plaats van wit */
 #top#top#top#top#top#top .leesbediening :is(button,a) :is(span,i){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #top#top#top#top#top#top .leesbediening :is(button,a)::before,#top#top#top#top#top#top .leesbediening :is(button,a)::after{display:none!important}
@@ -1609,7 +1609,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ot-zoek>button{right:30px!important}
 /* hover (desktop): iets warmer perkament, kader iets duidelijker, 1 px omhoog */
 @media(hover:hover){#top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),url(/images/ui/perkament.webp) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
-#top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card):active{transform:none}
+#top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card):active{transform:none;translate:none}
 /* mobiel: compacter, ornamenten blijven */
 @media(max-width:767.98px){
   .exact-content:has(>#gebeden){--kaart-rand:url(/images/ui/kaart-rand.png) 130 / 24px stretch}
@@ -2404,3 +2404,19 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 /* Perkament schuift overal mee met de inhoud (16-11-2026): de achtergrondlaag van de app staat niet meer vast maar loopt
    over de hele pagina (in banen onder elkaar), zodat de vlekken in de textuur niet als vuil op het scherm blijven staan. */
 #top#top#top::before{position:absolute;background-size:100% auto;background-repeat:repeat-y}
+
+/* Indrukken, overal (9-12-2026): elke knop, link-knop en uitklapper reageert meteen bij aanraken: 1px omlaag en iets
+   donkerder (DESIGN.md §4). `translate` in plaats van `transform`, zodat knoppen die met transform geplaatst of gedraaid
+   zijn niet verspringen. Niet bij uitgeschakelde knoppen en niet bij links midden in lopende tekst. */
+#top :is(button, a[href], [role="button"], summary) { -webkit-tap-highlight-color: transparent; }
+#top :is(button, a[href], [role="button"], summary):not(:disabled, [aria-disabled="true"], p a):active { translate: 0 1px; filter: brightness(.95); }
+
+/* Vensters en lagen komen en gaan langs dezelfde weg (9-12-2026): ze komen 16px van onder en vervagen in, en gaan zo ook
+   weer weg (lib/sluiten.ts en Kop in MobielLaag.tsx zetten .is-sluitend en wachten 180ms). Niet het gebedsscherm (.gw): dat
+   wisselt per stap. Bij "minder beweging" staat alles stil (regel bovenaan: animation: none) en sluit alles meteen. */
+@keyframes venster-uit{to{opacity:0;transform:translateY(16px)}}
+@keyframes achtergrond-uit{to{opacity:0}}
+.am-laag:not(.gw),.ku-venster,.zoek-paneel{animation:venster-in .28s cubic-bezier(.22,1,.36,1)}
+.ku-achter,.zoek-achtergrond{animation:venster-achtergrond .22s ease-out}
+.am-laag.is-sluitend,.exact-modal-frame.is-sluitend,.ku-achter.is-sluitend .ku-venster,.zoek-achtergrond.is-sluitend .zoek-paneel{animation:venster-uit .18s ease-in forwards;pointer-events:none}
+.exact-modal-backdrop.is-sluitend,.ku-achter.is-sluitend,.zoek-achtergrond.is-sluitend{animation:achtergrond-uit .18s ease-in forwards;pointer-events:none}

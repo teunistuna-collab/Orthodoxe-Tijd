@@ -141,7 +141,7 @@ html.lees-nacht .pm-blader-nr { color: rgba(234, 220, 198, .7); }
 
 /* Thema's: eigen, lichte knoppen (geen derde rij tabbladen); gekozen = donker met kaarsgoud (DESIGN.md) */
 #top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; border: 0; background: none; box-shadow: none; }
-#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid rgba(185, 148, 85, .6) !important; border-radius: 20px !important; background: rgba(250, 241, 222, .75) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; color: var(--inkt) !important; text-decoration: none; }
+#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid #8a6a3a !important; border-radius: 20px !important; background: rgba(250, 241, 222, .75) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; color: var(--inkt) !important; text-decoration: none; }
 #top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button[aria-pressed="true"] { border-color: #2c180f !important; background: #2c180f !important; color: #e0b95a !important; }
 #top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button:after, #top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button:before { display: none; }
 

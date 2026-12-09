@@ -1,7 +1,7 @@
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import PijlgebedHoek from './PijlgebedHoek';
 import { ChevronRight } from 'lucide-react';
-import type { DagInfo } from '../lib/kalender';
+import { daysBetween, formatKort, type DagInfo } from '../lib/kalender';
 import type { HtcLezingRef } from '../lib/htc';
 import { roosterMelding, vertaalRef } from '../lib/htc';
 import type { VastenGroep } from '../lib/vasten';
@@ -93,6 +93,8 @@ export interface VandaagMobielProps {
 export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus }: VandaagMobielProps) {
   const refs = (lezingen.lijst ?? []).slice(0, 2).map((l) => vertaalRef(l.ref));
   const bidden = usePijlgebedOpen();
+  const duur = cyclus ? daysBetween(cyclus.van, cyclus.tot) + 1 : 0;
+  const dagNr = cyclus ? Math.min(duur, Math.max(1, daysBetween(cyclus.van, dag.civil) + 1)) : 0;
   const aftelRegel = aftelling.dagen > 0 ? `Nog ${aftelling.dagen} ${aftelling.dagen === 1 ? 'dag' : 'dagen'} tot ${aftelling.cyclus === 'pascha' ? 'Pascha' : 'de Geboorte'}` : (aftelling.groet?.[0] ?? aftelling.label);
   // De rijen na het vasten: vanaf de vespers in een eigen lijst onder de tussenregel "Vanaf de vespers: …" (die zo geen
   // lijstitem is); anders gewoon in dezelfde lijst
@@ -119,7 +121,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             <img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />
           </span>
           <span className="vm2-tekst">
-            <h2 className="vm2-label">Schriftlezingen van vandaag</h2>
+            <h2 className="vm2-label">Schriftlezingen</h2>
             {refs.length ? refs.map((r) => <b key={r}>{r.replace(/(\d)-(\d)/g, '$1–$2')}</b>) : <span>{lezingen.geladen ? roosterMelding(kerkDag.ymd) : 'Lezingen worden geladen…'}</span>}
           </span>
           <ChevronRight className="vm2-pijl" aria-hidden="true" />
@@ -144,37 +146,48 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
 
   return (
     <div className="vm2">
-      {/* Het pijlgebed: het stille middelpunt; een tik opent het om te bidden */}
-      {/* Kaartvorm (.m-kader): "Pijlgebed" als klein label bovenaan, het gebed als titel en een sierlijn */}
-      <a className="vm2-pijlgebed m-kader" href="#vandaag/pijlgebed">
-        <h2 className="vm2-label vm2-kader-label">Pijlgebed</h2>
-        <b className="m-kader-titel">{pijlgebed}</b>
-        <Sierlijn />
-        {/* Zichtbare actie: de hele kaart opent het pijlgebed */}
-        <span className="vm2-kader-actie">Open het pijlgebed <ChevronRight aria-hidden="true" /></span>
-      </a>
-
-      <Kaart className="vm2-kaart vm2-uur" href={uur.href} onClick={uur.open}>
-        <span className="vm2-tekst">
-          <h2 className="vm2-label">Huidige gebedsuur</h2>
-          <b className="vm2-groot">{uur.titel}</b>
-          <span>{uur.onder}</span>
-          {uur.kernvers && <i className="vm2-kernvers">“{uur.kernvers}”</i>}
-        </span>
-        <ChevronRight className="vm2-pijl" aria-hidden="true" />
-      </Kaart>
-
-      {/* Vandaag in de cyclus: de periode en de dag, de korte betekenis en zo nodig de voortgang; vervangt de aftelling */}
-      {cyclus && (
-        <Kaart className="vm2-kaart vm2-cyclus" href={cyclus.href}>
-          <span className="vm2-tekst">
-            <h2 className="vm2-label">{cyclus.soort === 'pascha' ? 'Paschacyclus' : 'Geboortecyclus'}</h2>
-            <b className="vm2-groot">{cyclus.periode}{cyclus.dag ? ` · ${cyclus.dag}` : ''}</b>
-            <span>{cyclus.betekenis}</span>
-            {cyclus.voortgang && <span className="vm2-cyclus-voortgang">{cyclus.voortgang}</span>}
+      {/* Gebedspaneel (9-12-2026): pijlgebed en huidig gebedsuur samen direct onder de Christusicoon, in één paneel met
+          een oudgouden omlijsting en afgeschuinde hoeken. Twee gelijkwaardige rijen op dezelfde assen (tekst, pijl; de
+          ronde beelden zijn weg sinds 9-12-2026); elke rij is als geheel één link. */}
+      <div className="vm2-gebeden">
+        <a className="vm2-gebedrij" href="#vandaag/pijlgebed">
+          <span className="vm2-gebedtekst">
+            <h2 className="vm2-gebedlabel">Pijlgebed</h2>
+            <b className="vm2-gebedtitel">{pijlgebed}</b>
+            <span className="vm2-gebedactie">Open het pijlgebed</span>
           </span>
-          <ChevronRight className="vm2-pijl" aria-hidden="true" />
+          <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
+        </a>
+        <Kaart className="vm2-gebedrij" href={uur.href} onClick={uur.open}>
+          <span className="vm2-gebedtekst">
+            <h2 className="vm2-gebedlabel">Huidige gebedsuur</h2>
+            <b className="vm2-gebedtitel">{uur.titel}</b>
+            <span className="vm2-gebedonder">{uur.onder}</span>
+            <span className="vm2-gebedactie">Bid dit uur</span>
+          </span>
+          <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </Kaart>
+      </div>
+
+      {/* De actuele kerkelijke periode (9-12-2026): één keer op de pagina, zonder kader (het goud is voor het gebedspaneel).
+          Opschrift, titel, datumbereik met "Dag n van m" en een dunne voortgangslijn als de periode meer dan één dag duurt. */}
+      {cyclus && (
+        <a className="vm2-periode" href={cyclus.href}>
+          <span className="vm2-gebedtekst">
+            <h2 className="vm2-gebedlabel">{cyclus.soort === 'pascha' ? 'Paschacyclus' : 'Geboortecyclus'}</h2>
+            <b className="vm2-cyclustitel">{cyclus.periode}</b>
+            <span className="vm2-periode-regel">
+              {formatKort(cyclus.van)}
+              {duur > 1 && ` – ${formatKort(cyclus.tot)} · Dag ${dagNr} van ${duur}`}
+            </span>
+          </span>
+          <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
+          {duur > 1 && (
+            <span className="vm2-periode-balk" aria-hidden="true">
+              <i style={{ width: `${(dagNr / duur) * 100}%` }} />
+            </span>
+          )}
+        </a>
       )}
 
       {/* Overgang van het gebedsgedeelte (pijlgebed, gebedsuur) naar de liturgische informatie over de dag */}

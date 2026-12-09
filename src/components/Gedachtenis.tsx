@@ -1,10 +1,12 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
-import { ChevronRight } from 'lucide-react';
 import { GEBEDEN, LIJSTEN, MAX_NAMEN, MAX_TEKST, WAARLIJK, hoortBij, vulGebed, type Lijst, type Naam } from '../lib/gedachtenis';
 import { useGedachtenis, verwijder, voegToe, wijzig } from '../lib/gedachtenisOpslag';
 import { Aanbidding, Slotgebed } from './Gebedsweg';
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, Sierlijn } from './MobielLaag';
+import { X } from 'lucide-react';
+import { vergrendelScroll } from '../lib/scrollLock';
+import { useTerugSluit } from '../lib/terug';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './meer-mobiel.css';
@@ -16,7 +18,7 @@ import './gedachtenis.css';
 // "Bid voor …", dat een eigen gebedsscherm opent (#gedachtenis/levenden, #gedachtenis/ontslapenen), zoals Bid kort, met
 // het aangeleverde gebed en de namen op de puntjes. Alles blijft op dit toestel.
 
-function NaamFormulier({ lijst, naam, onKlaar }: { lijst: Lijst; naam?: Naam; onKlaar?: () => void }) {
+function NaamFormulier({ lijst, naam, onKlaar, onToegevoegd }: { lijst: Lijst; naam?: Naam; onKlaar?: () => void; onToegevoegd?: (id: string) => void }) {
   const [tekst, setTekst] = useState(naam?.naam ?? '');
   const [groep, setGroep] = useState<string>(naam?.groep ?? '');
   const [notitie, setNotitie] = useState(naam?.notitie ?? '');
@@ -27,7 +29,8 @@ function NaamFormulier({ lijst, naam, onKlaar }: { lijst: Lijst; naam?: Naam; on
     if (!hoortBij(lijst, groep)) return setFout('Kies een groep.');
     if (naam) wijzig(naam.id, { naam: tekst, groep, notitie });
     else {
-      voegToe({ lijst, groep, naam: tekst, notitie });
+      const id = voegToe({ lijst, groep, naam: tekst, notitie });
+      if (id) onToegevoegd?.(id);
       // De groep blijft staan: vaak volgen meer namen in dezelfde groep
       setTekst('');
       setNotitie('');
@@ -41,17 +44,17 @@ function NaamFormulier({ lijst, naam, onKlaar }: { lijst: Lijst; naam?: Naam; on
         <span>Naam</span>
         <input value={tekst} onChange={(e) => setTekst(e.target.value)} maxLength={MAX_TEKST} autoComplete="off" />
       </label>
-      <label className="oh-veld">
-        <span>Groep</span>
-        <select value={groep} onChange={(e) => setGroep(e.target.value)}>
-          <option value="">Kies een groep</option>
+      {/* De groepen als keuzeknoppen: alles in één oogopslag en één tik, in plaats van een uitklaplijst */}
+      <div className="oh-veld">
+        <span id={`gd-groep-${naam?.id ?? 'nieuw'}`}>Groep</span>
+        <div className="gd-lijstkeuze gd-groepkeuze" role="group" aria-labelledby={`gd-groep-${naam?.id ?? 'nieuw'}`}>
           {GEBEDEN[lijst].groepen.map((g) => (
-            <option key={g.groep} value={g.groep}>
+            <button key={g.groep} type="button" aria-pressed={groep === g.groep} onClick={() => setGroep(g.groep)}>
               {g.label}
-            </option>
+            </button>
           ))}
-        </select>
-      </label>
+        </div>
+      </div>
       <label className="oh-veld">
         <span>Notitie (niet verplicht)</span>
         <input
@@ -68,7 +71,8 @@ function NaamFormulier({ lijst, naam, onKlaar }: { lijst: Lijst; naam?: Naam; on
         </p>
       )}
       <div className="gd-knoppen">
-        <button type="submit" className="oh-knop">
+        {/* Pas te kiezen als naam en groep er zijn: dan hoeft er achteraf geen foutmelding te komen */}
+        <button type="submit" className="oh-knop" disabled={!tekst.trim() || !groep}>
           {naam ? 'Opslaan' : 'Toevoegen'}
         </button>
         {naam && (
@@ -95,9 +99,8 @@ function NaamFormulier({ lijst, naam, onKlaar }: { lijst: Lijst; naam?: Naam; on
 }
 
 // Eén lijst tegelijk (levenden of ontslapenen), zodat je niet langs de andere lijst hoeft te scrollen
-function Namen({ namen, lijst: l }: { namen: Naam[]; lijst: Lijst }) {
+function Namen({ namen, lijst: l, nieuw }: { namen: Naam[]; lijst: Lijst; nieuw: string }) {
   const [bewerk, setBewerk] = useState('');
-  const vol = namen.length >= MAX_NAMEN;
   return (
     <>
       <section className="gd-lijst" aria-labelledby={`gd-namen-${l}`}>
@@ -117,7 +120,7 @@ function Namen({ namen, lijst: l }: { namen: Naam[]; lijst: Lijst }) {
                       <NaamFormulier lijst={l} naam={n} onKlaar={() => setBewerk('')} />
                     </li>
                   ) : (
-                    <li key={n.id} className="oh-rij">
+                    <li key={n.id} data-id={n.id} className={n.id === nieuw ? 'oh-rij is-nieuw' : 'oh-rij'}>
                       <span className="gd-naam">
                         <b>{n.naam}</b>
                         {n.notitie && <span>{n.notitie}</span>}
@@ -132,10 +135,66 @@ function Namen({ namen, lijst: l }: { namen: Naam[]; lijst: Lijst }) {
             </div>
           );
         })}
-        <h3 className="gd-toevoegen">Naam toevoegen</h3>
-        {vol ? <p className="oh-leeg">De lijst is vol ({MAX_NAMEN} namen).</p> : <NaamFormulier lijst={l} />}
       </section>
     </>
+  );
+}
+
+// Naam toevoegen in een klein venster (native dialog: focus blijft erin, Escape sluit, de pagina erachter wordt zacht
+// en wazig via ::backdrop). Een klik naast het venster, × of de terugknop sluit het; na Toevoegen gaat het dicht.
+// Het venster groeit uit "+ Naam toevoegen" en gaat langs dezelfde weg terug (gedachtenis.css); pas na die overgang
+// verdwijnt het uit de pagina.
+const SLUITDUUR = 220;
+function ToevoegVenster({ lijst, onKlaar, onToegevoegd }: { lijst: Lijst; onKlaar: () => void; onToegevoegd: (id: string) => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const dicht = useRef(false);
+  const sluit = () => {
+    if (dicht.current) return;
+    dicht.current = true;
+    ref.current?.close();
+    setTimeout(onKlaar, SLUITDUUR);
+  };
+  useTerugSluit(true, sluit);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    d.showModal();
+    // Oorsprong van de groei: het midden van de knop, gezien vanuit het venster
+    const knop = document.querySelector('.gd-plus')?.getBoundingClientRect();
+    const v = d.getBoundingClientRect();
+    if (knop) d.style.transformOrigin = `${Math.round(knop.left + knop.width / 2 - v.left)}px ${Math.round(knop.top + knop.height / 2 - v.top)}px`;
+    d.querySelector('input')?.focus();
+    const ontgrendel = vergrendelScroll();
+    return () => {
+      ontgrendel();
+      // Terug op de knop die het opende (een tik op een knop geeft op iPhone geen focus, dus niet activeElement)
+      document.querySelector<HTMLElement>('.gd-plus')?.focus({ preventScroll: true });
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="gd-venster"
+      aria-labelledby="gd-venster-titel"
+      onCancel={(e) => {
+        e.preventDefault();
+        sluit();
+      }}
+      // Een tik naast het venster sluit alleen als er nog niets is ingevuld: anders gaat getypte tekst per ongeluk verloren
+      onClick={(e) => {
+        const ingevuld = [...e.currentTarget.querySelectorAll('input')].some((i) => i.value.trim());
+        if (e.target === e.currentTarget && !ingevuld) sluit();
+      }}
+    >
+      <div className="gd-venster-binnen">
+        <button type="button" className="gd-venster-sluit" aria-label="Sluiten" onClick={sluit}>
+          <X aria-hidden="true" />
+        </button>
+        <h2 id="gd-venster-titel">Naam toevoegen</h2>
+        <p className="gd-venster-onder">{GEBEDEN[lijst].titel}</p>
+        <NaamFormulier lijst={lijst} onKlaar={sluit} onToegevoegd={onToegevoegd} />
+      </div>
+    </dialog>
   );
 }
 
@@ -187,6 +246,14 @@ export default function Gedachtenis() {
   const [lijst, setLijst] = useState<Lijst>('levenden');
   const [bid, setBid] = useState(leesBid);
   const [kaars, setKaars] = useState(false);
+  const [toevoegen, setToevoegen] = useState(false);
+  // De net toegevoegde naam: na het sluiten van het venster in beeld schuiven; hij licht kort op (.is-nieuw)
+  const [nieuw, setNieuw] = useState('');
+  useEffect(() => {
+    if (!nieuw || toevoegen) return;
+    const zacht = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector(`[data-id="${nieuw}"]`)?.scrollIntoView({ block: 'center', behavior: zacht ? 'smooth' : 'auto' });
+  }, [nieuw, toevoegen]);
   const aantal = namen.filter((n) => n.lijst === lijst).length;
   useEffect(() => {
     const opAdres = () => setBid(leesBid());
@@ -224,23 +291,24 @@ export default function Gedachtenis() {
           ))}
         </div>
         {/* Bidden opent het gebedsscherm van deze lijst, met de namen hieronder op de puntjes */}
-        <ul className="ov-lijst gd-keuzes">
-          <li>
-            <a ref={rij} className="ov-rij is-zonder-beeld" href={`#gedachtenis/${lijst}`}>
-              <span className="ov-tekst">
-                <b>Bid {GEBEDEN[lijst].titel.toLowerCase()}</b>
-                <span>{aantal ? `Met ${aantal} ${aantal === 1 ? 'naam' : 'namen'}` : 'Nog zonder namen'}</span>
-              </span>
-              <ChevronRight className="ov-pijl" aria-hidden="true" />
-            </a>
-          </li>
-        </ul>
-        <Namen namen={namen} lijst={lijst} />
+        <a ref={rij} className="oh-knop gd-bidknop" href={`#gedachtenis/${lijst}`}>
+          <b>Bid {GEBEDEN[lijst].titel.toLowerCase()}</b>
+          <span>{aantal ? `Met ${aantal} ${aantal === 1 ? 'naam' : 'namen'}` : 'Nog zonder namen'}</span>
+        </a>
+        {namen.length >= MAX_NAMEN ? (
+          <p className="oh-leeg">De lijst is vol ({MAX_NAMEN} namen).</p>
+        ) : (
+          <button type="button" className="gd-plus" onClick={() => setToevoegen(true)}>
+            <span aria-hidden="true">+ </span>Naam toevoegen
+          </button>
+        )}
+        <Namen namen={namen} lijst={lijst} nieuw={nieuw} />
         <p className="gd-opslag">
           Als het mogelijk is, bid dan in plaats van deze korte gebeden de gebeden voor de levenden en ontslapenen uit je gebedenboek.
         </p>
         <p className="gd-opslag">De namen staan alleen op dit toestel. Wis je de browsergegevens of gebruik je een ander toestel, dan is de lijst er niet.</p>
       </div>
+      {toevoegen && <ToevoegVenster lijst={lijst} onKlaar={() => setToevoegen(false)} onToegevoegd={setNieuw} />}
       {bid && <Bidscherm key={bid.stap} {...bid} namen={namen} kaars={kaars} steekAan={() => setKaars(true)} />}
     </section>
   );

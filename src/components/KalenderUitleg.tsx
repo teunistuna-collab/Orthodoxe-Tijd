@@ -4,6 +4,7 @@ import { useApp } from '../lib/context';
 import type { Mode } from '../lib/kalender';
 import { vergrendelScroll } from '../lib/scrollLock';
 import { useTerugSluit } from '../lib/terug';
+import { useSluiten } from '../lib/sluiten';
 import { houdFocusBinnen } from '../lib/focus';
 import './welkom.css';
 
@@ -18,7 +19,9 @@ const KALENDERS: { id: Mode; label: string }[] = [
 export default function KalenderUitleg({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { mode, setMode } = useApp();
   const vensterRef = useRef<HTMLDivElement | null>(null);
-  useTerugSluit(open, onClose);
+  // Sluiten door de gebruiker speelt eerst de uitgang (lib/sluiten.ts); "Verder naar vandaag" sluit meteen
+  const [sluitend, sluit] = useSluiten(open, onClose);
+  useTerugSluit(open, sluit);
 
   // Scroll vastzetten en de focus in het venster; bij sluiten terug naar waar hij vandaan kwam.
   useEffect(() => {
@@ -40,12 +43,12 @@ export default function KalenderUitleg({ open, onClose }: { open: boolean; onClo
   };
 
   return (
-    <div className="ku-achter" onClick={onClose}>
+    <div className={`ku-achter${sluitend ? ' is-sluitend' : ''}`} onClick={sluit}>
       <div role="dialog" aria-modal="true" aria-labelledby="ku-titel" ref={vensterRef} tabIndex={-1} className="ku-venster" onClick={(e) => e.stopPropagation()} onKeyDown={houdFocusBinnen}>
         {(['lb', 'rb', 'lo', 'ro'] as const).map((hoek) => (
           <img key={hoek} className={`ku-hoek ku-hoek-${hoek}`} src="/images/ui/hoeksier.webp" alt="" aria-hidden="true" width={256} height={256} />
         ))}
-        <button type="button" className="ku-sluit" onClick={onClose} aria-label="Sluiten">
+        <button type="button" className="ku-sluit" onClick={sluit} aria-label="Sluiten">
           <X aria-hidden="true" />
         </button>
 

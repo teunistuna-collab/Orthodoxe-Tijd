@@ -3,18 +3,22 @@
 .gd-papier { text-align: left; }
 /* Keuze tussen de twee lijsten: naast elkaar, in de stijl van de dagkiezer op Heiligen (.hm-datum, .hm-stap): rechthoekig,
    licht perkament met gouden rand; de gekozen met een donkerder rand en een warme vulling */
-.gd-lijstkeuze { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 8px; }
-#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 48px; margin: 0; padding: 0 8px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); box-shadow: none; font-family: var(--font-lees); font-size: 16px; font-weight: 400; line-height: 1.2; text-align: center; color: var(--inkt); }
-#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { border-color: #8a5f2c; background: rgba(184, 134, 47, .24); box-shadow: inset 0 -3px 0 #8a5f2c; font-weight: 600; color: #2b1d12; }
-.gd-keuzes { margin: 4px 0 0; }
-.gd-groep h3, .gd-toevoegen { margin: 16px 4px 4px; font-family: var(--font-lees); font-size: 16px; font-weight: 600; color: #5d4630; }
+/* Keuze als de themaknoppen van het Psalter (psalter-mobiel.css .pm-alle-pagina .ot-segmenten): ronde lichte chips, de
+   gekozen chip donker met goud */
+.gd-lijstkeuze { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { flex: none; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #8a6a3a; border-radius: 20px; background: rgba(250, 241, 222, .75); box-shadow: none; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; line-height: 1.2; color: var(--inkt); }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { border-color: #2c180f; background: #2c180f; color: #e0b95a; }
+/* Bidden als knop (gedrukt papier, zoals "Bid stap voor stap"), met het aantal namen eronder */
+#top#top#top#top#top#top#top#top#top .gd-bidknop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 100%; min-height: 64px; padding: 8px 16px; text-align: center; text-decoration: none; }
+.gd-bidknop b { font-weight: 500; }
+.gd-bidknop span { font-size: 15px; color: #5d4630; }
+.gd-groep h3 { margin: 16px 4px 4px; font-family: var(--font-lees); font-size: 16px; font-weight: 600; color: #5d4630; }
 .gd-naam { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 8px 4px 8px 12px; font-family: var(--font-lees); overflow-wrap: anywhere; }
 .gd-naam b { font-size: 18px; font-weight: 500; color: var(--inkt); }
 .gd-naam span { font-size: 15px; color: #5d4630; }
 .gd-bewerk { padding: 8px 4px 16px; border-bottom: 1px solid rgba(172, 121, 47, .4); }
 .gd .oh-veld select { min-height: 48px; padding: 0 12px; border: 1px solid #b99455; border-radius: 6px; background: rgba(255, 250, 238, .8); font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
 /* Toevoegen is een eigen deel, geen groep: een dunne gouden lijn en meer ruimte erboven */
-.gd-groep + .gd-toevoegen, .gd-lijst > .gd-toevoegen { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(172, 121, 47, .4); }
 .gd-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .gd-opslag { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 15px; line-height: 1.45; font-style: italic; color: #6a5a48; }
 #top#top#top#top#top#top#top#top#top .gd :is(a, button, input, select):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
@@ -32,3 +36,37 @@
 
 /* "Steek de kaarsen aan" is een knop met de opmaak van Verder; een algemene knopregel zet knoppen op 44px */
 #top#top#top#top#top#top#top#top#top#top#top#top .gd-bid button.gw-verder { min-height: 56px !important; }
+/* "+ Naam toevoegen" onder de bidknop: een stille tekstknop in diep goud */
+#top#top#top#top#top#top#top#top#top .gd-plus { display: block; min-height: 48px; margin: 4px auto 8px; padding: 0 16px; border: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 17px; color: #7d5218; text-decoration: underline; text-decoration-color: rgba(125, 82, 24, .4); text-underline-offset: 4px; cursor: pointer; }
+/* Het venster voor een nieuwe naam (ToevoegVenster): klein perkament in het midden; de pagina erachter zacht en wazig */
+.gd-venster { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(172, 121, 47, .7); border-radius: 8px; background: #f3e2bd url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: 0 24px 48px rgba(27, 13, 9, .35); color: #2b1d12; }
+.gd-venster-binnen { position: relative; padding: 24px 16px 16px; }
+.gd-venster h2 { margin: 0 40px; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.2; text-align: center; }
+.gd-venster-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 15px; text-align: center; color: #6b5b45; }
+#top#top#top#top#top#top#top#top#top .gd-venster-sluit { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 48px; min-height: 48px; height: 48px; padding: 0; border: 1px solid rgba(172, 121, 47, .5); border-radius: 50%; background: rgba(250, 241, 222, .8); box-shadow: none; color: #5d4630; }
+.gd-venster-sluit svg { width: 20px; height: 20px; }
+.gd-venster .oh-form { text-align: left; }
+#top#top#top#top#top#top#top#top#top .gd-venster .gd-knoppen .oh-knop { width: 100%; text-align: center; justify-content: center; }
+/* Groep kiezen in het formulier: dezelfde keuzeknoppen, iets dichter op elkaar; Toevoegen is pas te kiezen met naam en groep */
+.gd-groepkeuze { margin: 4px 0 0; }
+#top#top#top#top#top#top#top#top#top .gd .oh-form .oh-knop:disabled { opacity: .5; cursor: default; }
+/* Openen en sluiten (9-12-2026): het venster groeit uit "+ Naam toevoegen" (transform-origin zet ToevoegVenster) en gaat
+   langs dezelfde weg terug; de achtergrond dimt en wordt wazig in hetzelfde tempo. @starting-style geeft de beginstand,
+   overlay/display allow-discrete houden het venster zichtbaar tijdens het sluiten (waar de browser dat kent). */
+.gd-venster { opacity: 0; transform: scale(.94); transition: opacity .2s ease, transform .22s cubic-bezier(.2, .9, .3, 1), overlay .22s allow-discrete, display .22s allow-discrete; }
+.gd-venster[open] { opacity: 1; transform: none; }
+@starting-style { .gd-venster[open] { opacity: 0; transform: scale(.94); } }
+.gd-venster::backdrop { background-color: rgba(27, 13, 9, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: background-color .22s ease, -webkit-backdrop-filter .22s ease, backdrop-filter .22s ease, overlay .22s allow-discrete, display .22s allow-discrete; }
+.gd-venster[open]::backdrop { background-color: rgba(27, 13, 9, .32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@starting-style { .gd-venster[open]::backdrop { background-color: rgba(27, 13, 9, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+@media (prefers-reduced-transparency: reduce) {
+  .gd-venster[open]::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(27, 13, 9, .6); }
+}
+/* Minder beweging: alleen overvloeien, niet groeien */
+@media (prefers-reduced-motion: reduce) {
+  .gd-venster { transform: none; transition: opacity .15s ease, overlay .15s allow-discrete, display .15s allow-discrete; }
+  @starting-style { .gd-venster[open] { transform: none; } }
+}
+/* De net toegevoegde naam licht kort op in zacht goud en vervaagt dan (alleen kleur, dus ook bij minder beweging) */
+@keyframes gd-nieuw { from { background-color: rgba(224, 185, 90, .45); } to { background-color: rgba(224, 185, 90, 0); } }
+.gd .oh-rij.is-nieuw { animation: gd-nieuw 1.6s ease-out .25s both; }

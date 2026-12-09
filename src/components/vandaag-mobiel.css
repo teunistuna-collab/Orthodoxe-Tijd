@@ -124,7 +124,7 @@
 
 /* Afsluiting "Een moment van stilte" op mobiel: onder het perkament, zonder eigen vlak (het perkament loopt door) */
 @media (max-width: 767.98px) {
-  #vandaag .vg-stilte { margin-top: 0; background: none; }
+  #vandaag .vg-stilte { margin-top: 0; padding-top: 24px; padding-bottom: 24px; background: none; }
 }
 
 /* ---------- Verfijning 04-11-2026: rustiger kaarten, duidelijkere hiërarchie, kleinere symbolen ---------- */
@@ -317,3 +317,66 @@
 
 /* Vanaf de vespers: de liturgische dag wijkt af van de datum bovenaan (Vandaag.tsx, kerkLabel) */
 .vm2-kerklabel { padding: 8px 0 4px; margin: -8px 0 0; border-top: 1px solid rgba(185, 148, 85, .45); font-family: var(--font-lees); font-size: 15px; font-style: italic; text-align: center; color: #6a4a24; }
+
+/* Gebedspaneel (9-12-2026): pijlgebed en huidig gebedsuur in één paneel direct onder de Christusicoon. Fijne oudgouden
+   omlijsting met klein afgeschuinde hoeken (clip-path: de gouden laag is de rand, ::before het vlak 1px erbinnen), twee
+   gestapelde rijen met één gouden scheidingslijn; per rij beeld 48px, 16px ertussen, tekst en pijl op dezelfde assen.
+   Licht: perkamentvlak met donkerbruine tekst; donker: warmbruin met ivoor. */
+.vm2 { --gp-rand: #b8913f; --gp-vlak: linear-gradient(rgba(255, 250, 236, .62), rgba(255, 250, 236, .62)); --gp-inkt: #2b1d12; --gp-zacht: #5d4630; --gp-goud: #7d5218; --gp-lijn: rgba(184, 145, 63, .7); }
+html.donker .vm2 { --gp-rand: #c49332; --gp-vlak: linear-gradient(180deg, #33231a, #251810); --gp-inkt: #f4e6c8; --gp-zacht: #d8c8a8; --gp-goud: #e0b95a; --gp-lijn: rgba(196, 147, 50, .55); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { --hoek: 10px; position: relative; isolation: isolate; display: grid; margin: 0; padding: 0; background: var(--gp-rand); clip-path: polygon(var(--hoek) 0, calc(100% - var(--hoek)) 0, 100% var(--hoek), 100% calc(100% - var(--hoek)), calc(100% - var(--hoek)) 100%, var(--hoek) 100%, 0 calc(100% - var(--hoek)), 0 var(--hoek)); filter: drop-shadow(0 4px 12px rgba(40, 20, 8, .16)); }
+.vm2-gebeden::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--gp-vlak), url('/images/ui/perkament.webp') center / cover; clip-path: polygon(calc(var(--hoek) - .4px) 0, calc(100% - var(--hoek) + .4px) 0, 100% calc(var(--hoek) - .4px), 100% calc(100% - var(--hoek) + .4px), calc(100% - var(--hoek) + .4px) 100%, calc(var(--hoek) - .4px) 100%, 0 calc(100% - var(--hoek) + .4px), 0 calc(var(--hoek) - .4px)); }
+html.donker .vm2-gebeden::before { background: var(--gp-vlak); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; column-gap: 16px; width: 100%; min-height: 0; margin: 0; padding: 16px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; text-decoration: none; color: var(--gp-inkt); font: inherit; cursor: pointer; }
+.vm2-gebedrij + .vm2-gebedrij::before { content: ''; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--gp-lijn); }
+.vm2-gebedtekst { display: grid; gap: 4px; min-width: 0; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedlabel { margin: 0; font-family: var(--font-titel) !important; font-size: 12px; font-weight: 500; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; color: var(--gp-goud) !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedtitel { font-family: var(--font-display); font-size: 24px; font-weight: 600; font-style: normal; line-height: 1.2; color: var(--gp-inkt) !important; overflow-wrap: anywhere; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedonder { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht) !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedactie { font-family: var(--font-display); font-size: 18px; font-style: italic; font-weight: 500; line-height: 1.3; color: var(--gp-goud) !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedpijl { width: 24px; height: 24px; color: var(--gp-goud) !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: -4px; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-cyclustitel { font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.25; color: var(--gp-inkt) !important; }
+
+/* Onderste deel van Vandaag (9-12-2026, volgens het goedgekeurde beeld): onder het gebedspaneel geen kaders meer, alleen
+   typografie, witruimte en fijne lijnen. Volgorde: de kerkelijke periode, De liturgische dag (vier rijen, zo nodig met
+   "Vanaf de vespers" ertussen), De betekenis van vandaag (twee leesingangen) en de lampada. 8px-raster; tussen de
+   secties 24-32 px. */
+.vm2 { --gp-spoor: rgba(125, 82, 24, .18); }
+html.donker .vm2 { --gp-spoor: rgba(224, 185, 90, .2); }
+/* 1. De periode: opschrift, titel, datumbereik met de voortgang, pijl rechts; daaronder een dunne voortgangslijn */
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 16px; margin: 16px 0 0; padding: 8px; color: var(--gp-inkt); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:active { background: rgba(90, 60, 25, .07); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 0; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode .vm2-cyclustitel { font-size: 26px; font-weight: 500; line-height: 1.2; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode-regel { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht); }
+.vm2-periode-balk { grid-column: 1 / -1; overflow: hidden; height: 6px; border-radius: 3px; background: var(--gp-spoor); }
+.vm2-periode-balk i { display: block; height: 100%; border-radius: inherit; background: var(--gp-goud); }
+
+/* 2. De liturgische dag: 24 px boven de kop */
+#top#top#top#top#top#top#top#top#top .vm2-scheiding { margin-top: 4px; }
+
+/* 3. Vanaf de vespers: de regel tussen twee fijne lijnen, direct boven de eerste rij van de volgende dag */
+#top#top#top#top#top#top#top#top#top #vandaag .vm2-kerklabel { display: flex; align-items: center; gap: 16px; margin: -8px 0 0; padding: 8px 0; border: 0; }
+#vandaag .vm2-kerklabel::before, #vandaag .vm2-kerklabel::after { content: ''; flex: 1 1 16px; border-top: 1px solid rgba(185, 148, 85, .55); }
+html.donker #vandaag .vm2-kerklabel::before, html.donker #vandaag .vm2-kerklabel::after { border-color: rgba(201, 160, 82, .4); }
+
+/* 4. De betekenis van vandaag: twee rustige rijen met één pijltje; de icoon als ronde uitsnede */
+#top#top#top#top#top#top#top#top#top .vm2-betekenis { margin-top: 8px; }
+#top#top#top#top#top#top#top#top#top .vm2-betekenis .bv { margin-top: 0; }
+#top#top#top#top#top#top#top#top#top .vm2-betekenis .bv-kop { gap: 16px; margin: 0 0 8px !important; color: var(--gp-goud) !important; }
+#top#top#top#top#top#top#top#top#top .vm2-betekenis .bv-kop::before, #top#top#top#top#top#top#top#top#top .vm2-betekenis .bv-kop::after { flex: 0 1 32px; width: auto; min-width: 8px; border-color: var(--gp-lijn); }
+/* Smalle telefoon: de kop past op één regel; de lijnen krimpen mee in plaats van de kolom breder te maken */
+@media (max-width: 359.98px) { #top#top#top#top#top#top#top#top#top .vm2-betekenis .bv-kop { gap: 8px; } }
+#top#top#top#top#top#top#top#top#top .bv-compact { border-bottom-color: var(--gp-lijn); }
+#top#top#top#top#top#top#top#top#top .bv-compact li + li { border-top: 1px solid var(--gp-lijn); }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-rij { grid-template-columns: 64px minmax(0, 1fr) 20px; gap: 0 16px; min-height: 96px; padding: 16px 8px; color: var(--gp-inkt); }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-rij:active { background: rgba(90, 60, 25, .07); }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-rij-icoon { width: 64px; }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-icoon { width: 44px; }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-icoon-rond { width: 64px; height: 64px; box-shadow: 0 0 0 2px var(--gp-rand), 0 2px 6px rgba(30, 15, 5, .3); }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-rij-tekst b { font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--gp-inkt); }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-rij-tekst small { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht); }
+#top#top#top#top#top#top#top#top#top .bv-compact .bv-pijl { width: 20px; height: 20px; color: var(--gp-goud); }
+/* Gebedspaneel zonder ronde beelden (9-12-2026): tekst en pijl; de rest van de rij blijft gelijk */
+.vm2 { display: grid; grid-template-columns: minmax(0, 1fr); }
