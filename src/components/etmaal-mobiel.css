@@ -143,3 +143,20 @@ html:not(.lees-nacht) #top#top#top#top#top#top#top#top#top .em-laag .am-kop.is-l
 .em-over .em-kaart-kruis { width: 20px; height: 20px; opacity: .8; }
 .em-over .em-kaart-tekst b { font-size: 18px; }
 .em-over .em-kaart-tekst span { font-size: 14.5px; }
+/* ---------- Beoordeling 10-12-2026 ---------- */
+/* Lijnen tussen de rijen gelijk aan Vandaag, Adem en het Psalter (ook Week en Jaar gebruiken .em-lijst) */
+.em-lijst { --em-lijn: rgba(185, 148, 85, .45); border-top-color: var(--em-lijn); }
+.em-lijst li { border-bottom-color: var(--em-lijn); }
+html.donker .em-lijst { --em-lijn: rgba(232, 181, 79, .3); }
+
+/* "Over dit moment" als rij zonder kader onder de gebedskaart, met een lijn erboven */
+#top#top#top#top#top#top#top#top#top#top .em-kaart.em-over { margin: 0 -4px; padding: 16px 8px; border: 0; border-top: 1px solid rgba(185, 148, 85, .45); border-radius: 0; background: none; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .em-kaart.em-over { background: none !important; border-color: transparent !important; border-top-color: rgba(232, 181, 79, .3) !important; }
+
+/* Een zachte tint bij het indrukken (op een telefoon is er geen hover) */
+:is(.em-lijst a, .em-nu, .em-kaart) { position: relative; }
+:is(.em-lijst a, .em-nu, .em-kaart)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(90, 60, 25, .07); opacity: 0; transition: opacity .15s; pointer-events: none; }
+:is(.em-lijst a, .em-nu, .em-kaart):active::before { opacity: 1; transition: none; }
+html.donker :is(.em-lijst a, .em-nu, .em-kaart)::before { background: rgba(232, 181, 79, .1); }
+/* De gebedskaart gebruikt ::before en ::after al voor haar omlijsting (index.css): daar een lichte demping */
+.em-bid:active { filter: brightness(.96); }

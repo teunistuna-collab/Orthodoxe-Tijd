@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { datumMetKerk, daysBetween, formatDag, formatKort, formatLang, hoofdletter, kerkRegel } from '../lib/kalender';
@@ -9,6 +9,7 @@ import { PASCHA_INFO } from '../lib/cyclusTeksten';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { AftelKaart, InfoRegels, Rij } from './CyclusMobiel';
 import { SIERKRUIS } from './symbolen';
+import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import './etmaal-mobiel.css';
 import './geboorte-mobiel.css';
 import './pascha-mobiel.css';
@@ -113,9 +114,8 @@ function Hoofd({ cyclus }: { cyclus: Paascyclus }) {
 
         {/* Binnen de cyclus: de periode van vandaag met de kleur en het vasten van vandaag. Daarbuiten (het grootste deel van
             het jaar) eerlijk de eerstvolgende periode, zonder de gegevens van vandaag erbij (die horen niet bij die periode). */}
-        <div className="gm-kaart gm-vandaag">
-          {stap ? (
-            <>
+        {stap ? (
+          <div className="gm-kaart gm-vandaag">
               <h2 className="gm-kaart-titel">Vandaag in de Paschacyclus</h2>
               <p className="gm-datumregel">{hoofdletter(formatLang(vandaag))}</p>
               <p className="kerk-regel">{kerkRegel(vandaag, mode)}</p>
@@ -124,20 +124,15 @@ function Hoofd({ cyclus }: { cyclus: Paascyclus }) {
               <p className="gm-tekst">{stap.short}</p>
               <InfoRegels datum={vandaag} mode={mode} />
               <a className="gm-knop" href={`#pascha/${stap.key}`}>Lees meer over deze periode <ChevronRight aria-hidden="true" /></a>
-            </>
-          ) : (
-            <>
-              <h2 className="gm-kaart-titel">De Paschacyclus begint over {daysBetween(vandaag, eerste.van)} {daysBetween(vandaag, eerste.van) === 1 ? 'dag' : 'dagen'}</h2>
-              <p className="gm-periode">{eerste.label}</p>
-              <p className="gm-bereik">Begint op {datumMetKerk(eerste.van, mode, false)}</p>
-              <p className="gm-tekst">{eerste.short}</p>
-              <a className="gm-knop" href={`#pascha/${eerste.key}`}>Lees meer over deze periode <ChevronRight aria-hidden="true" /></a>
-            </>
-          )}
-        </div>
+          </div>
+        ) : (
+          // Buiten de cyclus is de aftelling tot Pascha de enige kaart; de eerstvolgende periode is een rij (10-12-2026)
+          <h2 className="am-label gm-kop">De Paschacyclus</h2>
+        )}
         {stap && aftel}
 
         <ul className="gm-lijst pm2-naar-cyclus">
+          {!stap && <Rij href={`#pascha/${eerste.key}`} titel={eerste.label} onder={`Begint over ${daysBetween(vandaag, eerste.van)} ${daysBetween(vandaag, eerste.van) === 1 ? 'dag' : 'dagen'} · ${datumMetKerk(eerste.van, mode, false)}`} />}
           <Rij href="#pascha/cyclus" titel="De tien perioden" onder="Van de voorbereidende zondagen tot Pinksteren" />
         </ul>
 
@@ -152,35 +147,30 @@ function Hoofd({ cyclus }: { cyclus: Paascyclus }) {
 
 // 2. De Paschacyclus
 function Overzicht({ cyclus }: { cyclus: Paascyclus }) {
-  const jaar = useApp().vandaag.getUTCFullYear();
+  // Het jaar één keer bovenaan (het jaar van Pascha), de data in de lijst zonder jaar (10-12-2026)
+  const jaar = cyclus.stappen.find((s) => s.key === 'pascha')!.van.getUTCFullYear();
+  // Tijdens de cyclus staat de periode van nu bij het openen direct in beeld (zonder animatie)
+  const papier = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    papier.current?.querySelector('.gm-rij.is-nu')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, []);
   return (
     <Laag className="em-laag gm-laag gm-overzicht pm2-laag" label="De Paschacyclus">
-      <Kop terug="#pascha" licht slim />
-      <div className="gm-laag-papier">
+      <Kop terug="#pascha" licht merk={false} slim />
+      <div ref={papier} className="gm-laag-papier">
         <h1 className="gm-laag-titel" tabIndex={-1}>De Paschacyclus</h1>
-        <p className="gm-laag-onder">Van het Kruis naar de Verrijzenis</p>
+        <p className="gm-laag-onder">Pascha {jaar}</p>
         <Sierlijn />
         <p className="gm-tekst gm-midden">{INLEIDING}</p>
         {DELEN.map((d) => (
           <section key={d.titel} aria-label={d.titel}>
             <h2 className="am-label pm2-sectie pm2-deel">{d.titel}</h2>
             <ul className="gm-lijst gm-dagen">
-              {d.keys.map((k) => cyclus.stappen.find((s) => s.key === k)!).map((s) => <Rij key={s.key} href={`#pascha/${s.key}`} datum={bereikMetJaar(s, jaar)} titel={s.label} onder={s.short} nu={s.key === cyclus.huidige} />)}
+              {d.keys.map((k) => cyclus.stappen.find((s) => s.key === k)!).map((s) => <Rij key={s.key} href={`#pascha/${s.key}`} datum={bereik(s)} titel={s.label} onder={s.short} nu={s.key === cyclus.huidige} />)}
             </ul>
           </section>
         ))}
-        <h2 className="am-label gm-kop">Meer over Pascha</h2>
-        <ul className="pm2-meer">
-          {VERDIEPING.map((v) => (
-            <li key={v.key}>
-              <a href={`#pascha/lees/${v.key}`}>
-                <span className="em-kaart-kruis">{SIERKRUIS}</span>
-                <span>{v.titel}</span>
-                <ChevronRight className="am-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* Geen "Meer over Pascha" hier: de hoofdpagina heeft die lijst al en Terug gaat daarheen (10-12-2026) */}
       </div>
     </Laag>
   );
@@ -197,9 +187,17 @@ function Periode({ stap, cyclus }: { stap: Stap; cyclus: Paascyclus }) {
   const inhoud = STAP_INHOUD[stap.key];
   const verder = (inhoud.sections ?? []).flatMap((s) => s.paragraphs ?? []).slice(1, 3);
   const isVandaag = feest && vandaag.getTime() === stap.van.getTime();
+  // Bladeren naar de vorige of volgende periode (vegen of de rijen onderaan): de periode schuift in, de laag blijft staan
+  const vlakRef = useRef<HTMLDivElement>(null);
+  const vorige = cyclus.stappen[i - 1];
+  const volgende = cyclus.stappen[i + 1];
+  const richting = useBladerIn(vlakRef);
+  const veeg = useVeegBlader(vlakRef, vorige && `#pascha/${vorige.key}`, volgende && `#pascha/${volgende.key}`);
   return (
-    <Laag className={`em-laag gm-laag gm-periodelaag pm2-laag ${SFEER[stap.key]}${feest ? ' is-feest' : ''}`} label={stap.label}>
-      <Kop terug="#pascha/cyclus" merk slim />
+    <Laag className={`em-laag gm-laag gm-periodelaag pm2-laag ${SFEER[stap.key]}${feest ? ' is-feest' : ''}${richting ? ' is-blader' : ''}`} label={stap.label}>
+      {/* Het merk alleen op de hoofdpagina (10-12-2026) */}
+      <Kop terug="#pascha/cyclus" slim />
+      <div ref={vlakRef} className="gm-veeg" {...veeg}>
       <Banner beeld={bannerVoor(stap.key, stap.offsetRange[0])} className={feest ? 'is-hoogfeest' : ''}>
         {feest ? (
           <p className="pm2-groet">„{GROET[0]}”<br />„{GROET[1]}”</p>
@@ -238,7 +236,7 @@ function Periode({ stap, cyclus }: { stap: Stap; cyclus: Paascyclus }) {
             <h2 className="am-label pm2-sectie">Betekenis</h2>
             <p className="gm-tekst">{eersteAlinea(stap.key)}</p>
             <h2 className="am-label pm2-sectie">Liturgische informatie</h2>
-            <InfoRegels datum={stap.van} mode={mode} plaats={`Periode ${i + 1} van 10`} />
+            <InfoRegels datum={stap.van} mode={mode} />
             {(verder.length > 0 || (icoon && !icoon.periode)) && (
               <>
                 <h2 className="am-label pm2-sectie">Over deze periode</h2>
@@ -256,8 +254,22 @@ function Periode({ stap, cyclus }: { stap: Stap; cyclus: Paascyclus }) {
         {/* De cyclus als een weg: de vorige en de volgende periode */}
         <h2 className="am-label pm2-sectie">Verder in de Paschacyclus</h2>
         <ul className="gm-lijst gm-dagen">
-          {verwant.map((s) => <Rij key={s.key} href={`#pascha/${s.key}`} titel={s.label} onder={`${cyclus.stappen.indexOf(s) < i ? 'Vorige periode' : 'Volgende periode'} · ${bereik(s)}`} />)}
+          {verwant.map((s) => {
+            const r = cyclus.stappen.indexOf(s) < i ? 'vorige' : 'volgende';
+            return (
+              <li key={s.key}>
+                <a className="gm-rij" href={`#pascha/${s.key}`} onClick={bladerKlik(r)}>
+                  <span className="gm-rij-tekst">
+                    <b>{s.label}</b>
+                    <span>{r === 'vorige' ? 'Vorige periode' : 'Volgende periode'} · {bereik(s)}</span>
+                  </span>
+                  <ChevronRight className="am-pijl" aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
         </ul>
+      </div>
       </div>
     </Laag>
   );

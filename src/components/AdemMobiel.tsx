@@ -1,5 +1,5 @@
-import { useEffect, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { BookOpen, ChevronRight, Heart } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { BookOpen, Check, ChevronRight, Heart } from 'lucide-react';
 import { ADEM_INLEIDING, ADEM_POPUPS } from '../lib/cyclusTeksten';
 import { bewaarVorm, leesVorm, useVormen, type Vorm } from '../lib/jezusgebed';
 import { BLAD, HANDEN, KRUIS } from './symbolen';
@@ -7,6 +7,9 @@ import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { herkomstVan, vorigeAdres } from '../lib/vorigAdres';
 import { terugNaarGroep } from '../lib/navigatie';
 import KaarsHoek from './KaarsHoek';
+import { rustig } from '../lib/sluiten';
+
+const ZACHT = 'cubic-bezier(.22, 1, .36, 1)';
 
 // Adem op mobiel (< 768 px), volgens de goedgekeurde mock-up (mobile/docs/mockups/goedgekeurd/08-adem.png), vier weergaven:
 //   #adem                  1. de gebedshoek met het Jezusgebed, "Begin met bidden" en de vier verdiepingen
@@ -108,10 +111,32 @@ const TEMPI = [
 function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
   // Vanuit Bidden ("Bid het Jezusgebed") gaat Terug naar Bidden, ook nadat je een andere gebedsvorm koos
   const [terug] = useState(() => herkomstVan('#adem/bidden', '#adem', (v) => /^#adem\/(bidden|vormen)/.test(v)));
-  const [actief, setActief] = useState(false);
-  const [hulp, setHulp] = useState(metAdem);
+  // De ademhulp is één schakelaar: aan = het ritme loopt en de tempi staan erboven
+  const [actief, setActief] = useState(metAdem);
   const [kaars, setKaars] = useState(false);
+  // Aansteken (knop of de kaars zelf): een tikje op het moment van de vonk, waar het toestel dat kan (niet op iPhone)
+  // De knop "Kaars aansteken" krimpt weg in plaats van te verdwijnen, zodat de andere knoppen meeglijden naar het midden
+  const kaarsKnop = useRef<HTMLButtonElement>(null);
+  const [kaarsKnopWeg, setKaarsKnopWeg] = useState(false);
+  const steekAan = () => {
+    if (kaars) return;
+    navigator.vibrate?.(6);
+    setKaars(true);
+    const knop = kaarsKnop.current;
+    if (!knop || rustig()) return setKaarsKnopWeg(true);
+    knop
+      .animate([{ maxWidth: `${knop.offsetWidth}px`, opacity: 1 }, { maxWidth: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: '-8px', borderWidth: '0px', opacity: 0 }], { duration: 200, easing: ZACHT, fill: 'forwards' })
+      .finished.then(() => setKaarsKnopWeg(true), () => {});
+  };
   useEffect(() => bewaarVorm(vorm.id), [vorm.id]);
+  // Een andere gebedsvorm: het scherm blijft staan, alleen de vorm en het gebed wisselen met een vervaging
+  const tekstRef = useRef<HTMLDivElement>(null);
+  const vorigeVorm = useRef(vorm.id);
+  useLayoutEffect(() => {
+    if (vorigeVorm.current === vorm.id) return;
+    vorigeVorm.current = vorm.id;
+    tekstRef.current?.querySelectorAll('.am-bid-vorm, .am-bid-gebed').forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: ZACHT }));
+  }, [vorm.id]);
   const [tempo, setTempo] = useState<(typeof TEMPI)[number]>(() => {
     try {
       return TEMPI.find((t) => t.id === localStorage.getItem('adem-tempo')) ?? TEMPI[0];
@@ -119,8 +144,27 @@ function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
       return TEMPI[0];
     }
   });
+  // Het ritme dat loopt: een nieuw tempo gaat pas in bij de volgende inademing (niet midden in een adem)
+  const [ritme, setRitme] = useState(tempo.sec);
+  const herstart = useRef(false);
+  const fasenRef = useRef<HTMLParagraphElement>(null);
+  const opNieuweAdem = () => {
+    if (ritme === tempo.sec) return;
+    herstart.current = true;
+    setRitme(tempo.sec);
+  };
+  useLayoutEffect(() => {
+    if (!herstart.current) return;
+    herstart.current = false;
+    fasenRef.current?.querySelectorAll('span').forEach((s) => s.getAnimations().forEach((a) => (a.currentTime = 0)));
+  }, [ritme]);
+  const wisselAdem = () => {
+    if (!actief) setRitme(tempo.sec);
+    setActief((a) => !a);
+  };
   const kies = (t: (typeof TEMPI)[number]) => {
     setTempo(t);
+    if (!actief) setRitme(t.sec);
     try {
       localStorage.setItem('adem-tempo', t.id);
     } catch {
@@ -130,42 +174,37 @@ function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
   return (
     <Laag className="am-bid" label="Het Jezusgebed">
       {/* De gebedshoek met een kaars die je zelf aansteekt (KaarsHoek) */}
-      <KaarsHoek aan={kaars} steekAan={() => setKaars(true)} />
+      <KaarsHoek aan={kaars} steekAan={steekAan} />
       <Kop terug={terug} slim />
-      <div className={`am-bid-tekst adem-ritme${actief ? ' is-actief' : ''}`} style={{ '--adem-duur': `${tempo.sec}s` } as CSSProperties}>
+      <div ref={tekstRef} className={`am-bid-tekst adem-ritme${actief ? ' is-actief' : ''}`} style={{ '--adem-duur': `${actief ? ritme : tempo.sec}s` } as CSSProperties}>
         <h1 className="sr-only" tabIndex={-1}>Het Jezusgebed, {vorm.titel.toLowerCase()}</h1>
         <p className="am-bid-vorm" aria-hidden="true">{vorm.titel}</p>
         <Sierlijn licht />
         <p className="am-bid-gebed"><Gebedsregels tekst={vorm.tekst} /></p>
         {/* Altijd dezelfde ruimte, zodat het gebed niet verspringt als de ademhulp begint */}
-        <p className="am-fasen" aria-hidden="true" style={{ visibility: actief ? 'visible' : 'hidden' }}>
-          <span className="adem-in">Inademen</span> · <span className="adem-uit">Uitademen</span>
+        <p ref={fasenRef} className="am-fasen" aria-hidden="true" style={{ visibility: actief ? 'visible' : 'hidden' }}>
+          <span className="adem-in" onAnimationIteration={opNieuweAdem}>Inademen</span> · <span className="adem-uit">Uitademen</span>
         </p>
         <Sierlijn licht />
-        {/* Kaars, ademhulp en gebedsvorm naast elkaar; de tempi verschijnen erboven zodra de ademhulp aan staat */}
+        {/* Kaars, ademhulp en gebedsvorm naast elkaar; de tempi erboven zolang de ademhulp aan staat. Hun plek is er altijd,
+            zodat het gebed niet verspringt als de ademhulp aangaat. */}
         <div className="am-steun">
-          {hulp && (
-            <div className="am-tempo" role="group" aria-label="Tempo van de ademhulp">
-              {TEMPI.map((t) => (
-                <button key={t.id} type="button" aria-pressed={tempo.id === t.id} onClick={() => kies(t)}>
-                  {t.label} <span className="am-sec">{t.sec} s</span>
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="am-knoppen">
-            {!kaars && (
-              <button type="button" className="am-start" onClick={() => setKaars(true)}>Steek aan</button>
-            )}
-            {!hulp ? (
-              <button type="button" className="am-start" onClick={() => setHulp(true)}>Ademhulp</button>
-            ) : (
-              <button type="button" className="am-start" onClick={() => setActief((a) => !a)} aria-label={actief ? 'Stop de ademhulp' : 'Start de ademhulp'}>
-                {actief ? 'Stop' : 'Start'}
+          <div className={`am-tempo${actief ? '' : ' is-verborgen'}`} role="group" aria-label="Tempo van de ademhulp" aria-hidden={!actief}>
+            {TEMPI.map((t) => (
+              <button key={t.id} type="button" aria-pressed={tempo.id === t.id} onClick={() => kies(t)}>
+                {t.label} <span className="am-sec">{t.sec} s</span>
               </button>
+            ))}
+          </div>
+          <div className="am-knoppen">
+            {!kaarsKnopWeg && (
+              <button ref={kaarsKnop} type="button" className="am-start am-kaarsknop" onClick={steekAan} disabled={kaars}>Kaars aansteken</button>
             )}
-            <a className="am-start" href={`#adem/vormen/${vorm.id}`} aria-label={`Gebedsvorm: ${vorm.titel}. Kies een andere vorm`}>
-              Vorm
+            <button type="button" className="am-start" aria-pressed={actief} onClick={wisselAdem}>
+              Ademhulp
+            </button>
+            <a className="am-start" href={`#adem/vormen/${vorm.id}`} aria-label={`Andere vorm. Nu: ${vorm.titel}`}>
+              Andere vorm
             </a>
           </div>
           <p className="sr-only" aria-live="polite">{actief ? `Ademhulp gestart: adem rustig in en uit, ongeveer ${tempo.sec / 2} seconden per fase.` : ''}</p>
@@ -221,7 +260,7 @@ function Vormen({ huidig, vormen }: { huidig: string; vormen: Vorm[] }) {
   };
   return (
     <Laag className="am-lees am-vormen" label="Kies een gebedsvorm">
-      <Kop terug={`#adem/bidden/${huidig}`} licht slim />
+      <Kop terug={`#adem/bidden/${huidig}`} licht merk={false} slim />
       <div className="am-vormen-vlak">
         <h1 className="am-lees-titel am-vormen-titel" tabIndex={-1}>Het Jezusgebed</h1>
         <p className="am-vormen-onder">Kies een gebedsvorm. De ademhulp kun je bij elke vorm aanzetten.</p>
@@ -233,7 +272,7 @@ function Vormen({ huidig, vormen }: { huidig: string; vormen: Vorm[] }) {
                   <b>{v.titel}</b>
                   <span>{v.onder ?? v.tekst}</span>
                 </span>
-                <ChevronRight className="am-pijl" aria-hidden="true" />
+                {v.id === huidig ? <Check className="am-vink" strokeWidth={2} aria-hidden="true" /> : <ChevronRight className="am-pijl" aria-hidden="true" />}
               </a>
             </li>
           ))}
@@ -261,7 +300,8 @@ export default function AdemMobiel() {
   return (
     <>
       <Begin laatste={laatste} />
-      {soort === 'bidden' && <Bidden key={vorm.id} vorm={sleutel === 'adem' ? vormen[0] : vorm} metAdem={sleutel === 'adem'} />}
+      {/* Het gebedsscherm blijft onder de vormkeuze staan: een nieuwe vorm wisselt alleen de tekst (kaars en ademhulp blijven) */}
+      {(soort === 'bidden' || (soort === 'vormen' && vorigeAdres().startsWith('#adem/bidden'))) && <Bidden vorm={sleutel === 'adem' ? vormen[0] : vorm} metAdem={sleutel === 'adem'} />}
       {soort === 'vormen' && <Vormen huidig={vorm.id} vormen={vormen} />}
       {soort === 'lees' && sleutel in ADEM_POPUPS && <Lezen key={sleutel} onderwerp={sleutel as Onderwerp} />}
     </>

@@ -164,3 +164,57 @@ html.lees-nacht .pm-blader-nr { color: rgba(234, 220, 198, .7); }
 
 /* Kathisma-knoppen bij "Vandaag in het Psalter": tikvlak van 44 px */
 .pm-papier .psl a.psl-kathisma { min-height: 48px; }
+
+/* ---------- Beoordeling 10-12-2026 ---------- */
+/* Tegels zonder kathisma-label (de kop zegt het al): het nummer draagt, het bereik eronder */
+#top#top#top#top#top#top#top#top .pm-raster a { gap: 8px; }
+/* Kathisma zonder één psalmtekst: gestippeld, zoals de lege psalmen in de lijst */
+#top#top#top#top#top#top#top#top .pm-raster a.is-zonder-tekst { border-style: dashed; background: rgba(255, 250, 238, .3); box-shadow: none; }
+.pm-raster a.is-zonder-tekst b { color: #5d4c39; font-style: italic; }
+/* Tikreactie: een zachte tint op het moment van aanraken (zoals Instellingen en Kalender) */
+:is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .pm .psl a.psl-kathisma, .pm-alle-pagina .psr-rij, .pm-alle-pagina .ot-psalmraster button) { position: relative; }
+:is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .pm .psl a.psl-kathisma, .pm-alle-pagina button.psr-rij, .pm-alle-pagina a.psr-rij, .pm-alle-pagina .ot-psalmraster button)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(90, 60, 25, .07); opacity: 0; transition: opacity .2s; pointer-events: none; }
+:is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .pm .psl a.psl-kathisma, .pm-alle-pagina button.psr-rij, .pm-alle-pagina a.psr-rij, .pm-alle-pagina .ot-psalmraster button:enabled):active::before { opacity: 1; transition: none; }
+html.donker :is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .pm .psl a.psl-kathisma, .pm-alle-pagina button.psr-rij, .pm-alle-pagina a.psr-rij, .pm-alle-pagina .ot-psalmraster button)::before { background: rgba(232, 181, 79, .08); }
+/* Tekstlinks (bladeren, naar de kathisma's): kort vervagen */
+:is(.pm-blader a, .pm-alle) { transition: opacity .2s; }
+:is(.pm-blader a, .pm-alle):active { opacity: .55; transition: none; }
+/* Wat voor Metten en Vespers samen geldt: één keer onder de kaart */
+.pm-vandaag .psl-gedeeld { padding: 0 0 12px; }
+
+/* ---------- Beweging 10-12-2026 ---------- */
+/* Bladeren: de laag blijft staan (geen venster-in van onderen); alleen de tekst schuift van opzij in (PsalterLezer) */
+.am-laag.pm-lees.is-blader:not(.is-sluitend) { animation: none; }
+/* Vegen over de tekst: verticaal scrollen en zoomen blijven aan de browser, horizontaal is bladeren */
+.pm-lees-vlak { touch-action: pan-y pinch-zoom; }
+/* Aa-paneel: klapt open en langs dezelfde weg weer dicht (4px ruimte zodat de focusrand niet wordt afgesneden) */
+.pm-lees .am-lb { flex-shrink: 0; padding-block: 4px; overflow: hidden; animation: pm-lb-in .2s cubic-bezier(.22, 1, .36, 1); }
+.pm-lees .am-lb.is-sluitend { animation: pm-lb-uit .18s ease-in forwards; }
+@keyframes pm-lb-in { from { max-height: 0; margin-top: 0; opacity: 0; } to { max-height: 80px; opacity: 1; } }
+@keyframes pm-lb-uit { from { max-height: 80px; opacity: 1; } to { max-height: 0; margin-top: 0; opacity: 0; } }
+/* Verder lezen: het vers waar je instapt licht even op en vervaagt dan */
+.pm-vers { border-radius: 4px; transition: background-color .8s ease-out, box-shadow .8s ease-out; }
+.pm-vers.is-hervat { background-color: rgba(184, 145, 63, .18); box-shadow: 0 0 0 8px rgba(184, 145, 63, .18); transition: none; }
+/* ---------- Geen kaders (10-12-2026), zoals Vandaag en Instellingen: Verder lezen, Vandaag in het Psalter, de stasen en de
+   psalmrijen direct op het perkament, gescheiden door een fijne lijn; het symbool los in een kolom van 50px. Knoppen
+   (Bid de volledige kathisma, de kathisma-knoppen) en het raster van twintig houden hun vorm. ---------- */
+.pm { --pm-lijn: rgba(185, 148, 85, .45); }
+html.donker .pm { --pm-lijn: rgba(232, 181, 79, .3); }
+.pm-lijst, .pm-stasen { gap: 0; }
+:is(.pm-lijst, .pm-stasen) li + li { border-top: 1px solid var(--pm-lijn); }
+#top#top#top#top#top#top#top#top#top :is(.pm-verder, .pm-stasis, .pm-psalm) { min-height: 64px; padding: 16px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#top#top#top#top#top#top#top#top#top :is(.pm-verder-boek, .pm-tegel) { width: 50px; height: 48px; border: 0; background: none; }
+/* Verder lezen staat los: een lijn eronder */
+#top#top#top#top#top#top#top#top#top .pm-verder { border-bottom: 1px solid var(--pm-lijn); }
+/* Vandaag in het Psalter: geen kaart, de diensten met hun eigen lijnen */
+.pm-vandaag { padding: 0 8px; border: 0; border-radius: 0; background: none; }
+/* Psalmen zonder tekst: geen stippelkader meer; de cursieve regel en het ontbreken van de pijl zeggen het */
+#top#top#top#top#top#top#top#top#top .pm-psalm.is-zonder-tekst { background: none; }
+/* De lijst van alle psalmen (beginpagina) */
+#top#top#top#top#top#top#top#top main .pm-alle-pagina .psr-lijst { gap: 0; }
+#top#top#top#top#top#top#top#top main .pm-alle-pagina .psr-lijst > .psr-rij + .psr-rij.psr-rij { border-top: 1px solid var(--pm-lijn) !important; }
+#top#top#top#top#top#top#top#top main .pm-alle-pagina :is(.psr-rij, div.psr-rij.is-zonder-tekst) { border: 0 !important; border-radius: 0; background: none !important; }
+#top#top#top#top#top#top#top#top main .pm-alle-pagina .psr-rij.is-uur { box-shadow: inset 3px 0 0 var(--pm-rood); }
+@media (hover: hover) { #top#top#top#top#top#top#top#top#top :is(.pm-verder, .pm-stasis, a.pm-psalm):hover { background: rgba(90, 60, 25, .04); } }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.pm-verder, .pm-vandaag, .psr-rij, .pm-stasis, .pm-psalm, .pm-verder-boek, .pm-tegel) { background: none !important; border-color: transparent !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .pm-verder { border-bottom-color: var(--pm-lijn) !important; }

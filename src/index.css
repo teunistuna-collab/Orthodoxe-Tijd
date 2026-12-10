@@ -2475,3 +2475,6 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
   #top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .ot-zoekveld, .pm-zoek) input::placeholder { color: var(--gedempt); }
   :is(.vg-hl-zoek, .ot-zoekveld, .pm-zoek) input::-webkit-search-cancel-button { display: none; }
 }
+/* Begrippen in lopende leestekst blijven inline: de algemene tikhoogte van 48px voor knoppen (hierboven) rekte anders
+   de regel op waarin het begrip staat (10-12-2026). Inline tekstlinks vallen onder de uitzondering voor tikdoelen. */
+#top#top#top#top#top#top#top#top#top#top#top#top main .bg-woord { display: inline !important; min-height: 0 !important; }

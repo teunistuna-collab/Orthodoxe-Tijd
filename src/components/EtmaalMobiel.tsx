@@ -111,7 +111,8 @@ function Dienst({ d }: { d: ServiceMapping }) {
   const [herkomst] = useState(() => herkomstVan(`#etmaal/${slug}`, '#etmaal'));
   return (
     <Laag className="em-laag em-dienst" label={naamVan(d)}>
-      <Kop terug={herkomst} merk slim />
+      {/* Het merk alleen op het overzicht, niet op elk uur (10-12-2026) */}
+      <Kop terug={herkomst} slim />
       <div className="em-dienst-beeld">
         <img src={beeldVan(d).src} alt="" width={beeldVan(d).b} height={beeldVan(d).h} decoding="async" />
         <div className="em-dienst-tekst">

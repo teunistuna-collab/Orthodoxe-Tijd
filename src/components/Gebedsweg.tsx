@@ -120,7 +120,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
     <Laag className="gw gw-begin" label={gebedTitel(d)}>
       <div className="gw-banner">
         <img src={`/images/etmaal/onder/${slug}.webp`} alt="" width={900} height={507} decoding="async" />
-        <Kop terug={terug} merk slim={slim} />
+        <Kop terug={terug} slim={slim} />
         <div className="gw-banner-tekst">
           <h1 tabIndex={-1}>{gebedTitel(d)}</h1>
           <p>{d.hoofdgedachtenis}</p>

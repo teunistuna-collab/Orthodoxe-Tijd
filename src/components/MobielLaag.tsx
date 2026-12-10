@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
 import { SLUITDUUR, rustig } from '../lib/sluiten';
@@ -117,13 +117,15 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
 
 /** Leesweergave op warm perkament (Adem en Etmaal): kopbalk met Terug, tekstgrootte en delen; daaronder het ornament,
  *  de titel, een sierlijn, de inleiding en de tekst. De tekst volgt de leesbediening (lees-vlak / lees-tekst). */
-export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; children: ReactNode }) {
+/** `vlak`: extra eigenschappen voor het leesvlak, bijv. ref en touch-handlers om te bladeren (lib/bladeren.ts). */
+export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; children: ReactNode }) {
   const [bediening, setBediening] = useState(false);
   return (
     <Laag className={`am-lees ${className}`} label={titel}>
       <Kop
         terug={terug}
         licht
+        merk={false}
         slim={slim}
         rechts={
           <>
@@ -135,7 +137,7 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         }
       />
       {bediening && <Leesbediening className="am-lb" />}
-      <article className="am-lees-vlak lees-vlak">
+      <article className="am-lees-vlak lees-vlak" {...vlak}>
         {boven}
         <h1 className="am-lees-titel" tabIndex={-1}>{titel}</h1>
         {ondertitel && <p className="am-lees-ondertitel">{ondertitel}</p>}

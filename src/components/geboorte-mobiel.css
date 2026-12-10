@@ -55,8 +55,7 @@
 #top#top#top#top#top#top#top#top .gm-knop-donker { display: inline-flex; margin-top: 16px; border-color: #5a3519; background: #5a3519; color: #fbf1dc !important; }
 #top#top#top#top#top#top#top#top .gm-knop-breed { margin: 12px 0 4px; }
 
-/* Link naar de cyclus en de lijsten: geen ronde iconen, rustige regels met datum eronder */
-.gm-cycluslink { display: flex; align-items: center; gap: 12px; text-align: left; }
+/* De lijsten: geen ronde iconen, rustige regels met datum eronder */
 .gm-rij-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; font-family: var(--font-lees); }
 .gm-rij-tekst b { font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--gm-inkt); }
 .gm-rij-tekst span { font-size: 15px; line-height: 1.3; color: var(--gm-gedempt); }
@@ -79,8 +78,6 @@
 .gm-laag-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 19px; color: var(--gm-gedempt); }
 .gm-laag .am-sierlijn { margin: 8px auto 8px; color: rgba(172, 121, 47, .75); }
 .gm-dagen { margin-top: 8px; }
-.gm-over { margin-top: 16px; text-align: center; }
-.gm-over .gm-tekst { text-align: center; }
 #top#top#top#top#top#top#top#top#top#top .gm-sectie { margin: 16px 4px 4px; font-family: var(--font-lees) !important; font-size: 22px; font-weight: 500; letter-spacing: 0; text-align: left; text-transform: none; color: var(--gm-inkt) !important; }
 .gm-concept { margin: 8px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--gm-gedempt); text-align: left; }
 .gm-sfeer { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 16px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 6px; object-fit: cover; box-shadow: 0 3px 10px rgba(60, 35, 15, .2); }
@@ -92,7 +89,7 @@
 .gm-feestkaart > span { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; border-radius: 6px; background: rgba(250, 240, 218, .94); font-family: var(--font-lees); font-size: 18px; color: var(--gm-inkt); box-shadow: 0 2px 8px rgba(30, 15, 5, .3); }
 .gm-feestkaart svg { width: 18px; height: 18px; }
 
-#top#top#top#top#top#top#top#top :is(.gm-rij, .gm-knop, .gm-feestkaart, .gm-cycluslink, .gm-aftel):focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.gm-rij, .gm-knop, .gm-feestkaart, .gm-aftel):focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
 .gm-lees-icoon { display: block; width: min(70%, 260px); height: auto; margin: 8px auto 8px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; box-shadow: 0 4px 12px rgba(60, 35, 15, .25); }
 .gm-banner.is-kerst img { object-position: 50% 40%; }
 /* In de laag (flex-kolom) niet laten krimpen, anders valt de banner weg en daarmee de afgeronde overgang */
@@ -136,3 +133,21 @@ html.lees-nacht .am-lees-vlak .gm-blader { border-top-color: rgba(224, 183, 101,
 .gm.gb-licht .gm-periode, .gm-laag.gb-licht .gm-laag-titel { color: #8a5a10 !important; }
 .gm.gb-licht .am-sierlijn, .gm-laag.gb-licht .am-sierlijn { color: #b8892a; }
 .gm.gb-licht .gm-aftel, .gm-laag.gb-licht .gm-info { box-shadow: 0 0 0 1px rgba(201, 162, 39, .35), 0 4px 16px rgba(201, 162, 39, .25); }
+/* ---------- Beoordeling 10-12-2026 (Pascha en Geboorte) ---------- */
+/* Lijnen gelijk aan Vandaag, Adem, het Psalter, Etmaal en Week */
+.gm-lijst { border-top-color: rgba(185, 148, 85, .45); }
+.gm-lijst li { border-bottom-color: rgba(185, 148, 85, .45); }
+html.donker .gm-lijst, html.donker .gm-lijst li { border-color: rgba(232, 181, 79, .3); }
+/* Een zachte tint bij het indrukken (::before en ::after van de rij zijn al het ruitje en de streep van nu) */
+.gm-rij { transition: background-color .15s; }
+#top#top#top#top#top#top#top#top#top .gm-rij:active { background-color: rgba(90, 60, 25, .07); transition: none; }
+html.donker #top#top#top#top#top#top#top#top#top .gm-rij:active { background-color: rgba(232, 181, 79, .1); }
+/* Knoppen en de kaders (aftelling) dimmen even */
+:is(.gm-knop, .gm-aftel, .gm-feestkaart):active { filter: brightness(.94); }
+
+/* Beoordeling 10-12-2026 (Geboorte; bladeren ook Pascha) */
+/* In de cyclus: de aftelling als regel in de kaart van vandaag */
+.gm-aftelregel { margin: 8px 0 0; font-family: var(--font-lees); font-size: 17px; font-style: italic; color: var(--gm-inkt); }
+/* Bladeren tussen de perioden: de laag blijft staan, alleen de periode schuift in (lib/bladeren.ts) */
+.am-laag:is(.gm-periodelaag, .gm-lees).is-blader:not(.is-sluitend) { animation: none; }
+:is(.gm-veeg, .gm-lees .am-lees-vlak) { touch-action: pan-y pinch-zoom; }

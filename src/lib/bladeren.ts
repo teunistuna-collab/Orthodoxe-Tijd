@@ -1,0 +1,108 @@
+import { useLayoutEffect, useRef, useState, type MouseEvent, type RefObject, type TouchEvent } from 'react';
+import { rustig } from './sluiten';
+
+// Bladeren tussen pagina's van dezelfde reeks (de dagen van de week, de perioden van Pascha): vegen over de inhoud of de
+// knoppen onderaan. De oude pagina glijdt met de vaart van de vinger weg, de nieuwe schuift van dezelfde kant in; de laag
+// zelf blijft staan (klasse is-blader op de laag) en loopt in tint over van de vorige pagina naar de eigen tint. Bladeren
+// vervangt de stap in de geschiedenis, zodat de terugknop van de telefoon naar het overzicht gaat, niet langs alle pagina's.
+// Dezelfde beweging als in de Psalter-lezer (PsalterMobiel.tsx).
+
+const ZACHT = 'cubic-bezier(.22, 1, .36, 1)';
+type Richting = 'vorige' | 'volgende';
+
+// Het laatste bladeren: richting en de tint van de laag die je verliet; alleen kort geldig, zodat een later geopende pagina
+// niet alsnog van opzij inschuift.
+let blad: { r: Richting; t: number; kleur?: string } | null = null;
+const laagVan = (el: Element | null) => el?.closest('.am-laag') as HTMLElement | null;
+export const markeerBlader = (r: Richting, vanuit?: Element | null) => {
+  const laag = laagVan(vanuit ?? null);
+  blad = { r, t: Date.now(), kleur: laag ? getComputedStyle(laag).backgroundColor : undefined };
+};
+
+/** onClick voor een link naar de vorige of volgende pagina: zelfde beweging en geschiedenis als vegen. */
+export const bladerKlik = (r: Richting) => (e: MouseEvent<HTMLAnchorElement>) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  markeerBlader(r, e.currentTarget);
+  window.location.replace(e.currentTarget.href);
+};
+
+/** Richting waarmee deze pagina werd geopend (of null), plus het inschuiven van `ref` vanaf die kant. */
+export function useBladerIn(ref: RefObject<HTMLElement | null>) {
+  const [vorig] = useState(() => (blad && Date.now() - blad.t < 1000 ? blad : null));
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!vorig || !el) return;
+    const kort = rustig();
+    el.animate(kort ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${vorig.r === 'volgende' ? 24 : -24}px)` }, { opacity: 1, transform: 'none' }], { duration: kort ? 150 : 220, easing: ZACHT });
+    // De tint van de laag loopt over van de vorige pagina (bijv. de Goede Week naar het licht van Pascha)
+    const laag = laagVan(el);
+    if (laag && vorig.kleur && vorig.kleur !== getComputedStyle(laag).backgroundColor) laag.animate([{ backgroundColor: vorig.kleur }, {}], { duration: 250, easing: 'ease-out' });
+  }, [vorig, ref]);
+  return vorig?.r ?? null;
+}
+
+// Weerstand voorbij de rand die toeneemt naarmate je verder trekt (Apple: Designing Fluid Interfaces)
+const rubber = (x: number, breedte: number, c = 0.55) => (x * breedte * c) / (breedte + c * Math.abs(x));
+
+/** Touch-handlers om te vegen naar `vorige` of `volgende` (adressen; ontbreekt er een, dan geeft de inhoud met weerstand
+ *  mee). 10px om te zien of het vegen of scrollen is, dan 1:1 met de vinger, bij loslaten de vaart doorgerekend. De randen
+ *  (24px) blijven voor de terugveeg van de browser. */
+export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: string, volgende?: string) {
+  const veeg = useRef<{ x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null } | null>(null);
+  const eind = (e: TouchEvent) => {
+    const s = veeg.current;
+    const el = ref.current;
+    veeg.current = null;
+    if (!s || !el || s.as !== 'x') return;
+    if (e.timeStamp - s.t > 100) s.v = 0; // vinger stond stil voor het loslaten: geen vaart meer
+    const punt = s.dx + ((s.v / 1000) * 0.998) / (1 - 0.998);
+    const doel = punt < 0 ? volgende : vorige;
+    if (doel && Math.abs(punt) > el.offsetWidth / 3) {
+      const r: Richting = punt < 0 ? 'volgende' : 'vorige';
+      markeerBlader(r, el);
+      const ga = () => window.location.replace(doel);
+      if (rustig()) return ga();
+      // De oude pagina glijdt met de vaart van de vinger verder weg (hooguit 180ms), daarna komt de nieuwe binnen
+      const naar = (r === 'volgende' ? -1 : 1) * el.offsetWidth;
+      const duur = Math.min(180, Math.max(80, (Math.abs(naar - s.dx) / Math.max(Math.abs(s.v), 1)) * 1000));
+      el.style.transition = `transform ${duur}ms cubic-bezier(.2, .6, .4, 1), opacity ${duur}ms`;
+      el.style.transform = `translateX(${naar}px)`;
+      el.style.opacity = '0';
+      window.setTimeout(ga, duur);
+      return;
+    }
+    el.style.transition = rustig() ? 'none' : `transform .3s ${ZACHT}, opacity .3s`;
+    el.style.transform = '';
+    el.style.opacity = '';
+  };
+  return {
+    onTouchStart: (e: TouchEvent) => {
+      const t = e.touches[0];
+      veeg.current = e.touches.length > 1 || t.clientX < 24 || t.clientX > window.innerWidth - 24 ? null : { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, v: 0, as: null };
+    },
+    onTouchMove: (e: TouchEvent) => {
+      const s = veeg.current;
+      const el = ref.current;
+      if (!s || !el) return;
+      const t = e.touches[0];
+      const dx = t.clientX - s.x;
+      const dy = t.clientY - s.y;
+      if (!s.as) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        s.as = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (s.as !== 'x') return;
+      const dt = e.timeStamp - s.t;
+      if (dt >= 1) s.v = ((dx - s.dx) / dt) * 1000;
+      s.dx = dx;
+      s.t = e.timeStamp;
+      const x = (dx < 0 ? volgende : vorige) ? dx : rubber(dx, el.offsetWidth);
+      el.style.transition = 'none';
+      el.style.transform = `translateX(${x}px)`;
+      el.style.opacity = String(Math.max(0.4, 1 - Math.abs(x) / 600));
+    },
+    onTouchEnd: eind,
+    onTouchCancel: eind,
+  };
+}

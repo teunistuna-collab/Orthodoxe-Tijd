@@ -30,3 +30,5 @@
 #top#top#top#top#top#top#top .ot-kt-psalter .psl-datum { margin-top: 4px !important; font-size: 18px; color: var(--inkt, #0b1b2a); }
 .ot-kt-psalter .psl-dienst:last-child { border-bottom: 0; }
 .ot-kt .ot-kt-vandaag { margin: 8px 0 0; text-align: center; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: var(--bordeaux-diep, #850d17); }
+/* Noten die voor beide diensten gelden (Psalterlezing): één keer onder het blok */
+.psl-gedeeld { padding: 4px 0 8px; }

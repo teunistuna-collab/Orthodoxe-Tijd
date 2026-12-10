@@ -173,3 +173,42 @@ html:not(.lees-nacht) .am-lees { --inkt: #2b1d12; }
   .am-kaarshoek.is-aan .kh-lichtcirkel { animation: none; transform: scale(1); }
   .am-kaarshoek.is-aan .kh-vonk { animation: none; }
 }
+
+/* ---------- Beoordeling 10-12-2026 ---------- */
+/* Tempo's op één regel ("Normaal 8 s" brak af); de knoppen mogen naar een tweede regel als het echt niet past */
+#top#top#top#top#top#top#top#top .am-tempo button { display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; white-space: nowrap; }
+.am-knoppen { flex-wrap: wrap; }
+/* Gekozen tempo en ademhulp aan: niet alleen kleur, maar de zachte standaard voor donker (vlak met gouden ring) */
+#top#top#top#top#top#top#top#top :is(.am-tempo button, .am-start)[aria-pressed="true"] { border-color: rgba(232, 181, 79, .6); background: rgba(232, 181, 79, .16); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); color: var(--am-goud, #e0b765); }
+/* Gekozen gebedsvorm: de zachte standaard met een vinkje (zoals de keuzes in Instellingen) */
+#top#top#top#top#top#top#top#top .am-vorm.is-gekozen { border-color: transparent; background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); }
+.am-vink { flex: none; width: 20px; height: 20px; color: #7d5218; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .am-vorm.is-gekozen { background: rgba(232, 181, 79, .16) !important; border-color: transparent !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); }
+html.donker .am-vink { color: #e8b54f; }
+/* Tikreactie: een zachte tint op het moment van aanraken; op het donkere gebedsscherm goud */
+:is(.am-rij, .am-vorm, .am-begin, .am-start, .am-tempo button) { position: relative; }
+:is(.am-rij, .am-vorm, .am-begin, .am-start, .am-tempo button)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(90, 60, 25, .07); opacity: 0; transition: opacity .2s; pointer-events: none; }
+:is(.am-start, .am-tempo button)::before, html.donker :is(.am-rij, .am-vorm, .am-begin)::before { background: rgba(232, 181, 79, .12); }
+:is(.am-rij, .am-vorm, .am-begin, .am-start, .am-tempo button):active::before { opacity: 1; transition: none; }
+/* ---------- Geen kaders (10-12-2026), zoals Vandaag en Instellingen: rijen direct op het perkament, gescheiden door een
+   fijne lijn; het symbool los in een kolom van 50px. Knoppen (Begin met bidden, het gebedsscherm) houden hun vorm; de
+   gekozen gebedsvorm houdt het zachte vlak met vinkje. ---------- */
+.am { --am-lijn: rgba(185, 148, 85, .45); }
+.am-lees { --am-lijn: rgba(185, 148, 85, .45); }
+html.donker :is(.am, .am-lees) { --am-lijn: rgba(232, 181, 79, .3); }
+.am-lijst, .am-vormen-lijst { gap: 0; }
+:is(.am-lijst, .am-vormen-lijst) li + li { border-top: 1px solid var(--am-lijn); }
+#top#top#top#top#top#top#top#top#top :is(.am-rij, .am-vorm) { min-height: 64px; padding: 16px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#top#top#top#top#top#top#top#top#top .am-rij .am-tegel { width: 50px; height: 48px; border: 0; background: none; }
+#top#top#top#top#top#top#top#top#top .am-vorm.is-gekozen { border-radius: 6px; background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); }
+/* Losse rij (Meer over het Jezusgebed): een lijn erboven */
+#top#top#top#top#top#top#top#top#top .am-rij.am-meer { margin-top: 16px; border-top: 1px solid var(--am-lijn); }
+@media (hover: hover) { #top#top#top#top#top#top#top#top#top :is(.am-rij, .am-vorm:not(.is-gekozen)):hover { background: rgba(90, 60, 25, .04); } }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.am-rij, .am-vorm:not(.is-gekozen), .am-rij .am-tegel) { background: none !important; border-color: transparent !important; }
+/* ---------- Beweging 10-12-2026 ---------- */
+/* De tempi hebben altijd hun plek (het gebed verspringt niet); uit = onzichtbaar en niet bereikbaar, aan = zacht erbij */
+.am-tempo { transition: opacity .2s, visibility .2s; }
+.am-tempo.is-verborgen { visibility: hidden; opacity: 0; }
+/* De knop Kaars aansteken krimpt weg (AdemMobiel.tsx); tijdens het krimpen geen afgebroken tekst */
+#top#top#top#top#top#top#top#top .am-knoppen .am-kaarsknop { overflow: hidden; white-space: nowrap; }
+#top#top#top#top#top#top#top#top .am-knoppen .am-kaarsknop:disabled { opacity: 1; cursor: default; }

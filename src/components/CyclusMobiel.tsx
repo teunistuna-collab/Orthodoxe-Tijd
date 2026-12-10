@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { MouseEventHandler, ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { dagInfo, type Mode } from '../lib/kalender';
 import { vastenGroep } from '../lib/vasten';
@@ -69,10 +69,10 @@ export function InfoRegels({ datum, mode, plaats }: { datum: Date; mode: Mode; p
 }
 
 /** Lijstregel zonder icoon: titel met de datum of uitleg eronder; `datum` zet een korte datum links (Pascha). */
-export function Rij({ href, titel, onder, datum, nu }: { href: string; titel: string; onder: ReactNode; datum?: string; nu?: boolean }) {
+export function Rij({ href, titel, onder, datum, nu, onClick }: { href: string; titel: string; onder: ReactNode; datum?: string; nu?: boolean; onClick?: MouseEventHandler<HTMLAnchorElement> }) {
   return (
     <li>
-      <a className={`gm-rij${nu ? ' is-nu' : ''}${datum ? ' met-datum' : ''}`} href={href} aria-current={nu ? 'true' : undefined}>
+      <a className={`gm-rij${nu ? ' is-nu' : ''}${datum ? ' met-datum' : ''}`} href={href} aria-current={nu ? 'true' : undefined} onClick={onClick}>
         {datum && <span className="gm-rij-datum">{datum}</span>}
         <span className="gm-rij-tekst">
           <b>{titel}</b>

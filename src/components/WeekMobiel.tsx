@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { addDays, bepaalToon, dagInfo, formatDag, ymd } from '../lib/kalender';
@@ -10,6 +10,7 @@ import { SIERKRUIS } from './symbolen';
 import Psalterlezing from './Psalterlezing';
 import { VastenSymbool } from './ui';
 import { vastenGroep } from '../lib/vasten';
+import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import './etmaal-mobiel.css';
 import './week-mobiel.css';
 
@@ -48,6 +49,7 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
     const n = dagInfo(datumIn(app.vandaag, d), app.mode).vasten.niveau;
     return n !== 'vrij' && n !== 'geen';
   };
+  const alleVast = DAGEN.every(vast);
   return (
     <section id="week" className="am em wm">
       <div className="em-banner wm-banner">
@@ -70,6 +72,8 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
         </a>
         {/* Geen sierlijnen tussen de secties, gelijk aan Etmaal en Jaar: het kopje scheidt al (10-12-2026) */}
         <h2 className="am-label em-kop">De zeven dagen</h2>
+        {/* Is elke dag een vastendag (bijv. in de Kerstvasten), dan één keer boven de lijst in plaats van zeven keer */}
+        {alleVast && <p className="wm-inleiding wm-allevast">Deze week is elke dag een vastendag.</p>}
         <ul className="em-lijst wm-lijst">
           {DAGEN.map((d) => (
             <li key={d}>
@@ -78,7 +82,7 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
                   <b>{dagen[d].title}</b>
                   <span>{dagen[d].subtitle}</span>
                 </span>
-                {vast(d) && <span className="wm-vastendag">vastendag</span>}
+                {vast(d) && !alleVast && <span className="wm-vastendag">vastendag</span>}
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>
             </li>
@@ -115,11 +119,17 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
   const groep = vastenGroep(info.vasten.niveau);
   // De vaste alinea's over de Octoechos (op alle dagen gelijk) staan in de verdieping; hier één regel met de toon.
   const [betekenis] = tekst.paragraphs;
+  const isVandaag = ymd(datum) === ymd(vandaag);
+
+  // Bladeren naar de vorige of volgende dag (knoppen onderaan of vegen): de dag schuift in, de laag blijft staan
+  const vlakRef = useRef<HTMLDivElement>(null);
+  const richting = useBladerIn(vlakRef);
+  const veegDag = useVeegBlader(vlakRef, `#week/${vorige}`, `#week/${volgende}`);
   return (
-    <Laag className="em-laag em-dienst wm-dagweergave" label={tekst.title}>
+    <Laag className={`em-laag em-dienst wm-dagweergave${richting ? ' is-blader' : ''}`} label={tekst.title}>
+      {/* Het merk alleen op het overzicht (10-12-2026) */}
       <Kop
         terug="#week"
-        merk
         slim
         rechts={
           <>
@@ -136,6 +146,7 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
           <Leesbediening className="am-lb wm-lb" />
         </div>
       )}
+      <div ref={vlakRef} className="wm-veeg" {...veegDag}>
       <div className="em-dienst-beeld wm-dag-beeld">
         <img src={dagBanner(dag).src} srcSet={dagBanner(dag).srcSet} sizes="100vw" alt="" width={1086} height={1448} decoding="async" />
         <div className="em-dienst-tekst">
@@ -150,20 +161,19 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
             <h2 className="am-label">Betekenis</h2>
             <p>{betekenis}</p>
           </section>
+          {/* Geen sierlijnen tussen de blokken (10-12-2026): de kopjes scheiden al, zoals bij Etmaal */}
           {tekst.highlight && (
             <section>
-              <Sierlijn />
               <h2 className="am-label">De thema’s van de dag</h2>
               <p>{themas(tekst.highlight)}</p>
             </section>
           )}
           {/* De kathisma's van deze datum bij de Metten en de Vespers (zelfde onderdeel als Etmaal), uitklapbaar; een tik op
               een kathisma opent de psalmen */}
-          <Sierlijn />
           <section className="em-kathisma wm-kathisma">
             <h2 className="am-label wm-uitklap-kop">
               <button type="button" className="wm-uitklap" aria-expanded={kathismaOpen} aria-controls={kathismaOpen ? 'wm-kathisma-lijst' : undefined} onClick={() => setKathismaOpen((o) => !o)}>
-                <span>Kathisma’s van deze dag</span>
+                <span>{isVandaag ? 'Kathisma’s van vandaag' : 'Kathisma’s'}</span>
                 <ChevronDown className={kathismaOpen ? 'is-open' : undefined} aria-hidden="true" />
               </button>
             </h2>
@@ -174,7 +184,6 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
             )}
           </section>
           <section>
-            <Sierlijn />
             <h2 className="am-label">Deze week</h2>
             {toon && (
               <p className="wm-toon">
@@ -196,18 +205,19 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
               <span className="em-kaart-kruis">{SIERKRUIS}</span>
               <span className="em-kaart-tekst">
                 <b>{formatDag(datum)}</b>
-                <span>{info.vasten.label}</span>
+                <span>Open in de kalender</span>
               </span>
               <ChevronRight className="am-pijl" aria-hidden="true" />
             </button>
           </section>
           {/* Verder door de week: de vorige en de volgende dag */}
           <nav className="wm-blader" aria-label="Andere dagen van de week">
-            <a href={`#week/${vorige}`}><ChevronLeft aria-hidden="true" /> {hoofd(vorige)}</a>
-            <a href={`#week/${volgende}`}>{hoofd(volgende)} <ChevronRight aria-hidden="true" /></a>
+            <a href={`#week/${vorige}`} onClick={bladerKlik('vorige')}><ChevronLeft aria-hidden="true" /> {hoofd(vorige)}</a>
+            <a href={`#week/${volgende}`} onClick={bladerKlik('volgende')}>{hoofd(volgende)} <ChevronRight aria-hidden="true" /></a>
           </nav>
         </div>
       </article>
+      </div>
     </Laag>
   );
 }

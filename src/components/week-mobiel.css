@@ -96,3 +96,32 @@ html.lees-nacht #top#top#top#top#top#top#top#top .jm-datum { color: #e0b765; }
 #top#top#top#top#top#top#top#top#top .wm-kathisma { margin-top: 4px; padding: 0 12px; }
 #top#top#top#top#top#top#top#top#top .wm-kathisma .am-label.wm-uitklap-kop { margin: 0; }
 #top#top#top#top#top#top#top#top#top #wm-kathisma-lijst { padding-bottom: 8px; }
+/* ---------- Beoordeling 10-12-2026 ---------- */
+/* Een dag: de kopbalk dicht met een lichte vervaging, zodat de tekst er bij scrollen niet doorheen leest */
+#top#top#top#top#top#top#top#top#top .wm-dagweergave > .am-kop { background: rgba(20, 10, 5, .96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* Bladeren tussen de dagen: de laag blijft staan, alleen de dag schuift in (WeekMobiel.tsx) */
+.am-laag.wm-dagweergave.is-blader:not(.is-sluitend) { animation: none; }
+.wm-veeg { touch-action: pan-y pinch-zoom; }
+#top#top#top#top#top#top#top#top .wm-blader a:active { opacity: .55; }
+
+/* Zonder sierlijnen: meer lucht boven elk blok */
+#top#top#top#top#top#top#top#top .wm-tekst .lees-tekst > section + section { margin-top: 24px; }
+
+/* Kathisma's: een rij zonder kader, met een lijn boven en onder */
+#top#top#top#top#top#top#top#top#top#top .em-kathisma.wm-kathisma { padding: 0; border: 0; border-block: 1px solid rgba(185, 148, 85, .45); border-radius: 0; background: none; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .em-kathisma.wm-kathisma { background: none !important; border-color: transparent !important; border-block-color: rgba(232, 181, 79, .3) !important; }
+html.lees-nacht #top#top#top#top#top#top#top#top#top#top .em-kathisma.wm-kathisma { border-block-color: rgba(224, 183, 101, .25); }
+#top#top#top#top#top#top#top#top#top .wm-uitklap { padding: 0 8px; }
+
+/* Deze week: de vastenregel en de dag in de kalender als rijen zonder kader, met een lijn ertussen */
+#top#top#top#top#top#top#top#top#top#top .wm-tekst .em-kaart { min-height: 64px; margin: 0 -8px; padding: 16px 8px; border: 0; border-radius: 0; background: none; }
+#top#top#top#top#top#top#top#top#top#top .wm-tekst .em-kaart + .em-kaart { border-top: 1px solid rgba(185, 148, 85, .45); }
+#top#top#top#top#top#top#top#top .wm-tekst .wm-toon + .em-kaart, #top#top#top#top#top#top#top#top .wm-tekst h2 + .em-kaart { margin-top: 4px; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .wm-tekst .em-kaart { background: none !important; border-color: transparent !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .wm-tekst .em-kaart + .em-kaart { border-top-color: rgba(232, 181, 79, .3) !important; }
+html.lees-nacht #top#top#top#top#top#top#top#top#top#top .wm-tekst .em-kaart { background: none; }
+html.lees-nacht #top#top#top#top#top#top#top#top#top#top .wm-tekst .em-kaart + .em-kaart { border-top-color: rgba(224, 183, 101, .25); }
+
+/* Overzicht: "elke dag een vastendag" één keer boven de lijst */
+#top#top#top#top#top#top#top#top .wm-allevast { margin: 0 8px 8px; font-size: 15px; font-style: italic; color: #6e4a20; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .wm-allevast { color: #d9b56c !important; }
