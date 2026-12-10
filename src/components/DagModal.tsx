@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookOpenText } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { datumMetKerk, addDays, dagInfo, formatDag, formatLang, parseYmd, ymd } from '../lib/kalender';
+import { weekdagMetKerk, addDays, dagInfo, formatDag, formatLang, parseYmd, ymd } from '../lib/kalender';
 import { LezingenGroepen } from './DagLezingen';
 import { NIVEAUS } from '../lib/vasten';
 import { FeestTag, VastenBadge } from './ui';
@@ -69,6 +69,10 @@ export default function DagModal({ ymd: geselecteerd, onClose, onNavigate }: Pro
   const niveau = dag ? NIVEAUS[dag.vasten.niveau] : null;
 
   if (!dag || !niveau) return null;
+  // Het eerste feest is de titel van het venster: zijn rang komt onder de titel, en een eigen rij krijgt het alleen als er
+  // meer over te lezen is (anders stond dezelfde naam twee keer onder elkaar, 10-12-2026).
+  const titelFeest = dag.feesten[0];
+  const feestRijen = dag.feesten.filter((f) => f !== titelFeest || FEEST_HEILIGENJAAR[f.id] || f.toelichting || f.traditie || f.troparion);
 
   return (
     <>
@@ -79,17 +83,19 @@ export default function DagModal({ ymd: geselecteerd, onClose, onNavigate }: Pro
       kopDatum={formatDag(dag.civil)}
       vorigeLabel="Vorige dag"
       volgendeLabel="Volgende dag"
-      eyebrow={datumMetKerk(dag.civil, mode)}
+      eyebrow={weekdagMetKerk(dag.civil, mode)}
       title={dag ? dag.feesten[0]?.naam ?? (eerste ? heiligeTitel(eerste.naam) : 'Dag door het jaar') : ''}
       centerTitle
+      inhoudSleutel={dag.ymd}
       maxWidth="max-w-4xl"
       onVorige={() => onNavigate(ymd(addDays(dag.civil, -1)))}
       onVolgende={() => onNavigate(ymd(addDays(dag.civil, 1)))}
       actions={<DeelKnop titel={formatLang(dag.civil)} pad={`kalender/${dag.ymd}`} className="dag-deel inline-flex min-h-11 min-w-11 items-center justify-center" />}
     >
             <div className="space-y-7">
+              {titelFeest && <p className="dag-rang"><FeestTag feest={titelFeest} /></p>}
               {/* Vasten */}
-              <div className="dag-blok">
+              <div className="dag-blok dag-vasten">
                 <div className="flex flex-wrap items-center gap-3">
                   <VastenBadge regel={dag.vasten} size="lg" />
                   <span className="text-sm font-semibold" style={{ color: niveau.tekst }}>
@@ -102,16 +108,18 @@ export default function DagModal({ ymd: geselecteerd, onClose, onNavigate }: Pro
               </div>
 
               {/* Feesten (logica en metadata uit lib/feesten.ts; tekst uit het Heiligenjaar waar gekoppeld) */}
-              {(dag.feesten.length > 0 || extraFeesten.length > 0) && (
+              {(feestRijen.length > 0 || extraFeesten.length > 0) && (
                 <div>
                   <h3 className="ot-label dag-kop">Feesten & gedachtenissen</h3>
                   <ul className="mt-3 space-y-3">
-                    {dag.feesten.map((f) => (
+                    {feestRijen.map((f) => (
                       <li key={f.id} className="dag-blok">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-display text-xl font-semibold">{f.naam}</span>
-                          <FeestTag feest={f} />
-                        </div>
+                        {f !== titelFeest && (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-xl font-semibold">{f.naam}</span>
+                            <FeestTag feest={f} />
+                          </div>
+                        )}
                         {!FEEST_HEILIGENJAAR[f.id] && f.toelichting && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{f.toelichting}</p>}
                         {!FEEST_HEILIGENJAAR[f.id] && f.traditie && <p className="mt-2 text-sm leading-relaxed text-ink-soft"><span className="font-bold text-gold-deep">Gebruik: </span>{f.traditie}</p>}
                         {!FEEST_HEILIGENJAAR[f.id] && f.troparion && (

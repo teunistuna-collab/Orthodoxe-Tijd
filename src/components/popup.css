@@ -116,3 +116,58 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 
 /* Notitie onder een uitleg (bron, concept): klein en rustig, geen vette hoofdletters (7-12-2026) */
 #top#top#top#top#top#top#top#top#top#top .pk .exact-popup-sectie p.exact-popup-note { margin: 16px 0 0; padding-top: 8px; border-top: 1px solid rgba(172, 121, 47, .3); font-size: 14px !important; font-style: italic; font-weight: 400; line-height: 1.45 !important; letter-spacing: 0; text-transform: none; color: #6a5a48 !important; }
+
+/* Alinea's in een leestekst (heilige, uitleg) met lucht ertussen, zodat een lange tekst niet één blok wordt (10-12-2026) */
+#top#top#top#top#top#top#top#top#top#top .pk :is(.exact-popup-prose, .exact-popup-sectie) p + p { margin-top: 12px; }
+
+/* Mobiel: de vensters in de stijl van de mobiele pagina's (10-12-2026). Bovenbalk donkerbruin zoals de banners, met een
+   gouden datum; titels, labels en tekst in inktbruin en goud in plaats van nachtblauw. Avond- en donkerweergave houden
+   hun eigen kleuren. */
+@media (max-width: 767.98px) {
+  html:not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk-kop { background: linear-gradient(180deg, #2b1a0f, #1c110a); }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk-label { color: #7a5a2a; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk .pk-titel,
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk .exact-modal-paper :is(h3, h4) { color: #2b1d12 !important; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk :is(.exact-popup-prose, .exact-popup-sectie) p { color: #2b1d12 !important; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk-lees .leesbediening button { color: #5d4630 !important; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-paper .btn-pill:not(.is-actief):not([aria-pressed="true"]):not([aria-selected="true"]) { color: #2b1d12 !important; }
+
+  /* Dag-pop-up (Kalender): rijen met dunne gouden lijnen zoals de lijsten op de pagina's, geen kaders met hoekjes */
+  #top#top#top#top#top#top#top#top#top#top#top#top .pk :is(.dag-blok, .dag-lezing, .dag-meer summary) {
+    border: 0 !important; border-bottom: 1px solid rgba(172, 121, 47, .3) !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important;
+  }
+  #top#top#top#top#top#top#top#top#top#top#top#top .pk :is(.dag-blok, .dag-lezing)::before,
+  #top#top#top#top#top#top#top#top#top#top#top#top .pk :is(.dag-blok, .dag-lezing)::after { display: none; }
+  #top#top#top#top#top#top#top#top#top#top#top#top .pk .dag-blok { padding: 12px 8px; }
+  #top#top#top#top#top#top#top#top#top#top#top#top .pk :is(button.dag-blok, .dag-lezing, .dag-meer summary):active { background: rgba(90, 60, 25, .07) !important; }
+  html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pk :is(button.dag-blok, .dag-lezing, .dag-meer summary):active { background: rgba(232, 181, 79, .08) !important; }
+  /* Vastenregel in de zachte keuzestijl; de kleur van de tekst blijft die van het vastenniveau */
+  html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top .pk .dag-vasten > div > span:first-child { background: #fbf4e4 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); }
+}
+/* Rang van het feest uit de titel (Groot feest, Feest …), gecentreerd onder de sierlijn */
+.pk .dag-rang { margin: 0; text-align: center; }
+
+/* Mobiel: de pop-up als sheet van onderen, zoals in iOS (10-12-2026). Volle breedte, onderaan tegen de rand, bovenaan een
+   strook van 48px waarin de pagina gedimd zichtbaar blijft, ronde bovenhoeken en een grijpstreepje in de bovenbalk (trekken
+   aan de balk sluit, zie Modal.tsx). Komt van onder en gaat langs dezelfde weg terug. Het kleine keuzemenu blijft een venster. */
+@media (max-width: 767.98px) {
+  #top#top#top#top#top#top#top#top#top#top .exact-modal-backdrop:not(:has(.keuze-menu)) { align-items: stretch; padding: calc(env(safe-area-inset-top, 0px) + 48px) 0 0 !important; background: rgba(10, 5, 2, .55) !important; backdrop-filter: none; } /* lichter dimmen, zodat de pagina erachter herkenbaar blijft */
+  #top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) {
+    width: 100% !important; max-width: none !important; height: 100%; max-height: none !important; margin: 0 !important;
+    border-width: 1px 0 0 !important; border-radius: 12px 12px 0 0 !important;
+    box-shadow: 0 -8px 32px rgba(6, 14, 24, .35) !important;
+    animation: sheet-in .4s cubic-bezier(.22, 1, .36, 1);
+  }
+  #top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk.is-sluitend:not(:has(.keuze-menu)) { animation: sheet-uit .18s ease-in forwards; }
+  #top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) .pk-kop { padding-top: 8px; touch-action: none; }
+  #top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) .pk-kop::before { content: ""; position: absolute; top: 4px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(246, 231, 201, .4); }
+  #top#top#top#top#top#top#top#top#top#top#top#top .pk:not(:has(.keuze-menu)) .exact-modal-paper { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important; }
+  /* Knoppen in de bovenbalk: meteen zichtbaar bij indrukken */
+  #top#top#top#top#top#top#top#top#top#top .pk-kop button:active { opacity: .55; }
+}
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-uit { to { transform: translateY(100%); } }
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  #top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) { animation: none; }
+}

@@ -132,6 +132,12 @@ export function datumMetKerk(civil: Date, mode: Mode, weekdag = true): string {
   const burgerlijk = weekdag ? formatLang(civil) : formatDatum(civil);
   return mode === 'oud' ? `${burgerlijk} · kerkelijk ${formatDag(kerkDatum(civil, mode))}` : burgerlijk;
 }
+/** Label boven de titel van een dag-pop-up: de weekdag, bij de oude kalender met de kerkelijke datum erbij. De datum zelf
+ *  staat in de bovenbalk van het venster, dus niet nog eens in het label (10-12-2026). */
+export function weekdagMetKerk(civil: Date, mode: Mode): string {
+  const dag = WEEKDAGEN[civil.getUTCDay()];
+  return mode === 'oud' ? `${dag} · kerkelijk ${formatDag(kerkDatum(civil, mode))}` : dag;
+}
 export function formatDatum(d: Date): string {
   return `${d.getUTCDate()} ${MAANDEN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }

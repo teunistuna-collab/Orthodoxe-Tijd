@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { datumMetKerk, dagInfo, parseYmd, type DagInfo } from '../lib/kalender';
+import { formatDag, weekdagMetKerk, dagInfo, parseYmd, type DagInfo } from '../lib/kalender';
 import { groepeerLezingen, roosterMelding, type HtcLezingRef } from '../lib/htc';
 import Modal from './Modal';
 import { vergrendelScroll } from '../lib/scrollLock';
@@ -62,7 +62,7 @@ export default function DagLezingen({ ymd: gekozen, onClose }: Props) {
 
   if (!dag) return null;
   return (
-    <Modal open onClose={onClose} eyebrow={datumMetKerk(dag.civil, mode)} title="Schriftlezingen" centerTitle maxWidth="max-w-xl">
+    <Modal open onClose={onClose} kopDatum={formatDag(dag.civil)} eyebrow={weekdagMetKerk(dag.civil, mode)} title="Schriftlezingen" centerTitle maxWidth="max-w-xl">
       <LezingenGroepen lezingen={rooster?.[dag.ymd] ?? []} dag={dag} />
     </Modal>
   );

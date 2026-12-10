@@ -186,6 +186,7 @@ export default function UrenCyclus() {
           centerTitle
           maxWidth="max-w-3xl"
           labelledBy="etmaal-dienst-titel"
+          inhoudSleutel={currentTitle}
           lezen
           onVorige={previousService}
           onVolgende={nextService}

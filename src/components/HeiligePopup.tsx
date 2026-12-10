@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import Modal from './Modal';
 import { useApp } from '../lib/context';
 import { useMobiel } from '../lib/desktop';
-import { civilVanKerkdatum, formatKort, formatMd } from '../lib/kalender';
+import { civilVanKerkdatum, formatDag, formatKort, formatMd } from '../lib/kalender';
 import { lageLandenTekst } from '../lib/heiligenIconen';
 import type { Resultaat } from '../lib/heiligenPopup';
 import { useHeiligenjaarTekst } from '../lib/heiligenjaarTekst';
@@ -31,7 +31,7 @@ function label(h: Resultaat) {
 export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige: Resultaat | null; onClose: () => void; toevoegen?: boolean }) {
   // Bij de juliaanse kalender beide datums in de kop (zoals in de lijsten), zodat de dag niet "verspringt".
   const { heiligen, mode, vandaag } = useApp();
-  const mobiel = useMobiel(); // mobiel: alleen de kerkelijke datum in de kop
+  const mobiel = useMobiel(); // mobiel: één datum in de kop
   const [actief, setActief] = useState<Resultaat | null>(heilige);
   // Een andere heilige van buitenaf geopend: die tonen (state afleiden van de prop, zonder effect).
   const [vorigeProp, setVorigeProp] = useState(heilige);
@@ -70,12 +70,13 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
       onClose={onClose}
       lezen
       kopNav
-      kopDatum={mode === 'oud' && !mobiel ? `Jul. ${formatMd(actief.md)} · Greg. ${formatKort(civilVanKerkdatum(actief.md, vandaag.getUTCFullYear(), mode))}` : formatMd(actief.md)}
+      // Mobiel: in de bovenbalk de gewone datum (zoals op de pagina's), de kerkelijke datum bij de oude kalender in het label
+      kopDatum={mobiel ? formatDag(civilVanKerkdatum(actief.md, vandaag.getUTCFullYear(), mode)) : mode === 'oud' ? `Jul. ${formatMd(actief.md)} · Greg. ${formatKort(civilVanKerkdatum(actief.md, vandaag.getUTCFullYear(), mode))}` : formatMd(actief.md)}
       onVorige={() => naarDag(-1)}
       onVolgende={() => naarDag(1)}
       vorigeLabel="Vorige dag"
       volgendeLabel="Volgende dag"
-      eyebrow={label(actief)}
+      eyebrow={mobiel && mode === 'oud' ? `${label(actief)} · kerkelijk ${formatMd(actief.md)}` : label(actief)}
       title={actief.naam}
       ondertitel={actief.titel && actief.titel !== actief.naam ? actief.titel : undefined}
       inhoudSleutel={actief.id}

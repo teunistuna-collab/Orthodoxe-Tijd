@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useApp } from '../lib/context';
-import { datumMetKerk, dagInfo, daysBetween, formatDatum, orthodoxPascha, parseYmd } from '../lib/kalender';
+import { formatDag, weekdagMetKerk, dagInfo, daysBetween, formatDatum, orthodoxPascha, parseYmd } from '../lib/kalender';
 import { PAASCYCLUS } from '../lib/feesten';
 import Modal from './Modal';
 import { vergrendelScroll } from '../lib/scrollLock';
@@ -44,7 +44,7 @@ export default function DagPascha({ ymd: gekozen, onClose }: Props) {
   const totPascha = daysBetween(dag.civil, volgendePascha);
 
   return (
-    <Modal open onClose={onClose} eyebrow={datumMetKerk(dag.civil, mode)} title="Paschacyclus" centerTitle maxWidth="max-w-xl">
+    <Modal open onClose={onClose} kopDatum={formatDag(dag.civil)} eyebrow={weekdagMetKerk(dag.civil, mode)} title="Paschacyclus" centerTitle maxWidth="max-w-xl">
       {cyclusDagen.length > 0 ? (
         <div className="grid gap-3">
           {cyclusDagen.map((f) => (

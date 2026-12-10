@@ -1,8 +1,8 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useSwipe } from '../lib/swipe';
 import { useTerugSluit } from '../lib/terug';
-import { useSluiten } from '../lib/sluiten';
+import { rustig, useSluiten } from '../lib/sluiten';
 import { houdFocusBinnen } from '../lib/focus';
 import Leesbediening, { type Deel } from './Leesbediening';
 import { useSchermAan } from '../lib/schermAan';
@@ -40,7 +40,13 @@ type ModalProps = {
 };
 
 export default function Modal({ open, onClose, title, eyebrow, children, actions, leadingActions, maxWidth = 'max-w-3xl', labelledBy, centerTitle = false, onVorige, onVolgende, lezen = false, leesAudio, deel, kopDatum, kopNav = false, vorigeLabel = 'Vorige', volgendeLabel = 'Volgende', ondertitel, inhoudSleutel }: ModalProps) {
-  const veeg = useSwipe(onVorige, onVolgende);
+  // Bladeren onthoudt de richting, zodat de nieuwe inhoud uit die richting binnenschuift (zie het effect op inhoudSleutel)
+  const richting = useRef<'l' | 'r' | null>(null);
+  const blader = (r: 'l' | 'r') => {
+    richting.current = r;
+    (r === 'l' ? onVorige : onVolgende)?.();
+  };
+  const veeg = useSwipe(onVorige && (() => blader('l')), onVolgende && (() => blader('r')));
   const eigenId = useId();
   const titelId = labelledBy ?? eigenId;
   useSchermAan(open && lezen);
@@ -112,8 +118,56 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   }, [open, lezen, leesSleutel]);
 
   useEffect(() => {
-    papierRef.current?.scrollTo({ top: 0 });
+    const papier = papierRef.current;
+    papier?.scrollTo({ top: 0 });
+    // Na vorige/volgende: 8px uit de richting van het bladeren en invagen (180ms), bij "minder beweging" alleen invagen
+    const r = richting.current;
+    richting.current = null;
+    if (!papier || !r) return;
+    const stil = rustig();
+    papier.animate(stil ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${r === 'r' ? 8 : -8}px)` }, { opacity: 1, transform: 'none' }], { duration: stil ? 150 : 180, easing: 'cubic-bezier(.22, 1, .36, 1)' });
   }, [inhoudSleutel]);
+
+  // Mobiel: de sheet aan de bovenbalk naar beneden trekken om te sluiten (10-12-2026). Het venster volgt de vinger, naar
+  // boven met toenemende weerstand. Bij loslaten telt waar de beweging heen gaat (snelheid meegerekend, zoals iOS): voorbij
+  // de helft sluit hij vanaf de plek waar hij is, anders veert hij terug. Knoppen in de balk blijven gewoon knoppen.
+  const sleep = useRef<{ y: number; t: number; dy: number; v: number } | null>(null);
+  const kopSleep = {
+    onPointerDown: (e: PointerEvent<HTMLElement>) => {
+      if (e.pointerType === 'mouse' || !window.matchMedia('(max-width: 767.98px)').matches || (e.target as HTMLElement).closest('button')) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      sleep.current = { y: e.clientY, t: e.timeStamp, dy: 0, v: 0 };
+    },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => {
+      const s = sleep.current;
+      const frame = frameRef.current;
+      if (!s || !frame) return;
+      const dy = e.clientY - s.y;
+      const dt = e.timeStamp - s.t;
+      if (dt > 0) s.v = ((dy - s.dy) / dt) * 1000;
+      s.dy = dy;
+      s.t = e.timeStamp;
+      const h = frame.offsetHeight;
+      const y = dy >= 0 ? dy : (dy * h * 0.55) / (h - 0.55 * dy); // rubberband naar boven
+      frame.style.animation = 'none';
+      frame.style.transition = 'none';
+      frame.style.transform = `translateY(${y}px)`;
+    },
+    onPointerUp: () => {
+      const s = sleep.current;
+      const frame = frameRef.current;
+      sleep.current = null;
+      if (!s || !frame || s.dy === 0) return;
+      const eind = s.dy + ((s.v / 1000) * 0.998) / (1 - 0.998); // waar de beweging uitkomt (projectie van iOS)
+      if (s.dy > 0 && eind > frame.offsetHeight / 2) {
+        frame.style.animation = ''; // de uitgang (popup.css) start vanaf de huidige plek
+        sluit();
+        return;
+      }
+      frame.style.transition = rustig() ? 'none' : 'transform .3s cubic-bezier(.22, 1, .36, 1)';
+      frame.style.transform = '';
+    },
+  };
 
   if (!open) return null;
 
@@ -131,13 +185,13 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
         {...veeg}
       >
         {/* Bovenbalk (blijft staan bij scrollen): vorige · datum · volgende · sluiten */}
-        <header className="pk-kop">
+        <header className="pk-kop" {...kopSleep} onPointerCancel={kopSleep.onPointerUp}>
           <div className="pk-links">
-            {kopNav && onVorige ? <button type="button" className="pk-nav" onClick={onVorige} aria-label={vorigeLabel}><span aria-hidden="true">‹</span><span className="pk-nav-woord"> vorige</span></button> : leadingActions}
+            {kopNav && onVorige ? <button type="button" className="pk-nav" onClick={() => blader('l')} aria-label={vorigeLabel}><span aria-hidden="true">‹</span><span className="pk-nav-woord"> vorige</span></button> : leadingActions}
           </div>
           <p className="pk-datum">{kopDatum}</p>
           <div className="pk-rechts">
-            {kopNav && onVolgende && <button type="button" className="pk-nav" onClick={onVolgende} aria-label={volgendeLabel}><span className="pk-nav-woord">volgende </span><span aria-hidden="true">›</span></button>}
+            {kopNav && onVolgende && <button type="button" className="pk-nav" onClick={() => blader('r')} aria-label={volgendeLabel}><span className="pk-nav-woord">volgende </span><span aria-hidden="true">›</span></button>}
             {actions}
             <button type="button" onClick={sluit} className="exact-modal-close pk-sluit" aria-label="Sluiten"><X /></button>
           </div>
