@@ -394,3 +394,11 @@ html.donker .vm2-gloed::before { content: ''; position: absolute; inset: 0; z-in
    blijft dicht, omdat het paneel deels over de icoon bovenaan valt. Donker houdt het warmbruine paneel. */
 html:not(.donker) .vm2-gebeden::before { background: #f5e6c8 url('/images/vandaag/papyrus-licht.webp') center / cover; }
 html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { filter: none; }
+
+/* Gebedspaneel in licht duidelijker (10-12-2026): de oude rand #b8913f haalde op het perkament maar 2,4:1 en viel onderaan
+   weg. Nu een dubbele lijst zoals bij een icoonrand: buiten diep oudgoud #8f6a24 (4,0:1), daarbinnen 1px licht perkament
+   (::before), dan het vlak (::after, 2px binnen de rand). De scheidingslijn tussen de rijen in hetzelfde goud, dekkend.
+   Donker blijft zoals het was. */
+html:not(.donker) .vm2-gebeden { --gp-rand: #8f6a24; --gp-lijn: #8f6a24; }
+html:not(.donker) .vm2-gebeden::before { background: #fbf4e4; }
+html:not(.donker) .vm2-gebeden::after { content: ''; position: absolute; inset: 2px; z-index: -1; background: #f5e6c8 url('/images/vandaag/papyrus-licht.webp') center / cover; clip-path: polygon(calc(var(--hoek) - .8px) 0, calc(100% - var(--hoek) + .8px) 0, 100% calc(var(--hoek) - .8px), 100% calc(100% - var(--hoek) + .8px), calc(100% - var(--hoek) + .8px) 100%, calc(var(--hoek) - .8px) 100%, 0 calc(100% - var(--hoek) + .8px), 0 calc(var(--hoek) - .8px)); }
