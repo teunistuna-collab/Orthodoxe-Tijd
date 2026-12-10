@@ -72,6 +72,8 @@ export const huidigeGebedstijden = () => huidig;
 export const zetTijd = (titel: string, tijd: string) => zet({ ...huidig, tijden: { ...huidig.tijden, [titel]: tijd } });
 export const zetSamen = (aan: boolean) => zet({ ...huidig, derdeZesdeSamen: aan });
 export const herstelTijden = () => zet({ ...huidig, tijden: {} });
+// Ongedaan maken na herstellen: de vorige eigen tijden terugzetten
+export const zetTijden = (tijden: Record<string, string>) => zet({ ...huidig, tijden });
 const abonneer = (f: () => void) => {
   luisteraars.add(f);
   return () => {

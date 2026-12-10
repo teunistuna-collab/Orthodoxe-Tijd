@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
-import { Bell, BookOpen, CalendarDays, ChevronRight, Clock, Info, Lock, Sun } from 'lucide-react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { Bell, BookOpen, CalendarDays, Check, ChevronRight, Clock, Info, Lock, Sun } from 'lucide-react';
 import type { Mode } from '../lib/kalender';
 import { useApp } from '../lib/context';
 import { MAX_LENGTE, STANDAARD_PIJLGEBED, bewaarPijlgebed, useEigenPijlgebed } from '../lib/pijlgebed';
@@ -7,7 +7,7 @@ import { useLeesvoorkeur, zetKleur, zetStap, type Kleurweergave } from '../lib/l
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { HANDEN } from './symbolen';
 import { naamVan, serviceConfig } from '../lib/etmaal';
-import { herstelTijden, tijdVan, useGebedstijden, zetSamen, zetTijd } from '../lib/gebedstijden';
+import { herstelTijden, tijdVan, useGebedstijden, zetSamen, zetTijd, zetTijden } from '../lib/gebedstijden';
 import { DERTIEN } from '../lib/feesten';
 import { AVOND, OCHTEND, ietsAan, toestemming, toon, useHerinneringen, usePushStatus, volgendeMelding, vraagToestemming, zetHerinneringen, type Herinneringen as HerinneringKeuzes, type PushStatus, type Toestemming } from '../lib/herinneringen';
 import './etmaal-mobiel.css';
@@ -167,7 +167,8 @@ function Tekstgrootte() {
         <p className="ism-voorbeeld-tekst" style={{ fontSize: `${18 * SCHAAL[stap]}px` }}>Heer Jezus Christus, Zoon van God, ontferm U over mij, een zondaar.</p>
         <p className="ism-voorbeeld-noot" style={{ fontSize: `${15 * SCHAAL[stap]}px` }}>Dit is een voorbeeld van de leesweergave.</p>
       </div>
-      <div className="ism-grootte" role="radiogroup" aria-label="Tekstgrootte" onKeyDown={pijlen}>
+      {/* De markering is één vlak dat naar het gekozen vak schuift (--i, instellingen-mobiel.css) */}
+      <div className={`ism-grootte${gekozen ? ' heeft-keuze' : ''}`} style={{ '--i': Math.max(0, GROOTTES.indexOf(gekozen!)) } as CSSProperties} role="radiogroup" aria-label="Tekstgrootte" onKeyDown={pijlen}>
         {GROOTTES.map((g, i) => (
           <button key={g.label} type="button" role="radio" aria-checked={g === gekozen} tabIndex={tabVan(g === gekozen, i, !!gekozen)} className={g === gekozen ? 'is-gekozen' : undefined} onClick={() => zetStap(g.stap)}>
             <span className="ism-a" aria-hidden="true" style={{ fontSize: `${g.px}px` }}>A</span>
@@ -191,13 +192,13 @@ function Kleur() {
           <li key={k.id}>
             <button type="button" role="radio" aria-checked={kleur === k.id} tabIndex={tabVan(kleur === k.id, i, true)} className={`ism-regel${kleur === k.id ? ' is-gekozen' : ''}`} onClick={() => { zetKleur(k.id); setMelding(`Kleurweergave: ${k.label}.`); }}>
               <span className="ism-tekst"><b>{k.label}</b><span>{k.onder}</span></span>
-              <span className="ism-bolletje" aria-hidden="true" />
+              <Check className="ism-vink" strokeWidth={2} aria-hidden="true" />
             </button>
           </li>
         ))}
       </ul>
       <p className="ism-melding" role="status">{melding}</p>
-      <p className="ism-klein ism-midden">Geldt voor de leesweergaven: gebeden, de Psalter, Adem en Etmaal. Ook te wisselen met Aa in een leesweergave.</p>
+      <p className="ism-klein ism-midden">Geldt voor de hele app. Ook te wisselen met Aa in een leesweergave.</p>
     </Scherm>
   );
 }
@@ -226,7 +227,7 @@ function Kalender() {
           <li key={k.id}>
             <button type="button" role="radio" aria-checked={mode === k.id} tabIndex={tabVan(mode === k.id, i, true)} className={`ism-regel${mode === k.id ? ' is-gekozen' : ''}`} onClick={() => { setMode(k.id); setMelding(`Je gebruikt nu de ${k.naam.toLowerCase()}.`); }}>
               <span className="ism-tekst"><b>{k.naam}</b><span>{k.uitleg}</span></span>
-              <span className="ism-bolletje" aria-hidden="true" />
+              <Check className="ism-vink" strokeWidth={2} aria-hidden="true" />
             </button>
           </li>
         ))}
@@ -263,8 +264,16 @@ function TijdVeld({ waarde, min, onZet }: { waarde: string; min?: string; onZet:
 // volgende dag begint (de tijd van de Vespers).
 function Gebedsuren() {
   const g = useGebedstijden();
+  // Herstellen alleen als er eigen tijden zijn; daarna een paar seconden "Ongedaan maken" (10-12-2026)
+  const afwijkend = serviceConfig.some((s) => tijdVan(s.title, g) !== s.time);
+  const [vorige, setVorige] = useState<Record<string, string> | null>(null);
+  useEffect(() => {
+    if (!vorige) return;
+    const t = window.setTimeout(() => setVorige(null), 6000);
+    return () => window.clearTimeout(t);
+  }, [vorige]);
   return (
-    <Scherm titel="Gebedsuren" onder="Tijden en herinneringen" label="Gebedsuren" beeld="80% 40%">
+    <Scherm titel="Gebedstijden" onder="Tijden en herinneringen" label="Gebedstijden" beeld="80% 40%">
       <p className="ism-uitleg">Kies de tijden die bij je leven passen. Ze bepalen het actuele gebedsuur op Vandaag en Bidden en je herinneringen. Vanaf de tijd van de Vespers begint liturgisch de volgende dag: dan staan de lezingen en de heiligen van morgen klaar.</p>
       <h2 className="ism-label">Tijden</h2>
       <ul className="ism-lijst">
@@ -277,7 +286,14 @@ function Gebedsuren() {
           </li>
         ))}
       </ul>
-      <button type="button" className="ism-herstel" onClick={herstelTijden}>Standaardtijden herstellen</button>
+      {vorige ? (
+        <p className="ism-hersteld" role="status">
+          Standaardtijden hersteld ·{' '}
+          <button type="button" className="ism-herstel" onClick={() => { zetTijden(vorige); setVorige(null); }}>Ongedaan maken</button>
+        </p>
+      ) : afwijkend && (
+        <button type="button" className="ism-herstel" onClick={() => { setVorige(g.tijden); herstelTijden(); }}>Standaardtijden herstellen</button>
+      )}
       <ul className="ism-lijst">
         <Schakel titel="Derde en zesde uur samen" onder="Eén gebedsuur van het Derde tot het Negende uur" aan={g.derdeZesdeSamen} onWissel={() => zetSamen(!g.derdeZesdeSamen)} />
       </ul>
@@ -332,7 +348,7 @@ function Keuzes<T extends string | number>({ label, keuzes, waarde, uit, onKies 
         <li key={k.id}>
           <button type="button" role="radio" aria-checked={waarde === k.id} tabIndex={tabVan(waarde === k.id, i, keuzes.some((x) => x.id === waarde))} disabled={uit} className={`ism-regel${waarde === k.id ? ' is-gekozen' : ''}`} onClick={() => onKies(k.id)}>
             <span className="ism-tekst"><b>{k.label}</b>{k.onder && <span>{k.onder}</span>}</span>
-            <span className="ism-bolletje" aria-hidden="true" />
+            <Check className="ism-vink" strokeWidth={2} aria-hidden="true" />
           </button>
         </li>
       ))}
@@ -535,7 +551,7 @@ function Overzicht() {
         <ul className="ism-lijst">
           <Regel href="#instellingen/pijlgebed" symbool={HANDEN} titel="Mijn pijlgebed" onder={eigen.trim() || STANDAARD_PIJLGEBED} />
           <Regel href="#instellingen/gebedsuren" symbool={<Clock strokeWidth={1.4} />} titel="Gebedstijden" onder={`Vespers ${tijdVan('Vespers', gt).replace(':', '.')} uur${gt.derdeZesdeSamen ? ' · derde en zesde uur samen' : ''}`} />
-          <Regel href="#instellingen/herinneringen" symbool={<Bell strokeWidth={1.4} />} titel="Herinneringen" onder={geblokkeerd ? 'Meldingen zijn niet toegestaan' : actief || 'Gebedsuren, vastendagen en feesten'} waarde={geblokkeerd ? 'Geblokkeerd' : actief ? undefined : 'Uit'} />
+          <Regel href="#instellingen/herinneringen" symbool={<Bell strokeWidth={1.4} />} titel="Herinneringen" onder={actief && !geblokkeerd ? actief : 'Gebedsuren, vastendagen en feesten'} waarde={geblokkeerd ? 'Geblokkeerd' : actief ? undefined : 'Uit'} />
         </ul>
         <h2 className="ism-label">Weergave</h2>
         <ul className="ism-lijst">

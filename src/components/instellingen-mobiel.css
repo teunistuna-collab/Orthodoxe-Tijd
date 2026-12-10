@@ -44,12 +44,12 @@
 .ism-kaart { padding: 12px; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .7); box-shadow: 0 2px 6px rgba(60, 35, 15, .14); }
 .ism-veldlabel { display: block; margin: 0 4px 8px; font-family: var(--font-titel); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #6a4a24; }
 
-/* Pijlgebed: invoerveld, teller, Opslaan (blauw zoals de onderbalk) */
+/* Pijlgebed: invoerveld, teller, Opslaan (donkerbruin zoals de onderbalk en de kop van de pop-ups, 10-12-2026) */
 .ism-veld { position: relative; }
 #top#top#top main .ism-veld textarea { display: block; width: 100%; min-height: 110px; padding: 12px 16px !important; border: 1px solid rgba(185, 148, 85, .55) !important; border-radius: 4px; background: rgba(255, 251, 242, .9) !important; font-family: var(--font-lees); font-size: 20px; line-height: 1.4; color: var(--inkt); resize: vertical; box-shadow: inset 0 1px 3px rgba(60, 35, 15, .12); }
 .ism-veld textarea:focus { outline: 3px solid #7d5218; outline-offset: 1px; }
 .ism-teller { margin: 8px 4px 0; font-family: var(--font-lees); font-size: 15px; text-align: right; color: var(--gedempt, #6a5a48); }
-#top#top#top#top#top#top#top#top .ism-opslaan { display: block; width: 100%; min-height: 56px; margin-top: 16px; border: 1px solid #09283d; border-radius: 4px; background: linear-gradient(#1c4b68, #103b59 45%, #09283d); font-family: var(--font-lees); font-size: 20px; color: #f3d48e; box-shadow: 0 2px 6px rgba(9, 40, 61, .35); }
+#top#top#top#top#top#top#top#top .ism-opslaan { display: block; width: 100%; min-height: 56px; margin-top: 16px; border: 1px solid #1c110a; border-radius: 4px; background: linear-gradient(#3a2414, #2b1a0f 45%, #1c110a); font-family: var(--font-lees); font-size: 20px; color: #f3d48e; box-shadow: 0 2px 6px rgba(28, 17, 10, .35); }
 #top#top#top#top#top#top#top#top .ism-herstel { display: block; min-height: 48px; margin: 8px auto 0; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a5f2c; text-decoration: underline; text-underline-offset: 3px; }
 .ism-melding { min-height: 20px; margin: 8px 0 0; font-family: var(--font-lees); font-size: 15px; text-align: center; color: #4d6b3c; }
 #top#top#top#top#top#top#top#top :is(.ism-opslaan, .ism-herstel, .ism-actie, .ism-hoe summary):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
@@ -60,21 +60,23 @@
 .ism-grootte { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; overflow: hidden; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .7); }
 #top#top#top#top#top#top#top#top .ism-grootte button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 88px; padding: 8px 4px 8px; border: 0; border-left: 1px solid rgba(172, 121, 47, .25); background: none; font-family: var(--font-lees); font-size: 15px; color: var(--gedempt, #6a5a48); }
 #top#top#top#top#top#top#top#top .ism-grootte button:first-child { border-left: 0; }
-#top#top#top#top#top#top#top#top .ism-grootte button.is-gekozen { background: rgba(222, 186, 120, .45); box-shadow: inset 0 0 0 2px #8a5f2c; color: var(--inkt); }
+#top#top#top#top#top#top#top#top .ism-grootte button.is-gekozen { color: var(--inkt); }
 #top#top#top#top#top#top#top#top#top .ism-grootte button:focus-visible { outline: 3px solid #7d5218; outline-offset: -5px; }
 .ism-a { font-family: var(--font-lees); line-height: 1; color: var(--inkt); }
 
-/* Kleurweergave: keuzes met een bolletje */
-.ism-keuzes .ism-regel.is-gekozen { background: rgba(222, 186, 120, .3); }
-.ism-bolletje { flex: none; width: 20px; height: 20px; border: 1.5px solid #8a5f2c; border-radius: 50%; }
-.ism-regel.is-gekozen .ism-bolletje { box-shadow: inset 0 0 0 4px #f6ead2; background: #8a5f2c; }
+/* Keuzes (10-12-2026): zoals op een iPhone een vinkje rechts bij de gekozen regel, met de zachte selectie van de app */
+#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen { background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); }
+.ism-vink { flex: none; width: 22px; height: 22px; color: #8a5f2c; visibility: hidden; }
+.ism-regel.is-gekozen .ism-vink { visibility: visible; }
+.ism-hersteld { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin: 8px 0 0; font-family: var(--font-lees); font-size: 16px; color: #4d6b3c; }
+#top#top#top#top#top#top#top#top .ism-hersteld .ism-herstel { margin: 0; }
 .ism-keuzes .ism-tekst span { white-space: normal; }
 
 /* Herinneringen: een sobere schakelaar (lijn en bolletje), uitleg- en waarschuwingskaart */
-.ism-schakel { position: relative; flex: none; width: 42px; height: 24px; border: 1.5px solid #8a5f2c; border-radius: 12px; background: rgba(255, 250, 236, .6); transition: background-color .2s, border-color .2s; }
-.ism-schakel:after { position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #8a5f2c; content: ''; transition: transform .2s; }
-.ism-regel[aria-checked="true"] > .ism-schakel { border-color: #09283d; background: #103b59; }
-.ism-regel[aria-checked="true"] > .ism-schakel:after { background: #f3d48e; transform: translateX(18px); }
+.ism-schakel { position: relative; flex: none; width: 42px; height: 24px; border: 1.5px solid #8a5f2c; border-radius: 12px; background: rgba(255, 250, 236, .6); transition: background-color .25s, border-color .25s; }
+.ism-schakel:after { position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #8a5f2c; content: ''; transition: transform .25s cubic-bezier(.22, 1, .36, 1), background-color .25s; }
+.ism-regel[aria-checked="true"] > .ism-schakel { border-color: #4a2a10; background: #6b3d17; }
+.ism-regel[aria-checked="true"] > .ism-schakel:after { background: #f6ead2; transform: translateX(18px); }
 #top#top#top#top#top#top#top#top .ism-regel:disabled { opacity: .5; }
 .ism-let-op, .ism-waarschuwing { margin-bottom: 12px; }
 .ism-waarschuwing { border-color: rgba(133, 13, 23, .45); }
@@ -112,3 +114,24 @@
 .ism-tijd:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top label.ism-regel { cursor: pointer; }
 #top#top#top#top#top#top#top#top .ism-herstel { display: block; min-height: 48px; margin: 8px auto 16px; padding: 0 16px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #6e4a20; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+
+/* Beweging en reactie (10-12-2026, apple-design-emil):
+   - meteen een zachte tint bij indrukken (rijen, keuzes, tekstgrootte), Opslaan en tekstknoppen vagen even;
+   - een subpagina komt zoals op een iPhone van rechts (24px, 280ms) en gaat bij Terug naar rechts weg (180ms); de rest
+     van de app houdt "van onder" (index.css, venster-in/-uit);
+   - de tekstgrootte heeft één markering die naar het gekozen vak schuift (200ms). */
+#top#top#top#top#top#top#top#top :is(a.ism-regel, button.ism-regel:not(:disabled), label.ism-regel):not(.is-gekozen):active, #top#top#top#top#top#top#top#top .ism-grootte button:active { background: rgba(90, 60, 25, .07); }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(a.ism-regel, button.ism-regel:not(:disabled), label.ism-regel):not(.is-gekozen):active, html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .ism-grootte button:active { background: rgba(232, 181, 79, .08) !important; }
+#top#top#top#top#top#top#top#top .ism-opslaan:active { opacity: .85; }
+#top#top#top#top#top#top#top#top .ism-herstel:active { opacity: .55; }
+@keyframes ism-in { from { opacity: 0; transform: translateX(24px); } }
+@keyframes ism-uit { to { opacity: 0; transform: translateX(24px); } }
+.am-laag.ism-laag.ism-laag { animation: ism-in .28s cubic-bezier(.22, 1, .36, 1); }
+.am-laag.ism-laag.ism-laag.is-sluitend { animation: ism-uit .18s ease-in forwards; }
+.ism-grootte { position: relative; isolation: isolate; }
+.ism-grootte::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--i, 0) * 25%); z-index: -1; width: 25%; background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); opacity: 0; transition: left .2s cubic-bezier(.22, 1, .36, 1); }
+.ism-grootte.heeft-keuze::before { opacity: 1; }
+#top#top#top#top#top#top#top#top .ism-grootte button { position: relative; }
+html.donker .ism-grootte::before { background: rgba(232, 181, 79, .16); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); }
+@media (prefers-reduced-motion: reduce) { .am-laag.ism-laag.ism-laag, .am-laag.ism-laag.ism-laag.is-sluitend { animation: none; } .ism-grootte::before { transition: none; } }

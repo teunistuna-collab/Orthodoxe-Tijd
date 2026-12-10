@@ -145,7 +145,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-schakel { back
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-schakel::after { background: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-regel[aria-checked="true"] > .ism-schakel { background: #6b5124 !important; border-color: #e6c072 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-regel[aria-checked="true"] > .ism-schakel::after { background: #f3e2b8 !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-grootte .is-gekozen { background: rgba(217, 181, 108, .14) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen { background: rgba(217, 181, 108, .14) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
+html.donker .ism-vink { color: #e8b54f; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-hersteld { color: #a9c48f; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-label, .ism-veldlabel, .ism-herstel, .ism-hoe summary) { color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-klein, .ism-teller, .ism-waarde, .ism-voorbeeld-noot) { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-opslaan { color: #1b130d !important; background: #e8b54f !important; }
