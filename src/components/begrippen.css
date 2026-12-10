@@ -17,3 +17,20 @@
 #top#top#top#top#top#top .wl-zie h3 { margin: 0 0 6px; font-family: var(--font-titel); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #7d5218; }
 .wl-zie ul { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
 #top#top#top#top#top#top .wl-zie a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #7d5218; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Letterbalk (telefoonboek), 10-12-2026: smal tegen de rechterrand, zodat hij de pijlen van de rijen niet raakt; het raakvlak
+   loopt 18px verder naar links (40px breed). Vaagt zacht in en uit (200ms) als de banner uit of in beeld komt. Bij aanraken
+   meteen een donkerder vlak; de bel staat naast de vinger, op de hoogte van de gekozen letter. */
+.wl-balk { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; padding: 8px 2px; border-radius: 12px 0 0 12px; background: rgba(255, 244, 219, .6); touch-action: none; user-select: none; -webkit-user-select: none; opacity: 0; pointer-events: none; transition: opacity .2s ease, background-color .1s ease; }
+.wl-balk.is-zichtbaar { opacity: 1; pointer-events: auto; }
+.wl-balk::before { content: ''; position: absolute; inset: 0 0 0 -18px; }
+.wl-balk.is-bezig { background: rgba(235, 215, 175, .85); }
+.wl-balk span { display: block; min-width: 18px; padding: 1px 0; font-size: 12px; font-weight: 600; line-height: 1.25; text-align: center; color: #7d5218; }
+.wl-balk span.is-actief { color: #fff8ea; background: #7d5218; border-radius: 50%; }
+.wl-bel { position: absolute; right: 48px; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #7d5218; color: #fff8ea; font-family: var(--font-titel); font-size: 28px; box-shadow: 0 6px 16px rgba(60, 40, 10, .3); pointer-events: none; }
+.wl-letter { scroll-margin-top: 16px; }
+html.donker .wl-balk { background: rgba(40, 30, 20, .6); }
+html.donker .wl-balk.is-bezig { background: rgba(60, 45, 30, .9); }
+html.donker .wl-balk span { color: #e3c27a; }
+html.donker .wl-balk span.is-actief { color: #241a12; background: #e3c27a; }
+@media (prefers-reduced-motion: reduce) { .wl-balk { transition: none; } }
