@@ -62,7 +62,7 @@ function Overzicht({ tijden, nu, komend, inleiding }: { tijden: JaarTijd[]; nu: 
           </span>
           <ChevronRight className="am-pijl" aria-hidden="true" />
         </a>
-        <Sierlijn />
+        {/* Geen sierlijn tussen de secties: het kopje scheidt al (10-12-2026) */}
         <h2 className="am-label em-kop">De seizoenen van het heil</h2>
         <p className="wm-inleiding">{inleiding}</p>
         <ul className="em-lijst wm-lijst">
@@ -78,7 +78,6 @@ function Overzicht({ tijden, nu, komend, inleiding }: { tijden: JaarTijd[]; nu: 
             </li>
           ))}
         </ul>
-        <Sierlijn />
         <h2 className="am-label em-kop">Feesten</h2>
         <ul className="em-lijst wm-lijst">
           <li>
@@ -89,7 +88,7 @@ function Overzicht({ tijden, nu, komend, inleiding }: { tijden: JaarTijd[]; nu: 
           </li>
           <li>
             <a href="#feesten">
-              <span className="wm-dag"><b>Vaste feesten</b><span>De feesten van de vaste jaarcyclus</span></span>
+              <span className="wm-dag"><b>Alle feesten</b><span>Zoeken, per dag en de grote feesten</span></span>
               <ChevronRight className="am-pijl" aria-hidden="true" />
             </a>
           </li>
@@ -100,7 +99,6 @@ function Overzicht({ tijden, nu, komend, inleiding }: { tijden: JaarTijd[]; nu: 
             </a>
           </li>
         </ul>
-        <Sierlijn />
         <h2 className="am-label em-kop">Verdieping</h2>
         <ul className="em-lijst wm-verdieping">
           {VERDIEPING.map(({ key, titel }) => (

@@ -3,7 +3,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react
 import { useApp } from '../lib/context';
 import { bidBeeld, icoonVan } from '../lib/bidbeelden';
 import type { Feest } from '../lib/feesten';
-import { addDays, dagInfo, daysBetween, formatDag, formatLang, formatKerkLang, hoofdletter, julianKey, kerkDatum, kerkRegel, MAANDEN_KORT, parseYmd, ymd } from '../lib/kalender';
+import { addDays, dagInfo, daysBetween, formatDag, formatLang, formatLangDitJaar, formatKerkLang, hoofdletter, julianKey, kerkDatum, kerkRegel, MAANDEN_KORT, parseYmd, ymd } from '../lib/kalender';
 import { stapIndex } from '../lib/gebedsweg';
 import { roosterMelding, vertaalRef, vertaalTag } from '../lib/htc';
 import { useSchermAan } from '../lib/schermAan';
@@ -134,11 +134,9 @@ function Banner() {
   );
 }
 
-function Zoekveld({ zoek, setZoek, autoFocus }: { zoek: string; setZoek: (z: string) => void; autoFocus?: boolean }) {
+// Zoeken gebeurt in hetzelfde veld op het overzicht: geen sprong naar een ander scherm, zodat het toetsenbord open blijft
+function Zoekveld({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => void }) {
   const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (autoFocus) ref.current?.focus({ preventScroll: true });
-  }, [autoFocus]);
   return (
     <label className="vg-hl-zoek fm-zoek">
       <Search aria-hidden="true" />
@@ -149,10 +147,7 @@ function Zoekveld({ zoek, setZoek, autoFocus }: { zoek: string; setZoek: (z: str
         value={zoek}
         placeholder="Zoek een feest"
         autoComplete="off"
-        onChange={(e) => {
-          setZoek(e.target.value);
-          if (e.target.value.trim() && !window.location.hash.startsWith('#feesten/zoek')) window.location.hash = '#feesten/zoek';
-        }}
+        onChange={(e) => setZoek(e.target.value)}
       />
       {zoek && (
         <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={() => { setZoek(''); ref.current?.focus(); }}>
@@ -182,21 +177,33 @@ function Overzicht({ alle, groot, zoek, setZoek, verschuiving, setVerschuiving }
   // Voorproef: de eerstvolgende twee grote feesten
   const voorproef = [...groot].sort((a, b) => a.dagen - b.dagen).slice(0, 2);
   // Komende feesten (geen kleine gedachtenissen) en, op een dag zonder feest, het eerstvolgende
-  const komend = alle.filter(({ f, dagen }) => dagen > 0 && f.soort !== 'gedachtenis').sort((a, b) => a.dagen - b.dagen).slice(0, 5);
+  // De grote feesten uit de voorproef hierboven niet nog eens
+  const komend = alle.filter(({ f, dagen }) => dagen > 0 && f.soort !== 'gedachtenis' && !voorproef.some((v) => v.f.id === f.id)).sort((a, b) => a.dagen - b.dagen).slice(0, 5);
   const volgend = vanDag.length ? null : [...alle].filter(({ datum }) => datum > dag).sort((a, b) => a.datum.getTime() - b.datum.getTime())[0];
+  // Richting van de laatste stap (ook via het datumveld): de feesten van de nieuwe dag schuiven in vanuit die kant
+  const [gezien, setGezien] = useState(verschuiving);
+  const [richting, setRichting] = useState<'l' | 'r' | null>(null);
+  if (verschuiving !== gezien) {
+    setRichting(verschuiving > gezien ? 'r' : 'l');
+    setGezien(verschuiving);
+  }
+  const q = normaliseer(zoek.trim());
   return (
     <section id="feesten" className="am hm fm">
       <Banner />
       <div className="vg-papier hm-papier">
         <Zoekveld zoek={zoek} setZoek={setZoek} />
+        {q ? <Resultaten alle={alle} q={q} zoek={zoek} /> : (
+        <>
         <div className="hm-kop">
           <h2 className="hm-label">Feesten van de dag</h2>
-          <span>Volgens de kerkelijke kalender</span>
+          {/* Rechts in het kopje, zoals de links bij de andere kopjes: verschijnen schuift niets op */}
+          {verschuiving !== 0 && <button type="button" className="hm-vandaag" onClick={() => setVerschuiving(0)}>Vandaag <ChevronRight aria-hidden="true" /></button>}
         </div>
         <div className="hm-dagnav">
           <button type="button" className="hm-stap" aria-label="Vorige dag" onClick={() => setVerschuiving(verschuiving - 1)}><ChevronLeft aria-hidden="true" /></button>
           <label className="hm-datum">
-            <span>{hoofdletter(formatLang(dag))}</span>
+            <span>{hoofdletter(formatLangDitJaar(dag, vandaag))}</span>
             <CalendarDays aria-hidden="true" />
             <input type="date" aria-label="Kies een datum" value={ymd(dag)} onChange={(e) => e.target.value && setVerschuiving(daysBetween(vandaag, parseYmd(e.target.value)))} />
           </label>
@@ -205,7 +212,7 @@ function Overzicht({ alle, groot, zoek, setZoek, verschuiving, setVerschuiving }
         <p className="kerk-regel">{kerkRegel(dag, mode)}</p>
         {/* Een schermlezer hoort de dag en hoeveel feesten er zijn */}
         <p className="sr-only" aria-live="polite">{verschuiving === 0 ? '' : `${hoofdletter(formatLang(dag))}: ${vanDag.length === 0 ? 'geen feest' : vanDag.length === 1 ? '1 feest' : `${vanDag.length} feesten`}`}</p>
-        {verschuiving !== 0 && <button type="button" className="hm-vandaag" onClick={() => setVerschuiving(0)}>Terug naar vandaag</button>}
+        <div key={verschuiving} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`}>
         {vanDag.length ? (
           <ul className="fm-rijen">{vanDag.map((f) => <DatumRij key={f.id} f={f} datum={dag} onder={soortTekst(f)} />)}</ul>
         ) : (
@@ -214,6 +221,7 @@ function Overzicht({ alle, groot, zoek, setZoek, verschuiving, setVerschuiving }
             {volgend && <ul className="fm-rijen"><DatumRij f={volgend.f} datum={volgend.datum} onder="Eerstvolgend feest" /></ul>}
           </>
         )}
+        </div>
 
         <div className="hm-kop fm-kop">
           <h2 className="hm-label">De grote feesten</h2>
@@ -226,43 +234,35 @@ function Overzicht({ alle, groot, zoek, setZoek, verschuiving, setVerschuiving }
           <a href="#kalender">Bekijk de kalender <ChevronRight aria-hidden="true" /></a>
         </div>
         <ul className="fm-rijen">{komend.map(({ f, datum }) => <DatumRij key={f.id} f={f} datum={datum} onder={soortTekst(f)} />)}</ul>
+        </>
+        )}
+        {/* Altijd aanwezig, zodat ook het eerste aantal resultaten wordt voorgelezen */}
+        <p className="sr-only" aria-live="polite">{q ? aantalTekst(alle.filter(({ f }) => zoektekst(f).includes(q)).length) : ''}</p>
       </div>
     </section>
   );
 }
 
-// 2. Zoekresultaten
-function Zoeken({ alle, zoek, setZoek }: { alle: FeestItem[]; zoek: string; setZoek: (z: string) => void }) {
+// 2. Zoekresultaten: op het overzicht zelf, in plaats van de lijsten (een leeg veld toont het overzicht weer)
+const aantalTekst = (n: number) => (n === 1 ? '1 resultaat' : `${n} resultaten`);
+function Resultaten({ alle, q, zoek }: { alle: FeestItem[]; q: string; zoek: string }) {
   const { vandaag } = useApp();
-  const q = normaliseer(zoek.trim());
-  const gevonden = q ? alle.filter(({ f }) => zoektekst(f).includes(q)) : [];
-  const aantal = gevonden.length === 1 ? '1 resultaat' : `${gevonden.length} resultaten`;
+  const gevonden = alle.filter(({ f }) => zoektekst(f).includes(q));
   return (
-    <Laag className="em-laag fm-laag" label="Zoek een feest">
-      <Kop terug="#feesten" merk slim />
-      <div className="fm-laag-papier">
-        <h1 className="sr-only">Zoek een feest</h1>
-        <Zoekveld zoek={zoek} setZoek={setZoek} autoFocus />
-        {/* Altijd aanwezig, zodat het eerste aantal ook wordt voorgelezen */}
-        <p className="sr-only" aria-live="polite">{q ? aantal : ''}</p>
-        {q && (
-          <div className="hm-kop">
-            <h2 className="hm-label">Zoekresultaten</h2>
-            <span>{aantal}</span>
-          </div>
-        )}
-        {!q ? (
-          <p className="vg-hl-leeg">Typ de naam van een feest, bijvoorbeeld Pascha, Theofanie of Nicolaas.</p>
-        ) : gevonden.length === 0 ? (
-          <div className="vg-hl-leeg fm-leegblok">
-            <p>Geen feest gevonden voor “{zoek.trim()}”. Probeer een deel van de naam.</p>
-            <a className="fm-actie" href="#feesten/groot">Bekijk de grote feesten</a>
-          </div>
-        ) : (
-          <ul className="hm-lijst">{gevonden.map(({ f, datum }) => <Kaart key={f.id} f={f} onder={titels(f).onder ?? soortTekst(f)} klein={metJaar(datum, vandaag.getUTCFullYear())} />)}</ul>
-        )}
+    <>
+      <div className="hm-kop">
+        <h2 className="hm-label">Zoekresultaten</h2>
+        <span>{aantalTekst(gevonden.length)}</span>
       </div>
-    </Laag>
+      {gevonden.length === 0 ? (
+        <div className="vg-hl-leeg fm-leegblok">
+          <p>Geen feest gevonden voor “{zoek.trim()}”. Probeer een deel van de naam.</p>
+          <a className="fm-actie" href="#feesten/groot">Bekijk de grote feesten</a>
+        </div>
+      ) : (
+        <ul className="hm-lijst">{gevonden.map(({ f, datum }) => <Kaart key={f.id} f={f} onder={titels(f).onder ?? soortTekst(f)} klein={metJaar(datum, vandaag.getUTCFullYear())} />)}</ul>
+      )}
+    </>
   );
 }
 
@@ -472,7 +472,8 @@ export default function FeestenMobiel({ alle, groot }: { alle: FeestItem[]; groo
     <>
       <Overzicht alle={alle} groot={groot} zoek={zoek} setZoek={setZoek} verschuiving={verschuiving} setVerschuiving={setVerschuiving} />
       {/* De lijst blijft onder een geopend feest staan: terug kom je op dezelfde plek */}
-      {(onderdeel === 'zoek' || (item && herkomst === 'zoek')) && <Zoeken alle={alle} zoek={zoek} setZoek={setZoek} />}
+      {/* Oude links naar het zoekscherm: zoeken staat nu op het overzicht */}
+      {onderdeel === 'zoek' && <Doorsturen adres="#feesten" />}
       {(onderdeel === 'groot' || (item && herkomst === 'groot')) && <Groot groot={groot} />}
       {item && <Detail key={item.f.id} item={item} terug={herkomst ? `#feesten/${herkomst}` : '#feesten'} />}
       {bidden && <FeestBidden key={n} f={item.f} n={n} />}

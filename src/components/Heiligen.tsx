@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { addDays, formatLang, kerkRegel, civilVanKerkdatum, daysBetween, formatDag, formatMd, hoofdletter, kerkDatum, MAANDEN, parseYmd, ymd } from '../lib/kalender';
+import { addDays, formatLangDitJaar, kerkRegel, civilVanKerkdatum, daysBetween, formatDag, formatMd, hoofdletter, kerkDatum, MAANDEN, parseYmd, ymd } from '../lib/kalender';
 import NaarBoven from './NaarBoven';
 import HeiligePopup from './HeiligePopup';
 import { heiligeTitel, tekstVoorIndeling, zoekVorm, type Resultaat } from '../lib/heiligenPopup';
@@ -126,7 +126,10 @@ export default function Heiligen() {
     if (r) setGeselecteerde(r);
     else window.location.hash = `#heiligen/onze/bewerk/${h.id}`;
   };
+  // Richting van de laatste stap: de heiligen van de nieuwe dag schuiven in vanuit die kant
+  const [richting, setRichting] = useState<'l' | 'r' | null>(null);
   const naarDag = (v: number) => {
+    if (v !== verschuiving) setRichting(v > verschuiving ? 'r' : 'l');
     setVerschuiving(v);
     setAlleVanDag(false);
   };
@@ -255,11 +258,13 @@ export default function Heiligen() {
               <>
                 <div className="hm-kop is-midden">
                   <h2 className="hm-label">Heiligen van de dag</h2>
+                  {/* Rechts in het kopje: verschijnen schuift de lijst niet op */}
+                  {verschuiving !== 0 && <button type="button" className="hm-vandaag" onClick={() => naarDag(0)}>Vandaag <ChevronRight aria-hidden="true" /></button>}
                 </div>
                 <div className="hm-dagnav">
                   <button type="button" className="hm-stap" aria-label="Vorige dag" onClick={() => naarDag(verschuiving - 1)}><ChevronLeft aria-hidden="true" /></button>
                   <label className="hm-datum">
-                    <span aria-live="polite">{hoofdletter(formatLang(dagDatum))}</span>
+                    <span aria-live="polite">{hoofdletter(formatLangDitJaar(dagDatum, vandaag))}</span>
                     <CalendarDays aria-hidden="true" />
                     <input
                       type="date"
@@ -271,9 +276,7 @@ export default function Heiligen() {
                   <button type="button" className="hm-stap" aria-label="Volgende dag" onClick={() => naarDag(verschuiving + 1)}><ChevronRight aria-hidden="true" /></button>
                 </div>
                 <p className="kerk-regel">{kerkRegel(dagDatum, mode)}</p>
-                {verschuiving !== 0 && (
-                  <button type="button" className="hm-vandaag" onClick={() => naarDag(0)}>Terug naar vandaag</button>
-                )}
+                <div key={verschuiving} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`}>
                 {!heiligen ? (
                   <p className="vg-hl-leeg">De heiligen worden geladen…</p>
                 ) : vanDag.length === 0 ? (
@@ -286,6 +289,7 @@ export default function Heiligen() {
                     Nog {vanDag.length - 5} heiligen van deze dag <ChevronRight aria-hidden="true" />
                   </button>
                 )}
+                </div>
                 {/* Eerst de daglijst direct onder de zoekbalk, dan Onze heiligen (14-11-2026) */}
                 <OnzeHeiligenBlok onLees={leesOnze} />
 

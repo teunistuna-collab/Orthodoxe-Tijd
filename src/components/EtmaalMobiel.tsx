@@ -74,7 +74,7 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
           </span>
           <ChevronRight className="am-pijl" aria-hidden="true" />
         </a>
-        <Sierlijn />
+        {/* Geen sierlijnen tussen de secties, gelijk aan Week en Jaar: het kopje scheidt al (10-12-2026) */}
         <h2 className="am-label em-kop">De liturgische diensten</h2>
         <ul className="em-lijst">
           {serviceConfig.map((d) => (
@@ -87,7 +87,6 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
             </li>
           ))}
         </ul>
-        <Sierlijn />
         <h2 className="am-label em-kop">Verdieping</h2>
         <ul className="em-lijst">
           {VERDIEPING.map(({ key, titel }) => (
@@ -99,7 +98,6 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
             </li>
           ))}
         </ul>
-        <Sierlijn />
       </div>
     </section>
   );

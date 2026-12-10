@@ -100,6 +100,7 @@ html.donker .gw.gw:not(.is-kort) { --gw-tekst: #efe4cc; --gw-zacht: #cdbd9c; --g
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gw-inhoud :is(li, .gw-inhoud-link) { color: #efe4cc !important; }
 /* Etmaal: het lopende uur in de lijst, de pil "Begin met bidden" */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top a.is-nu { background: rgba(217, 181, 108, .14) !important; color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(#etmaal, #week, #jaar) .em-lijst a.is-nu { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .m-kader-pil { color: #e8b54f !important; border-color: rgba(214, 163, 64, .65) !important; background: rgba(42, 31, 23, .6) !important; }
 
 /* ---------- Geboorte- en Paschacyclus (.gm, geboorte-mobiel.css) ---------- */
@@ -158,6 +159,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .exact-content { ba
 /* Boeken: de filterknoppen */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bkm-filters button { background: rgba(42, 31, 23, .85) !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bkm-filters button[aria-pressed="true"] { background: rgba(232, 181, 79, .16) !important; border-color: rgba(232, 181, 79, .6) !important; box-shadow: none !important; color: #e8b54f !important; } /* zachte keuze, gelijk aan de gesegmenteerde knoppen (9-12-2026) */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vsm-weekdag.is-gekozen { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vsm-weekdag, .vsm-lijst .vsm-rij):active { background: rgba(232, 181, 79, .08) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-stap, .hm-datum):active { background-color: rgba(70, 52, 36, .95) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .hm-vandaag { color: #e8b54f !important; }
 
 /* ---------- Pop-ups (Modal) en Zoeken ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.zoek-paneel, .exact-modal-paper) { background-color: #17110d !important; background-blend-mode: multiply !important; }

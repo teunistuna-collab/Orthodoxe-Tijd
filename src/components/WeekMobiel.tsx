@@ -55,7 +55,7 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
         <Kop terug="#cycli" merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Week</h1>
-          <p className="am-onder">De zeven dagen</p>
+          <p className="am-onder">De dagen van de week</p>
           <Sierlijn />
         </div>
       </div>
@@ -68,7 +68,7 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
           </span>
           <ChevronRight className="am-pijl" aria-hidden="true" />
         </a>
-        <Sierlijn />
+        {/* Geen sierlijnen tussen de secties, gelijk aan Etmaal en Jaar: het kopje scheidt al (10-12-2026) */}
         <h2 className="am-label em-kop">De zeven dagen</h2>
         <ul className="em-lijst wm-lijst">
           {DAGEN.map((d) => (
@@ -84,7 +84,6 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
             </li>
           ))}
         </ul>
-        <Sierlijn />
         <h2 className="am-label em-kop">Verdieping</h2>
         <ul className="em-lijst wm-verdieping">
           {VERDIEPING.map(({ key, titel }) => (

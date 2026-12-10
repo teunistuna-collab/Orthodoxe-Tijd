@@ -31,7 +31,9 @@
 .hm-datum svg { flex: none; width: 22px; height: 22px; color: #6a4a24; stroke-width: 1.5; }
 #top#top#top main .hm-datum input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; opacity: 0; cursor: pointer; }
 .hm-datum:focus-within { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
-#top#top#top#top#top#top#top#top .hm-vandaag { display: block; min-height: 40px; margin: -4px auto 8px; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; color: #8a5f2c; }
+/* "Vandaag" rechts in het kopje, als de links bij de andere kopjes; 48px tikvlak zonder dat het kopje hoger wordt */
+#top#top#top#top#top#top#top#top#top .hm-vandaag { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 48px; margin: -16px 0; padding: 0; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; letter-spacing: 0; text-transform: none; color: #6a4a24; }
+.hm-vandaag svg { width: 16px; height: 16px; }
 
 /* Heiligenkaarten: icoon (of een sober kader met kruisornament), naam, titel en herdenking */
 .hm-lijst { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -73,8 +75,7 @@
 #top#top#top#top#top#top#top#top .hm .hm-dag-meer { margin: 4px 0 0 4px; }
 
 /* Links in licht oranjebruin halen nu AA (≥ 4,5:1) */
-#top#top#top#top#top#top#top#top :is(.hm-meer, .hm-vandaag) { color: #6e4a20; }
-#top#top#top#top#top#top#top#top .hm-vandaag { min-height: 48px; }
+#top#top#top#top#top#top#top#top .hm-meer { color: #6e4a20; }
 
 /* Eén warme focusrand: diep goud, 3 px (ook op de donkere banner zichtbaar) */
 #top#top#top#top#top#top#top#top#top .hm :is(a, button, input, summary):focus-visible, #top#top#top#top#top#top#top#top#top .hm .hm-datum:focus-within, #top#top#top#top#top#top#top#top#top .hm .vg-hl-zoek:focus-within { outline: 3px solid #7d5218 !important; outline-offset: 2px; }
@@ -143,3 +144,15 @@
 /* Onze heiligen op de Heiligen-pagina links, gelijk met het kopje erboven (9-12-2026); elders blijft het blok gecentreerd */
 #heiligen .oh > .oh-leeg { text-align: left; }
 #top#top#top#top#top#top#top#top#top#top #heiligen .oh .oh-toevoegen { justify-content: flex-start; margin-inline: 0; padding-left: 4px; }
+
+/* Beweging (10-12-2026). Bladeren door de dagen (Heiligen en Feesten): de lijst van de nieuwe dag schuift 8px in vanuit de
+   richting van de stap; bij minder beweging alleen vervagen */
+@keyframes hm-van-rechts { from { opacity: 0; transform: translateX(8px); } }
+@keyframes hm-van-links { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes hm-vervaag { from { opacity: 0; } }
+.hm-dagwissel.is-r { animation: hm-van-rechts .18s ease-out; }
+.hm-dagwissel.is-l { animation: hm-van-links .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .hm-dagwissel:is(.is-r, .is-l) { animation: hm-vervaag .15s ease-out; } }
+/* Reactie bij het indrukken: de vakjes een lichte tint, de tekstlinks dimmen even */
+#top#top#top#top#top#top#top#top#top :is(.hm-stap, .hm-datum):active { background: rgba(235, 220, 190, .9); }
+#top#top#top#top#top#top#top#top#top :is(.hm-vandaag, .fm-kop a):active { opacity: .55; }

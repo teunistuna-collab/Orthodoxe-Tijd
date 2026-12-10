@@ -108,6 +108,11 @@ export function orthodoxPascha(jaar: number): Date {
 export function formatLang(d: Date): string {
   return `${WEEKDAGEN[d.getUTCDay()]} ${d.getUTCDate()} ${MAANDEN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
+/** Als formatLang, maar zonder jaartal wanneer de dag in hetzelfde jaar valt als `vandaag` (datumvelden op mobiel). */
+export function formatLangDitJaar(d: Date, vandaag: Date): string {
+  const lang = formatLang(d);
+  return d.getUTCFullYear() === vandaag.getUTCFullYear() ? lang.slice(0, lang.lastIndexOf(' ')) : lang;
+}
 /** Volledige kerkelijke datum van een burgerlijke dag: de weekdag van die dag zelf (een juliaanse datum als Date heeft
  *  een verkeerde weekdag), met dag, maand en jaar volgens de gekozen kalender. */
 export function formatKerkLang(civil: Date, mode: Mode): string {
