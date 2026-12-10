@@ -244,8 +244,8 @@ export default function Jaarcyclus() {
       <TimeSanctificationTimeline current="jaar" />
       </ExactPageFrame>
 
-      <LiturgicalPopup open={periodOpen !== null} onClose={() => setPeriodOpen(null)} content={periodOpen ? PERIOD_POPUPS[periodOpen] : null} />
-      <LiturgicalPopup open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? JAAR_INFO[infoOpen] : null} />
+      <LiturgicalPopup kop="Het kerkelijk jaar" open={periodOpen !== null} onClose={() => setPeriodOpen(null)} content={periodOpen ? PERIOD_POPUPS[periodOpen] : null} />
+      <LiturgicalPopup kop="Het kerkelijk jaar" open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? JAAR_INFO[infoOpen] : null} />
     </>
   );
 }

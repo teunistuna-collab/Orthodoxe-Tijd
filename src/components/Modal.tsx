@@ -27,7 +27,8 @@ type ModalProps = {
   leesAudio?: string;
   // Deelknop bij de leesbediening, met een deeplink naar deze inhoud.
   deel?: Deel;
-  /** Datum (of korte kop) midden in de bovenbalk, in bordeaux. */
+  /** Midden in de bovenbalk, in bordeaux: de datum bij een pop-up over een dag, anders het onderwerp ("Schriftlezing",
+   *  "Gebedsuur", "Vasten"). Elke pop-up vult hem, zodat de balk overal hetzelfde zegt: waar je bent (10-12-2026). */
   kopDatum?: string;
   /** Toon "‹ vorige" en "volgende ›" in de bovenbalk (met onVorige/onVolgende). */
   kopNav?: boolean;

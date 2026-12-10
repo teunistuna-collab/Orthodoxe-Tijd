@@ -3,6 +3,8 @@
 
 /* Papyrus zoals de rest van Vandaag; de eerste kaart (pijlgebed) ligt over de onderrand van de kop, zoals op Etmaal */
 #vandaag .vg-papier.vm2-papier { position: relative; z-index: 3; margin-top: -32px; padding: 0 16px 24px; }
+/* Het pijlgebed (volledig scherm) zit in dit perkament: zolang het open is, gaat het perkament boven de onderbalk uit (10-12-2026) */
+#vandaag .vg-papier.vm2-papier:has(.vm2-bidden) { z-index: 131; }
 .vm2 { display: grid; gap: 8px; text-align: left; }
 
 /* Pijlgebed: zoals het actuele gebedsuur op Etmaal */
@@ -231,17 +233,12 @@
   .vm2-duo { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Onze heiligen: op een naamdag een regel bovenaan de kaart Feesten & heiligen */
-#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { display: flex; flex-direction: column; align-items: center; margin-bottom: 4px; font-family: var(--font-lees); font-size: 14px; font-style: italic; line-height: 1.25; color: #7d5218; }
-/* In de halve kaart (raster: label, naam, onderregel) een eigen rij onderaan over de volle breedte */
-#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-tekst > .vm2-naamdag { grid-column: 1 / -1; grid-row: 5; justify-self: center; margin: 8px 0 0; text-align: center; }
 
 /* Halve kaarten (07-11-2026): het label in beide kaarten bovenaan op dezelfde hoogte; daaronder de inhoud verticaal
    gecentreerd in de rest van de kaart (rijen: label, ruimte, naam, onderregel, naamdag, ruimte). Ook zonder onderregel. */
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart { grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr); align-content: stretch; }
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart h2.vm2-label { grid-row: 1; align-self: start; }
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-tekst b { grid-row: 3; }
-#top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-tekst > span:not(.vm2-label):not(.vm2-naamdag) { grid-row: 4; }
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-kaart :is(.vm2-icoon, .vm2-pijl) { grid-row: 3 / 5; align-self: center; }
 
 /* Aangeleverde vierkante iconen (07-11-2026, met eigen witruimte): iets groter dan de oude uitgesneden iconen */
@@ -288,7 +285,6 @@
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst b { font-family: var(--font-lees); font-size: 19px; font-weight: 500; line-height: 1.25; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst > span { font-family: var(--font-lees); font-size: 15px; line-height: 1.3; color: #4a3826; }
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst > .vm2-naamdag { font-style: italic; color: #7d5218; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-pijl { width: 20px; height: 20px; color: #4a3220; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij:focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
 
@@ -402,3 +398,9 @@ html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-
 html:not(.donker) .vm2-gebeden { --gp-rand: #8f6a24; --gp-lijn: #8f6a24; }
 html:not(.donker) .vm2-gebeden::before { background: #fbf4e4; }
 html:not(.donker) .vm2-gebeden::after { content: ''; position: absolute; inset: 2px; z-index: -1; background: #f5e6c8 url('/images/vandaag/papyrus-licht.webp') center / cover; clip-path: polygon(calc(var(--hoek) - .8px) 0, calc(100% - var(--hoek) + .8px) 0, 100% calc(var(--hoek) - .8px), 100% calc(100% - var(--hoek) + .8px), calc(100% - var(--hoek) + .8px) 100%, calc(var(--hoek) - .8px) 100%, 0 calc(100% - var(--hoek) + .8px), 0 calc(var(--hoek) - .8px)); }
+
+/* Onze heiligen (10-12-2026): naamdagen onder Feesten & heiligen, ingesprongen tot de tekstkolom; elk een eigen knop */
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdagen { display: grid; margin: -8px 0 8px; padding-left: 72px; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin: 0; padding: 0 8px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 16px; font-style: italic; line-height: 1.25; text-align: left; color: #7d5218; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag svg { flex: none; width: 16px; height: 16px; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { color: #e8b54f !important; }

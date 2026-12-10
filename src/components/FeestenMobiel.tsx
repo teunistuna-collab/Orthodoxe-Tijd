@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
+import { sluitNaar, useStartVan } from '../lib/bidstap';
+import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { bidBeeld, icoonVan } from '../lib/bidbeelden';
@@ -189,6 +192,10 @@ function Overzicht({ alle, groot, zoek, setZoek, verschuiving, setVerschuiving }
     setRichting(verschuiving > gezien ? 'r' : 'l');
     setGezien(verschuiving);
   }
+  // Vegen over de dag om naar de vorige of volgende te gaan (lib/bladeren.ts): de dag volgt de vinger en glijdt weg, de nieuwe
+  // schuift in vanuit dezelfde kant (10-12-2026)
+  const dagRef = useRef<HTMLDivElement>(null);
+  const veegDag = useVeegBlader(dagRef, () => setVerschuiving(verschuiving - 1), () => setVerschuiving(verschuiving + 1));
   const q = normaliseer(zoek.trim());
   return (
     <section id="feesten" className="am hm fm">
@@ -214,7 +221,7 @@ function Overzicht({ alle, groot, zoek, setZoek, verschuiving, setVerschuiving }
         <p className="kerk-regel">{kerkRegel(dag, mode)}</p>
         {/* Een schermlezer hoort de dag en hoeveel feesten er zijn */}
         <p className="sr-only" aria-live="polite">{verschuiving === 0 ? '' : `${hoofdletter(formatLang(dag))}: ${vanDag.length === 0 ? 'geen feest' : vanDag.length === 1 ? '1 feest' : `${vanDag.length} feesten`}`}</p>
-        <div key={verschuiving} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`}>
+        <div key={verschuiving} ref={dagRef} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>
         {vanDag.length ? (
           <ul className="fm-rijen">{vanDag.map((f) => <DatumRij key={f.id} f={f} datum={dag} onder={soortTekst(f)} />)}</ul>
         ) : (
@@ -332,6 +339,12 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
   useSchermAan(true);
   const i = stapIndex(n, 2);
   const feest = `#feesten/${f.id}`;
+  // Zoals Bid kort: vegen of Verder bladert, × en Amen vervagen en sluiten; A− en A+ rechtsboven (10-12-2026)
+  useStartVan(feest, i === 0);
+  const lees = useLeesvoorkeur();
+  const vlakRef = useRef<HTMLDivElement>(null);
+  useBladerIn(vlakRef);
+  const veeg = useVeegBlader(vlakRef, i === 1 ? `${feest}/bid/1` : undefined, i === 0 ? `${feest}/bid/2` : undefined);
   if (i === null) return <Doorsturen adres={`${feest}/bid/1`} />;
   const titel = titels(f).titel;
   const beeld = bidAchtergrond(f.id);
@@ -339,11 +352,14 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
     <Laag className="gw gw-bid is-kort is-feest" label={`Bid met het feest: ${titel}, ${i + 1} van 2`}>
       {beeld && <img className="gw-feestbeeld" src={beeld} alt="" decoding="async" />}
       <div className="am-kop">
-        <a className="am-terug" href={feest} aria-label="Stoppen en terug naar het feest">×</a>
+        <a className="am-terug" href={feest} onClick={sluitNaar(feest)} aria-label="Stoppen en terug naar het feest">×</a>
         <span className="gw-context">{titel}</span>
-        <span />
+        <div className="gw-bediening" role="group" aria-label="Leesweergave">
+          <button type="button" className="gw-nachtknop gw-aa" onClick={verklein} disabled={lees.min} aria-label="Tekst verkleinen" title="Tekst verkleinen">A<sup>−</sup></button>
+          <button type="button" className="gw-nachtknop gw-aa" onClick={vergroot} disabled={lees.max} aria-label="Tekst vergroten" title="Tekst vergroten">A<sup>+</sup></button>
+        </div>
       </div>
-      <div className="gw-vlak">
+      <div ref={vlakRef} className="gw-vlak" {...veeg}>
         {i === 0 ? (
           <>
             <h1 className="sr-only" tabIndex={-1}>Tropaar</h1>
@@ -355,7 +371,7 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
         )}
       </div>
       <div className="gw-voet">
-        <a className="gw-verder" href={i === 1 ? feest : `${feest}/bid/2`}>{i === 1 ? 'Amen' : 'Verder'}</a>
+        <a className="gw-verder" href={i === 1 ? feest : `${feest}/bid/2`} onClick={i === 1 ? sluitNaar(feest) : bladerKlik('volgende')}>{i === 1 ? 'Amen' : 'Verder'}</a>
         <span className="gw-teller">{i + 1} van 2</span>
       </div>
     </Laag>

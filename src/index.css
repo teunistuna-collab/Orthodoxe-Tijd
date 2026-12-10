@@ -2478,3 +2478,10 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
 /* Begrippen in lopende leestekst blijven inline: de algemene tikhoogte van 48px voor knoppen (hierboven) rekte anders
    de regel op waarin het begrip staat (10-12-2026). Inline tekstlinks vallen onder de uitzondering voor tikdoelen. */
 #top#top#top#top#top#top#top#top#top#top#top#top main .bg-woord { display: inline !important; min-height: 0 !important; }
+
+/* Vensters met Terug (.am-laag) komen van rechts en gaan naar rechts weg, langs dezelfde weg als terugvegen vanaf de rand
+   (MobielLaag.tsx); pop-ups (kalendervenster, Zoeken, uitleg) blijven van onderen komen (10-12-2026). */
+@keyframes laag-in{from{opacity:0;transform:translateX(40px)}}
+@keyframes laag-uit{to{opacity:0;transform:translateX(40px)}}
+.am-laag:not(.gw){animation-name:laag-in}
+.am-laag.is-sluitend{animation-name:laag-uit}

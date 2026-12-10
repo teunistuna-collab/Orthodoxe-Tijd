@@ -175,12 +175,13 @@ export default function UrenCyclus() {
       <TimeSanctificationTimeline current="etmaal" />
       </ExactPageFrame>
 
-      <LiturgicalPopup open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? ETMAAL_INFO[infoOpen] : null} />
+      <LiturgicalPopup kop="Etmaal" open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? ETMAAL_INFO[infoOpen] : null} />
 
       {open !== null && currentService && (
         <Modal
           open
           onClose={closeModal}
+          kopDatum="Gebedsuur"
           eyebrow={`${tijdVan(currentService.title, gebedstijden)} uur`}
           title={currentTitle}
           centerTitle

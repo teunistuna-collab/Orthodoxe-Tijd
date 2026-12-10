@@ -185,8 +185,8 @@ export default function Pascha() {
       <TimeSanctificationTimeline current="pascha" />
       </ExactPageFrame>
 
-      <LiturgicalPopup open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? PASCHA_INFO[infoOpen] : null} />
-      <LiturgicalPopup open={stapOpen !== null} onClose={() => setStapOpen(null)} content={stapOpen ? stapInhoud[stapOpen] : null} />
+      <LiturgicalPopup kop="Paschacyclus" open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? PASCHA_INFO[infoOpen] : null} />
+      <LiturgicalPopup kop="Paschacyclus" open={stapOpen !== null} onClose={() => setStapOpen(null)} content={stapOpen ? stapInhoud[stapOpen] : null} />
     </>
   );
 }

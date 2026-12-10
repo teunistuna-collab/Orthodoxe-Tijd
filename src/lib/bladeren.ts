@@ -45,10 +45,10 @@ export function useBladerIn(ref: RefObject<HTMLElement | null>) {
 // Weerstand voorbij de rand die toeneemt naarmate je verder trekt (Apple: Designing Fluid Interfaces)
 const rubber = (x: number, breedte: number, c = 0.55) => (x * breedte * c) / (breedte + c * Math.abs(x));
 
-/** Touch-handlers om te vegen naar `vorige` of `volgende` (adressen; ontbreekt er een, dan geeft de inhoud met weerstand
- *  mee). 10px om te zien of het vegen of scrollen is, dan 1:1 met de vinger, bij loslaten de vaart doorgerekend. De randen
+/** Touch-handlers om te vegen naar `vorige` of `volgende`: een adres, of een functie die de inhoud ter plekke wisselt (de
+ *  dagen bij Heiligen, Feesten en Vasten); ontbreekt er een, dan geeft de inhoud met weerstand mee. 10px om te zien of het vegen of scrollen is, dan 1:1 met de vinger, bij loslaten de vaart doorgerekend. De randen
  *  (24px) blijven voor de terugveeg van de browser. */
-export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: string, volgende?: string) {
+export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: string | (() => void), volgende?: string | (() => void)) {
   const veeg = useRef<{ x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null } | null>(null);
   const eind = (e: TouchEvent) => {
     const s = veeg.current;
@@ -60,8 +60,15 @@ export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: strin
     const doel = punt < 0 ? volgende : vorige;
     if (doel && Math.abs(punt) > el.offsetWidth / 3) {
       const r: Richting = punt < 0 ? 'volgende' : 'vorige';
-      markeerBlader(r, el);
-      const ga = () => window.location.replace(doel);
+      const ga = () => {
+        if (typeof doel === 'string') return window.location.replace(doel);
+        doel();
+        // Wisselt de inhoud ter plekke zonder nieuw element, dan staat hij er gewoon weer
+        el.style.transition = 'none';
+        el.style.transform = '';
+        el.style.opacity = '';
+      };
+      if (typeof doel === 'string') markeerBlader(r, el);
       if (rustig()) return ga();
       // De oude pagina glijdt met de vaart van de vinger verder weg (hooguit 180ms), daarna komt de nieuwe binnen
       const naar = (r === 'volgende' ? -1 : 1) * el.offsetWidth;

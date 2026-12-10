@@ -25,9 +25,12 @@
   #top#top#top#top .bottom-nav .is-actief, .bottom-nav .is-actief svg { color: #f0c977; }
   .bottom-nav .is-actief svg { stroke-width: 1.8; filter: drop-shadow(0 0 4px rgba(240, 201, 119, .35)); }
   .bottom-nav .is-actief:after { bottom: 4px; width: 32px; margin-left: -16px; height: 1.5px; background: #f0c977; }
-  /* De balk is 64px hoog en zweeft 8px boven de bodem: ruimte onderaan de pagina en de lagen boven de balk laten eindigen */
+  /* De balk is 64px hoog en zweeft 8px boven de bodem: ruimte onderaan de pagina en de lagen boven de balk laten eindigen.
+     Vaste regel (10-12-2026): pagina's en subpagina's houden de onderbalk; pop-ups en lezen of bidden op het volle scherm
+     (leesweergave .em-lees, het pijlgebed .vm2-bidden, Psalter, gebedsweg) bedekken hem, met Terug als uitweg. */
   #top { padding-bottom: var(--nav-ruimte) !important; }
-  .em-laag { bottom: var(--nav-ruimte) !important; }
+  .em-laag:not(.em-lees):not(.vm2-bidden) { bottom: var(--nav-ruimte) !important; }
+  .em-laag:is(.em-lees, .vm2-bidden) { bottom: 0; z-index: 130; }
 }
 
 /* Toetsenbordfocus in de onderbalk: een zichtbare rand van 3 px in kaarsgoud */

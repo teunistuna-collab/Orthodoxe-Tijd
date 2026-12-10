@@ -167,7 +167,7 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
           </div>
         </div>
       )}
-      <LiturgicalPopup lezen={popup?.lezen} begrippen={!popup?.deel?.pad.startsWith('gebeden/')} open={popup !== null} onClose={() => setPopup(null)} content={popup?.content ?? null} deel={popup?.deel} />
+      <LiturgicalPopup kop={popup?.deel ? 'Gebed' : 'Feest'} lezen={popup?.lezen} begrippen={!popup?.deel?.pad.startsWith('gebeden/')} open={popup !== null} onClose={() => setPopup(null)} content={popup?.content ?? null} deel={popup?.deel} />
       <HeiligePopup heilige={heilige} onClose={() => setHeilige(null)} />
     </>
   );

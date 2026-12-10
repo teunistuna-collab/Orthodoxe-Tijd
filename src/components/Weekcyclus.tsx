@@ -235,8 +235,8 @@ export default function Weekcyclus() {
       <TimeSanctificationTimeline current="week" />
       </ExactPageFrame>
 
-      <LiturgicalPopup open={dayOpen !== null} onClose={() => setDayOpen(null)} content={dayOpen ? DAY_POPUPS[dayOpen] : null} />
-      <LiturgicalPopup open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? WEEK_INFO[infoOpen] : null} />
+      <LiturgicalPopup kop="De week" open={dayOpen !== null} onClose={() => setDayOpen(null)} content={dayOpen ? DAY_POPUPS[dayOpen] : null} />
+      <LiturgicalPopup kop="De week" open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? WEEK_INFO[infoOpen] : null} />
     </>
   );
 }

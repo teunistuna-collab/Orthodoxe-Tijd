@@ -144,3 +144,6 @@
 .gw-gebed.gw-slot { text-align: center; text-wrap: balance; }
 .gw-slot > span { display: block; }
 .gw.is-kort .gw-slot .gw-rubriek { color: var(--gw-zacht); }
+
+/* Bladeren in het gebed (10-12-2026): horizontaal vegen is voor de stappen, verticaal scrollen blijft (lib/bladeren.ts) */
+.gw-bid .gw-vlak { touch-action: pan-y pinch-zoom; }

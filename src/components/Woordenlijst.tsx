@@ -161,7 +161,7 @@ export default function Woordenlijst() {
       {!open && <Letterbalk letters={groepen.map(([l]) => l)} />}
       <NaarBoven />
       {/* key: bij Zie ook opent het venster opnieuw voor het nieuwe begrip (bovenaan, uitklap dicht) */}
-      <LiturgicalPopup
+      <LiturgicalPopup kop="Woordenlijst"
         key={open?.id}
         lezen
         open={!!open}

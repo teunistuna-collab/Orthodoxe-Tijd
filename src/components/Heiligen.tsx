@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useVeegBlader } from '../lib/bladeren';
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { addDays, formatLangDitJaar, kerkRegel, civilVanKerkdatum, daysBetween, formatDag, formatMd, hoofdletter, kerkDatum, MAANDEN, parseYmd, ymd } from '../lib/kalender';
@@ -11,7 +12,7 @@ import { usePaginaOpen } from '../lib/paginaOpen';
 import NisKop from './NisKop';
 import { useMobiel } from '../lib/desktop';
 import { Kop, Sierlijn } from './MobielLaag';
-import { OnzeHeiligenBlok, OnzeHeiligenLagen } from './OnzeHeiligen';
+import { OnzeHeiligenBlok } from './OnzeHeiligen';
 import type { OnzeHeilige } from '../lib/onzeHeiligen';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
@@ -120,11 +121,12 @@ export default function Heiligen() {
   const kerkDag = kerkDatum(dagDatum, mode);
   const dagMd = `${kerkDag.getUTCMonth() + 1}-${kerkDag.getUTCDate()}`;
   const vanDag = useMemo(() => alle.filter((h) => h.md === dagMd), [alle, dagMd]);
-  // Onze heiligen: een heilige uit de lijst opent het leesvenster; zelf ingevuld (of niet meer in de bron): bewerken.
+  // Onze heiligen: een heilige uit de lijst opent het leesvenster; zelf ingevuld (of niet meer in de bron): false, dan
+  // wijzigt het blok hem in de rij zelf.
   const leesOnze = (h: OnzeHeilige) => {
     const r = h.bron ? alle.find((x) => x.id === h.bron) : undefined;
     if (r) setGeselecteerde(r);
-    else window.location.hash = `#heiligen/onze/bewerk/${h.id}`;
+    return !!r;
   };
   // Richting van de laatste stap: de heiligen van de nieuwe dag schuiven in vanuit die kant
   const [richting, setRichting] = useState<'l' | 'r' | null>(null);
@@ -133,6 +135,10 @@ export default function Heiligen() {
     setVerschuiving(v);
     setAlleVanDag(false);
   };
+  // Vegen over de dag om naar de vorige of volgende te gaan (lib/bladeren.ts): de dag volgt de vinger en glijdt weg, de nieuwe
+  // schuift in vanuit dezelfde kant (10-12-2026)
+  const dagRef = useRef<HTMLDivElement>(null);
+  const veegDag = useVeegBlader(dagRef, () => naarDag(verschuiving - 1), () => naarDag(verschuiving + 1));
   // Mock-up 15: icoon (alleen waar een aangeleverd icoon bestaat, anders het sobere kader met kruisornament), naam,
   // een onderscheidende regel uit de eigen bron (zo zijn twee heiligen met dezelfde naam uit elkaar te houden) en de herdenking.
   const heiligeKaart = (h: Resultaat) => {
@@ -261,6 +267,8 @@ export default function Heiligen() {
 
             {mobiel && !query ? (
               <>
+                {/* Onze heiligen bovenaan, direct onder de zoekbalk: je eigen heiligen en "+ Heilige toevoegen" meteen in beeld (10-12-2026) */}
+                <OnzeHeiligenBlok onLees={leesOnze} alle={alle} />
                 <div className="hm-kop is-midden">
                   <h2 className="hm-label">Heiligen van de dag</h2>
                   {/* Rechts in het kopje: verschijnen schuift de lijst niet op */}
@@ -281,7 +289,7 @@ export default function Heiligen() {
                   <button type="button" className="hm-stap" aria-label="Volgende dag" onClick={() => naarDag(verschuiving + 1)}><ChevronRight aria-hidden="true" /></button>
                 </div>
                 <p className="kerk-regel">{kerkRegel(dagDatum, mode)}</p>
-                <div key={verschuiving} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`}>
+                <div key={verschuiving} ref={dagRef} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>
                 {!heiligen ? (
                   <p className="vg-hl-leeg">De heiligen worden geladen…</p>
                 ) : vanDag.length === 0 ? (
@@ -295,8 +303,6 @@ export default function Heiligen() {
                   </button>
                 )}
                 </div>
-                {/* Eerst de daglijst direct onder de zoekbalk, dan Onze heiligen (14-11-2026) */}
-                <OnzeHeiligenBlok onLees={leesOnze} />
 
                 {/* Geen apart kopje meer: de rij zegt het al (9-12-2026) */}
                 <ul className="ov-lijst hm-ll-lijst">
@@ -394,7 +400,6 @@ export default function Heiligen() {
           </>
         )}
       </div>
-      {mobiel && <OnzeHeiligenLagen onderdeel={onderdeel} alle={alle} />}
       <HeiligePopup heilige={geselecteerde} onClose={() => setGeselecteerde(null)} toevoegen={mobiel} />
       {mobiel && <NaarBoven />}
     </section>

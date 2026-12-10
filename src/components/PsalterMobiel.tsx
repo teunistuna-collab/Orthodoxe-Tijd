@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik, verzenVanStuk, zoekPsalmen, type Kathisma, type KathismaStap, type Psalm, type PsalmBlok, type PsalmTekst, type PsalmTeksten } from '../lib/psalmen';
@@ -8,6 +8,7 @@ import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { LuisterKnop } from './Speler';
 import { vorigeAdres } from '../lib/vorigAdres';
 import { rustig } from '../lib/sluiten';
+import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { KATHISMA_UITLEG, LEESPLEK, NIET_BESCHIKBAAR, kathismaPad, leesPlek, stukNaam } from './psalmenAdres';
 import { useApp } from '../lib/context';
 import Psalterlezing from './Psalterlezing';
@@ -29,14 +30,6 @@ const kathismaVan = (nr: number) => KATHISMATA.find((k) => k.delen.flat().some((
 // Heeft een reeks stukken (een stasis, een kathisma) minstens één psalm met tekst?
 const metTekst = (stukken: { psalm: number }[]) => stukken.some((s) => PSALMEN[s.psalm - 1].hasText);
 const ZACHT = 'cubic-bezier(.22, 1, .36, 1)';
-
-// Richting van het laatste bladeren (knop of veeg): de volgende lezer komt dan van opzij binnen in plaats van van onderen.
-// Alleen kort geldig, zodat een blader naar het kathisma (geen lezer) niet later een andere lezer laat inschuiven.
-let blad: { r: 'vorige' | 'volgende'; t: number } | null = null;
-const markeerBlader = (r: 'vorige' | 'volgende') => {
-  blad = { r, t: Date.now() };
-};
-const bladerRichting = () => (blad && Date.now() - blad.t < 1000 ? blad.r : null);
 
 // Overzicht en kathisma: dieper schuift van rechts in, terug van links (niet na de lezer: die speelt zelf zijn uitgang).
 const LEZER = /^#psalmen\/(\d|kathisma\/\d+\/(\d|geheel))/;
@@ -324,15 +317,10 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
   const pad = `psalmen/${nr}`;
   const laagRef = useRef<HTMLDivElement | null>(null);
   const vlakRef = useRef<HTMLElement | null>(null);
-  const [richting] = useState(bladerRichting);
+  // Na bladeren schuift de tekst in vanaf de kant waarheen je bladerde (de laag zelf blijft staan: is-blader); vegen en de
+  // knoppen onderaan gaan via lib/bladeren.ts, zoals Week, Pascha en Geboorte (10-12-2026)
+  const richting = useBladerIn(vlakRef);
   const hervat = useRef(false);
-
-  // Na bladeren schuift de tekst in vanaf de kant waarheen je bladerde (de laag zelf blijft staan: is-blader)
-  useLayoutEffect(() => {
-    const el = vlakRef.current;
-    if (!richting || !el) return;
-    el.animate(rustig() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${richting === 'volgende' ? 24 : -24}px)` }, { opacity: 1, transform: 'none' }], { duration: rustig() ? 150 : 220, easing: ZACHT });
-  }, [richting]);
 
   // Openen bovenaan of bij het vers (zodra de tekst er is).
   useLayoutEffect(() => {
@@ -385,59 +373,12 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
   const [herkomst] = useState(() => (vorigeAdres().startsWith('#etmaal') ? vorigeAdres() : null));
   const terug = kathisma ? kathismaPad(kathisma.k, undefined, kathisma.datum) : herkomst ?? '#psalmen';
 
-  // Vegen over de tekst om te bladeren, zoals de maanden in de kalender: 10px om te zien of het vegen of scrollen is, dan
-  // 1:1 met de vinger, bij loslaten de vaart doorgerekend. De randen (24px) blijven voor de terugveeg van de browser.
-  const veeg = useRef<{ x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null } | null>(null);
-  const veegTekst = {
-    onTouchStart: (e: TouchEvent) => {
-      const t = e.touches[0];
-      veeg.current = e.touches.length > 1 || t.clientX < 24 || t.clientX > window.innerWidth - 24 ? null : { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, v: 0, as: null };
-    },
-    onTouchMove: (e: TouchEvent) => {
-      const s = veeg.current;
-      const el = vlakRef.current;
-      if (!s || !el) return;
-      const t = e.touches[0];
-      const dx = t.clientX - s.x;
-      const dy = t.clientY - s.y;
-      if (!s.as) {
-        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-        s.as = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-      }
-      if (s.as !== 'x') return;
-      const dt = e.timeStamp - s.t;
-      if (dt >= 1) s.v = ((dx - s.dx) / dt) * 1000;
-      s.dx = dx;
-      s.t = e.timeStamp;
-      // Geen psalm meer die kant op: de tekst geeft maar een beetje mee
-      const x = (dx < 0 ? volgende : vorige) ? dx : dx * 0.3;
-      el.style.transition = 'none';
-      el.style.transform = `translateX(${x}px)`;
-      el.style.opacity = String(Math.max(0.4, 1 - Math.abs(x) / 600));
-    },
-    onTouchEnd: (e: TouchEvent) => {
-      const s = veeg.current;
-      const el = vlakRef.current;
-      veeg.current = null;
-      if (!s || !el || s.as !== 'x') return;
-      if (e.timeStamp - s.t > 100) s.v = 0; // vinger stond stil voor het loslaten: geen vaart meer
-      const eind = s.dx + ((s.v / 1000) * 0.998) / (1 - 0.998);
-      const doel = eind < 0 ? volgende : vorige;
-      if (doel && Math.abs(eind) > el.offsetWidth / 3) {
-        markeerBlader(eind < 0 ? 'volgende' : 'vorige');
-        window.location.href = doel;
-        return;
-      }
-      el.style.transition = rustig() ? 'none' : `transform .3s ${ZACHT}, opacity .3s`;
-      el.style.transform = '';
-      el.style.opacity = '';
-    },
-  };
+  const veegTekst = useVeegBlader(vlakRef, vorige ?? undefined, volgende ?? undefined);
 
   return (
     <Laag className={`am-lees pm-lees${richting ? ' is-blader' : ''}`} label={psalm.title}>
       <LeesKop terug={terug} slim={!!herkomst} titel={psalm.title} deelPad={pad} leeg={!psalm.hasText} />
-      <article ref={vlakRef} className="pm-lees-vlak lees-vlak" {...veegTekst} onTouchCancel={veegTekst.onTouchEnd}>
+      <article ref={vlakRef} className="pm-lees-vlak lees-vlak" {...veegTekst}>
         <header className="pm-lees-kop">
           {k && <p className="pm-context">Kathisma {k.nr}{stap ? ` · Stasis ${stap.deel}` : ''}</p>}
           <h1 className="pm-nummer" tabIndex={-1}>
@@ -460,13 +401,13 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
       </article>
       <nav className="pm-blader" aria-label="Bladeren door de psalmen">
         {vorige ? (
-          <a href={vorige} onClick={() => markeerBlader('vorige')}><ChevronLeft aria-hidden="true" /> {kathisma && i === 0 ? `Kathisma ${kathisma.k.nr}` : 'Vorige psalm'}</a>
+          <a href={vorige} onClick={bladerKlik('vorige')}><ChevronLeft aria-hidden="true" /> {kathisma && i === 0 ? `Kathisma ${kathisma.k.nr}` : 'Vorige psalm'}</a>
         ) : (
           <span />
         )}
         <span className="pm-blader-nr">Psalm {nummer(psalm)}</span>
         {volgende ? (
-          <a href={volgende} className="is-volgende" onClick={() => markeerBlader('volgende')}>{kathisma && i === stappen.length - 1 ? 'Einde kathisma' : 'Volgende psalm'} <ChevronRight aria-hidden="true" /></a>
+          <a href={volgende} className="is-volgende" onClick={bladerKlik('volgende')}>{kathisma && i === stappen.length - 1 ? 'Einde kathisma' : 'Volgende psalm'} <ChevronRight aria-hidden="true" /></a>
         ) : (
           <span />
         )}

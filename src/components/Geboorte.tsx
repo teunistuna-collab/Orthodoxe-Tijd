@@ -185,7 +185,7 @@ export default function Geboorte() {
         </div>
       </ExactPageFrame>
 
-      <LiturgicalPopup open={popup !== null} onClose={() => setPopup(null)} content={popup} lezen />
+      <LiturgicalPopup kop="Geboortecyclus" open={popup !== null} onClose={() => setPopup(null)} content={popup} lezen />
     </>
   );
 }

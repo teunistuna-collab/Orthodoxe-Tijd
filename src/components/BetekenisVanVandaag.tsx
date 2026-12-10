@@ -104,7 +104,7 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true,
           ))}
         </ul>
       )}
-      <LiturgicalPopup open={open !== null} onClose={() => setOpen(null)} content={open} lezen />
+      <LiturgicalPopup kop="Betekenis van vandaag" open={open !== null} onClose={() => setOpen(null)} content={open} lezen />
     </section>
   );
 }

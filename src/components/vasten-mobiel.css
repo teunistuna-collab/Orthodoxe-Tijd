@@ -109,12 +109,14 @@
 /* De periode onder de regel van de dag gecentreerd, zoals de dag, de regel en de uitleg erboven */
 #top#top#top#top#top#top#top#top#top .vsm-regel .vsm-periode { text-align: center; }
 
-/* Beweging (10-12-2026). Bladeren: de nieuwe dag schuift 8px in vanuit de richting; bij minder beweging alleen vervagen */
-@keyframes vsm-van-rechts { from { opacity: 0; transform: translateX(8px); } }
-@keyframes vsm-van-links { from { opacity: 0; transform: translateX(-8px); } }
+/* Beweging (10-12-2026). Bladeren, met de knoppen of door te vegen (lib/bladeren.ts): de nieuwe dag schuift 24px in vanuit
+   de richting, zoals Week en Pascha; bij minder beweging alleen vervagen */
+@keyframes vsm-van-rechts { from { opacity: 0; transform: translateX(24px); } }
+@keyframes vsm-van-links { from { opacity: 0; transform: translateX(-24px); } }
 @keyframes vsm-vervaag { from { opacity: 0; } }
-.vsm-dagwissel.is-r { animation: vsm-van-rechts .18s ease-out; }
-.vsm-dagwissel.is-l { animation: vsm-van-links .18s ease-out; }
+.vsm-dagwissel { touch-action: pan-y pinch-zoom; }
+.vsm-dagwissel.is-r { animation: vsm-van-rechts .22s cubic-bezier(.22, 1, .36, 1); }
+.vsm-dagwissel.is-l { animation: vsm-van-links .22s cubic-bezier(.22, 1, .36, 1); }
 .vsm-regel { scroll-margin: 16px 0; }
 /* Uitklappen: de hoogte groeit mee (0fr naar 1fr) en keert halverwege om vanaf waar hij is */
 .vsm-klap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease-out; }

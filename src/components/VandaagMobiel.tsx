@@ -79,7 +79,7 @@ export interface VandaagMobielProps {
   pijlgebed: string;
   uur: { titel: string; href: string; onder: string; kernvers: string; open: () => void };
   vasten: { groep: VastenGroep | null; open: () => void };
-  feest: { label: string; naam: string; meer: number; open: () => void; naamdagen?: string[] };
+  feest: { label: string; naam: string; meer: number; open: () => void; naamdagen?: { tekst: string; open: () => void }[] };
   lezingen: { lijst: HtcLezingRef[] | undefined; geladen: boolean; open: () => void };
   ritme: Klik;
   /** De aftelling naar het eerstvolgende grote feest (lib/aftellen.ts) */
@@ -110,10 +110,20 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             {/* Zonder "H." (het label zegt al "heiligen") en hooguit drie namen; alle namen staan bij de heiligen van de dag */}
             <b>{feest.naam.replace(/^HH?\. /, '').split(', ').slice(0, 3).join(', ')}</b>
             {feest.meer > 0 && <span>en nog {feest.meer} {feest.meer === 1 ? 'heilige' : 'heiligen'}</span>}
-            {feest.naamdagen?.map((t) => <span key={t} className="vm2-naamdag">{t}</span>)}
           </span>
           <ChevronRight className="vm2-pijl" aria-hidden="true" />
         </Kaart>
+        {/* Onze heiligen: naamdagen van vandaag, morgen en overmorgen, elk een eigen knop naar het leesvenster */}
+        {!!feest.naamdagen?.length && (
+          <div className="vm2-naamdagen">
+            {feest.naamdagen.map((n) => (
+              <button key={n.tekst} type="button" className="vm2-naamdag" onClick={n.open}>
+                {n.tekst}
+                <ChevronRight aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        )}
       </li>
       <li>
         <Kaart className="vm2-rij" href="#kalender" onClick={lezingen.open}>

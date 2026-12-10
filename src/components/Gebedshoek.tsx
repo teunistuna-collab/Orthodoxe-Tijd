@@ -1,32 +1,15 @@
-import { useEffect, type MouseEvent, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
+import { sluitNaar, useStartVan } from '../lib/bidstap';
 import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
 import { useSchermAan } from '../lib/schermAan';
-import { vorigeAdres } from '../lib/vorigAdres';
 import { Laag } from './MobielLaag';
 import './gebedsweg.css';
 import './gedachtenis.css';
 
 // Het gedeelde gebedsscherm (Gedachtenis, Communie en biecht): de gebedshoek van de gebruiker als achtergrond, op stap 1
-// de kaarsen aansteken, per stap Verder met teller, A−/A+, × en op de laatste stap Amen. Zoals Bid kort.
-
-// Gewone klik (geen nieuw tabblad): zelf afhandelen
-const gewoneKlik = (e: MouseEvent<Element>) => {
-  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return false;
-  e.preventDefault();
-  return true;
-};
-/** Verder vervangt het adres, zodat het gebed één plek in de geschiedenis houdt */
-export const verder = (e: MouseEvent<HTMLAnchorElement>) => {
-  if (gewoneKlik(e)) window.location.replace(e.currentTarget.href);
-};
-// Kwam stap 1 van `terug`? Na Verder is het vorige adres de vorige stap, dus dat onthouden we hier
-let vanTerug: string | null = null;
-/** Sluiten: kwam je van `terug`, dan een echte stap terug (de terugknop van de telefoon opent het niet opnieuw); anders vervangen */
-export const sluitNaar = (terug: string) => (e: MouseEvent<Element>) => {
-  if (!gewoneKlik(e)) return;
-  if (vorigeAdres() === terug || vanTerug === terug) window.history.back();
-  else window.location.replace(terug);
-};
+// de kaarsen aansteken, per stap Verder met teller, A−/A+, × en op de laatste stap Amen. Zoals Bid kort: vegen of Verder
+// bladert (lib/bladeren.ts), × en Amen vervagen (lib/bidstap.ts).
 
 export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, terugLabel, kaars, steekAan, beeld }: {
   context: string;
@@ -42,13 +25,14 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
   beeld?: 'biecht';
 }) {
   useSchermAan(true);
-  useEffect(() => {
-    if (stap === 1) vanTerug = vorigeAdres() === terug ? terug : null;
-  }, [stap, terug]);
+  useStartVan(terug, stap === 1);
   const lees = useLeesvoorkeur();
   const aantal = stappen.length;
   const laatste = stap === aantal;
   const sluit = sluitNaar(terug);
+  const vlakRef = useRef<HTMLDivElement>(null);
+  useBladerIn(vlakRef);
+  const veeg = useVeegBlader(vlakRef, stap > 1 ? stapAdres(stap - 1) : undefined, laatste ? undefined : stapAdres(stap + 1));
   return (
     <Laag className={`gw gw-bid is-kort gd-bid${beeld ? ` is-${beeld}` : kaars ? ' is-aan' : ''}`} label={`${label}, ${stap} van ${aantal}`}>
       <div className="am-kop">
@@ -66,7 +50,9 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
           </button>
         </div>
       </div>
-      <div className="gw-vlak">{stappen[stap - 1]}</div>
+      <div ref={vlakRef} className="gw-vlak" {...veeg}>
+        {stappen[stap - 1]}
+      </div>
       <div className="gw-voet">
         {/* Op het begin: de kaarsen in de gebedshoek aansteken (bij elk gebed opnieuw uit) */}
         {stap === 1 && !kaars && !beeld && (
@@ -79,7 +65,7 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
             Amen
           </a>
         ) : (
-          <a className="gw-verder" href={stapAdres(stap + 1)} onClick={verder}>
+          <a className="gw-verder" href={stapAdres(stap + 1)} onClick={bladerKlik('volgende')}>
             Verder
           </a>
         )}

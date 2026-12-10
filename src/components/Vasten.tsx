@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useVeegBlader } from '../lib/bladeren';
 import { OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
 import { ChevronDown, ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -206,6 +207,10 @@ export default function Vasten() {
     setGezienHashDag(nieuw);
     window.history.replaceState(null, '', nieuw ? `#vasten/${nieuw}` : '#vasten');
   };
+  // Vegen over de dag om naar de vorige of volgende te gaan (lib/bladeren.ts): de dag volgt de vinger en glijdt weg, de nieuwe
+  // schuift in vanuit dezelfde kant (10-12-2026)
+  const dagRef = useRef<HTMLDivElement>(null);
+  const veegDag = useVeegBlader(dagRef, () => stap(verschuiving - 1), () => stap(verschuiving + 1));
   const dagM = useMemo(() => dagInfo(addDays(vandaag, verschuiving), mode, vandaagYmd), [vandaag, verschuiving, mode, vandaagYmd]);
   // Alle vastenperioden rond dit jaar; de periodekaart volgt de getoonde dag
   const allePeriodes = useMemo(() => [jaar - 1, jaar, jaar + 1, jaar + 2].flatMap((j) => vastenPeriodes(j, mode).map((p) => ({ ...p, jaar: j }))).filter((p) => p.soort === 'vasten'), [jaar, mode]);
@@ -251,7 +256,7 @@ export default function Vasten() {
   const vensters = (
     <>
       {geselecteerdeDagInfo && (
-        <Modal open={Boolean(geselecteerdeDagInfo)} onClose={() => setGeselecteerdeDag(null)} eyebrow="Vasteninformatie" title={formatDatum(geselecteerdeDagInfo.civil)} centerTitle maxWidth="max-w-2xl">
+        <Modal open={Boolean(geselecteerdeDagInfo)} onClose={() => setGeselecteerdeDag(null)} kopDatum="Vasten" title={formatDatum(geselecteerdeDagInfo.civil)} centerTitle maxWidth="max-w-2xl">
             <div className="space-y-3">
               <VastenBadge regel={geselecteerdeDagInfo.vasten} size="lg" />
               <div>
@@ -276,8 +281,8 @@ export default function Vasten() {
         </Modal>
       )}
 
-      <LiturgicalPopup open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? INFO_POPUPS[infoOpen] : null} />
-      <LiturgicalPopup
+      <LiturgicalPopup kop="Vasten" open={infoOpen !== null} onClose={() => setInfoOpen(null)} content={infoOpen ? INFO_POPUPS[infoOpen] : null} />
+      <LiturgicalPopup kop="Vasten"
         open={periodeGeopend !== null && periodeGeopend !== undefined}
         onClose={() => setPeriodeOpen(null)}
         content={
@@ -317,7 +322,7 @@ export default function Vasten() {
             {hashOngeldig && <p className="vsm-melding" role="status">Deze datum bestaat niet; je ziet de vastenregel van vandaag.</p>}
             <div ref={regelRef} className="vsm-kaart vsm-regel">
               {/* Eerst de dag, dan het antwoord (groot), dan de uitleg; bij bladeren schuift de nieuwe dag in vanuit de richting */}
-              <div key={verschuiving} className={`vsm-dagwissel${richting ? ` is-${richting}` : ''}`}>
+              <div key={verschuiving} ref={dagRef} className={`vsm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>
               <p className="vsm-dag">{dagTitel}</p>
               <p className="kerk-regel">{kerkRegel(dagM.civil, mode)}</p>
               <h3 className="vsm-antwoord">{dagM.vasten.label}</h3>

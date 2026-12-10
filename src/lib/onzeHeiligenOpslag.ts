@@ -39,9 +39,12 @@ function bewaar(lijst: OnzeHeilige[]) {
 }
 
 let volgnummer = 0;
-export function voegToe(h: Omit<OnzeHeilige, 'id'>) {
-  if (huidig.length >= MAX_HEILIGEN) return;
-  bewaar([...huidig, { ...h, id: `${Date.now().toString(36)}-${volgnummer++}` }]);
+/** Voegt toe en geeft het nieuwe id terug (leeg als de lijst vol is). */
+export function voegToe(h: Omit<OnzeHeilige, 'id'>): string {
+  if (huidig.length >= MAX_HEILIGEN) return '';
+  const id = `${Date.now().toString(36)}-${volgnummer++}`;
+  bewaar([...huidig, { ...h, id }]);
+  return id;
 }
 export const wijzig = (id: string, w: Partial<Omit<OnzeHeilige, 'id'>>) => bewaar(huidig.map((h) => (h.id === id ? { ...h, ...w } : h)));
 export const verwijder = (id: string) => bewaar(huidig.filter((h) => h.id !== id));

@@ -176,7 +176,7 @@ export default function Ademcyclus() {
       <TimeSanctificationTimeline current="adem" />
       </ExactPageFrame>
 
-      <LiturgicalPopup open={popup !== null} onClose={() => setPopup(null)} content={popup ? ADEM_POPUPS[popup] : null} />
+      <LiturgicalPopup kop="Het Jezusgebed" open={popup !== null} onClose={() => setPopup(null)} content={popup ? ADEM_POPUPS[popup] : null} />
     </>
   );
 }

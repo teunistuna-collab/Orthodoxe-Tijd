@@ -20,10 +20,10 @@
 /* Ruimte voor de balk: onderaan de pagina's, de lagen boven de onderbalk (Etmaal) en de volledige lagen (gebed, Psalter) */
 @media (max-width: 767.98px) {
   #top#top { padding-bottom: calc(var(--nav-ruimte) + var(--speler-hoogte)) !important; }
-  #top .em-laag { bottom: calc(var(--nav-ruimte) + var(--speler-hoogte)) !important; }
-  .am-laag:not(.em-laag) { padding-bottom: var(--speler-hoogte); }
+  #top .em-laag:not(.em-lees):not(.vm2-bidden) { bottom: calc(var(--nav-ruimte) + var(--speler-hoogte)) !important; }
+  .am-laag:is(:not(.em-laag), .em-lees, .vm2-bidden) { padding-bottom: var(--speler-hoogte); }
   /* In een volledige laag (die de onderbalk bedekt) zit de balk helemaal onderaan */
-  html:has(.am-laag:not(.em-laag)) .speler { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  html:has(.am-laag:is(:not(.em-laag), .em-lees, .vm2-bidden)) .speler { bottom: calc(8px + env(safe-area-inset-bottom)); }
 }
 
 /* "Luister naar Psalm …" (Psalter en gebed): een rustige knop in de stijl van de keuzes */

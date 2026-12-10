@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref, type TouchEvent } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
 import { SLUITDUUR, rustig } from '../lib/sluiten';
@@ -22,10 +22,69 @@ export function Sierlijn({ licht }: { licht?: boolean }) {
   );
 }
 
+// Wanneer de terugknop van de telefoon (of history.back) het laatst ging: een venster dat dan verdwijnt, speelt alsnog zijn
+// uitgang (zie Laag).
+let terugOp = -1e9;
+window.addEventListener('popstate', () => {
+  terugOp = performance.now();
+});
+const ZACHT = 'cubic-bezier(.22, 1, .36, 1)';
+
 /** Schermvullende weergave (2, 3, 4): over de onderbalk heen, de pagina eronder scrolt niet mee. De focus gaat naar de
  *  titel (een h1 met tabIndex -1), zodat een schermlezer meldt waar je bent; Esc doet hetzelfde als "Terug". */
 export function Laag({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Sloot de terugknop van de telefoon het venster (het adres veranderde, het venster is meteen weg), dan glijdt een kopie
+  // langs dezelfde weg weg als Terug doet (10-12-2026). Niet als het venster zijn uitgang al speelde (Terug, terugvegen) of
+  // bij het gebedsscherm (wisselt per stap).
+  useLayoutEffect(() => {
+    const el = ref.current;
+    return () => {
+      if (!el?.parentElement || rustig() || performance.now() - terugOp > 400 || el.matches('.gw, .is-sluitend, .is-weg')) return;
+      const spook = el.cloneNode(true) as HTMLElement;
+      spook.inert = true;
+      spook.removeAttribute('role');
+      spook.classList.add('is-sluitend');
+      el.parentElement.insertBefore(spook, el.nextSibling);
+      spook.scrollTop = el.scrollTop;
+      const weg = () => spook.remove();
+      spook.addEventListener('animationend', weg);
+      window.setTimeout(weg, SLUITDUUR + 120);
+    };
+  }, []);
+  // Terugvegen vanaf de linkerrand (10-12-2026): als zelfstandige app heeft de iPhone geen terugveeg, en Terug zit bovenin.
+  // Het venster volgt de vinger (alleen naar rechts); bij loslaten telt de vaart mee: verder dan een derde gaat het dicht
+  // (naar rechts weg, dan Terug), anders veert het terug.
+  const veeg = useRef<{ x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null } | null>(null);
+  const veegEind = (e: TouchEvent) => {
+    const s = veeg.current;
+    const el = ref.current;
+    veeg.current = null;
+    if (!s || !el || s.as !== 'x') return;
+    if (e.timeStamp - s.t > 100) s.v = 0;
+    const breed = el.offsetWidth;
+    if (s.dx + ((s.v / 1000) * 0.998) / (1 - 0.998) > breed / 3) {
+      el.classList.add('is-weg');
+      const terug = () => {
+        el.querySelector<HTMLAnchorElement>('.am-kop .am-terug')?.click();
+        // Blijft het venster toch staan (zelfde adres), dan weer op zijn plek
+        window.setTimeout(() => {
+          if (!el.isConnected) return;
+          el.classList.remove('is-weg');
+          el.style.transition = 'none';
+          el.style.transform = '';
+        }, 300);
+      };
+      if (rustig()) return terug();
+      const duur = Math.min(200, Math.max(80, ((breed - s.dx) / Math.max(s.v, 1)) * 1000));
+      el.style.transition = `transform ${duur}ms cubic-bezier(.2, .6, .4, 1)`;
+      el.style.transform = `translateX(${breed}px)`;
+      window.setTimeout(terug, duur);
+      return;
+    }
+    el.style.transition = rustig() ? 'none' : `transform .3s ${ZACHT}`;
+    el.style.transform = '';
+  };
   useEffect(() => {
     const los = vergrendelScroll();
     // Na het sluiten de focus terug op wat het venster opende (als dat er nog is)
@@ -53,6 +112,31 @@ export function Laag({ className, label, children }: { className: string; label:
       role="dialog"
       aria-label={label}
       tabIndex={-1}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        veeg.current = e.touches.length === 1 && t.clientX < 24 && ref.current?.querySelector('.am-kop .am-terug') ? { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, v: 0, as: null } : null;
+      }}
+      onTouchMove={(e) => {
+        const s = veeg.current;
+        const el = ref.current;
+        if (!s || !el) return;
+        const t = e.touches[0];
+        const dx = t.clientX - s.x;
+        const dy = t.clientY - s.y;
+        if (!s.as) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          s.as = dx > Math.abs(dy) ? 'x' : 'y';
+        }
+        if (s.as !== 'x') return;
+        const dt = e.timeStamp - s.t;
+        if (dt >= 1) s.v = ((dx - s.dx) / dt) * 1000;
+        s.dx = dx;
+        s.t = e.timeStamp;
+        el.style.transition = 'none';
+        el.style.transform = `translateX(${Math.max(0, dx)}px)`;
+      }}
+      onTouchEnd={veegEind}
+      onTouchCancel={veegEind}
       onKeyDown={(e) => {
         if (e.key !== 'Escape') return;
         e.stopPropagation();
@@ -73,7 +157,8 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     // In een schermvullende laag (niet het gebedsscherm, dat per stap wisselt): eerst de uitgang spelen (index.css,
     // .am-laag.is-sluitend), dan pas weg. Escape klikt ook op Terug; de terugknop van de telefoon gaat meteen.
-    const laag = e.currentTarget.closest<HTMLElement>('.am-laag:not(.gw)');
+    // Na terugvegen (is-weg) is het venster al weggegleden: meteen terug
+    const laag = e.currentTarget.closest<HTMLElement>('.am-laag:not(.gw):not(.is-weg)');
     if (laag && !rustig()) {
       e.preventDefault();
       if (laag.classList.contains('is-sluitend')) return;

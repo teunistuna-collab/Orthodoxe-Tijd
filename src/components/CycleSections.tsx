@@ -40,14 +40,15 @@ export function CycleTransition({
 
 type PopupContent = PopupInhoud;
 
-export function LiturgicalPopup({ open, onClose, content, lezen = false, deel, begrippen = true, eigen, na }: { open: boolean; onClose: () => void; content: PopupContent | null; lezen?: boolean; deel?: Deel; begrippen?: boolean; eigen?: string; na?: ReactNode }) {
+/** kop: het onderwerp in de bovenbalk (bijv. "Paschacyclus", "Tropaar"); een label boven de titel dat hetzelfde zegt, valt weg. */
+export function LiturgicalPopup({ open, onClose, content, kop, lezen = false, deel, begrippen = true, eigen, na }: { open: boolean; onClose: () => void; content: PopupContent | null; kop: string; lezen?: boolean; deel?: Deel; begrippen?: boolean; eigen?: string; na?: ReactNode }) {
   // Begrippen aantikbaar (spec woordenlijst): alleen op mobiel en niet bij gebeden (begrippen={false})
   const mobiel = useMobiel();
   const b = useBegrippen(open ? content : null, begrippen && mobiel, eigen);
   if (!open || !content) return null;
 
   return (
-    <Modal open={open} onClose={onClose} eyebrow={content.eyebrow ?? 'Lees meer'} title={content.title} centerTitle maxWidth="max-w-3xl" lezen={lezen} deel={deel}>
+    <Modal open={open} onClose={onClose} kopDatum={kop} eyebrow={content.eyebrow !== kop ? content.eyebrow : undefined} title={content.title} centerTitle maxWidth="max-w-3xl" lezen={lezen} deel={deel}>
       <div className="exact-popup-reading">
         {content.image && <img loading="lazy" decoding="async" src={content.image.src} alt={content.image.alt} className="exact-popup-icoon" />}
         {content.subtitle && <p className="exact-popup-subtitle">{content.subtitle}</p>}

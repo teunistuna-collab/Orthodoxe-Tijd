@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
+import { sluitNaar, useStartVan } from '../lib/bidstap';
 import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
@@ -198,10 +200,16 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
   const lees = useLeesvoorkeur();
   const slug = slugVan(d);
   const laatste = i === aantal - 1;
+  // Vegen of Verder bladert door de stappen en vervangt het adres; × en Amen (Kort) vervagen en sluiten (lib/bidstap.ts)
+  const begin = bidPad(slug);
+  useStartVan(begin, i === 0);
+  const vlakRef = useRef<HTMLDivElement>(null);
+  useBladerIn(vlakRef);
+  const veeg = useVeegBlader(vlakRef, i > 0 ? bidPad(slug, weg, i) : undefined, laatste ? undefined : bidPad(slug, weg, i + 2));
   return (
     <Laag className={`gw gw-bid${weg === 'kort' ? ' is-kort' : nacht ? ' is-nacht' : ''}`} label={`${gebedTitel(d)}, ${i + 1} van ${aantal}`}>
       <div className="am-kop">
-        <a className="am-terug" href={bidPad(slug)} aria-label="Stoppen en terug naar het begin van het uur">×</a>
+        <a className="am-terug" href={begin} onClick={sluitNaar(begin)} aria-label="Stoppen en terug naar het begin van het uur">×</a>
         <span className="gw-context">{naamVan(d)}</span>
         {/* Rechtsboven: tekstgrootte en donker of licht scherm (de leesvoorkeur, ook voor de afsluiting en andere
             leesteksten); Bid kort heeft altijd het donkere beeld van het pijlgebed, dus daar alleen de tekstgrootte */}
@@ -215,11 +223,12 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
           )}
         </div>
       </div>
-      <div className="gw-vlak">
+      <div ref={vlakRef} className="gw-vlak" {...veeg}>
         <StapInhoud stap={stap} d={d} />
       </div>
       <div className="gw-voet">
-        <a className="gw-verder" href={laatste ? amen : bidPad(slug, weg, i + 2)}>{laatste ? 'Amen' : 'Verder'}</a>
+        {/* Amen: Kort sluit af (vervagen), het hele uur gaat door naar de afsluiting */}
+        <a className="gw-verder" href={laatste ? amen : bidPad(slug, weg, i + 2)} onClick={laatste && weg === 'kort' ? sluitNaar(amen) : bladerKlik('volgende')}>{laatste ? 'Amen' : 'Verder'}</a>
         <span className="gw-teller">{i + 1} van {aantal}</span>
       </div>
     </Laag>

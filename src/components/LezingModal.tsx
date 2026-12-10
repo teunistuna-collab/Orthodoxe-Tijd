@@ -46,7 +46,7 @@ export default function LezingModal({ keuze, onClose }: Props) {
   const nbv = keuze ? nbv21Url(keuze.ref) : null;
 
   return (
-    <Modal lezen open={Boolean(keuze)} onClose={onClose} eyebrow={`${keuze ? vertaalTag(keuze.tag, refNl) : ''} · ${keuze ? datumMetKerk(keuze.civil, mode) : ''}`} title={refNl} centerTitle maxWidth="max-w-2xl">
+    <Modal lezen open={Boolean(keuze)} onClose={onClose} kopDatum="Schriftlezing" eyebrow={`${keuze ? vertaalTag(keuze.tag, refNl) : ''} · ${keuze ? datumMetKerk(keuze.civil, mode) : ''}`} title={refNl} centerTitle maxWidth="max-w-2xl">
             <div>
               {/* NBV21 */}
               <div className="lz-nbv rounded-xl border border-gold/40 bg-gold-pale/60 p-5">

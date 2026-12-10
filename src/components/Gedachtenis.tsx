@@ -4,9 +4,7 @@ import { useGedachtenis, verwijder, voegToe, wijzig } from '../lib/gedachtenisOp
 import { Aanbidding, Slotgebed } from './Gebedsweg';
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, Sierlijn } from './MobielLaag';
-import { X } from 'lucide-react';
-import { vergrendelScroll } from '../lib/scrollLock';
-import { useTerugSluit } from '../lib/terug';
+import Venster, { useVensterSluit } from './Venster';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './meer-mobiel.css';
@@ -140,61 +138,16 @@ function Namen({ namen, lijst: l, nieuw }: { namen: Naam[]; lijst: Lijst; nieuw:
   );
 }
 
-// Naam toevoegen in een klein venster (native dialog: focus blijft erin, Escape sluit, de pagina erachter wordt zacht
-// en wazig via ::backdrop). Een klik naast het venster, × of de terugknop sluit het; na Toevoegen gaat het dicht.
-// Het venster groeit uit "+ Naam toevoegen" en gaat langs dezelfde weg terug (gedachtenis.css); pas na die overgang
-// verdwijnt het uit de pagina.
-const SLUITDUUR = 220;
+function NaamInVenster({ lijst, onToegevoegd }: { lijst: Lijst; onToegevoegd: (id: string) => void }) {
+  return <NaamFormulier lijst={lijst} onKlaar={useVensterSluit()} onToegevoegd={onToegevoegd} />;
+}
+
+// Naam toevoegen in een klein venster dat uit "+ Naam toevoegen" groeit (Venster.tsx, ook bij Onze heiligen)
 function ToevoegVenster({ lijst, onKlaar, onToegevoegd }: { lijst: Lijst; onKlaar: () => void; onToegevoegd: (id: string) => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const dicht = useRef(false);
-  const sluit = () => {
-    if (dicht.current) return;
-    dicht.current = true;
-    ref.current?.close();
-    setTimeout(onKlaar, SLUITDUUR);
-  };
-  useTerugSluit(true, sluit);
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    d.showModal();
-    // Oorsprong van de groei: het midden van de knop, gezien vanuit het venster
-    const knop = document.querySelector('.gd-plus')?.getBoundingClientRect();
-    const v = d.getBoundingClientRect();
-    if (knop) d.style.transformOrigin = `${Math.round(knop.left + knop.width / 2 - v.left)}px ${Math.round(knop.top + knop.height / 2 - v.top)}px`;
-    d.querySelector('input')?.focus();
-    const ontgrendel = vergrendelScroll();
-    return () => {
-      ontgrendel();
-      // Terug op de knop die het opende (een tik op een knop geeft op iPhone geen focus, dus niet activeElement)
-      document.querySelector<HTMLElement>('.gd-plus')?.focus({ preventScroll: true });
-    };
-  }, []);
   return (
-    <dialog
-      ref={ref}
-      className="gd-venster"
-      aria-labelledby="gd-venster-titel"
-      onCancel={(e) => {
-        e.preventDefault();
-        sluit();
-      }}
-      // Een tik naast het venster sluit alleen als er nog niets is ingevuld: anders gaat getypte tekst per ongeluk verloren
-      onClick={(e) => {
-        const ingevuld = [...e.currentTarget.querySelectorAll('input')].some((i) => i.value.trim());
-        if (e.target === e.currentTarget && !ingevuld) sluit();
-      }}
-    >
-      <div className="gd-venster-binnen">
-        <button type="button" className="gd-venster-sluit" aria-label="Sluiten" onClick={sluit}>
-          <X aria-hidden="true" />
-        </button>
-        <h2 id="gd-venster-titel">Naam toevoegen</h2>
-        <p className="gd-venster-onder">{GEBEDEN[lijst].titel}</p>
-        <NaamFormulier lijst={lijst} onKlaar={sluit} onToegevoegd={onToegevoegd} />
-      </div>
-    </dialog>
+    <Venster titel="Naam toevoegen" onder={GEBEDEN[lijst].titel} opener=".gd-plus" onKlaar={onKlaar}>
+      <NaamInVenster lijst={lijst} onToegevoegd={onToegevoegd} />
+    </Venster>
   );
 }
 

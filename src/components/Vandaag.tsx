@@ -5,11 +5,12 @@ import { usePaginaOpen } from '../lib/paginaOpen';
 import { usePijlgebed } from '../lib/pijlgebed';
 import { KruisTeken, VastenSymbool } from './ui';
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
-import { kerkRegel, dagInfo, formatDag, hoofdletter, ymd } from '../lib/kalender';
+import { addDays, kerkRegel, dagInfo, formatDag, hoofdletter, ymd } from '../lib/kalender';
 import { slugVan } from '../lib/etmaal';
 import { useDienstNu, useLiturgischeDatum } from '../lib/gebedstijden';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, type HtcLezingRef } from '../lib/htc';
-import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
+import { heiligeTitel, zelfdeGedachtenis, type Resultaat } from '../lib/heiligenPopup';
+import HeiligePopup from './HeiligePopup';
 import { vastenGroep } from '../lib/vasten';
 import { dagThema, feestIcoonVanDag, feestVoorDag } from '../lib/feestdagen';
 import { LiturgicalPopup } from './CycleSections';
@@ -70,12 +71,24 @@ export default function Vandaag() {
   // Dagthema (lib/feestdagen.ts): op een belangrijke dag het beeld en de naam in de kop (mobiel), de sfeer van de
   // periode en "Vandaag in de cyclus"
   const thema = useMemo(() => dagThema(vandaag, mode), [vandaag, mode]);
-  // Onze heiligen: "Naamdag van Sofia" in de kaart Feesten & heiligen (zonder voor wie: de naam van de heilige)
+  // Onze heiligen: "Naamdag van Sofia" onder de kaart Feesten & heiligen (zonder voor wie: de naam van de heilige), ook
+  // morgen en overmorgen al als vooraankondiging (10-12-2026). Een tik opent het leesvenster van de heilige; een zelf
+  // ingevulde heilige (of een die niet meer in de bron staat) opent Heiligen, waar Onze heiligen bovenaan staat.
   const onze = useOnzeHeiligen();
-  const naamdagen = useMemo(
-    () => [...new Set(naamdagenOp(onze, litDatum, mode).map((n) => (n.voor ? `Naamdag van ${n.voor}` : `Naamdag: ${heiligeTitel(n.heilige)}`)))],
-    [onze, litDatum, mode],
-  );
+  const [leesOnze, setLeesOnze] = useState<Resultaat | null>(null);
+  const naamdagen = useMemo(() => {
+    const uit: { tekst: string; open: () => void }[] = [];
+    ['', 'Morgen: ', 'Overmorgen: '].forEach((voor, i) =>
+      naamdagenOp(onze, addDays(litDatum, i), mode).forEach((n) => {
+        const wie = n.voor ? `naamdag van ${n.voor}` : `naamdag: ${heiligeTitel(n.heilige)}`;
+        const tekst = voor ? voor + wie : hoofdletter(wie);
+        if (uit.some((x) => x.tekst === tekst)) return;
+        const r = n.bron ? heiligen?.ALLE_HEILIGEN.find((h) => h.id === n.bron) : undefined;
+        uit.push({ tekst, open: () => (r ? setLeesOnze({ ...r, bron: r.nl ? 'nl' : 'hj' } as Resultaat) : (window.location.hash = '#heiligen')) });
+      }),
+    );
+    return uit;
+  }, [onze, litDatum, mode, heiligen, setLeesOnze]);
   const fotoKop = FOTO_KOP;
   // Het feest van vandaag als klein icoon in de kop; een tik opent het tropaar (of de korte betekenis)
   const feestIcoon = useMemo(() => feestIcoonVanDag(litDatum, mode), [litDatum, mode]);
@@ -387,16 +400,17 @@ export default function Vandaag() {
         lezen
         open={tropaarOpen && !!feestIcoon}
         onClose={() => setTropaarOpen(false)}
+        kop={feestIcoon?.troparion ? 'Tropaar' : 'Over de dag'}
         content={
           feestIcoon && {
             eyebrow: hoofdletter(formatDag(dag.civil)),
             title: feestIcoon.naam,
-            subtitle: feestIcoon.troparion ? 'Tropaar' : undefined,
             highlight: feestIcoon.troparion,
             paragraphs: feestIcoon.tekst ? [feestIcoon.tekst] : [],
           }
         }
       />
+      {mobiel && <HeiligePopup heilige={leesOnze} onClose={() => setLeesOnze(null)} />}
     </section>
   );
 }
