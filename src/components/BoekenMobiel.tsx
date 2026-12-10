@@ -112,7 +112,7 @@ function Zoekveld({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => voi
     <label className="vg-hl-zoek fm-zoek">
       <Search aria-hidden="true" />
       <span className="sr-only">Zoek een boek</span>
-      <input ref={ref} type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een boek…" autoComplete="off" />
+      <input ref={ref} type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een boek" autoComplete="off" enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
       {zoek && (
         <button
           type="button"

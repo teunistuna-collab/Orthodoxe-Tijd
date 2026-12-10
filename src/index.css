@@ -2460,3 +2460,18 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
   .bronnen-lijst dd a { position: relative; }
   .bronnen-lijst dd a::after { content: ''; position: absolute; inset: -11px -4px; }
 }
+
+/* Zoekvelden op mobiel: één stijl voor Heiligen, Feesten, Boeken, Gebeden, Psalmen en de Woordenlijst (10-12-2026): 56px
+   hoog, hoeken van 4px, EB Garamond 18px, fijne goudrand op licht perkament. Wissen gaat overal met de eigen ×-knop
+   (.fm-wis, feesten-mobiel.css), niet met het knopje van de browser. Donker houdt zijn eigen vlak (donker.css). */
+@media (max-width: 767.98px) {
+  #top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .ot-zoekveld, .pm-zoek) {
+    display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 16px;
+    border: 1px solid rgba(172, 121, 47, .55); border-radius: 4px;
+    background: rgba(255, 249, 235, .7); box-shadow: inset 0 1px 3px rgba(80, 50, 20, .12);
+  }
+  #top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .ot-zoekveld, .pm-zoek) > svg { width: 22px; height: 22px; color: var(--inkt); }
+  #top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .ot-zoekveld, .pm-zoek) input { height: auto; min-height: 48px; font-family: var(--font-lees); font-size: 18px; }
+  #top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .ot-zoekveld, .pm-zoek) input::placeholder { color: var(--gedempt); }
+  :is(.vg-hl-zoek, .ot-zoekveld, .pm-zoek) input::-webkit-search-cancel-button { display: none; }
+}

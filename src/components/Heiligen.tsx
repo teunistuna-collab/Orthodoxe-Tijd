@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { addDays, formatLangDitJaar, kerkRegel, civilVanKerkdatum, daysBetween, formatDag, formatMd, hoofdletter, kerkDatum, MAANDEN, parseYmd, ymd } from '../lib/kalender';
 import NaarBoven from './NaarBoven';
@@ -251,7 +251,12 @@ export default function Heiligen() {
             <label className="vg-hl-zoek">
               <Search aria-hidden="true" />
               <span className="sr-only">Zoek een heilige</span>
-              <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een heilige" autoComplete="off" />
+              <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een heilige" autoComplete="off" enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+              {zoek && (
+                <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={(e) => { setZoek(''); e.currentTarget.parentElement?.querySelector('input')?.focus(); }}>
+                  <X aria-hidden="true" />
+                </button>
+              )}
             </label>
 
             {mobiel && !query ? (

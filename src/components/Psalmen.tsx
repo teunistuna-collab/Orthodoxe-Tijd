@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ToetsEvent } from 'react';
 import { tijdVan, useGebedstijden } from '../lib/gebedstijden';
 import { naamVanTitel } from '../lib/etmaal';
-import { BookOpen, Bookmark, ChevronLeft, ChevronRight, MoreHorizontal, Pause, Search, Volume2 } from 'lucide-react';
+import { BookOpen, Bookmark, ChevronLeft, ChevronRight, MoreHorizontal, Pause, Search, Volume2, X } from 'lucide-react';
 import NaarBoven from './NaarBoven';
 import DeelKnop from './DeelKnop';
 import NisKop from './NisKop';
@@ -284,7 +284,12 @@ export default function Psalmen({ actief }: { actief: boolean }) {
           <>
           <label className="ot-zoekveld">
             <Search aria-hidden="true" />
-            <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een psalm, woord of dienst" aria-label="Zoek een psalm op nummer, woord of dienst" />
+            <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een psalm, woord of dienst" aria-label="Zoek een psalm op nummer, woord of dienst" enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+            {zoek && (
+              <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={(e) => { setZoek(''); e.currentTarget.parentElement?.querySelector('input')?.focus(); }}>
+                <X aria-hidden="true" />
+              </button>
+            )}
           </label>
           {/* Mobiel: tijdens het zoeken alleen de resultaten; anders eerst wat je vandaag bidt */}
           {lijstMobiel && zoekt && <p className="pm-aantal" aria-live="polite">{lijst.length === 1 ? '1 psalm' : `${lijst.length} psalmen`}</p>}

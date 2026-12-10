@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik, verzenVanStuk, zoekPsalmen, type Kathisma, type KathismaStap, type Psalm, type PsalmBlok, type PsalmTekst, type PsalmTeksten } from '../lib/psalmen';
 import DeelKnop from './DeelKnop';
@@ -64,7 +64,12 @@ export function PsalterOverzicht({ teksten }: { teksten: PsalmTeksten | null }) 
         <label className="pm-zoek">
           <Search aria-hidden="true" />
           <span className="sr-only">Zoek een psalm op nummer, woord of dienst</span>
-          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een psalm, woord of dienst" autoComplete="off" />
+          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een psalm, woord of dienst" autoComplete="off" enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+          {zoek && (
+            <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={(e) => { setZoek(''); e.currentTarget.parentElement?.querySelector('input')?.focus(); }}>
+              <X aria-hidden="true" />
+            </button>
+          )}
         </label>
         {zoek.trim() ? (
           <section aria-live="polite" aria-label="Zoekresultaten">

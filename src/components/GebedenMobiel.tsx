@@ -103,9 +103,9 @@ function Overzicht({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => vo
         <label className="vg-hl-zoek fm-zoek">
           <Search aria-hidden="true" />
           <span className="sr-only">Zoek een gebed</span>
-          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een gebed…" autoComplete="off" />
+          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een gebed" autoComplete="off" enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
           {zoek && (
-            <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={() => setZoek('')}>
+            <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={(e) => { setZoek(''); e.currentTarget.parentElement?.querySelector('input')?.focus(); }}>
               <X aria-hidden="true" />
             </button>
           )}

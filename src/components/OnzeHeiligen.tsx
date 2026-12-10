@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { ChevronRight, Search } from 'lucide-react';
+import { ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { formatMd, MAANDEN } from '../lib/kalender';
 import { heiligeTitel, zoekVorm, type Resultaat } from '../lib/heiligenPopup';
@@ -185,7 +185,12 @@ function Toevoegen({ alle }: { alle: Resultaat[] }) {
             <label className="vg-hl-zoek">
               <Search aria-hidden="true" />
               <span className="sr-only">Zoek een heilige</span>
-              <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek op naam van een heilige…" autoComplete="off" />
+              <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek een heilige" autoComplete="off" enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+              {zoek && (
+                <button type="button" className="fm-wis" aria-label="Zoekopdracht wissen" onClick={(e) => { setZoek(''); e.currentTarget.parentElement?.querySelector('input')?.focus(); }}>
+                  <X aria-hidden="true" />
+                </button>
+              )}
             </label>
             {!alle.length && <p className="oh-leeg">De heiligen worden geladen…</p>}
             {q && alle.length > 0 && !gevonden.length && <p className="oh-leeg">Geen heilige gevonden.</p>}

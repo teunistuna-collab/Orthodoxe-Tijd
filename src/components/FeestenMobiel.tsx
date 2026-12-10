@@ -147,6 +147,8 @@ function Zoekveld({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => voi
         value={zoek}
         placeholder="Zoek een feest"
         autoComplete="off"
+        enterKeyHint="search"
+        onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
         onChange={(e) => setZoek(e.target.value)}
       />
       {zoek && (
