@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
+import { bladerKlik, useVeegBlader } from '../lib/bladeren';
+import { BidVlak } from './Gebedshoek';
 import { sluitNaar, useStartVan } from '../lib/bidstap';
 import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
@@ -342,9 +343,6 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
   // Zoals Bid kort: vegen of Verder bladert, × en Amen vervagen en sluiten; A− en A+ rechtsboven (10-12-2026)
   useStartVan(feest, i === 0);
   const lees = useLeesvoorkeur();
-  const vlakRef = useRef<HTMLDivElement>(null);
-  useBladerIn(vlakRef);
-  const veeg = useVeegBlader(vlakRef, i === 1 ? `${feest}/bid/1` : undefined, i === 0 ? `${feest}/bid/2` : undefined);
   if (i === null) return <Doorsturen adres={`${feest}/bid/1`} />;
   const titel = titels(f).titel;
   const beeld = bidAchtergrond(f.id);
@@ -359,7 +357,7 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
           <button type="button" className="gw-nachtknop gw-aa" onClick={vergroot} disabled={lees.max} aria-label="Tekst vergroten" title="Tekst vergroten">A<sup>+</sup></button>
         </div>
       </div>
-      <div ref={vlakRef} className="gw-vlak" {...veeg}>
+      <BidVlak key={i} vorige={i === 1 ? `${feest}/bid/1` : undefined} volgende={i === 0 ? `${feest}/bid/2` : undefined}>
         {i === 0 ? (
           <>
             <h1 className="sr-only" tabIndex={-1}>Tropaar</h1>
@@ -369,7 +367,7 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
         ) : (
           <Jezusgebed />
         )}
-      </div>
+      </BidVlak>
       <div className="gw-voet">
         <a className="gw-verder" href={i === 1 ? feest : `${feest}/bid/2`} onClick={i === 1 ? sluitNaar(feest) : bladerKlik('volgende')}>{i === 1 ? 'Amen' : 'Verder'}</a>
         <span className="gw-teller">{i + 1} van 2</span>
@@ -494,7 +492,7 @@ export default function FeestenMobiel({ alle, groot }: { alle: FeestItem[]; groo
       {onderdeel === 'zoek' && <Doorsturen adres="#feesten" />}
       {(onderdeel === 'groot' || (item && herkomst === 'groot')) && <Groot groot={groot} />}
       {item && <Detail key={item.f.id} item={item} terug={herkomst ? `#feesten/${herkomst}` : '#feesten'} />}
-      {bidden && <FeestBidden key={n} f={item.f} n={n} />}
+      {bidden && <FeestBidden f={item.f} n={n} />}
       {item && sub && !bidden && <Doorsturen adres={`#feesten/${item.f.id}`} />}
       {!lijst && !item && <Onbekend />}
     </>

@@ -141,7 +141,6 @@ export default function Communie() {
       {adres && adres.stap == null && <Leesvenster key={adres.onderdeel.id} o={adres.onderdeel} />}
       {adres?.stap != null && adres.onderdeel.bidbaar && (
         <Gebedshoek
-          key={adres.stap}
           context={KANT_TITEL[adres.onderdeel.kant]}
           label={adres.onderdeel.titel}
           terug={`#communie/${adres.onderdeel.id}`}

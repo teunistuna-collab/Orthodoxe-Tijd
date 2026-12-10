@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { sluitNaar, useStartVan } from '../lib/bidstap';
 import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
@@ -10,6 +10,23 @@ import './gedachtenis.css';
 // Het gedeelde gebedsscherm (Gedachtenis, Communie en biecht): de gebedshoek van de gebruiker als achtergrond, op stap 1
 // de kaarsen aansteken, per stap Verder met teller, A−/A+, × en op de laatste stap Amen. Zoals Bid kort: vegen of Verder
 // bladert (lib/bladeren.ts), × en Amen vervagen (lib/bidstap.ts).
+
+/** Het tekstvlak van een gebedsstap, per stap nieuw (key): alleen de tekst schuift in, de laag met het beeld blijft staan.
+ *  Een nieuwe laag per stap liet het beeld bij Verder stuiteren (10-12-2026). Vegen bladert naar `vorige` of `volgende`. */
+export function BidVlak({ vorige, volgende, children }: { vorige?: string; volgende?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const r = useBladerIn(ref);
+  const veeg = useVeegBlader(ref, vorige, volgende);
+  // Na bladeren de focus op de kop van de nieuwe stap, zodat een schermlezer hem meldt (de laag zelf doet dat alleen bij openen)
+  useEffect(() => {
+    if (r) ref.current?.querySelector<HTMLElement>('h1[tabindex="-1"]')?.focus({ preventScroll: true });
+  }, [r]);
+  return (
+    <div ref={ref} className="gw-vlak" {...veeg}>
+      {children}
+    </div>
+  );
+}
 
 export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, terugLabel, kaars, steekAan, beeld }: {
   context: string;
@@ -30,9 +47,6 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
   const aantal = stappen.length;
   const laatste = stap === aantal;
   const sluit = sluitNaar(terug);
-  const vlakRef = useRef<HTMLDivElement>(null);
-  useBladerIn(vlakRef);
-  const veeg = useVeegBlader(vlakRef, stap > 1 ? stapAdres(stap - 1) : undefined, laatste ? undefined : stapAdres(stap + 1));
   return (
     <Laag className={`gw gw-bid is-kort gd-bid${beeld ? ` is-${beeld}` : kaars ? ' is-aan' : ''}`} label={`${label}, ${stap} van ${aantal}`}>
       <div className="am-kop">
@@ -50,9 +64,9 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
           </button>
         </div>
       </div>
-      <div ref={vlakRef} className="gw-vlak" {...veeg}>
+      <BidVlak key={stap} vorige={stap > 1 ? stapAdres(stap - 1) : undefined} volgende={laatste ? undefined : stapAdres(stap + 1)}>
         {stappen[stap - 1]}
-      </div>
+      </BidVlak>
       <div className="gw-voet">
         {/* Op het begin: de kaarsen in de gebedshoek aansteken (bij elk gebed opnieuw uit) */}
         {stap === 1 && !kaars && !beeld && (

@@ -262,7 +262,7 @@ export default function Gedachtenis() {
         <p className="gd-opslag">De namen staan alleen op dit toestel. Wis je de browsergegevens of gebruik je een ander toestel, dan is de lijst er niet.</p>
       </div>
       {toevoegen && <ToevoegVenster lijst={lijst} onKlaar={() => setToevoegen(false)} onToegevoegd={setNieuw} />}
-      {bid && <Bidscherm key={bid.stap} {...bid} namen={namen} kaars={kaars} steekAan={() => setKaars(true)} />}
+      {bid && <Bidscherm {...bid} namen={namen} kaars={kaars} steekAan={() => setKaars(true)} />}
     </section>
   );
 }

@@ -45,7 +45,9 @@
 #top#top#top#top#top#top#top#top#top .gw-inhoud :is(em, a:not(.gw-inhoud-link)) { font-size: 14px; font-style: italic; color: var(--gw-zacht) !important; }
 
 /* Bidden: één onderdeel; lange teksten scrollen binnen het vlak, de voet blijft staan */
-.gw-bid { overflow: hidden; }
+/* overflow: clip, geen scrollvlak: anders maakte de tekst die bij bladeren 24px van opzij inschuift het vlak even breder en
+   schaalde het beeld (cover) mee, het stuiteren bij Verder (10-12-2026) */
+.gw-bid { overflow: hidden; overflow: clip; }
 #top#top#top#top#top#top#top#top#top .gw-bid .am-kop { grid-template-columns: 44px 1fr 44px; }
 #top#top#top#top#top#top#top#top#top .gw-bid .am-terug { justify-content: center; width: 44px; padding: 0; font-size: 28px; line-height: 1; color: var(--gw-zacht) !important; }
 .gw-context { font-family: var(--font-titel); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gw-accent); }

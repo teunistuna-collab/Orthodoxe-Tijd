@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { bladerKlik } from '../lib/bladeren';
+import { BidVlak } from './Gebedshoek';
 import { sluitNaar, useStartVan } from '../lib/bidstap';
 import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -76,7 +77,7 @@ export default function Gebedsweg({ d, pad, terug, slim, extra }: { d: ServiceMa
     const i = stapIndex(n, stappen.length);
     if (i === null) return <Doorsturen adres={bidPad(slug)} />;
     // Kort sluit met Amen direct af (terug naar waar je vandaan kwam); het hele uur eindigt met de afsluiting
-    return <Stap key={`${weg}-${i}`} d={d} weg={weg} stap={stappen[i]} i={i} aantal={stappen.length} nacht={nacht} amen={weg === 'kort' ? terug : bidPad(slug, 'einde')} />;
+    return <Stap key={weg} d={d} weg={weg} stap={stappen[i]} i={i} aantal={stappen.length} nacht={nacht} amen={weg === 'kort' ? terug : bidPad(slug, 'einde')} />;
   }
   if (weg) return <Doorsturen adres={bidPad(slug)} />;
   return <UurBegin d={d} delen={delen} terug={terug} slim={slim} extra={extra} />;
@@ -203,9 +204,6 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
   // Vegen of Verder bladert door de stappen en vervangt het adres; × en Amen (Kort) vervagen en sluiten (lib/bidstap.ts)
   const begin = bidPad(slug);
   useStartVan(begin, i === 0);
-  const vlakRef = useRef<HTMLDivElement>(null);
-  useBladerIn(vlakRef);
-  const veeg = useVeegBlader(vlakRef, i > 0 ? bidPad(slug, weg, i) : undefined, laatste ? undefined : bidPad(slug, weg, i + 2));
   return (
     <Laag className={`gw gw-bid${weg === 'kort' ? ' is-kort' : nacht ? ' is-nacht' : ''}`} label={`${gebedTitel(d)}, ${i + 1} van ${aantal}`}>
       <div className="am-kop">
@@ -223,9 +221,9 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
           )}
         </div>
       </div>
-      <div ref={vlakRef} className="gw-vlak" {...veeg}>
+      <BidVlak key={i} vorige={i > 0 ? bidPad(slug, weg, i) : undefined} volgende={laatste ? undefined : bidPad(slug, weg, i + 2)}>
         <StapInhoud stap={stap} d={d} />
-      </div>
+      </BidVlak>
       <div className="gw-voet">
         {/* Amen: Kort sluit af (vervagen), het hele uur gaat door naar de afsluiting */}
         <a className="gw-verder" href={laatste ? amen : bidPad(slug, weg, i + 2)} onClick={laatste && weg === 'kort' ? sluitNaar(amen) : bladerKlik('volgende')}>{laatste ? 'Amen' : 'Verder'}</a>
