@@ -165,3 +165,11 @@
 #top#top#top#top#top#top#top#top#top .km-regel-tekst b { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .1em; line-height: 1.3; text-transform: uppercase; color: #5d4630; }
 #top#top#top#top#top#top#top#top#top .km-regel-tekst span { font-size: 17px; font-weight: 500; line-height: 1.3; color: var(--inkt, #2b1a0e); overflow-wrap: break-word; }
 #top#top#top#top#top#top#top#top#top .km-pijl { justify-self: end; width: 20px; height: 20px; }
+
+/* Regel onder de maand (10-12-2026): even hoog als "Naar vandaag", zodat het raster niet verspringt; in de huidige maand
+   rustig de datum van vandaag. Dagen reageren meteen bij indrukken met een zachte cirkel. */
+#top#top#top#top#top#top#top#top#top .km-naar-vandaag { display: flex; align-items: center; justify-content: center; min-height: 48px; }
+#top#top#top#top#top#top#top#top#top .km-vandaag-regel { margin-bottom: 0; color: #6a5a48; cursor: default; }
+html.donker #top#top#top#top#top#top#top#top#top .km-vandaag-regel { color: #c9b896; }
+.km-cel:not(.is-gekozen):active::before { background: rgba(138, 90, 43, .16); }
+html.donker .km-cel:not(.is-gekozen):active::before { background: rgba(232, 181, 79, .16); }

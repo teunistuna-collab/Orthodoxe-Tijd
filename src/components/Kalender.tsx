@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { kerkRegel, MAANDEN, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang } from '../lib/kalender';
+import { kerkRegel, MAANDEN, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang, formatLangDitJaar } from '../lib/kalender';
 import { useSwipe } from '../lib/swipe';
 import { NIVEAUS, VASTEN_GROEPEN, vastenGroep, type VastenGroep } from '../lib/vasten';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, vertaalTag, type HtcLezingRef } from '../lib/htc';
@@ -114,8 +114,71 @@ export default function Kalender() {
   const volgende = () => setCur((c) => (c.m === 12 ? { y: c.y + 1, m: 1 } : { y: c.y, m: c.m + 1 }));
   const veegMaand = useSwipe(vorige, volgende);
   const isHuidigeMaand = cur.y === vandaag.getUTCFullYear() && cur.m === vandaag.getUTCMonth() + 1;
+  // Mobiel (10-12-2026): een andere maand schuift in vanuit de richting waarin je bladert (220ms, bij "minder beweging"
+  // alleen invagen); vegen volgt de vinger en beslist bij loslaten op waar de beweging uitkomt (projectie zoals iOS).
+  const rasterRef = useRef<HTMLDivElement | null>(null);
+  const maandRichting = useRef<'l' | 'r' | null>(null);
+  const stil = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const naarMaand = (y: number, m: number) => {
+    const verschil = y * 12 + m - (cur.y * 12 + cur.m);
+    if (verschil) maandRichting.current = verschil > 0 ? 'r' : 'l';
+    setCur({ y, m });
+  };
+  const blader = (r: 'l' | 'r') => {
+    maandRichting.current = r;
+    (r === 'l' ? vorige : volgende)();
+  };
+  useEffect(() => {
+    const el = rasterRef.current;
+    const r = maandRichting.current;
+    maandRichting.current = null;
+    if (!el || !r) return;
+    el.style.transition = '';
+    el.style.transform = '';
+    el.style.opacity = '';
+    el.animate(stil() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${r === 'r' ? 24 : -24}px)` }, { opacity: 1, transform: 'none' }], { duration: stil() ? 150 : 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  }, [cur.y, cur.m]);
+  const veeg = useRef<{ x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null } | null>(null);
+  const veegRaster = {
+    onTouchStart: (e: TouchEvent) => {
+      const t = e.touches[0];
+      veeg.current = { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, v: 0, as: null };
+    },
+    onTouchMove: (e: TouchEvent) => {
+      const s = veeg.current;
+      const el = rasterRef.current;
+      if (!s || !el) return;
+      const t = e.touches[0];
+      const dx = t.clientX - s.x;
+      const dy = t.clientY - s.y;
+      if (!s.as) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; // eerst 10px om te zien of het vegen of scrollen is
+        s.as = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (s.as !== 'x') return;
+      const dt = e.timeStamp - s.t;
+      if (dt >= 1) s.v = ((dx - s.dx) / dt) * 1000;
+      s.dx = dx;
+      s.t = e.timeStamp;
+      el.style.transition = 'none';
+      el.style.transform = `translateX(${dx}px)`;
+      el.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 600));
+    },
+    onTouchEnd: (e: TouchEvent) => {
+      const s = veeg.current;
+      const el = rasterRef.current;
+      veeg.current = null;
+      if (!s || !el || s.as !== 'x') return;
+      if (e.timeStamp - s.t > 100) s.v = 0; // vinger stond stil voor het loslaten: geen vaart meer
+      const eind = s.dx + ((s.v / 1000) * 0.998) / (1 - 0.998);
+      if (Math.abs(eind) > el.offsetWidth / 3) return blader(eind < 0 ? 'r' : 'l');
+      el.style.transition = stil() ? 'none' : 'transform .3s cubic-bezier(.22, 1, .36, 1), opacity .3s';
+      el.style.transform = '';
+      el.style.opacity = '';
+    },
+  };
   const naarVandaag = () => {
-    setCur({ y: vandaag.getUTCFullYear(), m: vandaag.getUTCMonth() + 1 });
+    naarMaand(vandaag.getUTCFullYear(), vandaag.getUTCMonth() + 1);
     setGeselecteerdeYmd(vandaagYmd);
   };
   const openVasten = () => window.dispatchEvent(new CustomEvent<OpenPopupDetail>(OPEN_POPUP_EVENT, { detail: { pagina: 'vasten', sleutel: geselecteerd.ymd } }));
@@ -137,7 +200,7 @@ export default function Kalender() {
   if (mobiel) {
     // Een dag uit een buurmaand opent die maand met die dag gekozen.
     const kies = (c: DagInfo) => {
-      if (c.maand !== cur.m) setCur({ y: c.civil.getUTCFullYear(), m: c.maand });
+      if (c.maand !== cur.m) naarMaand(c.civil.getUTCFullYear(), c.maand);
       setGeselecteerdeYmd(c.ymd);
       // Staat de dagweergave (grotendeels) onder de vouw, dan er zacht naartoe schuiven.
       requestAnimationFrame(() => {
@@ -175,16 +238,20 @@ export default function Kalender() {
 
         <div className="km-maand">
           <div className="km-maandnav">
-            <button type="button" onClick={vorige} aria-label="Vorige maand"><ChevronLeft aria-hidden="true" /></button>
+            <button type="button" onClick={() => blader('l')} aria-label="Vorige maand"><ChevronLeft aria-hidden="true" /></button>
             <h2 aria-live="polite">{hoofdletter(MAANDEN[cur.m - 1])} {cur.y}</h2>
-            <button type="button" onClick={volgende} aria-label="Volgende maand"><ChevronRight aria-hidden="true" /></button>
+            <button type="button" onClick={() => blader('r')} aria-label="Volgende maand"><ChevronRight aria-hidden="true" /></button>
           </div>
-          {!isHuidigeMaand && (
+          {/* Vaste regel onder de maand: in de huidige maand de datum van vandaag, anders "Naar vandaag". Zo verspringt het
+              raster niet meer als je een andere maand opent (10-12-2026). */}
+          {isHuidigeMaand ? (
+            <p className="km-tekstknop km-naar-vandaag km-vandaag-regel">Vandaag: {formatLangDitJaar(vandaag, vandaag)}</p>
+          ) : (
             <button type="button" className="km-tekstknop km-naar-vandaag" onClick={naarVandaag}>
               Naar vandaag ›
             </button>
           )}
-          <div className="km-raster" {...veegMaand}>
+          <div className="km-raster" ref={rasterRef} {...veegRaster} onTouchCancel={veegRaster.onTouchEnd}>
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
               <span key={d} className="km-weekdag" aria-hidden="true">{WEEKDAGEN_KORT[d]}</span>
             ))}
