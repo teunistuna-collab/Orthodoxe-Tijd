@@ -16,7 +16,7 @@ het betekent. Om thuis te lezen (keuze A); niet om tijdens de dienst de tekst me
 - Geen concept-label: het is een aangeleverde bron.
 - De woordenlijst uit het document staat al in `lib/begrippen.ts` (11-12-2026). De termen in de tekst worden daardoor
   vanzelf aantikbaar (bestaande `PopupTekst`/begrippen-markering).
-- Bronvermelding (laatste twee alinea's van het document, letterlijk) onderaan de pagina én op Over de app en bronnen.
+- Bronvermelding (laatste twee alinea's van het document, letterlijk) alleen op Over de app en bronnen (11-12-2026: van de pagina gehaald).
 
 ## Indeling van de inhoud
 
@@ -65,7 +65,7 @@ Route `#liturgie` (nieuwe pagina in `App.tsx`), component `LiturgieMobiel.tsx` i
 - **Leeslaag** `#liturgie/lees/<id>`: bestaande `LeesWeergave` (van rechts, Terug, Aa, Delen, terugvegen), titel = stap,
   bovenregel "Stap N", de delen met hun kopjes, en onderaan "Volgende: <stap>" (`volgendeVan`). Na stap 10 in plaats
   daarvan een verwijzing "Verder: Communie en biecht" naar `#communie`.
-- **Onderaan de pagina:** de bronvermelding in kleine, gedempte tekst.
+- **Onderaan de pagina:** geen bronvermelding (11-12-2026); de leeslagen hebben elk een aangeleverde banner (public/images/liturgie/stappen/<id>.webp, stap 1 het Laatste Avondmaal).
 - Donkere weergave en avondweergave via de bestaande leeslaag- en paginastijlen.
 
 ## Ingang

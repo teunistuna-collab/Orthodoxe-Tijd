@@ -186,17 +186,13 @@ html.donker .em-verdieping { --em-lijn: rgba(232, 181, 79, .3); }
 .em-verdieping > summary > span { flex: 1; }
 #top#top#top#top#top#top#top#top#top#top .em-verdieping > summary { display: flex; width: 100%; } /* tegen een algemene summary-regel in */
 
-/* Liturgie (11-12-2026, spec 2026-12-11-liturgie-design.md): bron onderaan het perkament */
-
+/* Liturgie (11-12-2026, spec 2026-12-11-liturgie-design.md): ruimte boven de groepskoppen */
 #top#top#top#top#top#top #liturgie section > .em-kop { margin-top: 32px !important; }
-#top#top#top#top#top#top #liturgie .lm-bron { margin: 32px 8px 0; padding-top: 16px; border-top: 1px solid rgba(172, 121, 47, .35); }
-#top#top#top#top#top#top #liturgie .lm-bron p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: #6a5a48; }
-html.donker #top#top#top#top#top#top #liturgie .lm-bron p { color: #c9b896; }
 /* Liturgie (11-12-2026, "slecht zichtbaar op mobiel"): het beeld vult de banner zoals op Week en Etmaal; het volledige
    brede beeld werd op een telefoon te klein. In beeld: het gordijn, Christus, het Lam en de kelk */
 #top#top#top#top#top#top #liturgie > .lm-banner img { object-position: 90% 50%; }
 /* Liturgie-leeslaag (11-12-2026): een beeld bovenaan de stap (in een gouden lijst, in plaats van het sierkruis) en de
    gezongen woorden in goud (Begrippen.tsx gezongen) */
-#top#top#top#top#top#top .lm-lees .lm-stap-beeld { display: block; width: auto; max-width: 100%; height: auto; max-height: 280px; margin: 8px auto 16px; border: 1px solid rgba(184, 145, 63, .7); border-radius: 4px; box-shadow: 0 8px 24px rgba(43, 26, 14, .22); }
+#top#top#top#top#top#top .lm-lees .lm-stap-beeld { display: block; width: 100%; height: auto; aspect-ratio: 960 / 400; object-fit: cover; margin: 8px auto 16px; border: 1px solid rgba(184, 145, 63, .7); border-radius: 4px; box-shadow: 0 8px 24px rgba(43, 26, 14, .22); }
 #top#top#top#top#top#top .lm-lees .bg-gezang { color: #7a5a2a; font-style: italic; }
 html.donker #top#top#top#top#top#top .lm-lees .bg-gezang { color: #e8c37a; }
