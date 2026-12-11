@@ -38,3 +38,10 @@ export function groepVan(pagina: string): Groep | null {
 }
 /** Terugpijl van Adem en Etmaal: naar het overzicht waarvandaan je kwam. */
 export const terugNaarGroep = () => (laatste === 'bidden' ? '#bidden' : '#cycli');
+
+/** Het hoofdstuk na `key` in een verdieping, voor LeesWeergave `volgende`; het laatste hoofdstuk heeft er geen. */
+export function volgendeVan(items: { key: string; titel: string }[], key: string, pad: string) {
+  const i = items.findIndex((x) => x.key === key);
+  const v = i < 0 ? undefined : items[i + 1];
+  return v && { href: `#${pad}/lees/${v.key}`, titel: v.titel };
+}

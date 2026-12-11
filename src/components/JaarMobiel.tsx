@@ -2,7 +2,8 @@ import { useState, useSyncExternalStore } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { JAAR_INFO } from '../lib/cyclusTeksten';
 import { bereikLang } from '../lib/kalender';
-import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
+import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
+import { volgendeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
 import { SIERKRUIS } from './symbolen';
@@ -40,8 +41,7 @@ const volgHash = (f: () => void) => {
 };
 const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#jaar\/(.+)$/)?.[1] ?? '');
 
-function Overzicht({ tijden, nu, komend, inleiding }: { tijden: JaarTijd[]; nu: string; komend: Komend; inleiding: string }) {
-  const nuTijd = tijden.find((t) => t.key === nu) ?? tijden[0];
+function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; komend: Komend }) {
   return (
     <section id="jaar" className="am em wm">
       <div className="em-banner wm-banner">
@@ -54,30 +54,22 @@ function Overzicht({ tijden, nu, komend, inleiding }: { tijden: JaarTijd[]; nu: 
         </div>
       </div>
       <div className="em-papier">
-        <a className="em-nu" href={`#jaar/${nuTijd.key}`}>
-          <span className="em-nu-tekst">
-            <span className="am-label">Nu in het kerkelijk jaar</span>
-            <b>{nuTijd.label}</b>
-            <span>{nuTijd.short}</span>
-          </span>
-          <ChevronRight className="am-pijl" aria-hidden="true" />
-        </a>
-        {/* Geen sierlijn tussen de secties: het kopje scheidt al (10-12-2026) */}
+        {/* Het seizoen van nu staat in de tijdlijn zelf (goud, "nu" en de korte omschrijving); de andere seizoenen alleen met
+            hun naam. Geen aparte kaart voor nu en geen inleidende zin meer: die staat bij Verdieping (review 11-12-2026). */}
         <h2 className="am-label em-kop">De seizoenen van het heil</h2>
-        <p className="wm-inleiding">{inleiding}</p>
-        <ul className="em-lijst wm-lijst">
+        <ol className="em-lijst cy-lijst">
           {tijden.map((t) => (
             <li key={t.key}>
               <a className={t.key === nu ? 'is-nu' : undefined} href={`#jaar/${t.key}`} aria-current={t.key === nu ? 'true' : undefined}>
-                <span className="wm-dag">
-                  <b>{t.label}{t.key === nu && <span className="sr-only"> (nu)</span>}</b>
-                  <span>{t.short}{t.movable ? ' · beweeglijk' : ''}</span>
+                <span className="cy-tekst">
+                  <b>{t.label}{t.key === nu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
+                  {t.key === nu && <span>{t.short}</span>}
                 </span>
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>
             </li>
           ))}
-        </ul>
+        </ol>
         <h2 className="am-label em-kop">Feesten</h2>
         <ul className="em-lijst wm-lijst">
           <li>
@@ -88,28 +80,18 @@ function Overzicht({ tijden, nu, komend, inleiding }: { tijden: JaarTijd[]; nu: 
           </li>
           <li>
             <a href="#feesten">
-              <span className="wm-dag"><b>Alle feesten</b><span>Zoeken, per dag en de grote feesten</span></span>
+              <span className="wm-dag"><b>Alle feesten</b></span>
               <ChevronRight className="am-pijl" aria-hidden="true" />
             </a>
           </li>
           <li>
             <a href="#pascha">
-              <span className="wm-dag"><b>Pascha en de beweeglijke feesten</b><span>De feesten van de Paschacyclus</span></span>
+              <span className="wm-dag"><b>Pascha en de beweeglijke feesten</b></span>
               <ChevronRight className="am-pijl" aria-hidden="true" />
             </a>
           </li>
         </ul>
-        <h2 className="am-label em-kop">Verdieping</h2>
-        <ul className="em-lijst wm-verdieping">
-          {VERDIEPING.map(({ key, titel }) => (
-            <li key={key}>
-              <a href={`#jaar/lees/${key}`}>
-                <span className="wm-verd-titel">{titel}</span>
-                <ChevronRight className="am-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <VerdiepingKlap items={VERDIEPING} pad="jaar" />
       </div>
     </section>
   );
@@ -238,7 +220,7 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
   );
 }
 
-export default function JaarMobiel({ tijden, teksten, noten, nu, grenzen, komend, inleiding }: { tijden: JaarTijd[]; teksten: Record<string, JaarTekst>; noten: JaarNoot[]; nu: string; grenzen: Record<string, [Date, Date]>; komend: Komend; inleiding: string }) {
+export default function JaarMobiel({ tijden, teksten, noten, nu, grenzen, komend }: { tijden: JaarTijd[]; teksten: Record<string, JaarTekst>; noten: JaarNoot[]; nu: string; grenzen: Record<string, [Date, Date]>; komend: Komend }) {
   const onderdeel = useOnderdeel();
   const [eerste, tweede] = onderdeel.split('/');
   const i = tijden.findIndex((t) => t.key === eerste);
@@ -246,7 +228,7 @@ export default function JaarMobiel({ tijden, teksten, noten, nu, grenzen, komend
   const info = eerste === 'lees' && tweede && tweede in JAAR_INFO ? (tweede as keyof typeof JAAR_INFO) : null;
   return (
     <>
-      <Overzicht tijden={tijden} nu={nu} komend={komend} inleiding={inleiding} />
+      <Overzicht tijden={tijden} nu={nu} komend={komend} />
       {tijd && (
         <Seizoen
           key={tijd.key}
@@ -261,7 +243,7 @@ export default function JaarMobiel({ tijden, teksten, noten, nu, grenzen, komend
         />
       )}
       {info && (
-        <LeesWeergave slim className="em-laag em-lees" titel={JAAR_INFO[info].title} ondertitel={JAAR_INFO[info].subtitle} terug="#jaar" deelPad={`jaar/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+        <LeesWeergave key={info} volgende={volgendeVan(VERDIEPING, info, 'jaar')} slim className="em-laag em-lees" titel={JAAR_INFO[info].title} ondertitel={JAAR_INFO[info].subtitle} terug="#jaar" deelPad={`jaar/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
           <PopupTekst inhoud={JAAR_INFO[info]} />
         </LeesWeergave>
       )}

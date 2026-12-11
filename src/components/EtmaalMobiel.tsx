@@ -5,9 +5,9 @@ import { ETMAAL_INFO, ETMAAL_INLEIDING } from '../lib/cyclusTeksten';
 import { useDienstNu } from '../lib/gebedstijden';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { OPEN_DIENST_EVENT } from '../lib/events';
-import { gaNaar, terugNaarGroep } from '../lib/navigatie';
+import { gaNaar, terugNaarGroep, volgendeVan } from '../lib/navigatie';
 import { herkomstVan, vorigeAdres } from '../lib/vorigAdres';
-import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
+import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
 import Psalterlezing from './Psalterlezing';
 import DienstTekst from './DienstTekst';
 import Gebedsweg, { Doorsturen } from './Gebedsweg';
@@ -66,38 +66,24 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
         </div>
       </div>
       <div className="em-papier">
-        <a className="em-nu" href={`#etmaal/${slugVan(nu)}`}>
-          <span className="em-nu-tekst">
-            <span className="am-label">Het actuele gebedsuur</span>
-            <b>{naamVan(nu)}</b>
-            <span>{nu.hoofdgedachtenis}</span>
-          </span>
-          <ChevronRight className="am-pijl" aria-hidden="true" />
-        </a>
-        {/* Geen sierlijnen tussen de secties, gelijk aan Week en Jaar: het kopje scheidt al (10-12-2026) */}
+        {/* Het gebedsuur van nu staat in de tijdlijn zelf (goud, "nu" en de gedachtenis), zoals Jaar; geen aparte kaart
+            (11-12-2026). De andere uren alleen met naam en tijd. */}
         <h2 className="am-label em-kop">De liturgische diensten</h2>
-        <ul className="em-lijst">
+        <ol className="em-lijst cy-lijst">
           {serviceConfig.map((d) => (
             <li key={d.title}>
               <a className={d === nu ? 'is-nu' : undefined} href={`#etmaal/${slugVan(d)}`} aria-current={d === nu ? 'time' : undefined}>
-                <span>{naamVan(d)}</span>
+                <span className="cy-tekst">
+                  <b>{naamVan(d)}{d === nu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
+                  {d === nu && <span>{d.hoofdgedachtenis}</span>}
+                </span>
                 {momentVan(d) && <small className="em-tijd">{momentVan(d)}</small>}
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>
             </li>
           ))}
-        </ul>
-        <h2 className="am-label em-kop">Verdieping</h2>
-        <ul className="em-lijst">
-          {VERDIEPING.map(({ key, titel }) => (
-            <li key={key}>
-              <a href={`#etmaal/lees/${key}`}>
-                <span>{titel}</span>
-                <ChevronRight className="am-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        </ol>
+        <VerdiepingKlap items={VERDIEPING} pad="etmaal" />
       </div>
     </section>
   );
@@ -222,9 +208,10 @@ function BidIngang({ d, pad }: { d: ServiceMapping; pad: string[] }) {
 
 // Een verdieping (bijv. "Over de gebedsuren" vanuit Ontdek): Terug gaat naar die ingang, anders naar Etmaal.
 function EtmaalLees({ info }: { info: InfoKey }) {
-  const [terug] = useState(() => herkomstVan(`#etmaal/lees/${info}`, '#etmaal'));
+  // Eén herkomst voor alle hoofdstukken: na "Volgende" gaat Terug nog naar de ingang (bijv. Ontdek)
+  const [terug] = useState(() => herkomstVan('#etmaal/lees', '#etmaal', (v) => v.startsWith('#etmaal/lees/')));
   return (
-    <LeesWeergave slim className="em-laag em-lees" titel={ETMAAL_INFO[info].title} ondertitel={ETMAAL_INFO[info].subtitle} onder={ETMAAL_INLEIDING[info]} terug={terug} deelPad={`etmaal/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+    <LeesWeergave volgende={volgendeVan(VERDIEPING, info, 'etmaal')} slim className="em-laag em-lees" titel={ETMAAL_INFO[info].title} ondertitel={ETMAAL_INFO[info].subtitle} onder={ETMAAL_INLEIDING[info]} terug={terug} deelPad={`etmaal/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
       <PopupTekst inhoud={ETMAAL_INFO[info]} />
       {/* Van buiten Etmaal (Ontdek): verder naar de uren zelf en de andere verdiepingen */}
       {terug !== '#etmaal' && (

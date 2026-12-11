@@ -79,7 +79,7 @@ function Beeld({ id, direct }: { id: string; direct?: boolean }) {
 
 /** Een feestregel op de hoofdpagina Feesten (referentie 19-11-2026): links een vaste datumkolom (dag boven de afgekorte
  *  maand, de burgerlijke datum), rechts de naam met de aanvullende informatie kleiner eronder; de hele regel opent het feest. */
-function DatumRij({ f, datum, onder }: { f: Feest; datum: Date; onder: string }) {
+function DatumRij({ f, datum, onder }: { f: Feest; datum: Date; onder?: string }) {
   return (
     <li>
       <a className="fm-rij" href={`#feesten/${f.id}`}>
@@ -90,7 +90,7 @@ function DatumRij({ f, datum, onder }: { f: Feest; datum: Date; onder: string })
         <span className="fm-rij-tekst">
           <span className="sr-only">{hoofdletter(formatLang(datum))}: </span>
           <b>{titels(f).titel}</b>
-          <span>{onder}</span>
+          {onder && <span>{onder}</span>}
         </span>
         <ChevronRight className="fm-rij-pijl" aria-hidden="true" />
       </a>
@@ -237,13 +237,15 @@ function Overzicht({ alle, groot, zoek, setZoek, verschuiving, setVerschuiving }
           <h2 className="hm-label">De grote feesten</h2>
           <a href="#feesten/groot">Alle grote feesten <ChevronRight aria-hidden="true" /></a>
         </div>
-        <ul className="fm-rijen">{voorproef.map(({ f, datum }) => <DatumRij key={f.id} f={f} datum={datum} onder={soortTekst(f)} />)}</ul>
+        {/* Geen onderregel: de kop zegt al dat het de grote feesten zijn (review 11-12-2026) */}
+        <ul className="fm-rijen">{voorproef.map(({ f, datum }) => <DatumRij key={f.id} f={f} datum={datum} />)}</ul>
 
         <div className="hm-kop fm-kop">
           <h2 className="hm-label">Komende feesten</h2>
           <a href="#kalender">Bekijk de kalender <ChevronRight aria-hidden="true" /></a>
         </div>
-        <ul className="fm-rijen">{komend.map(({ f, datum }) => <DatumRij key={f.id} f={f} datum={datum} onder={soortTekst(f)} />)}</ul>
+        {/* Alleen een onderregel als die iets zegt; "Vast feest" en "Vaste gedachtenis" vallen weg */}
+        <ul className="fm-rijen">{komend.map(({ f, datum }) => <DatumRij key={f.id} f={f} datum={datum} onder={/^Vast/.test(soortTekst(f)) ? undefined : soortTekst(f)} />)}</ul>
         </>
         )}
         {/* Altijd aanwezig, zodat ook het eerste aantal resultaten wordt voorgelezen */}

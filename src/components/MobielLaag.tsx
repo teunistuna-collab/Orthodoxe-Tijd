@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
 import { SLUITDUUR, grijpTerug, losLaten, rustig } from '../lib/sluiten';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
@@ -12,6 +12,29 @@ import './adem-mobiel.css';
 
 // Gedeelde onderdelen van de mobiele weergaven volgens de mock-ups (Adem, Etmaal): sierlijn, schermvullende laag en
 // kopbalk met "Terug". Opmaak: adem-mobiel.css (.am-…).
+
+// Verdieping als één regel die openklapt (Etmaal, Week, Jaar): het overzicht houdt zo minder knoppen over
+// (review "niet als een opgave", 11-12-2026). Opmaak: etmaal-mobiel.css .em-verdieping.
+export function VerdiepingKlap({ items, pad }: { items: { key: string; titel: string }[]; pad: string }) {
+  return (
+    <details className="em-verdieping">
+      <summary>
+        <span>Verdieping</span>
+        <ChevronDown className="am-pijl" aria-hidden="true" />
+      </summary>
+      <ul className="em-lijst">
+        {items.map(({ key, titel }) => (
+          <li key={key}>
+            <a href={`#${pad}/lees/${key}`}>
+              <span>{titel}</span>
+              <ChevronRight className="am-pijl" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 export function Sierlijn({ licht }: { licht?: boolean }) {
   return (
@@ -271,7 +294,7 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
 /** Leesweergave op warm perkament (Adem en Etmaal): kopbalk met Terug, tekstgrootte en delen; daaronder het ornament,
  *  de titel, een sierlijn, de inleiding en de tekst. De tekst volgt de leesbediening (lees-vlak / lees-tekst). */
 /** `vlak`: extra eigenschappen voor het leesvlak, bijv. ref en touch-handlers om te bladeren (lib/bladeren.ts). */
-export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; children: ReactNode }) {
+export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: { href: string; titel: string }; children: ReactNode }) {
   const [bediening, setBediening] = useState(false);
   return (
     <Laag className={`am-lees ${className}`} label={titel}>
@@ -298,6 +321,13 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         {onder && <p className="am-lees-onder">{onder}</p>}
         <div className="lees-tekst">{children}</div>
         <Sierlijn />
+        {/* Doorlezen naar het volgende hoofdstuk van de verdieping, zonder eerst terug te gaan (11-12-2026) */}
+        {volgende && (
+          <a className="am-volgende" href={volgende.href}>
+            <span><small>Volgende</small>{volgende.titel}</span>
+            <ChevronRight aria-hidden="true" />
+          </a>
+        )}
       </article>
     </Laag>
   );

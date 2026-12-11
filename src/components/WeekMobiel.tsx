@@ -3,7 +3,8 @@ import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { addDays, bepaalToon, dagInfo, formatDag, ymd } from '../lib/kalender';
 import { WEEK_INFO } from '../lib/cyclusTeksten';
-import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
+import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
+import { volgendeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
 import { SIERKRUIS } from './symbolen';
@@ -41,7 +42,6 @@ const volgHash = (f: () => void) => {
 const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#week\/(.+)$/)?.[1] ?? '');
 
 function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; vandaagKey: WeekDag }) {
-  const vandaag = dagen[vandaagKey];
   const app = useApp();
   const toon = bepaalToon(app.vandaag);
   // Vastendagen van deze week, uit de bestaande vastenberekening
@@ -62,43 +62,25 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
         </div>
       </div>
       <div className="em-papier">
-        <a className="em-nu" href={`#week/${vandaagKey}`}>
-          <span className="em-nu-tekst">
-            <span className="am-label">Vandaag in de kerkelijke week</span>
-            <b>{vandaag.title}</b>
-            <span>{vandaag.subtitle}{toon ? ` · Toon ${toon}` : ''}</span>
-          </span>
-          <ChevronRight className="am-pijl" aria-hidden="true" />
-        </a>
-        {/* Geen sierlijnen tussen de secties, gelijk aan Etmaal en Jaar: het kopje scheidt al (10-12-2026) */}
+        {/* Vandaag staat in de tijdlijn zelf (goud, "vandaag" en de toon), zoals Jaar; geen aparte kaart (11-12-2026) */}
         <h2 className="am-label em-kop">De zeven dagen</h2>
         {/* Is elke dag een vastendag (bijv. in de Kerstvasten), dan één keer boven de lijst in plaats van zeven keer */}
         {alleVast && <p className="wm-inleiding wm-allevast">Deze week is elke dag een vastendag.</p>}
-        <ul className="em-lijst wm-lijst">
+        <ol className="em-lijst cy-lijst">
           {DAGEN.map((d) => (
             <li key={d}>
               <a className={d === vandaagKey ? 'is-nu' : undefined} href={`#week/${d}`} aria-current={d === vandaagKey ? 'date' : undefined}>
-                <span className="wm-dag">
-                  <b>{dagen[d].title}</b>
-                  <span>{dagen[d].subtitle}</span>
+                <span className="cy-tekst">
+                  <b>{dagen[d].title}{d === vandaagKey && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>vandaag</span>}</b>
+                  <span>{dagen[d].subtitle}{d === vandaagKey && toon ? ` · Toon ${toon}` : ''}</span>
                 </span>
                 {vast(d) && !alleVast && <span className="wm-vastendag">vastendag</span>}
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>
             </li>
           ))}
-        </ul>
-        <h2 className="am-label em-kop">Verdieping</h2>
-        <ul className="em-lijst wm-verdieping">
-          {VERDIEPING.map(({ key, titel }) => (
-            <li key={key}>
-              <a href={`#week/lees/${key}`}>
-                <span className="wm-verd-titel">{titel}</span>
-                <ChevronRight className="am-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        </ol>
+        <VerdiepingKlap items={VERDIEPING} pad="week" />
       </div>
     </section>
   );
@@ -234,7 +216,7 @@ export default function WeekMobiel({ dagen, vandaagKey }: { dagen: Record<WeekDa
       <Overzicht dagen={dagen} vandaagKey={vandaagKey} />
       {dag && <Dag key={dag} dag={dag} tekst={dagen[dag]} />}
       {info && (
-        <LeesWeergave slim className="em-laag em-lees" titel={WEEK_INFO[info].title} ondertitel={WEEK_INFO[info].subtitle} terug="#week" deelPad={`week/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+        <LeesWeergave key={info} volgende={volgendeVan(VERDIEPING, info, 'week')} slim className="em-laag em-lees" titel={WEEK_INFO[info].title} ondertitel={WEEK_INFO[info].subtitle} terug="#week" deelPad={`week/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
           <PopupTekst inhoud={WEEK_INFO[info]} />
         </LeesWeergave>
       )}

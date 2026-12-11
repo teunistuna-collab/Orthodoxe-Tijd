@@ -153,7 +153,6 @@ export default function Jaarcyclus() {
         noten={[{ tekst: VOORFEEST_NOOT, kop: 'Voorfeest en nafeest' }, { tekst: PASCHALE_NOOT, kop: 'De Paschacyclus', toon: PASCHALE_NOOT.slice(0, PASCHALE_NOOT.indexOf('. ') + 1) }]}
         nu={nu}
         grenzen={tijdGrenzen(vandaag, mode)}
-        inleiding={INFO_CARDS.find((c) => c.key === 'jaarcyclus')?.intro ?? ''}
         komend={{ id: komend.f.id, naam: komend.f.naam, onder: `${komend.d.getTime() === vandaag.getTime() ? 'Feest van vandaag' : 'Komend feest'} · ${formatDag(komend.d)}` }}
       />
     );

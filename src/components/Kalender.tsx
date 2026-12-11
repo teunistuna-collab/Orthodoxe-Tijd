@@ -10,7 +10,6 @@ import { usePaginaOpen } from '../lib/paginaOpen';
 import { useMobiel } from '../lib/desktop';
 import { actieveCyclus } from '../lib/seizoen';
 import { geboortecyclusVoor } from '../lib/geboortecyclus';
-import { heiligeIcoon } from '../lib/heiligenIconen';
 import type { DagInfo } from '../lib/kalender';
 import { VastenSymbool, KruisTeken } from './ui';
 import { eersteHeilige, heiligeTitel, heiligenVanDag as dagHeiligen } from '../lib/heiligenPopup';
@@ -212,7 +211,6 @@ export default function Kalender() {
     };
     const feesten = geselecteerd.feesten;
     const eerste = heiligenVanDag[0];
-    const icoon = eerste ? heiligeIcoon(eerste) : null;
     const cyclus = actieveCyclus(geselecteerd.civil, mode);
     // De periode binnen de Geboortecyclus (bijv. "De Geboortevasten"), zoals op Vandaag
     const geboorteStap = cyclus === 'geboorte' ? geboortecyclusVoor(geselecteerd.civil, mode) : null;
@@ -316,7 +314,8 @@ export default function Kalender() {
           <ul className="km-regels" aria-labelledby="km-dag-datum">
             <MRegel
               titel="Heiligen en feesten"
-              beeld={icoon ? <img className="km-heilige" src={icoon.src} alt="" decoding="async" /> : <img src={`${ICONEN}/03_heiligen_kruis.webp`} alt="" width={69} height={77} decoding="async" />}
+              // Dezelfde iconen als op Vandaag bij dezelfde onderwerpen (11-12-2026)
+              beeld={<img src={`${ICONEN}/feesten-en-heiligen.webp`} alt="" width={160} height={160} decoding="async" />}
               onClick={() => (feesten.length ? openDag(geselecteerd.ymd) : openDagHeiligen(geselecteerd.ymd))}
             >
               <span>{feesten[0]?.naam ?? eerste?.naam ?? 'Geen heiligen opgenomen'}</span>
@@ -334,7 +333,7 @@ export default function Kalender() {
             >
               <span>{geselecteerd.vasten.label.replace(' — ', ' · ')}{geselecteerd.vasten.periode && !geselecteerd.vasten.label.includes(geselecteerd.vasten.periode) ? ` · ${geselecteerd.vasten.periode}` : ''}</span>
             </MRegel>
-            <MRegel titel="Schriftlezingen" beeld={<img src={`${ICONEN}/05_lezingen_boek.webp`} alt="" width={68} height={63} decoding="async" />} onClick={() => openDagLezingen(geselecteerd.ymd)}>
+            <MRegel titel="Schriftlezingen" beeld={<img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />} onClick={() => openDagLezingen(geselecteerd.ymd)}>
               {lezingen.length ? (
                 <>
                   {lezingenEerst.slice(0, 2).map((l, i) => {
@@ -348,12 +347,12 @@ export default function Kalender() {
               )}
             </MRegel>
             {cyclus === 'pascha' ? (
-              <MRegel titel="Het kerkelijk ritme" beeld={<img className="km-chirho" src="/images/Chi-Rho-112.webp" alt="" width={87} height={112} decoding="async" />} onClick={() => openDagPascha(geselecteerd.ymd)}>
+              <MRegel titel="Het kerkelijk ritme" beeld={<img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />} onClick={() => openDagPascha(geselecteerd.ymd)}>
                 <span>De Paschacyclus</span>
                 <small>Deze dag in de Paschacyclus</small>
               </MRegel>
             ) : (
-              <MRegel titel="Het kerkelijk ritme" beeld={<img className="km-chirho" src="/images/Chi-Rho-112.webp" alt="" width={87} height={112} decoding="async" />} href={cyclus === 'geboorte' ? '#geboorte' : '#jaar'}>
+              <MRegel titel="Het kerkelijk ritme" beeld={<img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />} href={cyclus === 'geboorte' ? '#geboorte' : '#jaar'}>
                 <span>{cyclus === 'geboorte' ? 'De Geboortecyclus' : 'Het kerkelijk jaar'}</span>
                 <small>{cyclus === 'geboorte' ? (geboortePeriode ?? 'Naar de Geboortecyclus') : 'Naar het kerkelijk jaar'}</small>
               </MRegel>
