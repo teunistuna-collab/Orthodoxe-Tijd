@@ -4,18 +4,18 @@
    index.css (vandaar de #top-reeks). In de avondweergave blijft alles leesbaar, ook de leesbediening. */
 
 /* ---------- Venster en achtergrond ---------- */
-.exact-modal-backdrop { background: rgba(6, 14, 24, .78) !important; }
+.exact-modal-backdrop { background: rgba(14, 9, 5, .78) !important; }
 #top#top#top#top#top#top#top#top#top .exact-modal-frame.pk {
   border: 1px solid rgba(172, 121, 47, .7) !important;
   border-image: none !important;
   border-radius: 4px !important;
   background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto !important;
-  box-shadow: 0 24px 60px rgba(6, 14, 24, .45), inset 0 0 0 3px rgba(246, 231, 201, .55) !important;
-  color: #17202b;
+  box-shadow: 0 24px 60px rgba(14, 9, 5, .45), inset 0 0 0 3px rgba(246, 231, 201, .55) !important;
+  color: #221812;
 }
 
 /* ---------- Bovenbalk: nachtblauw met lichte knoppen ---------- */
-#top#top#top#top#top#top#top#top#top .pk-kop { min-height: 56px; padding: 4px 8px 4px 8px; background: linear-gradient(180deg, #10243a, var(--nachtblauw)); border-bottom: 1px solid rgba(201, 154, 69, .75); }
+#top#top#top#top#top#top#top#top#top .pk-kop { min-height: 56px; padding: 4px 8px 4px 8px; background: linear-gradient(180deg, #3a2818, var(--nachtblauw)); border-bottom: 1px solid rgba(201, 154, 69, .75); }
 #top#top#top#top#top#top#top#top#top .pk-kop :is(.pk-nav, .pk-sluit, button) { color: var(--ivoor) !important; }
 #top#top#top#top#top#top#top#top#top .pk-kop .pk-nav:hover { color: var(--goud-licht) !important; }
 #top#top#top#top#top#top#top#top#top .pk-datum { font-family: var(--font-titel); font-size: 14px; letter-spacing: .14em; color: var(--goud-licht); }
@@ -28,8 +28,8 @@
 #top#top#top#top#top#top#top#top#top .pk-sierlijn { width: min(240px, 60%); aspect-ratio: 480 / 40; margin: 8px auto 0; background: url('/images/vandaag/sierlijn.svg') center / contain no-repeat; }
 
 /* ---------- Tekst ---------- */
-#top#top#top#top#top#top#top#top#top .pk .exact-modal-paper { color: #17202b; font-family: var(--font-lees); }
-#top#top#top#top#top#top#top#top#top .pk :is(.exact-popup-prose, .exact-popup-sectie) p { color: #17202b !important; }
+#top#top#top#top#top#top#top#top#top .pk .exact-modal-paper { color: #221812; font-family: var(--font-lees); }
+#top#top#top#top#top#top#top#top#top .pk :is(.exact-popup-prose, .exact-popup-sectie) p { color: #221812 !important; }
 #top#top#top#top#top#top#top#top#top .pk .exact-modal-paper :is(h3, h4) { font-family: var(--font-lees); color: var(--nachtblauw); }
 
 /* ---------- Leesbediening (A+, A−, avond, …): losse iconen in nachtblauw, actief in bordeaux ---------- */
@@ -55,7 +55,7 @@
 /* ---------- Avondweergave ---------- */
 /* Het blad keert om (index.css: .lees-vlak); het venster eromheen en de bovenbalk worden donker nachtblauw. */
 html.lees-nacht #top#top#top#top#top#top#top#top#top .exact-modal-frame.pk { background: var(--nacht-vlak) !important; box-shadow: 0 24px 60px rgba(0, 0, 0, .6) !important; }
-html.lees-nacht #top#top#top#top#top#top#top#top#top .pk-kop { background: #08111b; }
+html.lees-nacht #top#top#top#top#top#top#top#top#top .pk-kop { background: #0e0906; }
 /* Leesbediening: niet terugdraaien maar mee omkeren, dan zijn de iconen licht op het donkere blad (voorheen donker op donker) */
 html.lees-nacht #top#top#top#top#top#top#top#top#top .lees-vlak .leesbediening { filter: none !important; }
 /* Actieve leesknop (avondweergave aan, bewaard): goud op het donkere blad. Het blad keert om (invert + hue-rotate), dus
@@ -69,7 +69,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
   border: 1px solid var(--kaartrand) !important; border-image: none !important; border-radius: 3px !important;
   background: rgba(255, 244, 219, .17) !important;
   box-shadow: inset 0 0 0 3px rgba(246, 231, 201, .9), inset 0 0 0 4px rgba(197, 165, 117, .33) !important;
-  color: #17202b;
+  color: #221812;
 }
 #top#top#top#top#top#top#top#top#top#top#top .pk :is(.dag-lezing, .dag-meer summary):is(:hover, :focus-visible) { background: rgba(255, 251, 236, .5) !important; }
 /* Ruitjes op twee hoeken in plaats van de oude hoeksieraden */
@@ -79,11 +79,11 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 #top#top#top#top#top#top#top#top#top#top#top .pk :is(.dag-blok, .dag-lezing)::after { right: -4px; bottom: -4px; }
 
 /* ---------- Zoeken (eigen venster, Zoeken.tsx): zelfde stijl als de vensters ---------- */
-#top#top#top#top#top#top#top#top#top .zoek-achtergrond { background: rgba(6, 14, 24, .78); }
-#top#top#top#top#top#top#top#top#top .zoek-paneel { border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; color: #17202b; scrollbar-color: rgba(172, 121, 47, .5) transparent; }
+#top#top#top#top#top#top#top#top#top .zoek-achtergrond { background: rgba(14, 9, 5, .78); }
+#top#top#top#top#top#top#top#top#top .zoek-paneel { border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; color: #221812; scrollbar-color: rgba(172, 121, 47, .5) transparent; }
 /* Zoekbalk in de nachtblauwe bovenbalk, het veld zelf zoals het zoekveld op de pagina's */
-#top#top#top#top#top#top#top#top#top .zoek-veld { padding: 8px 8px 8px 8px; border: 0; border-bottom: 1px solid rgba(201, 154, 69, .75); background: linear-gradient(180deg, #10243a, var(--nachtblauw)); }
-#top#top#top#top#top#top#top#top#top#top .zoek-veld { height: 64px !important; min-height: 64px !important; padding: 0 8px 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(201, 154, 69, .75) !important; border-image: none !important; border-radius: 0 !important; box-shadow: none !important; background: linear-gradient(180deg, #10243a, var(--nachtblauw)) !important; color: var(--ivoor) !important; }
+#top#top#top#top#top#top#top#top#top .zoek-veld { padding: 8px 8px 8px 8px; border: 0; border-bottom: 1px solid rgba(201, 154, 69, .75); background: linear-gradient(180deg, #3a2818, var(--nachtblauw)); }
+#top#top#top#top#top#top#top#top#top#top .zoek-veld { height: 64px !important; min-height: 64px !important; padding: 0 8px 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(201, 154, 69, .75) !important; border-image: none !important; border-radius: 0 !important; box-shadow: none !important; background: linear-gradient(180deg, #3a2818, var(--nachtblauw)) !important; color: var(--ivoor) !important; }
 #top#top#top#top#top#top#top#top#top#top .zoek-veld > svg { color: var(--goud-licht) !important; }
 #top#top#top#top#top#top#top#top#top#top .zoek-veld input { height: 48px !important; padding: 0 8px !important; font-family: var(--font-lees); font-size: 19px; color: var(--ivoor) !important; caret-color: var(--goud-licht); }
 #top#top#top#top#top#top#top#top#top .zoek-veld input::placeholder { color: rgba(255, 242, 214, .6); }
@@ -156,7 +156,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
   #top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) {
     width: 100% !important; max-width: none !important; height: 100%; max-height: none !important; margin: 0 !important;
     border-width: 1px 0 0 !important; border-radius: 12px 12px 0 0 !important;
-    box-shadow: 0 -8px 32px rgba(6, 14, 24, .35) !important;
+    box-shadow: 0 -8px 32px rgba(14, 9, 5, .35) !important;
     animation: sheet-in .4s cubic-bezier(.22, 1, .36, 1);
   }
   /* Weg in 240ms, snel weg en zacht uitlopend (11-12-2026; was 180ms ease-in, dat voelde als vallen) */

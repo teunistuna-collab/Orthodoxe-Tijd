@@ -3,8 +3,8 @@
 :root {
   /* Gedeelde kleuren van de hele site, ook voor vensters en het zoekvenster (die staan buiten .vg). Eén inkt voor titels
      en tekst, één gedempte kleur voor secundaire tekst, twee lijnsterktes en de kaartrand. */
-  --nachtblauw: #0b1b2a;
-  --nacht-vlak: #0e1722; /* venster en psalmlezer in de avondweergave */
+  --nachtblauw: #2b1a0e;
+  --nacht-vlak: #17110d; /* venster en psalmlezer in de avondweergave */
   --inkt: var(--nachtblauw);
   --papyrus: #f5e6c8;
   --ivoor: #fff2d6;
@@ -17,7 +17,7 @@
   --lijn: rgba(172, 121, 47, .55);
   --lijn-zacht: rgba(172, 121, 47, .3);
   --kaartrand: #b99455;
-  --focus: #066b95;
+  --focus: #7d5218;
 }
 .vg {
   /* Typografie van de pagina's: vaste maten per soort tekst (cqw: ten opzichte van de paginabreedte). */
@@ -71,7 +71,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 22% at 50% 82%, rgba(6, 14, 24, .5), transparent 70%), linear-gradient(rgba(6, 14, 24, .35), transparent 18%);
+  background: radial-gradient(ellipse 60% 22% at 50% 82%, rgba(14, 9, 5, .5), transparent 70%), linear-gradient(rgba(14, 9, 5, .35), transparent 18%);
 }
 .vg-kop > :not(.vg-kop-achter) { position: relative; z-index: 1; }
 .vg-sierboog { position: absolute !important; left: 0; bottom: 0; width: 100%; height: var(--boog); pointer-events: none; }
@@ -164,7 +164,7 @@
 .vg-meer details[open] summary svg { transform: rotate(90deg); }
 .vg-meer details > :not(summary) { margin: 0 0 12px !important; font-size: var(--t-klein); line-height: 1.5; color: var(--inkt); }
 .vg-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-link); color: var(--nachtblauw) !important; cursor: pointer; }
-.vg-kleur { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border: 1px solid rgba(23, 32, 43, .35); border-radius: 50%; vertical-align: 0; }
+.vg-kleur { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border: 1px solid rgba(34, 24, 18, .35); border-radius: 50%; vertical-align: 0; }
 
 /* Vandaag: vier hoofdonderdelen met dezelfde sectiekop (die van het pijlgebed), gecentreerd en met gelijke ruimte.
    De cyclusregels (naam van het gebedsuur, weekcyclus, kerkelijke datum, paascyclus) klein, gecentreerd en gedempt;
@@ -381,13 +381,13 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-cycli .vg-kop { height: clamp(200px, 56cqw, 300px); padding: 0; }
 /* Cycli en Psalmen: de kop heeft geen zijmarge; de kopbalk (merk, zoeken) krijgt dezelfde rand als op de andere pagina's */
 :is(.vg-cycli, .ot-psalmen) .vg-balk { padding-left: var(--rand); padding-right: var(--rand); }
-.vg-cycli .vg-kop-achter { background: #0d1a2b; }
+.vg-cycli .vg-kop-achter { background: #1c130d; }
 .vg-cycli .vg-kop-achter img { margin-top: 40px; height: calc(100% - 44px); object-position: 50% 45%; }
-.vg-ritmewiel { width: clamp(200px, 58cqw, 270px); height: auto; margin: -4px 0 4px; filter: drop-shadow(0 0 6px rgba(7, 18, 29, .8)); }
+.vg-ritmewiel { width: clamp(200px, 58cqw, 270px); height: auto; margin: -4px 0 4px; filter: drop-shadow(0 0 6px rgba(14, 9, 5, .8)); }
 .vg-cy { text-align: center; padding-bottom: 24px; }
 #top#top#top#top#top#top#top .vg-cy-titel { font-family: var(--font-lees) !important; }
 .vg-cy-titel { margin-top: 4px !important; font-size: var(--t-titel); font-weight: 500; line-height: 1.05; overflow-wrap: anywhere; color: var(--inkt); }
-#top#top#top#top#top#top#top :is(#etmaal, #week, #jaar) .vg-cy-titel, #top#top#top#top#top#top#top #week .vg-papier > .vg-label { margin-left: auto !important; margin-right: auto !important; } /* Etmaal en Week: titel en ondertitel midden boven/onder de sierlijn */
+#top#top#top#top#top#top#top :is(#etmaal, #week, #jaar, #liturgie) .vg-cy-titel, #top#top#top#top#top#top#top #week .vg-papier > .vg-label { margin-left: auto !important; margin-right: auto !important; } /* Etmaal en Week: titel en ondertitel midden boven/onder de sierlijn */
 .vg-cy-sierlijn { width: min(60%, 220px); margin: 8px auto 8px; }
 .vg-cy-intro { max-width: 26em; margin: 8px auto 16px !important; font-size: 18px; line-height: 1.32; }
 .vg-cy-lijst { display: grid; gap: 8px; text-align: left; }
@@ -479,7 +479,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-vk-keuze b { display: block; font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--inkt); }
 .vg-vk-keuze b + span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--gedempt); }
 .vg-vk-noot { margin: 8px 0 0 !important; font-size: 16px; font-style: italic; line-height: 1.4; color: var(--gedempt); }
-.vg-vk-binnenkort { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid rgba(172, 121, 47, .45); border-radius: 999px; background: rgba(23, 32, 43, .07); font-family: var(--font-lees); font-size: 13px; font-weight: 400; color: var(--gedempt); }
+.vg-vk-binnenkort { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid rgba(172, 121, 47, .45); border-radius: 999px; background: rgba(34, 24, 18, .07); font-family: var(--font-lees); font-size: 13px; font-weight: 400; color: var(--gedempt); }
 .vg-vk-later p { color: var(--gedempt); }
 
 /* ---------- Kopbalk met terug (NisKop) ---------- */
@@ -496,9 +496,9 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-kop-achter .vg-et-banner { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 62%; opacity: 0; transition: opacity .7s ease; }
 .vg-kop-achter .vg-et-banner.is-actief { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .vg-kop-achter .vg-et-banner { transition: none; } }
-.vg-etmaal .vg-kop-achter:after { background: linear-gradient(rgba(6, 14, 24, .45), transparent 26%); }
+.vg-etmaal .vg-kop-achter:after { background: linear-gradient(rgba(14, 9, 5, .45), transparent 26%); }
 /* Kalender mobiel: het boek in de banner is licht; bovenin iets donkerder zodat merk en zoekknop leesbaar zijn */
-@media (max-width: 767.98px) { #kalender .vg-kop-achter:after { background: linear-gradient(rgba(6, 14, 24, .72), rgba(6, 14, 24, .35) 22%, transparent 42%); } }
+@media (max-width: 767.98px) { #kalender .vg-kop-achter:after { background: linear-gradient(rgba(14, 9, 5, .72), rgba(14, 9, 5, .35) 22%, transparent 42%); } }
 /* Jaar mobiel: het thema onder de beginletter gecentreerd en in evenwichtige regels, zoals de rest van dit blok */
 @media (max-width: 767.98px) { #jaar .vg-uur > .vg-wk-thema { text-align: center; text-wrap: balance; } }
 .vg-jaarwiel { width: clamp(210px, 60cqw, 290px); border-radius: 50%; margin-top: 0; }
@@ -688,9 +688,9 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
   text-align: left; color: var(--ivoor) !important;
 }
 .vg-seizoen-label { grid-column: 1; font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #d9b36b; }
-.vg-seizoen-titel { grid-column: 1; margin-top: 4px; font-family: var(--font-lees); font-size: clamp(21px, 6cqw, 26px); line-height: 1.2; text-shadow: 0 1px 6px rgba(4, 10, 20, .7); }
+.vg-seizoen-titel { grid-column: 1; margin-top: 4px; font-family: var(--font-lees); font-size: clamp(21px, 6cqw, 26px); line-height: 1.2; text-shadow: 0 1px 6px rgba(8, 5, 3, .7); }
 .vg-seizoen svg { grid-column: 2; grid-row: 1 / span 2; width: 18px; height: 18px; color: #d9b36b; }
-.vg-seizoen:focus-visible { outline: 2px solid #066b95; outline-offset: 3px; }
+.vg-seizoen:focus-visible { outline: 2px solid #7d5218; outline-offset: 3px; }
 
 /* Aanduiding en ondertitel in de nis (NisKop met label/ondertitel: Pascha, Geboortecyclus) */
 .vg-nis-label { margin: 0 0 8px !important; font-family: var(--font-titel); font-size: clamp(12px, 3.3cqw, 14px); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #e2bd78; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }

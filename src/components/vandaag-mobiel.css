@@ -38,7 +38,7 @@
 .vm2-duo .vm2-label { font-size: 10px; letter-spacing: .08em; }
 .vm2-duo .vm2-pijl { width: 18px; height: 18px; }
 
-#top#top#top#top#top#top#top#top :is(.vm2-kaart, .vm2-pijlgebed):focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.vm2-kaart, .vm2-pijlgebed):focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
 
 /* Banneronderrand zoals op de andere nieuwe pagina's: geen sierboog maar een rechte kop, waarop het perkament met zacht
    afgeronde hoeken begint; het pijlgebed ligt er half overheen, zoals het actuele gebedsuur op Etmaal. */
@@ -126,7 +126,7 @@
 
 /* Afsluiting "Een moment van stilte" op mobiel: onder het perkament, zonder eigen vlak (het perkament loopt door) */
 @media (max-width: 767.98px) {
-  #vandaag .vg-stilte { margin-top: 0; padding: 24px 0; background: none; } /* onderbanner van rand tot rand (11-12-2026) */
+  #vandaag .vg-stilte { margin-top: 0; padding: 24px 0 0; background: none; } /* onderbanner van rand tot rand, onderkant landt op de navigatiebalk (11-12-2026) */
 }
 
 /* ---------- Verfijning 04-11-2026: rustiger kaarten, duidelijkere hiërarchie, kleinere symbolen ---------- */
@@ -331,7 +331,7 @@ html.donker .vm2-gebeden::before { background: var(--gp-vlak); }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedonder { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht) !important; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedactie { font-family: var(--font-display); font-size: 18px; font-style: italic; font-weight: 500; line-height: 1.3; color: var(--gp-goud) !important; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedpijl { width: 24px; height: 24px; color: var(--gp-goud) !important; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: -4px; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: -4px; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-cyclustitel { font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.25; color: var(--gp-inkt) !important; }
 
 /* Onderste deel van Vandaag (9-12-2026, volgens het goedgekeurde beeld): onder het gebedspaneel geen kaders meer, alleen
@@ -343,7 +343,7 @@ html.donker .vm2 { --gp-spoor: rgba(232, 181, 79, .22); }
 /* 1. De periode: opschrift, titel, datumbereik met de voortgang, pijl rechts; daaronder een dunne voortgangslijn */
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 16px; margin: 16px 0 0; padding: 8px; color: var(--gp-inkt); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:active { background: rgba(90, 60, 25, .07); }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 0; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 0; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode .vm2-cyclustitel { font-size: 26px; font-weight: 500; line-height: 1.2; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode-regel { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht); }
 .vm2-periode-balk { grid-column: 1 / -1; overflow: hidden; height: 6px; border-radius: 3px; background: var(--gp-spoor); }
@@ -420,3 +420,13 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag {
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij-lezingen .vm2-tekst { grid-column: 2 / -1; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-alle span { font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #7d5218; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-alle span { color: #e8b54f; }
+
+/* Overgang perkament → onderbanner zonder harde rand (11-12-2026): het papierblad loopt onderaan uit in de
+   achtergrond (de textuur van het blad en die van de pagina liggen anders, dat gaf een naad), en de banner
+   komt langzamer op. */
+@media (max-width: 767.98px) {
+  #top#top#top#top#top#top #vandaag .vg-papier::before { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent); }
+  #top#top#top#top#top#top #vandaag .vg-onderbanner { -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .45) 28%, #000 56%); mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .45) 28%, #000 56%); }
+}
+/* Zondag: de rij Goddelijke Liturgie met de kelk als rond beeld (11-12-2026) */
+#top .vm2-icoon-rond img { width: 48px; max-width: none; height: 48px; max-height: none; border: 1px solid rgba(184, 145, 63, .6); border-radius: 50%; object-fit: cover; }

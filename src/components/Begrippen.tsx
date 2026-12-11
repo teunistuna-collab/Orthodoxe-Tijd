@@ -19,6 +19,13 @@ function tekstenVan(inhoud: PopupInhoud): [string, string][] {
   ];
 }
 
+// Gezongen woorden tussen aanhalingstekens (“Heilig, heilig, heilig”): met een hoofdletter, dus geen woordverklaring
+// zoals “dankzegging”. Een eigen span; de opmaak alleen waar gewenst (Liturgie, etmaal-mobiel.css .bg-gezang).
+function gezongen(t: string): ReactNode {
+  const delen = t.split(/(“[A-Z][^”]*”)/);
+  return delen.length === 1 ? t : delen.map((d, i) => (i % 2 ? <span key={i} className="bg-gezang">{d}</span> : d));
+}
+
 export function useBegrippen(inhoud: PopupInhoud | null, aan = true, eigen?: string) {
   // De open uitklap hoort bij één inhoud (herkend aan de titel): wisselt het venster van inhoud, dan is hij vanzelf dicht.
   // Niet aan de objectreferentie: sommige pagina's maken de inhoud bij elke render opnieuw.
@@ -33,10 +40,10 @@ export function useBegrippen(inhoud: PopupInhoud | null, aan = true, eigen?: str
 
   const tekst = (sleutel: string, origineel: string): ReactNode => {
     const s = stukken?.get(sleutel);
-    if (!s || !inhoud) return origineel;
+    if (!s || !inhoud) return gezongen(origineel);
     return s.map((stuk, i) =>
       typeof stuk === 'string' ? (
-        <Fragment key={i}>{stuk}</Fragment>
+        <Fragment key={i}>{gezongen(stuk)}</Fragment>
       ) : (
         <button
           key={i}

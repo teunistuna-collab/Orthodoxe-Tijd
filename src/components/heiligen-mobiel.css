@@ -30,7 +30,7 @@
 .hm-datum { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); font-family: var(--font-lees); font-size: 17px; color: var(--inkt); cursor: pointer; }
 .hm-datum svg { flex: none; width: 22px; height: 22px; color: #6a4a24; stroke-width: 1.5; }
 #top#top#top main .hm-datum input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; opacity: 0; cursor: pointer; }
-.hm-datum:focus-within { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
+.hm-datum:focus-within { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
 /* "Vandaag" rechts in het kopje, als de links bij de andere kopjes; 48px tikvlak zonder dat het kopje hoger wordt */
 #top#top#top#top#top#top#top#top#top .hm-vandaag { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 48px; margin: -16px 0; padding: 0; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; letter-spacing: 0; text-transform: none; color: #6a4a24; }
 .hm-vandaag svg { width: 16px; height: 16px; }
@@ -52,7 +52,7 @@
 .hm-ll .hm-tekst b { font-size: 23px; }
 #top#top#top#top#top#top#top#top .hm-meer { display: flex; align-items: center; gap: 4px; min-height: 48px; margin: 4px auto 0; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a5f2c; }
 .hm-meer svg { width: 18px; height: 18px; }
-#top#top#top#top#top#top#top#top :is(.hm-kaart, .hm-stap, .hm-meer, .hm-vandaag):focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.hm-kaart, .hm-stap, .hm-meer, .hm-vandaag):focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
 /* Heiligen van de dag: alleen de naam */
 #top#top#top#top#top#top#top#top .hm-kaart.hm-naam { min-height: 56px; padding: 0 12px 0 16px; }
 .hm-naam .hm-tekst { padding: 8px 0; }

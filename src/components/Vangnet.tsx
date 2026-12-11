@@ -27,7 +27,7 @@ export default class Vangnet extends Component<{ children: ReactNode }, { fout: 
               window.location.hash = '#vandaag';
               window.location.reload();
             }}
-            style={{ minHeight: 48, padding: '0 24px', border: '1px solid #09283d', borderRadius: 4, background: '#103b59', color: '#f3d48e', fontFamily: 'inherit', fontSize: 19, cursor: 'pointer' }}
+            style={{ minHeight: 48, padding: '0 24px', border: '1px solid #241710', borderRadius: 4, background: '#3a2818', color: '#f3d48e', fontFamily: 'inherit', fontSize: 19, cursor: 'pointer' }}
           >
             Terug naar Vandaag
           </button>

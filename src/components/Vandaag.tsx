@@ -133,7 +133,9 @@ export default function Vandaag() {
     return { metten: tekst(p.metten), vespers: tekst(p.vespers), href: eerste && 'nr' in eerste ? `#psalmen/kathisma/${eerste.nr}?datum=${dag.ymd}` : '#psalmen' };
   }, [dag.ymd, mode]);
   const namen = useGedachtenis();
-  const gedachtenis = { levenden: namen.filter((n) => n.lijst === 'levenden').length, ontslapenen: namen.filter((n) => n.lijst === 'ontslapenen').length, zaterdag: dag.weekdag === 6 };
+  // Gedachtenis: de namen zelf, op zaterdag (dag van de ontslapenen) de ontslapenen voorop
+  const zaterdag = dag.weekdag === 6;
+  const gedachtenis = { namen: [...namen].sort((a, b) => Number((a.lijst === 'ontslapenen') !== zaterdag) - Number((b.lijst === 'ontslapenen') !== zaterdag)).map((n) => n.naam), zaterdag };
   const mobielKaarten = (
     <VandaagMobiel
       cyclus={thema?.cyclus ?? null}

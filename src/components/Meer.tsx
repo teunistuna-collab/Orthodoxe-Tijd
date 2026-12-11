@@ -11,12 +11,12 @@ import DonkerKnop from './DonkerKnop';
 export default function Meer() {
   const groepen = [
     { titel: 'Lezen', regels: [
-      { id: 'boeken', titel: 'Boeken', onder: 'Een kleine Orthodoxe bibliotheek' },
-      { id: 'woordenlijst', titel: 'Woordenlijst', onder: 'Begrippen uit de Orthodoxe Kerk' },
+      { id: 'boeken', titel: 'Boeken', onder: 'Een kleine Orthodoxe bibliotheek', beeld: '/images/boeken/boeken-banner.webp', positie: '22% 55%' },
+      { id: 'woordenlijst', titel: 'Woordenlijst', onder: 'Begrippen uit de Orthodoxe Kerk', beeld: '/images/woordenlijst/banner.webp', positie: '16% 78%' },
     ] },
     { titel: 'De app', regels: [
-      { id: 'instellingen', titel: 'Instellingen', onder: 'Kalender, pijlgebed en weergave' },
-      { id: 'bronnen', titel: 'Over de app en bronnen', onder: 'Waar teksten en lezingen vandaan komen' },
+      { id: 'instellingen', titel: 'Instellingen', onder: 'Kalender, pijlgebed en weergave', beeld: '/images/woordenlijst/banner.webp', positie: '86% 78%' },
+      { id: 'bronnen', titel: 'Over de app en bronnen', onder: 'Waar teksten en lezingen vandaan komen', beeld: '/images/boeken/boeken-banner.webp', positie: '82% 52%' },
     ] },
   ];
   return (
@@ -38,9 +38,13 @@ export default function Meer() {
           <section key={g.titel} className="ov-groep" aria-labelledby={`mm-groep-${i}`}>
             <h2 className="ov-label" id={`mm-groep-${i}`}>{g.titel}</h2>
             <ul className="ov-lijst">
-              {g.regels.map(({ id, titel, onder }) => (
+              {g.regels.map(({ id, titel, onder, beeld, positie }) => (
                 <li key={id}>
-                  <a className="ov-rij is-zonder-beeld" href={`#${id}`}>
+                  {/* Met rond beeld zoals Ontdek en Bidden (11-12-2026), uit de eigen beelden van Boeken en Woordenlijst */}
+                  <a className="ov-rij" href={`#${id}`}>
+                    <span className="ov-beeld is-rond" aria-hidden="true">
+                      <img src={beeld} alt="" loading="lazy" decoding="async" style={{ objectPosition: positie }} />
+                    </span>
                     <span className="ov-tekst">
                       <b>{titel}</b>
                       <span>{onder}</span>

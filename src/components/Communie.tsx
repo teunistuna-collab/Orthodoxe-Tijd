@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { BRON, KANTEN, KANT_TITEL, UITLEG, alineas, leesAdres, splitsRubrieken, zichtbaar, type Kant, type Onderdeel } from '../lib/communie';
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
+import { herkomstVan } from '../lib/vorigAdres';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './meer-mobiel.css';
@@ -71,8 +72,13 @@ export default function Communie() {
   const [kant, setKant] = useState<Kant>('communie');
   const [adres, setAdres] = useState(lees);
   const [kaars, setKaars] = useState(false);
+  // Terug gaat naar waar je vandaan kwam (bijv. stap 10 van de Liturgie), anders naar Bidden (11-12-2026)
+  const [terug, setTerug] = useState(() => herkomstVan('#communie', '#bidden'));
   useEffect(() => {
-    const opAdres = () => setAdres(lees());
+    const opAdres = () => {
+      setAdres(lees());
+      if (window.location.hash.split('/')[0] === '#communie') setTerug(herkomstVan('#communie', '#bidden'));
+    };
     window.addEventListener('hashchange', opAdres);
     return () => window.removeEventListener('hashchange', opAdres);
   }, []);
@@ -98,7 +104,7 @@ export default function Communie() {
     <section id="communie" className="am mm cm">
       <header className="em-banner vg-ontdek-banner">
         <img src="/images/communie/banner-800.webp" alt="" width={800} height={1307} decoding="async" />
-        <Kop terug="#bidden" merk slim />
+        <Kop terug={terug} merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Communie en biecht</h1>
           <Sierlijn />

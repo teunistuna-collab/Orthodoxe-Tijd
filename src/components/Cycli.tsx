@@ -34,6 +34,12 @@ const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: st
       { href: '#vasten', titel: 'Vasten', onder: 'Vastenregel en vastenperioden', beeld: '/images/ontwerp/vasten-banner-800.webp', positie: '50% 60%' },
     ],
   },
+  {
+    titel: 'De Kerk',
+    regels: [
+      { href: '#liturgie', titel: 'Goddelijke Liturgie', onder: 'Wat er gebeurt en wat het betekent', beeld: '/images/liturgie/rond-160.webp' },
+    ],
+  },
 ];
 
 export default function Cycli() {

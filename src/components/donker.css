@@ -34,7 +34,7 @@ html.donker #top#top#top#top::before { background: #17110d !important; } /* de p
 html.donker ::selection { background: rgba(217, 181, 108, .35); color: inherit; }
 
 /* ---------- Papier: het papyrus en perkament worden warm donker, de textuur schemert door ---------- */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .min-h-screen::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-papier::before { background-color: #17110d !important; background-blend-mode: multiply !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .min-h-screen::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-papier::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .em-papier::before { background-color: #17110d !important; background-blend-mode: multiply !important; }
 /* (een pseudo-element mag niet in :is(), dus apart) */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-pijlgebed::before { background-color: #2a1f17 !important; background-blend-mode: multiply !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart { border-color: rgba(214, 163, 64, .55) !important; }
@@ -100,7 +100,7 @@ html.donker .gw.gw:not(.is-kort) { --gw-tekst: #efe4cc; --gw-zacht: #cdbd9c; --g
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gw-inhoud :is(li, .gw-inhoud-link) { color: #efe4cc !important; }
 /* Etmaal: het lopende uur in de lijst, de pil "Begin met bidden" */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top a.is-nu { background: rgba(217, 181, 108, .14) !important; color: #efe4cc !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(#etmaal, #week, #jaar) .em-lijst a.is-nu { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(#etmaal, #week, #jaar, #liturgie) .em-lijst a.is-nu { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .m-kader-pil { color: #e8b54f !important; border-color: rgba(214, 163, 64, .65) !important; background: rgba(42, 31, 23, .6) !important; }
 
 /* ---------- Geboorte- en Paschacyclus (.gm, geboorte-mobiel.css) ---------- */

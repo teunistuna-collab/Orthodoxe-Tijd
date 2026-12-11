@@ -52,6 +52,8 @@ let terugOp = -1e9;
 window.addEventListener('popstate', () => {
   terugOp = performance.now();
 });
+// Wanneer "Volgende" in een leeslaag het laatst ging: het oude hoofdstuk wijkt dan onder het nieuwe weg (zie Laag).
+let volgendeOp = -1e9;
 const ZACHT = 'cubic-bezier(.22, 1, .36, 1)';
 
 /** Terugvegen vanaf de linkerrand (10-12-2026): als zelfstandige app heeft de iPhone geen terugveeg, en Terug zit bovenin.
@@ -131,19 +133,31 @@ export function Laag({ className, label, children }: { className: string; label:
   // Sloot de terugknop van de telefoon het venster (het adres veranderde, het venster is meteen weg), dan glijdt een kopie
   // langs dezelfde weg weg als Terug doet (10-12-2026). Niet als het venster zijn uitgang al speelde (Terug, terugvegen) of
   // bij het gebedsscherm (wisselt per stap).
+  // Tussen hoofdstukken (11-12-2026, review beweging Liturgie): bij "Volgende" blijft een kopie van het oude hoofdstuk
+  // onder het nieuwe liggen en wijkt het iets naar links (zoals een pagina heen); komt een laag terug (Terug naar het vorige
+  // hoofdstuk, de terugknop van de telefoon), dan schuift hij van links terug onder de kopie die naar rechts weggaat.
   useLayoutEffect(() => {
     const el = ref.current;
+    const geboren = performance.now();
+    if (el && !rustig() && !el.matches('.gw') && geboren - terugOp < 400) el.classList.add('is-terugkomst');
     return () => {
-      if (!el?.parentElement || rustig() || performance.now() - terugOp > 400 || el.matches('.gw, .is-sluitend, .is-weg')) return;
+      const nu = performance.now();
+      const heen = nu - volgendeOp < 400;
+      // Niet bij het meteen weer opruimen van een net geplaatste laag (StrictMode in ontwikkeling)
+      if (!el?.parentElement || nu - geboren < 50 || rustig() || (!heen && nu - terugOp > 400) || el.matches('.gw, .is-sluitend, .is-weg')) return;
       const spook = el.cloneNode(true) as HTMLElement;
       spook.inert = true;
       spook.removeAttribute('role');
-      spook.classList.add('is-sluitend');
-      el.parentElement.insertBefore(spook, el.nextSibling);
+      spook.classList.remove('is-terugkomst');
+      spook.classList.add(heen ? 'is-wijkend' : 'is-sluitend');
+      // Heen ligt de kopie onder het nieuwe hoofdstuk (ervoor in de pagina), terug erboven (een laag die terugkomt kan
+      // ná de kopie in de pagina komen)
+      el.parentElement.insertBefore(spook, heen ? el : el.nextSibling);
+      if (!heen) spook.style.zIndex = String((parseInt(getComputedStyle(el).zIndex, 10) || 0) + 1);
       spook.scrollTop = el.scrollTop;
       const weg = () => spook.remove();
       spook.addEventListener('animationend', weg);
-      window.setTimeout(weg, SLUITDUUR + 120);
+      window.setTimeout(weg, (heen ? 400 : SLUITDUUR) + 120);
     };
   }, []);
   useEffect(() => randVeeg(ref.current!, (el) => el.querySelector<HTMLAnchorElement>('.am-kop .am-terug')), []);
@@ -240,6 +254,16 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
     // Bij "minder beweging" is de uitgang een korte vervaging (index.css). Tijdens de uitgang is de laag terug te grijpen:
     // aanraken breekt het sluiten af en de laag veert terug (11-12-2026).
     const laag = e.currentTarget.closest<HTMLElement>('.am-laag:not(.gw):not(.is-weg)');
+    // Terug naar het vorige hoofdstuk (na "Volgende"): meteen terug; de laag schuift dan weg terwijl het vorige hoofdstuk
+    // eronder terugkomt (Laag, is-terugkomst). Zonder eerst de uitgang te spelen, anders zie je even de pagina.
+    const vorig = vorigeAdres();
+    const nu = huidigAdres();
+    const naarHoofdstuk = slim && !!vorig && vorig !== nu && vorig !== terug && vorig.split('/')[0] === nu.split('/')[0] && vorig.includes('/') && !vorig.startsWith(`${nu}/`);
+    if (laag && naarHoofdstuk) {
+      e.preventDefault();
+      gaTerug();
+      return;
+    }
     if (laag) {
       e.preventDefault();
       if (laag.classList.contains('is-sluitend')) return;
@@ -294,7 +318,10 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
 /** Leesweergave op warm perkament (Adem en Etmaal): kopbalk met Terug, tekstgrootte en delen; daaronder het ornament,
  *  de titel, een sierlijn, de inleiding en de tekst. De tekst volgt de leesbediening (lees-vlak / lees-tekst). */
 /** `vlak`: extra eigenschappen voor het leesvlak, bijv. ref en touch-handlers om te bladeren (lib/bladeren.ts). */
-export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: { href: string; titel: string }; children: ReactNode }) {
+/** Een kaart onderaan een leeslaag; het label is standaard 'Volgende' */
+type Volgende = { href: string; titel: string; label?: string };
+
+export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: Volgende | Volgende[]; children: ReactNode }) {
   const [bediening, setBediening] = useState(false);
   return (
     <Laag className={`am-lees ${className}`} label={titel}>
@@ -322,12 +349,12 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         <div className="lees-tekst">{children}</div>
         <Sierlijn />
         {/* Doorlezen naar het volgende hoofdstuk van de verdieping, zonder eerst terug te gaan (11-12-2026) */}
-        {volgende && (
-          <a className="am-volgende" href={volgende.href}>
-            <span><small>Volgende</small>{volgende.titel}</span>
+        {volgende && [volgende].flat().map((v) => (
+          <a key={v.href} className="am-volgende" href={v.href} onClick={() => (volgendeOp = performance.now())}>
+            <span><small>{v.label ?? 'Volgende'}</small>{v.titel}</span>
             <ChevronRight aria-hidden="true" />
           </a>
-        )}
+        ))}
       </article>
     </Laag>
   );

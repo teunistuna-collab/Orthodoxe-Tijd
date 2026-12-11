@@ -20,7 +20,7 @@ export const TAB_PAGINAS = ['vandaag', 'kalender', 'bidden', 'cycli', 'meer'];
 // Adem en Etmaal horen bij Bidden én Ontdek; ze blijven bij de groep waarvandaan je kwam (standaard Ontdek).
 export type Groep = 'bidden' | 'ontdek';
 export const BIDDEN_PAGINAS = ['bidden', 'gebeden', 'psalmen', 'gedachtenis', 'communie'];
-export const ONTDEK_PAGINAS = ['cycli', 'week', 'jaar', 'pascha', 'geboorte', 'feesten', 'heiligen', 'vasten'];
+export const ONTDEK_PAGINAS = ['cycli', 'week', 'jaar', 'pascha', 'geboorte', 'feesten', 'heiligen', 'vasten', 'liturgie'];
 export const GEDEELD = ['adem', 'etmaal'];
 let laatste: Groep = 'ontdek';
 /** Door App.tsx aangeroepen bij elke paginawissel. Alleen de overzichten waarvandaan je Adem of Etmaal opent (Bidden,

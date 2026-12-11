@@ -51,7 +51,7 @@
 .bkm-rij-tekst b { font-size: 18px; font-weight: 500; line-height: 1.25; }
 .bkm-samenvatting { display: -webkit-box; overflow: hidden; font-size: 14.5px; line-height: 1.35; color: #3b2a1a; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .bkm-rij .bkm-label { margin-top: 4px; }
-#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij, .bkm-filters button, .bkm-bewaar, .bkm-actie, .bkm-naar-lijst):focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij, .bkm-filters button, .bkm-bewaar, .bkm-actie, .bkm-naar-lijst):focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
 
 /* Een boek */
 .bkm-detail > .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 5; background: linear-gradient(rgba(12, 6, 2, .7), rgba(12, 6, 2, 0)); }

@@ -178,7 +178,6 @@ export default function Vasten() {
 
   // Mobiel (mock-up vasten): de vastenregel van de dag met "Wat mag ik vandaag eten?" als uitklapper (tegels en
   // vorige/volgende dag), de huidige (of volgende) vastenperiode en drie verdiepingsregels. Zelfde gegevens en vensters.
-  const [etenOpen, setEtenOpen] = useState(false);
   const [betekenisOpen, setBetekenisOpen] = useState(false);
   const [verschuiving, setVerschuiving] = useState(0);
   const [gestapt, setGestapt] = useState(false);
@@ -193,10 +192,8 @@ export default function Vasten() {
   const [gezienHashDag, setGezienHashDag] = useState('');
   if (hashDag !== gezienHashDag) {
     setGezienHashDag(hashDag);
-    if (hashDag && !hashOngeldig && mobiel) {
-      setVerschuiving(daysBetween(vandaag, parseYmd(hashDag)));
-      setEtenOpen(true);
-    } else if (hashDag && !hashOngeldig) setGeselecteerdeDag(hashDag);
+    if (hashDag && !hashOngeldig && mobiel) setVerschuiving(daysBetween(vandaag, parseYmd(hashDag)));
+    else if (hashDag && !hashOngeldig) setGeselecteerdeDag(hashDag);
     else if (hashOngeldig) setVerschuiving(0);
   }
   const stap = (v: number) => {
@@ -327,7 +324,7 @@ export default function Vasten() {
               <p className="kerk-regel">{kerkRegel(dagM.civil, mode)}</p>
               <h3 className="vsm-antwoord">{dagM.vasten.label}</h3>
               {dagM.vasten.detail !== `${dagM.vasten.label}.` && <p className="vsm-tekst">{dagM.vasten.detail}</p>}
-              {dagM.vasten.periode && <p className="vsm-periode">{dagM.vasten.periode}</p>}
+              {dagM.vasten.periode && !dagM.vasten.label.includes(dagM.vasten.periode) && <p className="vsm-periode">{dagM.vasten.periode}</p>}
               {mode === 'oud' && /\d+ (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)/.test(dagM.vasten.detail) && (
                 <p className="vsm-juliaans">De datums in deze tekst volgen de kerkelijke (juliaanse) kalender.</p>
               )}
@@ -342,17 +339,10 @@ export default function Vasten() {
               {/* Op een dag zonder voedsel geen raster van gerechten: de regel hierboven zegt genoeg */}
               {!nietsToegestaan && (
                 <>
-                  <button type="button" className="vsm-uitklap" aria-expanded={etenOpen} aria-controls="vsm-eten" onClick={() => setEtenOpen((o) => !o)}>
-                    <span>{isVandaag ? 'Wat mag ik vandaag eten?' : 'Wat mag ik deze dag eten?'}</span>
-                    <ChevronDown className={etenOpen ? 'is-open' : undefined} aria-hidden="true" />
-                  </button>
-                  {/* Uitklappen met meegroeiende hoogte (vasten-mobiel.css .vsm-klap); dicht is de inhoud inert */}
-                  <div id="vsm-eten" className={`vsm-klap${etenOpen ? ' is-open' : ''}`} inert={!etenOpen}>
-                    <div className="vsm-klap-in">
-                      <div className="vsm-eten">
-                        <VoedselTegels status={toegestaan} />
-                      </div>
-                    </div>
+                  {/* Altijd zichtbaar (11-12-2026): dit is de vraag waarvoor je de pagina opent */}
+                  <h4 className="vsm-eten-kop">{isVandaag ? 'Wat mag ik vandaag eten?' : 'Wat mag ik deze dag eten?'}</h4>
+                  <div className="vsm-eten">
+                    <VoedselTegels status={toegestaan} />
                   </div>
                 </>
               )}

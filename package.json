@@ -32,6 +32,7 @@
     "check:begrippen": "esbuild scripts/begrippen.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/begrippen.check.mjs --log-level=warning && node node_modules/.cache/begrippen.check.mjs",
     "check:gedachtenis": "esbuild scripts/gedachtenis.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/gedachtenis.check.mjs --log-level=warning && node node_modules/.cache/gedachtenis.check.mjs",
     "check:communie": "esbuild scripts/communie.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/communie.check.mjs --log-level=warning && node node_modules/.cache/communie.check.mjs",
+    "check:liturgie": "esbuild scripts/liturgie.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/liturgie.check.mjs --log-level=warning && node node_modules/.cache/liturgie.check.mjs",
     "check:grid": "esbuild scripts/grid.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/grid.check.mjs --log-level=warning && node node_modules/.cache/grid.check.mjs"
   },
   "dependencies": {

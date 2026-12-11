@@ -14,6 +14,7 @@ const BRONNEN: Bron[] = [
   { kop: 'Leesrooster', tekst: '(Juliaanse kalender, 2026 t/m 2035).', desktop: 'Leesrooster: holytrinityorthodox.com (Juliaanse kalender, 2026 t/m 2035).' },
   { kop: 'Pascha', tekst: 'Volgens de Alexandrijnse paasregel (Nicea 325) op de Juliaanse kalender.', desktop: 'Pascha volgens de Alexandrijnse paasregel (Nicea 325) op de Juliaanse kalender.' },
   { kop: 'Vasten', tekst: 'Naar het Typikon van Sabbas in zijn gangbare parochiële toepassing.', desktop: 'Vastenregels naar het Typikon van Sabbas in zijn gangbare parochiële toepassing.' },
+  { kop: 'Goddelijke Liturgie', tekst: 'Naar de video “Fountain of Immortality – Meditation on the Orthodox Divine Liturgy” (2014), Media Bureau van het Oost-Amerikaanse Bisdom van de Russisch-Orthodoxe Kerk Buiten Rusland, in samenwerking met het Orthodox Seminarie St. Tikhon. De details van de dienst kunnen per jurisdictie en parochie verschillen.', desktop: 'Goddelijke Liturgie: naar de video “Fountain of Immortality – Meditation on the Orthodox Divine Liturgy” (2014), Media Bureau van het Oost-Amerikaanse Bisdom van de Russisch-Orthodoxe Kerk Buiten Rusland, in samenwerking met het Orthodox Seminarie St. Tikhon.' },
   { kop: 'Gebeden', tekst: 'Troparia en gebeden in eigen Nederlandse weergave.', desktop: 'Troparia en gebeden in eigen Nederlandse weergave.' },
 ];
 

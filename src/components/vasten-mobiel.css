@@ -133,3 +133,7 @@ p.vsm-tekst { font-size: 17px; line-height: 1.45; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top#top#top .vsm-lijst .vsm-rij:active { background: rgba(90, 60, 25, .07); }
 #top#top#top#top#top#top#top#top#top#top :is(.vsm-uitklap, .vsm-dagnav button):active { opacity: .55; }
 #top#top#top#top#top#top#top#top#top#top .vsm-lijst .vsm-rij:focus-visible { outline-offset: -3px; }
+
+/* "Wat mag ik vandaag eten?" als vaste kop boven de tegels (11-12-2026), in de stijl van de uitklapregels eronder */
+#top#top#top#top#top#top#top#top .vsm-eten-kop { margin: 16px 0 8px; padding-top: 16px; border-top: 1px solid rgba(172, 121, 47, .45); font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 1.25; color: #2b1a0e; }
+html.donker #top#top#top#top#top#top#top#top#top .vsm-eten-kop { color: #efe4cc; border-top-color: rgba(232, 181, 79, .3); }

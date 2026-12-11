@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { kerkRegel, MAANDEN, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang, formatLangDitJaar } from '../lib/kalender';
+import { kerkRegel, MAANDEN, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang } from '../lib/kalender';
 import { useSwipe } from '../lib/swipe';
 import { NIVEAUS, VASTEN_GROEPEN, vastenGroep, type VastenGroep } from '../lib/vasten';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, vertaalTag, type HtcLezingRef } from '../lib/htc';
@@ -243,7 +243,8 @@ export default function Kalender() {
           {/* Vaste regel onder de maand: in de huidige maand de datum van vandaag, anders "Naar vandaag". Zo verspringt het
               raster niet meer als je een andere maand opent (10-12-2026). */}
           {isHuidigeMaand ? (
-            <p className="km-tekstknop km-naar-vandaag km-vandaag-regel">Vandaag: {formatLangDitJaar(vandaag, vandaag)}</p>
+            // De datum van vandaag staat al in de dagkop eronder (11-12-2026); de lege regel houdt het raster op zijn plek
+            <span className="km-tekstknop km-naar-vandaag km-vandaag-regel" aria-hidden="true" />
           ) : (
             <button type="button" className="km-tekstknop km-naar-vandaag" onClick={naarVandaag}>
               Naar vandaag ›
@@ -322,7 +323,7 @@ export default function Kalender() {
               {feesten.length > 0 && eerste ? (
                 <small>{eerste.naam}{heiligenVanDag.length > 1 ? ' en anderen' : ''}</small>
               ) : heiligenVanDag.length > 1 ? (
-                <small>Overige herdenkingen van deze dag</small>
+                <small>Nog {heiligenVanDag.length - 1} {heiligenVanDag.length === 2 ? 'herdenking' : 'herdenkingen'}</small>
               ) : null}
             </MRegel>
             <MRegel

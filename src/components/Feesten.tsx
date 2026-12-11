@@ -167,7 +167,7 @@ export default function Feesten() {
               {komend.map(({ f, datum, dagen }) => (
                 <TijdlijnRij
                   key={`${f.id}-${datum.toISOString()}`}
-                  kleur={f.soort === 'pascha' ? '#850d17' : f.offset !== undefined ? '#1d3f66' : '#c99a45'}
+                  kleur={f.soort === 'pascha' ? '#850d17' : f.offset !== undefined ? '#7d5218' : '#c99a45'}
                   titel={`${formatDag(datum)}${dagen === 0 ? ' · vandaag' : ''}`}
                   onder={f.naam}
                   onClick={() => openFeest(f)}

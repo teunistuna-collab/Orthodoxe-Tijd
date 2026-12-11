@@ -1,6 +1,6 @@
 /* De gebedsweg op mobiel (Gebedsweg.tsx): het begin van een gebedsuur, één onderdeel tegelijk bidden en de afsluiting.
    Licht: perkament, zoals de rest van de app. Donker (.is-nacht): de nachtkleuren van de leesweergave. */
-.gw { --gw-tekst: var(--inkt, #0b1b2a); --gw-zacht: var(--gedempt, #5d5040); --gw-accent: var(--goud-pijl, #7a5a2a); --gw-lijn: rgba(172, 121, 47, .4); background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center / cover; color: var(--gw-tekst); }
+.gw { --gw-tekst: var(--inkt, #2b1a0e); --gw-zacht: var(--gedempt, #5d5040); --gw-accent: var(--goud-pijl, #7a5a2a); --gw-lijn: rgba(172, 121, 47, .4); background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center / cover; color: var(--gw-tekst); }
 .gw.is-nacht { --gw-tekst: #e9dcc0; --gw-zacht: #b9a98a; --gw-accent: #d9b56e; --gw-lijn: rgba(217, 181, 110, .35); background: #17110b; }
 .gw .am-sierlijn { color: var(--gw-accent); }
 
@@ -41,7 +41,7 @@
 .gw-inhoud li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 12px; border-bottom: 1px solid var(--gw-lijn); font-family: var(--font-lees); font-size: 17px; }
 #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 -12px; padding: 0 8px 0 12px; font-size: 17px; font-style: normal; color: var(--gw-tekst) !important; text-decoration: none; }
 .gw-inhoud-link .am-pijl { flex: none; width: 18px; height: 18px; color: var(--gw-accent); }
-#top#top#top#top#top#top#top#top#top .gw-inhoud-link:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: -3px; }
+#top#top#top#top#top#top#top#top#top .gw-inhoud-link:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: -3px; }
 #top#top#top#top#top#top#top#top#top .gw-inhoud :is(em, a:not(.gw-inhoud-link)) { font-size: 14px; font-style: italic; color: var(--gw-zacht) !important; }
 
 /* Bidden: één onderdeel; lange teksten scrollen binnen het vlak, de voet blijft staan */
@@ -73,7 +73,7 @@
 #top#top#top#top#top#top#top#top#top .gw .pm-verzen { text-align: left; color: var(--gw-tekst); }
 .gw-voet { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); }
 #top#top#top#top#top#top#top#top#top .gw-verder { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 56px; padding: 0 24px; border: 1px solid var(--gw-accent); border-radius: 999px; font-family: var(--font-titel); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--gw-accent) !important; text-decoration: none; }
-#top#top#top#top#top#top#top#top#top .gw-verder:focus-visible, #top#top#top#top#top#top#top#top#top .gw-keuze:focus-visible { outline: 3px solid var(--focus, #066b95); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .gw-verder:focus-visible, #top#top#top#top#top#top#top#top#top .gw-keuze:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
 .gw-teller { font-family: var(--font-lees); font-size: 14px; color: var(--gw-zacht); }
 
 /* Kort: dezelfde achtergrond als het pijlgebed op Vandaag (vandaag-mobiel.css, .vm2-bidden), tekst licht en onderaan */

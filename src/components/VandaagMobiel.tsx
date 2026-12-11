@@ -1,3 +1,4 @@
+import { samenvoegen } from '../lib/gedachtenis';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import PijlgebedHoek from './PijlgebedHoek';
 import { ChevronRight } from 'lucide-react';
@@ -94,17 +95,16 @@ export interface VandaagMobielProps {
   weekthema: string;
   /** De kathisma's van vandaag (lib/psalterlezing.ts) */
   psalter: { metten: string; vespers: string; href: string };
-  /** Aantal eigen namen per lijst (Gedachtenis); op zaterdag de ontslapenen voorop */
-  gedachtenis: { levenden: number; ontslapenen: number; zaterdag: boolean };
+  /** Eigen namen (Gedachtenis), op zaterdag de ontslapenen voorop */
+  gedachtenis: { namen: string[]; zaterdag: boolean };
 }
 
 export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus, tropaar, weekthema, psalter, gedachtenis }: VandaagMobielProps) {
   const refs = (lezingen.lijst ?? []).slice(0, 2);
   const tropaarSoort = tropaar?.soort.replace(/^Tropaar( · |$)/, '');
-  const namenRegel = [
-    gedachtenis.levenden ? `${gedachtenis.levenden} ${gedachtenis.levenden === 1 ? 'levende' : 'levenden'}` : '',
-    gedachtenis.ontslapenen ? `${gedachtenis.ontslapenen} ${gedachtenis.ontslapenen === 1 ? 'ontslapene' : 'ontslapenen'}` : '',
-  ].filter(Boolean).join(' · ');
+  // De namen zelf in plaats van aantallen (11-12-2026): drie namen, daarna "en N anderen"
+  const n = gedachtenis.namen;
+  const namenRegel = n.length > 3 ? `${n.slice(0, 3).join(', ')} en ${n.length - 3} ${n.length - 3 === 1 ? 'ander' : 'anderen'}` : samenvoegen(n);
   const bidden = usePijlgebedOpen();
   const duur = cyclus ? daysBetween(cyclus.van, cyclus.tot) + 1 : 0;
   const dagNr = cyclus ? Math.min(duur, Math.max(1, daysBetween(cyclus.van, dag.civil) + 1)) : 0;
@@ -172,6 +172,22 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           </Kaart>
         )}
       </li>
+      {dag.civil.getDay() === 0 && (
+        <li>
+          {/* Op zondag (11-12-2026): de Goddelijke Liturgie, wat er gebeurt en wat het betekent */}
+          <Kaart className="vm2-rij" href="#liturgie">
+            <span className="vm2-icoon vm2-icoon-rond" aria-hidden="true">
+              <img src="/images/liturgie/rond-160.webp" alt="" width={160} height={160} decoding="async" />
+            </span>
+            <span className="vm2-tekst">
+              <h2 className="vm2-label">Vandaag</h2>
+              <b>Goddelijke Liturgie</b>
+              <span>Wat er gebeurt en wat het betekent</span>
+            </span>
+            <ChevronRight className="vm2-pijl" aria-hidden="true" />
+          </Kaart>
+        </li>
+      )}
       <li>
         {/* Psalter vandaag (10-12-2026): de kathisma's van de Metten en de Vespers; een tik opent het eerste kathisma */}
         <Kaart className="vm2-rij" href={psalter.href}>
@@ -232,9 +248,9 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
         <a className="vm2-gebedrij" href="#gedachtenis">
           <span className="vm2-gebedtekst">
             <h2 className="vm2-gebedlabel">Gedachtenis</h2>
-            <b className="vm2-gebedtitel">{gedachtenis.zaterdag ? 'Gedenk de ontslapenen' : 'Gedenk je namen'}</b>
-            <span className="vm2-gebedonder">{namenRegel || 'Bid voor levenden en ontslapenen'}</span>
-            <span className="vm2-gebedactie">{namenRegel ? 'Open je namen' : 'Voeg namen toe'}</span>
+            <b className="vm2-gebedtitel">{gedachtenis.zaterdag ? 'Gedenk wie ons zijn voorgegaan' : 'Bid voor wie je liefhebt'}</b>
+            <span className="vm2-gebedonder">{namenRegel || 'Schrijf de namen op van wie je wilt gedenken'}</span>
+            <span className="vm2-gebedactie">{namenRegel ? 'Bid voor hen' : 'Namen toevoegen'}</span>
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </a>

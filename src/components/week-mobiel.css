@@ -55,8 +55,8 @@
 #top#top#top#top#top#top#top#top#top .wm-dagweergave .am-kop :is(a, button):focus-visible { outline-color: #e0b95a; }
 
 /* Avondweergave in de dagweergave: donker vlak, ivoren tekst, gouden labels en lijnen */
-html.lees-nacht .wm-dagweergave { background: var(--nacht-vlak, #0e1722); }
-html.lees-nacht #top#top#top#top#top#top#top#top .wm-tekst { background: var(--nacht-vlak, #0e1722); box-shadow: 0 -2px 10px rgba(0, 0, 0, .5); }
+html.lees-nacht .wm-dagweergave { background: var(--nacht-vlak, #17110d); }
+html.lees-nacht #top#top#top#top#top#top#top#top .wm-tekst { background: var(--nacht-vlak, #17110d); box-shadow: 0 -2px 10px rgba(0, 0, 0, .5); }
 html.lees-nacht #top#top#top#top#top#top#top#top .wm-tekst p { color: #e9dcc0; }
 html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { color: #e0b765 !important; }
 html.lees-nacht .wm-tekst .am-sierlijn { color: rgba(224, 183, 101, .7); }
@@ -71,7 +71,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .wm-kalender :is(b, span) { col
 .jm-plaats { margin: 8px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--am-ivoor, #f6ead2); opacity: .85; }
 .jm-tekst .lees-tekst > section:first-child > .am-sierlijn:first-child { display: none; }
 .jm-feesten { margin: 0; padding: 0; list-style: none; }
-#top#top#top#top#top#top#top#top .jm-feesten li { padding: 8px 0; border-bottom: 1px solid rgba(172, 121, 47, .3); font-family: var(--font-lees); font-size: 18px; line-height: 1.4; color: var(--inkt, #0b1b2a); }
+#top#top#top#top#top#top#top#top .jm-feesten li { padding: 8px 0; border-bottom: 1px solid rgba(172, 121, 47, .3); font-family: var(--font-lees); font-size: 18px; line-height: 1.4; color: var(--inkt, #2b1a0e); }
 .jm-feesten li:last-child { border-bottom: 0; }
 #top#top#top#top#top#top#top#top .jm-datum { display: block; font-size: 15px; font-variant-numeric: lining-nums; color: #5e3f1c; }
 html.lees-nacht #top#top#top#top#top#top#top#top .jm-feesten li { color: #e9dcc0; border-bottom-color: rgba(224, 183, 101, .25); }

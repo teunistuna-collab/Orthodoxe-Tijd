@@ -98,7 +98,7 @@
 .am-meer { text-align: left; }
 
 /* Avondweergave van de leesvoorkeur: de leesweergave donker */
-html.lees-nacht .am-lees { background: var(--nacht-vlak, #0e1722); color: #e9dcc0; }
+html.lees-nacht .am-lees { background: var(--nacht-vlak, #17110d); color: #e9dcc0; }
 html.lees-nacht #top#top#top#top#top#top#top#top .am-lees :is(.am-terug, .am-knopje, .am-merk) { color: #e9dcc0 !important; }
 html.lees-nacht #top#top#top#top#top#top#top#top .am-lees-vlak :is(p, li, h2, .am-nr) { color: #e9dcc0 !important; }
 
@@ -217,7 +217,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.am-rij, .a
    en de Psalmen. Bij verder lezen schuift hij weg, een stukje terugscrollen haalt hem terug (Laag in MobielLaag.tsx zet
    .is-verborgen); met het toetsenbord erin blijft hij staan. De dagweergave (week-mobiel.css) stond al vast. */
 #top#top#top#top#top#top#top#top .am-lees > .am-kop { position: sticky; top: 0; z-index: 6; background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 1px 0 rgba(172, 121, 47, .3); }
-html.lees-nacht #top#top#top#top#top#top#top#top .am-lees > .am-kop { background: var(--nacht-vlak, #0e1722); box-shadow: 0 1px 0 rgba(224, 183, 101, .2); }
+html.lees-nacht #top#top#top#top#top#top#top#top .am-lees > .am-kop { background: var(--nacht-vlak, #17110d); box-shadow: 0 1px 0 rgba(224, 183, 101, .2); }
 html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background: #1c120c; }
 .am-laag > .am-kop { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
 .am-laag > .am-kop.is-verborgen:not(:focus-within) { transform: translateY(-100%); }
