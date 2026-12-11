@@ -159,7 +159,8 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
     box-shadow: 0 -8px 32px rgba(6, 14, 24, .35) !important;
     animation: sheet-in .4s cubic-bezier(.22, 1, .36, 1);
   }
-  #top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk.is-sluitend:not(:has(.keuze-menu)) { animation: sheet-uit .18s ease-in forwards; }
+  /* Weg in 240ms, snel weg en zacht uitlopend (11-12-2026; was 180ms ease-in, dat voelde als vallen) */
+  #top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk.is-sluitend:not(:has(.keuze-menu)) { animation: sheet-uit .24s cubic-bezier(.32, .72, 0, 1) forwards; }
   #top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) .pk-kop { padding-top: 8px; touch-action: none; }
   #top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) .pk-kop::before { content: ""; position: absolute; top: 4px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(246, 231, 201, .4); }
   #top#top#top#top#top#top#top#top#top#top#top#top .pk:not(:has(.keuze-menu)) .exact-modal-paper { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important; }
@@ -171,3 +172,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   #top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) { animation: none; }
 }
+
+/* Het venster ligt in de bovenste laag van de browser (popover="manual", Modal.tsx). De standaardopmaak van een popover
+   (rand, binnenmarge, eigen kleuren, passend formaat) weg, zodat het achtervlak blijft zoals het was. */
+.exact-modal-backdrop[popover] { width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; overflow: visible; }

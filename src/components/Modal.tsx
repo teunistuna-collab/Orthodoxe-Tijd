@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useSwipe } from '../lib/swipe';
 import { useTerugSluit } from '../lib/terug';
-import { SLUITDUUR, rustig, useSluiten } from '../lib/sluiten';
+import { SLUITDUUR, grijpTerug, losLaten, rustig, useSluiten } from '../lib/sluiten';
+import { achteruit } from '../lib/achteruit';
 import { houdFocusBinnen } from '../lib/focus';
 import Leesbediening, { type Deel } from './Leesbediening';
 import { useSchermAan } from '../lib/schermAan';
@@ -52,8 +53,34 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   const titelId = labelledBy ?? eigenId;
   useSchermAan(open && lezen);
   // Sluiten door de gebruiker (×, naast het venster, Escape, terugknop) speelt eerst de uitgang; een paginawissel sluit meteen
-  const [sluitend, sluit] = useSluiten(open, onClose);
+  const [sluitend, sluitNu, herstel] = useSluiten(open, onClose);
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const achterRef = useRef<HTMLDivElement | null>(null);
+  const sleepKlok = useRef(0);
+  // Na terug grijpen staat de CSS-animatie inline uit: eerst weer vrijgeven, zodat de uitgang speelt
+  const sluit = () => {
+    losLaten(frameRef.current);
+    losLaten(achterRef.current);
+    sluitNu();
+  };
   useTerugSluit(open, sluit);
+  // Het venster ligt in de bovenste laag van de browser (popover): boven alles, en los van de pagina eronder, die zo
+  // achteruit kan wijken zonder het venster mee te nemen (lib/achteruit.ts). Waar popover ontbreekt: gewoon fixed.
+  useLayoutEffect(() => {
+    const achter = achterRef.current;
+    if (open && achter && !achter.matches(':popover-open')) achter.showPopover?.();
+  }, [open]);
+  useEffect(() => {
+    if (!open || sluitend || frameRef.current?.querySelector('.keuze-menu')) return;
+    return achteruit();
+  }, [open, sluitend]);
+  // Tijdens de uitgang terug te grijpen (11-12-2026): het venster stopt waar het is en veert terug
+  const grijp = () => {
+    if (!herstel()) return;
+    window.clearTimeout(sleepKlok.current);
+    grijpTerug(frameRef.current);
+    grijpTerug(achterRef.current);
+  };
   // Naar een andere pagina (bijv. via de onderbalk): de pop-up hoort bij de vorige pagina en sluit. Binnen dezelfde pagina
   // (#vasten → #vasten/…) blijft hij open, want sommige pop-ups zetten zelf een adres.
   const sluitRef = useRef(onClose);
@@ -70,7 +97,6 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   }, [open]);
 
   // Focus naar de pop-up (schermlezer en toetsenbord beginnen in het venster) en bij sluiten terug naar waar hij vandaan kwam.
-  const frameRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!open) return;
     const terug = document.activeElement as HTMLElement | null;
@@ -176,9 +202,9 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
         achter.style.transition = `opacity ${duur}ms linear`;
         achter.style.opacity = '0';
       }
-      sluit();
+      sluitNu();
       // Sluit de ouder het venster toch niet, dan staat het er weer gewoon
-      window.setTimeout(() => {
+      sleepKlok.current = window.setTimeout(() => {
         if (!frame.isConnected) return;
         frame.style.cssText = '';
         achter?.style.removeProperty('animation');
@@ -258,7 +284,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   if (!open) return null;
 
   return (
-    <div className={`exact-modal-backdrop${sluitend ? ' is-sluitend' : ''}`} onClick={sluit}>
+    <div ref={achterRef} popover="manual" className={`exact-modal-backdrop${sluitend ? ' is-sluitend' : ''}`} onClick={sluit}>
       <div
         role="dialog"
         aria-modal="true"
@@ -267,6 +293,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
         tabIndex={-1}
         className={`exact-modal-frame pk ${maxWidth}${sluitend ? ' is-sluitend' : ''}`}
         onClick={(event) => event.stopPropagation()}
+        onPointerDownCapture={grijp}
         onKeyDown={houdFocusBinnen}
         {...veeg}
       >

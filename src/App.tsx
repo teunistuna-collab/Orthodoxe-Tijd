@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from './lib/events';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
@@ -41,7 +42,7 @@ import LezingModal from './components/LezingModal';
 import KalenderUitleg from './components/KalenderUitleg';
 import Instellingen from './components/Instellingen';
 import Zoeken from './components/Zoeken';
-import { gaNaar, onthoudGroep } from './lib/navigatie';
+import { TAB_PAGINAS, gaNaar, netTerug, onthoudGroep } from './lib/navigatie';
 import Ademcyclus from './components/Ademcyclus';
 import Weekcyclus from './components/Weekcyclus';
 import Jaarcyclus from './components/Jaarcyclus';
@@ -180,9 +181,30 @@ export default function App() {
       const totEinde = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
       scrollPosities.current[huidige.current] = totEinde < window.innerHeight ? 0 : window.scrollY;
       onthoudGroep(p);
+      const van = huidige.current;
       huidige.current = p;
-      setBezocht((b) => (b.has(p) ? b : new Set(b).add(p)));
-      setPagina(p);
+      const wissel = () => {
+        setBezocht((b) => (b.has(p) ? b : new Set(b).add(p)));
+        setPagina(p);
+      };
+      // Mobiel (11-12-2026): naar een pagina met Terug schuift de nieuwe pagina van rechts over de oude, Terug schuift hem
+      // naar rechts weg en de vorige komt eronder vandaan (View Transitions: een momentopname, dus geen lege pagina terwijl
+      // de nieuwe nog laadt). Tussen tabs meteen. Na terugvegen is de pagina al weggeschoven: meteen. "Minder beweging":
+      // een korte vervaging.
+      const richting = netTerug() ? 'terug' : TAB_PAGINAS.includes(p) ? null : 'heen';
+      const vt = document.startViewTransition?.bind(document);
+      if (!richting || !vt || (TAB_PAGINAS.includes(van) && TAB_PAGINAS.includes(p)) || !window.matchMedia('(max-width: 767.98px)').matches || document.querySelector('.pagina.is-weg')) {
+        wissel();
+        return;
+      }
+      const html = document.documentElement;
+      html.dataset.overgang = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'rustig' : richting;
+      vt(async () => {
+        flushSync(wissel);
+        // De eerste beelden van de nieuwe pagina eerst klaar (hooguit 150ms), anders schuift er een leeg vlak binnen
+        const beelden = [...document.querySelectorAll<HTMLImageElement>('main .pagina:not(.pagina-verborgen) img')].slice(0, 4);
+        await Promise.race([Promise.all(beelden.map((b) => b.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 150))]);
+      }).finished.finally(() => delete html.dataset.overgang);
     };
     // Interne paginalinks zelf afhandelen: zo springt de browser niet eerst naar het element met die id.
     const opKlik = (e: MouseEvent) => {

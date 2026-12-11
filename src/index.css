@@ -2419,8 +2419,10 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 @keyframes achtergrond-uit{to{opacity:0}}
 .am-laag:not(.gw),.ku-venster,.zoek-paneel{animation:venster-in .28s cubic-bezier(.22,1,.36,1)}
 .ku-achter,.zoek-achtergrond{animation:venster-achtergrond .22s ease-out}
-.am-laag.is-sluitend,.exact-modal-frame.is-sluitend,.ku-achter.is-sluitend .ku-venster,.zoek-achtergrond.is-sluitend .zoek-paneel{animation:venster-uit .18s ease-in forwards;pointer-events:none}
-.exact-modal-backdrop.is-sluitend,.ku-achter.is-sluitend,.zoek-achtergrond.is-sluitend{animation:achtergrond-uit .18s ease-in forwards;pointer-events:none}
+.am-laag.is-sluitend,.exact-modal-frame.is-sluitend,.ku-achter.is-sluitend .ku-venster,.zoek-achtergrond.is-sluitend .zoek-paneel{animation:venster-uit .24s cubic-bezier(.32,.72,0,1) forwards}
+.ku-achter.is-sluitend .ku-venster,.zoek-achtergrond.is-sluitend .zoek-paneel{pointer-events:none}
+.exact-modal-backdrop.is-sluitend,.ku-achter.is-sluitend,.zoek-achtergrond.is-sluitend{animation:achtergrond-uit .24s cubic-bezier(.32,.72,0,1) forwards;pointer-events:none}
+.exact-modal-backdrop.is-sluitend .exact-modal-frame{pointer-events:auto}
 
 /* Kaarslicht op alle lijstpagina's, mobiel en donker (9-12-2026): elke lijst of groep op een pagina of laag krijgt hetzelfde
    licht als de secties op Vandaag (vandaag-mobiel.css, .vm2-gloed): een zachte gloed van honinggoud #E9AE57 vanuit de
@@ -2487,6 +2489,44 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
 .am-laag:not(.gw){animation-name:laag-in}
 .am-laag.is-sluitend{animation-name:laag-uit}
 
+/* Overgangen, één verhaal (11-12-2026, review beweging):
+   - Een laag schuift over de volle breedte van rechts binnen en bij Terug naar rechts weg, zoals terugvegen; de pagina
+     eronder blijft zichtbaar. Een fijne schaduw langs de linkerrand laat zien dat hij erbovenop ligt. Tijdens de uitgang
+     is hij terug te grijpen (MobielLaag.tsx), daarom geen pointer-events: none meer op .is-sluitend.
+   - Een pagina met Terug doet hetzelfde (App.tsx, View Transitions): heen schuift de nieuwe pagina van rechts over de
+     oude, die een stukje naar links wijkt; Terug schuift hem naar rechts weg. De onderbalk staat stil.
+   - Onderblad open: de pagina eronder wijkt terug (lib/achteruit.ts); erachter wordt het donker.
+   - "Minder beweging": vensters, lagen en het onderblad vervagen kort (150ms) in plaats van te schuiven; paginawissels
+     vervagen ook. De algemene regel bovenaan (animation: none) gaat hiervoor opzij. */
+@keyframes laag-heen{from{transform:translateX(100%)}}
+@keyframes laag-terug{to{transform:translateX(100%)}}
+@media (max-width:767.98px){
+  .am-laag:not(.gw){animation:laag-heen .4s cubic-bezier(.32,.72,0,1);box-shadow:-8px 0 24px rgba(20,10,4,.18)}
+  .am-laag.is-sluitend{animation:laag-terug .24s cubic-bezier(.32,.72,0,1) forwards}
+
+  .bottom-nav{view-transition-name:onderbalk}
+  html[data-overgang]::view-transition-old(root),html[data-overgang]::view-transition-new(root){animation-duration:.4s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+  html[data-overgang="heen"]::view-transition-old(root){animation-name:vt-wijk}
+  html[data-overgang="heen"]::view-transition-new(root){animation-name:vt-van-rechts}
+  html[data-overgang="terug"]::view-transition-old(root){animation-name:vt-naar-rechts;z-index:1}
+  html[data-overgang="terug"]::view-transition-new(root){animation-name:vt-kom-terug}
+  html[data-overgang="rustig"]::view-transition-old(root),html[data-overgang="rustig"]::view-transition-new(root){animation-duration:.15s;animation-timing-function:ease}
+
+  html.sheet-achter #top{background-color:#120c08}
+  html.sheet-achter .naar-boven{visibility:hidden}
+}
+@keyframes vt-van-rechts{from{transform:translateX(100%)}}
+@keyframes vt-naar-rechts{to{transform:translateX(100%)}}
+@keyframes vt-wijk{to{transform:translateX(-30%);filter:brightness(.92)}}
+@keyframes vt-kom-terug{from{transform:translateX(-30%);filter:brightness(.92)}}
+
+@keyframes rustig-in{from{opacity:0}}
+@keyframes rustig-uit{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  #top :is(.am-laag:not(.gw,.is-blader),.exact-modal-frame,.exact-modal-backdrop,.ku-achter,.ku-venster,.zoek-achtergrond,.zoek-paneel){animation:rustig-in .15s ease-out!important}
+  #top :is(.am-laag,.exact-modal-frame,.exact-modal-backdrop,.ku-achter,.zoek-achtergrond).is-sluitend,#top :is(.ku-achter,.zoek-achtergrond).is-sluitend :is(.ku-venster,.zoek-paneel){animation:rustig-uit .15s ease-in forwards!important}
+}
+
 /* Eén stijl voor mobiel (10-12-2026, review visuele consistentie). De regels stonden verspreid over de paginabestanden
    met vier maten, twee gewichten en zeven bruintinten; #top×13 omdat ze tot #top×12 hoog gezet waren.
    - Bidden: paginatitel 36 px zoals de andere pagina's met een kleine banner (ontwerp.css zette 38).
@@ -2498,3 +2538,15 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
   #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vm2-gebedlabel, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label) { font-size: 13px !important; font-weight: 600 !important; letter-spacing: .14em !important; }
   html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label):not(.pm-kop) { color: #7a5a2a !important; }
 }
+
+/* Leesbaarheid (11-12-2026, review contrast licht en donker; norm 4,5:1 voor tekst tot 17pt):
+   - Donker: bronlinks op Bronnen waren bordeaux #850d17 op #17110d (1,8:1); nu goud #e8c37a (11,2:1).
+   - Donker: het label "Lezen in de NBV21" in het lezingvenster was #7a5a2a op #2e2518 (2,4:1); nu #d9a441 (6,7:1).
+   - Banners met een beeld (Pascha, Geboorte, Etmaal/Week/Jaar): "Orthodoxe Tijd" en "Terug" krijgen dezelfde donkere
+     schaduw als de titel en het merk een lichter goud, zodat ze ook op een licht, druk deel van de icoon te lezen zijn.
+   - Vasten: "Vandaag" als knop die uit staat (je staat al op vandaag) #8a7a64 op #f9eed7 (3,6:1); nu #6a5a48 (5,8:1). */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .bronnen-lijst a { color: #e8c37a !important; }
+html.donker #top#top#top#top#top .lz-nbv .ot-label { color: #d9a441 !important; }
+#top#top#top#top :is(.gm-banner, .em-banner) .am-kop :is(.am-merk, .am-terug) { text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 6px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .8); }
+#top#top#top#top :is(.gm-banner, .em-banner) .am-kop .am-merk { color: #f3dfae; } /* lichter goud: los van het goud in de icoon */
+#top#top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag[aria-disabled="true"] { color: #6a5a48; }

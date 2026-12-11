@@ -1,10 +1,11 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
-import { SLUITDUUR, rustig } from '../lib/sluiten';
+import { SLUITDUUR, grijpTerug, losLaten, rustig } from '../lib/sluiten';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
 import { huidigAdres, vorigeAdres } from '../lib/vorigAdres';
+import { markeerTerug } from '../lib/navigatie';
 import Leesbediening from './Leesbediening';
 import { useBegrippen } from './Begrippen';
 import './adem-mobiel.css';
@@ -213,18 +214,30 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
     // In een schermvullende laag (niet het gebedsscherm, dat per stap wisselt): eerst de uitgang spelen (index.css,
     // .am-laag.is-sluitend), dan pas weg. Escape klikt ook op Terug; de terugknop van de telefoon gaat meteen.
     // Na terugvegen (is-weg) is het venster al weggegleden: meteen terug
+    // Bij "minder beweging" is de uitgang een korte vervaging (index.css). Tijdens de uitgang is de laag terug te grijpen:
+    // aanraken breekt het sluiten af en de laag veert terug (11-12-2026).
     const laag = e.currentTarget.closest<HTMLElement>('.am-laag:not(.gw):not(.is-weg)');
-    if (laag && !rustig()) {
+    if (laag) {
       e.preventDefault();
       if (laag.classList.contains('is-sluitend')) return;
+      losLaten(laag);
       laag.classList.add('is-sluitend');
-      setTimeout(() => {
+      const grijp = () => {
+        window.clearTimeout(klok);
+        laag.classList.remove('is-sluitend');
+        grijpTerug(laag);
+      };
+      laag.addEventListener('pointerdown', grijp, { once: true });
+      const klok = window.setTimeout(() => {
+        laag.removeEventListener('pointerdown', grijp);
         gaTerug();
         // Blijft de laag toch staan (zelfde adres), dan weer zichtbaar
         setTimeout(() => laag.classList.remove('is-sluitend'), 200);
       }, SLUITDUUR);
       return;
     }
+    // Terug op een pagina: de paginawissel schuift naar rechts weg (App.tsx)
+    if (!e.currentTarget.closest('.am-laag')) markeerTerug();
     if (!slim) return;
     e.preventDefault();
     gaTerug();

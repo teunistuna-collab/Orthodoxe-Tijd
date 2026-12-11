@@ -5,6 +5,17 @@ export function gaNaar(pagina: string) {
   window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
 
+// Richting van een paginawissel (App.tsx speelt hem als overgang, 11-12-2026): Terug op een pagina en de terugknop van de
+// telefoon gaan "terug" (de pagina schuift naar rechts weg), een link naar een pagina met Terug gaat "heen".
+let terugOp = -1e9;
+export const markeerTerug = () => {
+  terugOp = performance.now();
+};
+window.addEventListener('popstate', markeerTerug);
+export const netTerug = () => performance.now() - terugOp < 600;
+/** De tabs in de onderbalk: daartussen wisselen gaat meteen, zonder overgang (zoals in iOS). */
+export const TAB_PAGINAS = ['vandaag', 'kalender', 'bidden', 'cycli', 'meer'];
+
 // De vijf tabs van de app-mapping (mobile/docs/APP-MAPPING.md): Vandaag · Kalender · Bidden · Ontdek · Meer.
 // Adem en Etmaal horen bij Bidden én Ontdek; ze blijven bij de groep waarvandaan je kwam (standaard Ontdek).
 export type Groep = 'bidden' | 'ontdek';

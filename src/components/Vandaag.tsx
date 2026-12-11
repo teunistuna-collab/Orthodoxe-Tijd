@@ -16,7 +16,6 @@ import { dagThema, feestIcoonVanDag, feestVoorDag } from '../lib/feestdagen';
 import { LiturgicalPopup } from './CycleSections';
 import { actieveCyclus } from '../lib/seizoen';
 import { geboorteBannerTitel } from '../lib/geboortecyclus';
-import KaarsSierlijn from './KaarsSierlijn';
 import Kaarsgloed from './Kaarsgloed';
 import VandaagMobiel from './VandaagMobiel';
 import { useMobiel } from '../lib/desktop';
@@ -401,9 +400,12 @@ export default function Vandaag() {
         )}
       </div>
 
-      {/* E. Stilte: de kaars met sierlijn (uitgesneden, transparant; aangeleverd 6-12-2026), zodat hij in licht en donker past. */}
+      {/* E. Stilte: onderbanner met het olielampje op de steen (aangeleverd 11-12-2026), een eigen beeld voor licht en voor
+          donker (vandaag-mobiel.css wisselt ze; het verborgen beeld wordt niet geladen). */}
       <div className="vg-stilte">
-        <KaarsSierlijn />
+        {(['licht', 'donker'] as const).map((m) => (
+          <img key={m} className={`vg-onderbanner is-${m}`} src={`/images/vandaag/onderbanner-${m}-800.webp`} srcSet={`/images/vandaag/onderbanner-${m}-800.webp 800w, /images/vandaag/onderbanner-${m}-1600.webp 1600w`} sizes="(min-width: 960px) 730px, 100vw" alt="" aria-hidden="true" width={2000} height={667} loading="lazy" decoding="async" />
+        ))}
       </div>
       {/* Het feest van vandaag: icoon, tropaar (uitgelicht) en de korte betekenis, in het bestaande liturgische venster */}
       <LiturgicalPopup
