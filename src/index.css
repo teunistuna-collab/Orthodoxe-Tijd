@@ -689,7 +689,8 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 @media(max-width: 1023.98px){
   #top#top main :is(button,select,summary,.btn-pill,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:48px!important}
   #top#top main .v17-year-arrow{flex:0 0 44px!important;min-width:44px!important}
-  #top#top main a:has(>svg:only-child){padding:16px 12px;margin:-16px -12px;box-sizing:content-box}
+  /* Niet de Terug-knop: die heeft ook tekst, en de negatieve marge zette het pijltje op pagina's 12 px verder naar links dan in de lagen (10-12-2026) */
+  #top#top main a:has(>svg:only-child):not(.am-terug){padding:16px 12px;margin:-16px -12px;box-sizing:content-box}
 }
 @media(max-width:700px){
   #top#top .v15-cycle-timeline .timeline-label{font-size:10.5px!important;letter-spacing:.08em!important}
@@ -2485,3 +2486,15 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
 @keyframes laag-uit{to{opacity:0;transform:translateX(40px)}}
 .am-laag:not(.gw){animation-name:laag-in}
 .am-laag.is-sluitend{animation-name:laag-uit}
+
+/* Eén stijl voor mobiel (10-12-2026, review visuele consistentie). De regels stonden verspreid over de paginabestanden
+   met vier maten, twee gewichten en zeven bruintinten; #top×13 omdat ze tot #top×12 hoog gezet waren.
+   - Bidden: paginatitel 36 px zoals de andere pagina's met een kleine banner (ontwerp.css zette 38).
+   - Sectiekoppen in Cinzel-kapitalen: 13 px/600, spatiëring .14em, antiek bruin (5,1:1 op perkament). Het rood van
+     Psalter (.pm-kop) en het goud van de Pijlgebedkaart op Vandaag (.vm2-gebedlabel) blijven. De kleur alleen in het lichte ontwerp: donker en de
+     avondweergave van de leeslagen houden hun eigen kleur. !important omdat de paginabestanden kleur en maat zo zetten. */
+@media (max-width: 767.98px) {
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .bd-titel { font-size: 36px; }
+  #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vm2-gebedlabel, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label) { font-size: 13px !important; font-weight: 600 !important; letter-spacing: .14em !important; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label):not(.pm-kop) { color: #7a5a2a !important; }
+}

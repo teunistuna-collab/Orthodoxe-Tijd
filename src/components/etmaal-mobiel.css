@@ -73,10 +73,8 @@
 .em-kathisma .am-label { margin: 0 0 8px; }
 .em-laag :is(.em-nu, .em-kaart, .em-psalm):focus-visible, .em-lijst a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* Leesweergave van Etmaal: titel in inkt, ondertitel direct eronder (mock-up scherm 3) */
-#top#top#top#top#top#top#top#top#top#top#top .em-lees .am-lees-titel { color: var(--inkt) !important; }
+/* Leesweergave van Etmaal: ondertitel direct onder de titel (mock-up scherm 3); de titel staat sinds 10-12-2026 in alle leeslagen in inkt (adem-mobiel.css) */
 .am-lees-ondertitel { margin: 4px 0 0; font-family: var(--font-lees); font-size: 19px; text-align: center; color: var(--gedempt); }
-html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .em-lees .am-lees-titel { color: #e9dcc0 !important; }
 
 /* De diensttekst (DienstTekst.tsx) in de leesweergave */
 #top#top#top#top#top#top#top#top#top .em-dienst-pdf .etmaal-pdf p { margin: 0 !important; font-family: var(--font-lees); font-size: 17px; line-height: 1.55; color: var(--inkt); }
@@ -96,9 +94,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top .em-dienst-pdf .etmaal-pdf 
 .em-tijd { flex: none; margin-right: 8px; font-family: var(--font-lees); font-size: 15px; font-variant-numeric: lining-nums; color: #5d4630; }
 .em-dienst-tijd { margin: 8px 0 0; font-family: var(--font-titel); font-size: 13px; letter-spacing: .16em; color: #ecc97e; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 
-/* Leesweergave: de kopbalk met Terug en Aa blijft bovenaan staan */
-#top#top#top#top#top#top#top#top .em-lees > .am-kop { position: sticky; top: 0; z-index: 6; background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 1px 0 rgba(172, 121, 47, .3); }
-html.lees-nacht #top#top#top#top#top#top#top#top .em-lees > .am-kop { background: var(--nacht-vlak, #0e1722); box-shadow: 0 1px 0 rgba(224, 183, 101, .2); }
+/* Leesweergave: de kopbalk blijft bovenaan staan; sinds 10-12-2026 voor alle leeslagen (adem-mobiel.css, .am-lees > .am-kop) */
 
 /* Psalmen van dit moment als links */
 #top#top#top#top#top#top#top#top .em-psalmlinks a { color: #6e4a20 !important; text-decoration: underline; text-decoration-color: rgba(172, 121, 47, .5); text-underline-offset: 3px; }

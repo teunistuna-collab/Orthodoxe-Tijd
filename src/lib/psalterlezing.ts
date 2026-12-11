@@ -274,3 +274,7 @@ export const STATUS_TEKST: Record<Status, string | null> = {
   geen: 'Geen kathisma; de vaste psalmen van de dienst blijven.',
   onbekend: 'Raadpleeg het liturgische rooster.',
 };
+
+/** De lezingen als gewone tekst: "kathisma 4, kathisma 5" (Psalterlezing.tsx, Vandaag). */
+export const lezingTekst = (ls: Lezing[]): string =>
+  ls.map((l) => (l.soort === 'keuze' ? lezingTekst(l.opties).replace(', ', ' of ') : l.soort === 'polyeleos' ? 'Polyeleos' : `kathisma ${l.nr}${l.soort === 'deel' ? `, deel ${l.deel}` : ''}`)).join(', ');

@@ -7,7 +7,7 @@
 .pm-banner:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .05) 22%, rgba(10, 5, 2, .15) 50%, rgba(10, 5, 2, .82)); }
 .pm-merk { position: absolute; top: 18px; left: 0; right: 0; z-index: 2; text-align: center; }
 .pm-banner-tekst { position: relative; z-index: 2; padding: 0 16px 16px; text-align: center; }
-#top#top#top#top#top#top#top#top#top#top .pm-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 44px; font-weight: 400; line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--am-ivoor, #f6ead2) !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
+#top#top#top#top#top#top#top#top#top#top .pm-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 42px; font-weight: 400; line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--am-ivoor, #f6ead2) !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
 .pm-papier { padding: 16px 12px 24px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; text-align: left; }
 #top#top#top#top#top#top#top#top .pm-zoek { display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 0 0 12px; padding: 0 12px; border: 1px solid rgba(185, 148, 85, .55); border-radius: 4px; background: rgba(255, 250, 238, .7); }
 .pm-zoek svg { flex: none; width: 20px; height: 20px; color: var(--gedempt); }
@@ -160,7 +160,7 @@ html.lees-nacht .pm-blader-nr { color: rgba(234, 220, 198, .7); }
 .ot-psalmen.pm .pm-aantal { margin: 4px 4px 8px; }
 
 /* Inleiding bovenaan de beginpagina (goedgekeurd 30-10-2026) */
-#top#top#top#top#top#top#top#top main .pm-alle-pagina .pm-intro { margin: 16px 0 16px; padding: 0 8px; font-family: var(--font-lees); font-size: 17px; font-style: italic; line-height: 1.5; text-align: center; color: #4f4030; }
+#top#top#top#top#top#top#top#top main .pm-alle-pagina .pm-intro { margin: 16px 0 16px; padding: 0 8px; font-family: var(--font-lees); font-size: 17px; font-style: italic; line-height: 1.5; text-align: center; color: var(--gedempt); }
 
 /* Kathisma-knoppen bij "Vandaag in het Psalter": tikvlak van 44 px */
 .pm-papier .psl a.psl-kathisma { min-height: 48px; }

@@ -1,52 +1,71 @@
-/* Welkomstvenster (KalenderUitleg.tsx): perkament met een dunne gouden rand en hoeksieraden, het kruis en "Welkom",
-   kalender en traditie naast elkaar met een gouden scheidingslijn, en "Verder naar vandaag" in nachtblauw.
-   De #top-reeks overschrijft de algemene knop- en labelregels uit index.css. */
+/* Welkomstvenster (KalenderUitleg.tsx). Web: perkament met een dunne gouden rand en hoeksieraden, "Welkom",
+   de twee kalenderkaarten en "Verder naar vandaag" in nachtblauw. Mobiel (11-12-2026): schermvullend in de opbouw van de
+   site, de Christus in kaarslicht bovenaan met de titel erover, daaronder perkament met een afgeronde overgang.
+   Het perkament blijft ook in de donkere weergave licht: alle kleuren staan hier vast (inkt #2e2014, gedempt #6a5a48 en
+   goud #7a5a2a op perkament #f3e4c6: 13,9:1, 5,6:1 en 5,1:1), met #top×13 en !important boven de regels van donker.css. */
 .ku-achter { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6, 14, 24, .62); backdrop-filter: blur(6px); }
-.ku-venster { position: relative; width: min(780px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 32px 48px 24px; border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / cover; box-shadow: 0 24px 60px rgba(6, 14, 24, .5), inset 0 0 0 6px rgba(246, 231, 201, .55), inset 0 0 0 7px rgba(172, 121, 47, .45); text-align: center; color: var(--nachtblauw); outline: none; }
+.ku-venster { position: relative; width: min(780px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 32px 48px 24px; border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / cover; box-shadow: 0 24px 60px rgba(6, 14, 24, .5), inset 0 0 0 6px rgba(246, 231, 201, .55), inset 0 0 0 7px rgba(172, 121, 47, .45); text-align: center; color: #2e2014; outline: none; color-scheme: light; }
 .ku-hoek { position: absolute; width: 46px; height: auto; pointer-events: none; }
 .ku-hoek-lb { top: 10px; left: 10px; }
 .ku-hoek-rb { top: 10px; right: 10px; transform: scaleX(-1); }
 .ku-hoek-lo { bottom: 10px; left: 10px; transform: scaleY(-1); }
 .ku-hoek-ro { right: 10px; bottom: 10px; transform: scale(-1, -1); }
-#top#top#top#top#top#top#top#top .ku-sluit { position: absolute; top: 16px; right: 18px; z-index: 1; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; min-height: 48px !important; padding: 0; border: 0 !important; border-radius: 50%; background: none !important; box-shadow: none !important; color: var(--nachtblauw) !important; cursor: pointer; }
+#top#top#top#top#top#top#top#top .ku-sluit { position: absolute; top: 16px; right: 18px; z-index: 3; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; min-height: 48px !important; padding: 0; border: 0 !important; border-radius: 50%; background: none !important; box-shadow: none !important; color: #0b1b2a !important; cursor: pointer; }
 .ku-sluit svg { width: 26px; height: 26px; stroke-width: 1.6; }
-.ku-kruis { display: block; width: 34px; height: auto; margin: 0 auto; }
-.ku-merk { margin: 8px 0 0; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--goud-pijl); }
-#top#top#top#top#top#top#top .ku-titel { margin: 8px 0 0; font-family: var(--font-lees) !important; font-size: clamp(40px, 7vw, 54px); font-weight: 500; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--nachtblauw); }
-.ku-onder { margin: 8px 0 0; font-family: var(--font-lees); font-size: clamp(18px, 2.6vw, 23px); font-style: italic; line-height: 1.3; color: #6b4a22; }
-.ku-sierlijn { display: block; width: min(60%, 260px); height: auto; margin: 16px auto 16px; }
+#top#top#top#top#top#top#top#top .ku-sluit:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
 
-.ku-kolommen { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 32px; align-items: start; text-align: left; }
-.ku-kolommen:not(:has(.ku-scheiding)) { grid-template-columns: minmax(0, 360px); justify-content: center; } /* alleen de kalender (de traditie volgt later) */
-.ku-groep { min-width: 0; margin: 0; padding: 0; border: 0; }
-.ku-groep legend { width: 100%; margin: 0 0 12px; padding: 0; font-family: var(--font-lees); font-size: 28px; font-weight: 500; line-height: 1.1; text-align: center; color: var(--nachtblauw); }
-.ku-scheiding { position: relative; align-self: stretch; width: 1px; margin-top: 8px; background: rgba(172, 121, 47, .6); }
-.ku-scheiding::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; background: var(--goud); transform: translate(-50%, -50%) rotate(45deg); }
-.ku-keuze { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 8px 16px; border: 1px solid rgba(172, 121, 47, .55); border-radius: 3px; background: rgba(255, 250, 238, .3); font-family: var(--font-lees); font-size: 20px; line-height: 1.2; color: var(--nachtblauw); cursor: pointer; transition: background-color .15s; }
-.ku-keuze + .ku-keuze { margin-top: 12px; }
-.ku-keuze:hover { background: rgba(255, 251, 236, .6); }
-.ku-keuze:has(input:checked) { border-color: var(--kaartrand); background: rgba(222, 186, 120, .32); font-weight: 500; }
-.ku-keuze:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-#top#top#top#top#top#top#top .ku-keuze input { flex: none; appearance: none; width: 24px; height: 24px; min-height: 0 !important; margin: 0; border: 1.5px solid #a8752c; border-radius: 50%; background: rgba(255, 249, 235, .7); cursor: pointer; outline: none; }
-#top#top#top#top#top#top#top .ku-keuze input:checked { background: radial-gradient(circle, #8a1620 0 6px, transparent 6.5px), rgba(255, 249, 235, .7); }
+/* Kop: web alleen tekst; het beeld is voor mobiel */
+.ku-beeld { display: none; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-merk { margin: 8px 0 0; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: #7a5a2a !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-titel { margin: 8px 0 0; font-family: var(--font-lees) !important; font-size: clamp(40px, 7vw, 54px); font-weight: 500; line-height: 1; letter-spacing: 0; text-transform: none; color: #0b1b2a !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-onder { margin: 8px 0 0; font-family: var(--font-lees); font-size: clamp(18px, 2.6vw, 23px); font-style: italic; line-height: 1.3; color: #6b4a22 !important; }
+.ku-sierlijn { display: block; width: min(60%, 260px); height: auto; margin: 16px auto; }
 
-#top#top#top#top#top#top#top#top .ku-verder { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-width: min(100%, 300px); min-height: 56px !important; margin: 24px auto 0; padding: 0 40px; border: 1px solid #c49b62 !important; border-radius: 3px !important; background: linear-gradient(180deg, #14304b, var(--nachtblauw)) !important; box-shadow: inset 0 0 0 2px rgba(201, 154, 69, .3), 0 4px 12px rgba(6, 14, 24, .3) !important; font-family: var(--font-lees) !important; font-size: 22px !important; font-weight: 500; letter-spacing: 0 !important; text-transform: none !important; color: var(--ivoor) !important; cursor: pointer; }
+/* De twee kalenders: kaarten zoals bij Instellingen › Kalendertraditie (naam, uitleg, gouden vinkje); de hele kaart is
+   het keuzevlak, het rondje zelf is onzichtbaar maar blijft met Tab en de pijltjes bedienbaar */
+.ku-groep { width: min(100%, 440px); min-width: 0; margin: 0 auto; padding: 0; border: 0; text-align: left; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-groep legend { width: 100%; margin: 0 0 8px; padding: 0; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .14em; line-height: 1.3; text-align: center; text-transform: uppercase; color: #7a5a2a !important; }
+.ku-keuze { position: relative; display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 16px; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .7); box-shadow: 0 2px 6px rgba(60, 35, 15, .14); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, box-shadow .15s; }
+.ku-keuze + .ku-keuze { margin-top: 8px; }
+.ku-keuze:active { background: #f6ead2; }
+.ku-keuze:has(input:checked) { background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85), 0 2px 6px rgba(60, 35, 15, .14); }
+.ku-keuze:has(input:focus-visible) { outline: 3px solid #7d5218; outline-offset: 2px; }
+#top#top#top#top#top#top#top .ku-keuze input { position: absolute; width: 1px; height: 1px; min-height: 0 !important; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.ku-keuze-tekst { display: grid; flex: 1 1 auto; gap: 4px; min-width: 0; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-keuze-tekst b { font-family: var(--font-lees); font-size: 20px; font-weight: 500; line-height: 1.2; color: #2e2014 !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-keuze-tekst span { font-family: var(--font-lees); font-size: 15px; line-height: 1.4; color: #6a5a48 !important; }
+.ku-vink { flex: none; width: 22px; height: 22px; color: #8a5f2c; visibility: hidden; }
+.ku-keuze:has(input:checked) .ku-vink { visibility: visible; }
+
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-verder { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-width: min(100%, 300px); min-height: 56px !important; margin: 24px auto 0; padding: 0 40px; border: 1px solid #c49b62 !important; border-radius: 3px !important; background: linear-gradient(180deg, #14304b, #0b1b2a) !important; box-shadow: inset 0 0 0 2px rgba(201, 154, 69, .3), 0 4px 12px rgba(6, 14, 24, .3) !important; font-family: var(--font-lees) !important; font-size: 22px !important; font-weight: 500; letter-spacing: 0 !important; text-transform: none !important; color: #f6ead2 !important; cursor: pointer; }
 #top#top#top#top#top#top#top#top .ku-verder:hover { filter: brightness(1.12); }
-#top#top#top#top#top#top#top#top .ku-verder:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+#top#top#top#top#top#top#top#top .ku-verder:focus-visible { outline: 3px solid #7d5218; outline-offset: 3px; }
 .ku-verder svg { width: 22px; height: 22px; }
-.ku-noot { margin: 16px 0 0; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: var(--gedempt); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .ku-noot { margin: 16px 0 0; font-family: var(--font-lees); font-size: 16px; font-style: italic; line-height: 1.4; color: #6a5a48 !important; }
 
-/* Smal scherm: kalender en traditie onder elkaar, de scheiding als liggende lijn */
-@media (max-width: 600px) {
-  .ku-venster { padding: 32px 16px 24px; }
-  .ku-hoek { width: 32px; }
-  .ku-kolommen { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
-  .ku-scheiding { width: auto; height: 1px; margin: 0 24px; }
-  .ku-groep legend { font-size: 24px; }
-  .ku-keuze { min-height: 48px; font-size: 18px; }
-  .ku-keuze + .ku-keuze { margin-top: 8px; }
-  .ku-sierlijn { margin: 12px auto 16px; }
-  #top#top#top#top#top#top#top#top .ku-verder { margin-top: 24px; }
-  #top#top#top#top#top#top#top#top .ku-verder { width: 100%; padding: 0 16px; font-size: 20px !important; }
+/* Mobiel: schermvullend. Bovenaan de Christus in kaarslicht (zoals Vandaag), met merk en "Welkom" erover (geen kruis: dat viel over het gezicht, 11-12-2026) op een
+   zachte verduistering; daaronder het perkament dat met afgeronde hoeken over het beeld schuift. */
+@media (max-width: 767.98px) {
+  .ku-achter { align-items: stretch; padding: 0; background: #120a06; backdrop-filter: none; }
+  .ku-venster { display: flex; flex-direction: column; width: 100%; height: 100dvh; max-height: none; padding: 0; border: 0; border-radius: 0; background: #120a06; box-shadow: none; overscroll-behavior: contain; }
+  .ku-hoek { display: none; }
+  #top#top#top#top#top#top#top#top .ku-sluit { top: calc(8px + env(safe-area-inset-top)); right: 8px; background: rgba(12, 6, 2, .35) !important; color: #f6ead2 !important; }
+  #top#top#top#top#top#top#top#top .ku-sluit:focus-visible { outline-color: #e8b54f; }
+  .ku-kop { position: relative; flex: none; height: clamp(304px, 44dvh, 440px); overflow: hidden; }
+  .ku-beeld { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  .ku-kop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 6, 2, .4) 0, rgba(12, 6, 2, 0) 24%, rgba(12, 6, 2, .1) 48%, rgba(12, 6, 2, .85) 100%); }
+  .ku-kopje { position: absolute; right: 16px; bottom: 40px; left: 16px; z-index: 1; }
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-merk { color: #e8c27a !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-titel { font-size: 48px; color: #f6ead2 !important; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-onder { font-size: 18px; color: #ead9b8 !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+  .ku-papier { position: relative; z-index: 2; flex: 1 0 auto; margin-top: -24px; padding: 8px 16px calc(24px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+  .ku-sierlijn { margin: 8px auto 16px; }
+  /* Mobiel geen nachtblauw: de knop als perkament met een gouden rand, zoals de knoppen in de leeslagen */
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-verder { width: 100%; padding: 0 16px; border-color: #b8913f !important; border-radius: 6px !important; background: linear-gradient(180deg, #fbf1dc, #efdcb4) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 2px 6px rgba(60, 35, 15, .18) !important; font-size: 20px !important; color: #4a2f14 !important; }
+  #top#top#top#top#top#top#top#top .ku-verder:active { filter: brightness(.95); }
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-noot { font-size: 15px; text-align: center; }
+}
+@media (max-width: 767.98px) and (max-height: 640px) {
+  .ku-kop { height: 256px; }
 }
 @media (prefers-reduced-motion: reduce) { .ku-keuze { transition: none; } }

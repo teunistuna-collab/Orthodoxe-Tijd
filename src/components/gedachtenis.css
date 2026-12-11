@@ -43,9 +43,9 @@
 /* "+ Naam toevoegen" onder de bidknop: een stille tekstknop in diep goud */
 #top#top#top#top#top#top#top#top#top .gd-plus { display: block; min-height: 48px; margin: 4px auto 8px; padding: 0 16px; border: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 17px; color: #7d5218; text-decoration: underline; text-decoration-color: rgba(125, 82, 24, .4); text-underline-offset: 4px; cursor: pointer; }
 /* Het venster voor een nieuwe naam (ToevoegVenster): klein perkament in het midden; de pagina erachter zacht en wazig */
-.gd-venster { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(172, 121, 47, .7); border-radius: 8px; background: #f3e2bd url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: 0 24px 48px rgba(27, 13, 9, .35); color: #2b1d12; }
+.gd-venster { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(172, 121, 47, .7); border-radius: 12px; background: #f3e2bd url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: 0 24px 48px rgba(27, 13, 9, .35); color: #2b1d12; }
 .gd-venster-binnen { position: relative; padding: 24px 16px 16px; }
-.gd-venster h2 { margin: 0 40px; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.2; text-align: center; }
+.gd-venster h2 { margin: 0 40px; font-family: var(--font-lees); font-size: 24px; font-weight: 500; line-height: 1.2; text-align: center; }
 .gd-venster-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 15px; text-align: center; color: #6b5b45; }
 #top#top#top#top#top#top#top#top#top .gd-venster-sluit { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 48px; min-height: 48px; height: 48px; padding: 0; border: 1px solid rgba(172, 121, 47, .5); border-radius: 50%; background: rgba(250, 241, 222, .8); box-shadow: none; color: #5d4630; }
 .gd-venster-sluit svg { width: 20px; height: 20px; }

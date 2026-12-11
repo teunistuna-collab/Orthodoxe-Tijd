@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { WEEKDAGEN, formatDag, parseYmd, type Mode } from '../lib/kalender';
-import { STATUS_TEKST, psalterlezing, tekstBeschikbaar, type Dienst, type Lezing, type Psalterlezing as Uitkomst } from '../lib/psalterlezing';
+import { STATUS_TEKST, lezingTekst, psalterlezing, tekstBeschikbaar, type Dienst, type Lezing, type Psalterlezing as Uitkomst } from '../lib/psalterlezing';
 import './psalterlezing.css';
 
 // De psalterlezing (lib/psalterlezing.ts) als compact blok: op Vandaag (Metten en Vespers), in het etmaal (één dienst)
@@ -37,9 +37,6 @@ const beschikbaarheid = (lezingen: Lezing[]) => {
   if (stand.every((s) => s === 'nee')) return 'Tekst nog niet beschikbaar.';
   return stand.every((s) => s === 'ja') ? null : 'Nog niet alle teksten zijn beschikbaar.';
 };
-
-const lezingTekst = (ls: Lezing[]): string =>
-  ls.map((l) => (l.soort === 'keuze' ? lezingTekst(l.opties).replace(', ', ' of ') : l.soort === 'polyeleos' ? 'Polyeleos' : `kathisma ${l.nr}${l.soort === 'deel' ? `, deel ${l.deel}` : ''}`)).join(', ');
 
 /** Eén dienst: de lezingen of de status, met de toelichting. */
 export function PsalterDienst({ r, onKies, naam = true, verberg = [] }: { r: Uitkomst; onKies?: () => void; naam?: boolean; verberg?: string[] }) {

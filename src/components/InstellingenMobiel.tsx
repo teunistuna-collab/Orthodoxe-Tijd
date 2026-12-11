@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { Bell, BookOpen, CalendarDays, Check, ChevronRight, Clock, Info, Lock, Sun } from 'lucide-react';
-import type { Mode } from '../lib/kalender';
+import { KALENDER_KEUZES } from '../lib/kalender';
 import { useApp } from '../lib/context';
 import { MAX_LENGTE, STANDAARD_PIJLGEBED, bewaarPijlgebed, useEigenPijlgebed } from '../lib/pijlgebed';
 import { useLeesvoorkeur, zetKleur, zetStap, type Kleurweergave } from '../lib/leesvoorkeur';
@@ -54,11 +54,9 @@ const KLEUREN: Array<{ id: Kleurweergave; label: string; onder: string }> = [
   { id: 'donker', label: 'Donker', onder: 'Ivoor tekst op warm donker, voor de avond' },
 ];
 
-// Dezelfde twee kalenders en uitleg als de desktopversie (Instellingen.tsx).
-const KALENDERS: Array<{ id: Mode; naam: string; uitleg: string }> = [
-  { id: 'oud', naam: 'Juliaanse kalender', uitleg: 'Gebruikt in de meeste Orthodoxe kerken. Kerstmis valt dan op 7 januari.' },
-  { id: 'nieuw', naam: 'Gregoriaanse kalender', uitleg: 'Gebruikt door enkele Orthodoxe kerken: de vaste feesten op de nieuwe datum, Pascha blijft juliaans. Kerstmis valt dan op 25 december.' },
-];
+// Dezelfde twee kalenders en uitleg als de desktopversie (Instellingen.tsx), ook in het welkomstvenster: lib/kalender.ts
+const KALENDERS = KALENDER_KEUZES;
+
 
 const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);

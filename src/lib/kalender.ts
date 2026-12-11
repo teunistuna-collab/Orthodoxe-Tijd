@@ -121,6 +121,12 @@ export function formatKerkLang(civil: Date, mode: Mode): string {
 }
 /** Naam van de kalendertraditie, zoals in Instellingen. */
 export const KALENDER_NAAM: Record<Mode, string> = { oud: 'juliaanse kalender', nieuw: 'gregoriaanse kalender' };
+
+/** De twee kalenders met hun uitleg: Instellingen (mobiel) en het welkomstvenster (KalenderUitleg.tsx). */
+export const KALENDER_KEUZES: Array<{ id: Mode; naam: string; uitleg: string }> = [
+  { id: 'oud', naam: 'Juliaanse kalender', uitleg: 'Gebruikt in de meeste Orthodoxe kerken. Kerstmis valt dan op 7 januari.' },
+  { id: 'nieuw', naam: 'Gregoriaanse kalender', uitleg: 'Gebruikt door enkele Orthodoxe kerken: de vaste feesten op de nieuwe datum, Pascha blijft juliaans. Kerstmis valt dan op 25 december.' },
+];
 /** De actieve kalender en de kerkelijke datum als ondergeschikte regel onder de gewone datum, overal hetzelfde (19-11-2026):
  *  "Juliaans · kerkelijk 1 november"; bij de gregoriaanse kalender vallen de datums samen: "Gregoriaans". */
 export function kerkRegel(civil: Date, mode: Mode): string {

@@ -80,7 +80,7 @@ export interface VandaagMobielProps {
   uur: { titel: string; href: string; onder: string; kernvers: string; open: () => void };
   vasten: { groep: VastenGroep | null; open: () => void };
   feest: { label: string; naam: string; meer: number; open: () => void; naamdagen?: { tekst: string; open: () => void }[] };
-  lezingen: { lijst: HtcLezingRef[] | undefined; geladen: boolean; open: () => void };
+  lezingen: { lijst: HtcLezingRef[] | undefined; geladen: boolean; open: () => void; lees: (l: HtcLezingRef) => void };
   ritme: Klik;
   /** De aftelling naar het eerstvolgende grote feest (lib/aftellen.ts) */
   aftelling: Aftelling;
@@ -88,10 +88,23 @@ export interface VandaagMobielProps {
   cyclus?: CyclusKaart | null;
   /** Tijdens de Pascha- en Geboortecyclus: de betekenis van vandaag (BetekenisVanVandaag), zoals op het web */
   betekenis?: ReactNode;
+  /** Tropaar van de dag (feest, Paastijd, Geboorte, Theofanie); null op een dag zonder aangeleverd tropaar */
+  tropaar: { soort: string; tekst: string } | null;
+  /** Het thema van de weekdag ("Donderdag · De heilige apostelen …"), van de liturgische dag */
+  weekthema: string;
+  /** De kathisma's van vandaag (lib/psalterlezing.ts) */
+  psalter: { metten: string; vespers: string; href: string };
+  /** Aantal eigen namen per lijst (Gedachtenis); op zaterdag de ontslapenen voorop */
+  gedachtenis: { levenden: number; ontslapenen: number; zaterdag: boolean };
 }
 
-export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus }: VandaagMobielProps) {
-  const refs = (lezingen.lijst ?? []).slice(0, 2).map((l) => vertaalRef(l.ref));
+export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus, tropaar, weekthema, psalter, gedachtenis }: VandaagMobielProps) {
+  const refs = (lezingen.lijst ?? []).slice(0, 2);
+  const tropaarSoort = tropaar?.soort.replace(/^Tropaar( · |$)/, '');
+  const namenRegel = [
+    gedachtenis.levenden ? `${gedachtenis.levenden} ${gedachtenis.levenden === 1 ? 'levende' : 'levenden'}` : '',
+    gedachtenis.ontslapenen ? `${gedachtenis.ontslapenen} ${gedachtenis.ontslapenen === 1 ? 'ontslapene' : 'ontslapenen'}` : '',
+  ].filter(Boolean).join(' · ');
   const bidden = usePijlgebedOpen();
   const duur = cyclus ? daysBetween(cyclus.van, cyclus.tot) + 1 : 0;
   const dagNr = cyclus ? Math.min(duur, Math.max(1, daysBetween(cyclus.van, dag.civil) + 1)) : 0;
@@ -126,13 +139,49 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
         )}
       </li>
       <li>
-        <Kaart className="vm2-rij" href="#kalender" onClick={lezingen.open}>
+        {/* Schriftlezingen (10-12-2026): elke lezing opent meteen de tekst; "Alle lezingen van de dag" het venster met alle */}
+        {refs.length ? (
+          <div className="vm2-rij vm2-rij-lezingen">
+            <span className="vm2-icoon" aria-hidden="true">
+              <img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />
+            </span>
+            <span className="vm2-tekst">
+              <h2 className="vm2-label">Schriftlezingen</h2>
+              {refs.map((l) => (
+                <button key={l.ref + l.tag} type="button" className="vm2-lezing" onClick={() => lezingen.lees(l)}>
+                  <b>{vertaalRef(l.ref).replace(/(\d)-(\d)/g, '$1–$2')}</b>
+                  <ChevronRight className="vm2-pijl" aria-hidden="true" />
+                </button>
+              ))}
+              <Kaart className="vm2-lezing vm2-lezing-alle" href="#kalender" onClick={lezingen.open}>
+                <span>Alle lezingen van de dag</span>
+                <ChevronRight className="vm2-pijl" aria-hidden="true" />
+              </Kaart>
+            </span>
+          </div>
+        ) : (
+          <Kaart className="vm2-rij" href="#kalender" onClick={lezingen.open}>
+            <span className="vm2-icoon" aria-hidden="true">
+              <img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />
+            </span>
+            <span className="vm2-tekst">
+              <h2 className="vm2-label">Schriftlezingen</h2>
+              <span>{lezingen.geladen ? roosterMelding(kerkDag.ymd) : 'Lezingen worden geladen…'}</span>
+            </span>
+            <ChevronRight className="vm2-pijl" aria-hidden="true" />
+          </Kaart>
+        )}
+      </li>
+      <li>
+        {/* Psalter vandaag (10-12-2026): de kathisma's van de Metten en de Vespers; een tik opent het eerste kathisma */}
+        <Kaart className="vm2-rij" href={psalter.href}>
           <span className="vm2-icoon" aria-hidden="true">
-            <img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />
+            <img src={`${ICONEN}/05_lezingen_boek.webp`} alt="" width={68} height={63} decoding="async" />
           </span>
           <span className="vm2-tekst">
-            <h2 className="vm2-label">Schriftlezingen</h2>
-            {refs.length ? refs.map((r) => <b key={r}>{r.replace(/(\d)-(\d)/g, '$1–$2')}</b>) : <span>{lezingen.geladen ? roosterMelding(kerkDag.ymd) : 'Lezingen worden geladen…'}</span>}
+            <h2 className="vm2-label">Psalter vandaag</h2>
+            <b>Metten: {psalter.metten}</b>
+            <span>Vespers: {psalter.vespers}</span>
           </span>
           <ChevronRight className="vm2-pijl" aria-hidden="true" />
         </Kaart>
@@ -146,6 +195,8 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           <span className="vm2-tekst">
             <h2 className="vm2-label">Het kerkelijk jaar</h2>
             <b>{kerkDag.seizoen}</b>
+            {/* Het thema van de weekdag (10-12-2026), zoals op het web */}
+            <span>{weekthema}</span>
             {(kerkDag.toon || !cyclus) && <span>{[kerkDag.toon ? `Toon ${kerkDag.toon}` : '', cyclus ? '' : aftelRegel].filter(Boolean).join(' · ')}</span>}
           </span>
           <ChevronRight className="vm2-pijl" aria-hidden="true" />
@@ -177,7 +228,26 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </Kaart>
+        {/* Gedachtenis (10-12-2026): de eigen namen van levenden en ontslapenen; op zaterdag de ontslapenen voorop */}
+        <a className="vm2-gebedrij" href="#gedachtenis">
+          <span className="vm2-gebedtekst">
+            <h2 className="vm2-gebedlabel">Gedachtenis</h2>
+            <b className="vm2-gebedtitel">{gedachtenis.zaterdag ? 'Gedenk de ontslapenen' : 'Gedenk je namen'}</b>
+            <span className="vm2-gebedonder">{namenRegel || 'Bid voor levenden en ontslapenen'}</span>
+            <span className="vm2-gebedactie">{namenRegel ? 'Open je namen' : 'Voeg namen toe'}</span>
+          </span>
+          <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
+        </a>
       </div>
+
+      {/* Tropaar van de dag (10-12-2026): boven de periode, de tekst zelf om te bidden; alleen als er een tropaar is */}
+      {tropaar && (
+        <section className="vm2-gloed vm2-tropaar" aria-labelledby="vm2-tropaar-kop">
+          <h2 id="vm2-tropaar-kop" className="vm2-gebedlabel">Tropaar van de dag</h2>
+          {tropaarSoort && <p className="vm2-tropaar-soort">{tropaarSoort}</p>}
+          <p className="vm2-tropaar-tekst">{tropaar.tekst}</p>
+        </section>
+      )}
 
       {/* Periode, De liturgische dag en De betekenis van vandaag: elk een eigen vlak (.vm2-gloed) waar in donker een zachte
           goudgloed over valt, als kaarslicht van linksboven (vandaag-mobiel.css) */}

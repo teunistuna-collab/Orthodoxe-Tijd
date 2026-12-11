@@ -1,21 +1,21 @@
 import { useEffect, useRef } from 'react';
-import { ChevronRight, X } from 'lucide-react';
+import { Check, ChevronRight, X } from 'lucide-react';
 import { useApp } from '../lib/context';
-import type { Mode } from '../lib/kalender';
+import { KALENDER_KEUZES } from '../lib/kalender';
 import { vergrendelScroll } from '../lib/scrollLock';
 import { useTerugSluit } from '../lib/terug';
 import { useSluiten } from '../lib/sluiten';
 import { houdFocusBinnen } from '../lib/focus';
 import './welkom.css';
 
-const KALENDERS: { id: Mode; label: string }[] = [
-  { id: 'oud', label: 'Juliaans' },
-  { id: 'nieuw', label: 'Gregoriaans' },
-];
-
-// Welkomstvenster bij het eerste bezoek: de kalender (Oud/Nieuw, direct toegepast zoals in Instellingen), met "Verder naar
-// vandaag". De keuze voor een traditie komt terug zodra er andere tradities zijn (Instellingen: "Binnenkort"). Eigen venster op perkament met gouden hoeksieraden (welkom.css); Escape, de terugknop en
-// een klik buiten het venster sluiten het, net als de andere vensters (lib/terug.ts).
+// Welkomstvenster bij het eerste bezoek: de kalender (direct toegepast zoals in Instellingen), met "Verder naar vandaag".
+// De keuze voor een traditie komt terug zodra er andere tradities zijn (Instellingen: "Binnenkort").
+// Mobiel (11-12-2026): schermvullend in de opbouw van de site, de Christus in kaarslicht van Vandaag bovenaan met
+// "Welkom", daaronder perkament met een zacht afgeronde overgang en dezelfde twee kalenderkaarten (naam, uitleg, gouden
+// vinkje) als bij Instellingen › Kalendertraditie. Web: het venster op perkament met gouden hoeksieraden. Het perkament
+// blijft ook in de donkere weergave licht met inkt en goud (welkom.css), zodat alles leesbaar is.
+// Escape, de terugknop, het kruisje en een klik buiten het venster sluiten het; dan blijft de juliaanse kalender staan en
+// komt het venster niet terug (App.tsx).
 export default function KalenderUitleg({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { mode, setMode } = useApp();
   const vensterRef = useRef<HTMLDivElement | null>(null);
@@ -52,28 +52,37 @@ export default function KalenderUitleg({ open, onClose }: { open: boolean; onClo
           <X aria-hidden="true" />
         </button>
 
-        <img className="ku-kruis" src="/images/ui/kruis.webp" alt="" aria-hidden="true" width={218} height={256} />
-        <p className="ku-merk">Orthodoxe Tijd</p>
-        <h2 id="ku-titel" className="ku-titel">Welkom</h2>
-        <p className="ku-onder">Een weg door de tijd, een leven met Christus.</p>
-        <img className="ku-sierlijn" src="/images/vandaag/sierlijn.svg" alt="" aria-hidden="true" width={480} height={40} />
+        <div className="ku-kop">
+          {/* Mobiel: dezelfde kop als Vandaag ("Christus Pantocrator in kaarslicht", aangeleverd); web verborgen */}
+          <img className="ku-beeld" src="/images/vandaag/christus-kaarslicht-800.webp" srcSet="/images/vandaag/christus-kaarslicht-800.webp 800w, /images/vandaag/christus-kaarslicht-1086.webp 1086w" sizes="100vw" alt="" aria-hidden="true" width={1086} height={1003} decoding="async" />
+          <div className="ku-kopje">
+            <p className="ku-merk">Orthodoxe Tijd</p>
+            <h2 id="ku-titel" className="ku-titel">Welkom</h2>
+            <p className="ku-onder">Een weg door de tijd, een leven met Christus.</p>
+          </div>
+        </div>
 
-        <div className="ku-kolommen">
+        <div className="ku-papier">
+          <img className="ku-sierlijn" src="/images/vandaag/sierlijn.svg" alt="" aria-hidden="true" width={480} height={40} />
           <fieldset className="ku-groep">
-            <legend>Kalender</legend>
-            {KALENDERS.map(({ id, label }) => (
+            <legend>Kies je kalender</legend>
+            {KALENDER_KEUZES.map(({ id, naam, uitleg }) => (
               <label key={id} className="ku-keuze">
                 <input type="radio" name="ku-kalender" value={id} checked={mode === id} onChange={() => setMode(id)} />
-                <span>{label}</span>
+                <span className="ku-keuze-tekst">
+                  <b>{naam}</b>
+                  <span>{uitleg}</span>
+                </span>
+                <Check className="ku-vink" strokeWidth={2} aria-hidden="true" />
               </label>
             ))}
           </fieldset>
-        </div>
 
-        <button type="button" className="ku-verder" onClick={verder}>
-          Verder naar vandaag <ChevronRight aria-hidden="true" />
-        </button>
-        <p className="ku-noot">Je kunt je keuze later wijzigen bij Instellingen.</p>
+          <button type="button" className="ku-verder" onClick={verder}>
+            Verder naar vandaag <ChevronRight aria-hidden="true" />
+          </button>
+          <p className="ku-noot">Later te wijzigen bij Instellingen › Kalendertraditie.</p>
+        </div>
       </div>
     </div>
   );

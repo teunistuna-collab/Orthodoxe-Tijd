@@ -77,7 +77,7 @@
 .am-lees-vlak { width: 100%; max-width: 34em; margin: 0 auto; padding: 24px 24px 48px; text-align: left; }
 .am-tegel-groot { display: flex; width: 64px; height: 64px; margin: 8px auto 0; }
 .am-nr { margin: 12px 0 0; font-family: var(--font-lees); font-size: 22px; text-align: center; color: var(--inkt); }
-#top#top#top#top#top#top#top#top#top#top .am-lees-titel { margin: 4px 0 0; font-family: var(--font-lees) !important; font-size: 29px; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-align: center; text-transform: none; color: var(--bordeaux-diep) !important; outline: none; }
+#top#top#top#top#top#top#top#top#top#top .am-lees-titel { margin: 4px 0 0; font-family: var(--font-lees) !important; font-size: 29px; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-align: center; text-transform: none; color: var(--inkt) !important; outline: none; }
 .am-lees-onder { margin: 16px 0 0; font-family: var(--font-lees); font-size: 19px; line-height: 1.45; text-align: center; color: var(--inkt); }
 .am-lees-citaat { margin: 16px 0 0; font-family: var(--font-lees); font-size: 18px; font-style: italic; line-height: 1.45; text-align: center; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top .am-lees-vlak :is(p:not(.am-nr, .am-lees-onder), li) { margin: 16px 0 0; font-family: var(--font-lees); font-size: 18px; line-height: 1.6; color: var(--inkt); }
@@ -111,7 +111,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top#top .am-laag .lees-
 .am-verdieping { position: relative; z-index: 3; margin-top: -16px; border-radius: 16px 16px 0 0; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 
 /* Gebedshoek: titel klein bovenin, het gebed en de knop onderaan; het gelaat op het icoon blijft vrij */
-#top#top#top#top#top#top#top#top#top#top .am-held .am-titel { font-size: 34px; }
+#top#top#top#top#top#top#top#top#top#top .am-held .am-titel { font-size: 42px; } /* 42 zoals de andere pagina's met een grote banner (10-12-2026) */
 .am-held-onder { display: flex; flex-direction: column; align-items: center; margin-top: auto; } /* onderaan de banner */
 .am-held-onder .am-sierlijn { margin: 0 auto; }
 .am-held-onder .am-gebed { margin: 12px auto 0; font-size: 24px; text-shadow: 0 1px 4px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .8); }
@@ -124,7 +124,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top#top .am-laag .lees-
 /* Geen zijwaartse marge van de algemene regel voor icoonlinks: anders scrolt het venster opzij */
 #top#top#top#top#top#top#top#top#top .am-laag .am-kop :is(.am-terug, .am-knopje) { margin: 0; }
 /* Avondweergave: de titel van een leesweergave leesbaar (ook bij Etmaal, Week en Jaar) */
-html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .am-lees-titel { color: #e0b765 !important; }
+html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .am-lees-titel { color: #e9dcc0 !important; }
 /* Terug en het merk bovenin de gebedshoek */
 .am-held > .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; padding-left: 8px; padding-right: 8px; }
 .am-held > .am-kop .am-merk { font-size: 12px; }
@@ -212,3 +212,12 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.am-rij, .a
 /* De knop Kaars aansteken krimpt weg (AdemMobiel.tsx); tijdens het krimpen geen afgebroken tekst */
 #top#top#top#top#top#top#top#top .am-knoppen .am-kaarsknop { overflow: hidden; white-space: nowrap; }
 #top#top#top#top#top#top#top#top .am-knoppen .am-kaarsknop:disabled { opacity: 1; cursor: default; }
+
+/* Leeslagen (10-12-2026): de kopbalk met Terug, Aa en Delen blijft bovenaan staan (was alleen zo in Etmaal), nu ook in Adem
+   en de Psalmen. Bij verder lezen schuift hij weg, een stukje terugscrollen haalt hem terug (Laag in MobielLaag.tsx zet
+   .is-verborgen); met het toetsenbord erin blijft hij staan. De dagweergave (week-mobiel.css) stond al vast. */
+#top#top#top#top#top#top#top#top .am-lees > .am-kop { position: sticky; top: 0; z-index: 6; background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 1px 0 rgba(172, 121, 47, .3); }
+html.lees-nacht #top#top#top#top#top#top#top#top .am-lees > .am-kop { background: var(--nacht-vlak, #0e1722); box-shadow: 0 1px 0 rgba(224, 183, 101, .2); }
+html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background: #1c120c; }
+.am-laag > .am-kop { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.am-laag > .am-kop.is-verborgen:not(:focus-within) { transform: translateY(-100%); }

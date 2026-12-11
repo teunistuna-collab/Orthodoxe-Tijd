@@ -18,13 +18,15 @@ import { actieveCyclus } from '../lib/seizoen';
 import { geboorteBannerTitel } from '../lib/geboortecyclus';
 import KaarsSierlijn from './KaarsSierlijn';
 import Kaarsgloed from './Kaarsgloed';
-import BetekenisVanVandaag from './BetekenisVanVandaag';
 import VandaagMobiel from './VandaagMobiel';
 import { useMobiel } from '../lib/desktop';
 import { onthoudGroep } from '../lib/navigatie';
 import { aftellingVoor } from '../lib/aftellen';
 import { naamdagenOp } from '../lib/onzeHeiligen';
 import { useOnzeHeiligen } from '../lib/onzeHeiligenOpslag';
+import { betekenisVoor } from '../lib/betekenisVanVandaag';
+import { STATUS_TEKST, lezingTekst, psalterlezingen, type Psalterlezing } from '../lib/psalterlezing';
+import { useGedachtenis } from '../lib/gedachtenisOpslag';
 import './Vandaag.css';
 import DonkerKnop from './DonkerKnop';
 
@@ -117,6 +119,22 @@ export default function Vandaag() {
   const cyclusNu = actieveCyclus(dag.civil, mode);
   const aftelling = useMemo(() => aftellingVoor(vandaag, mode), [vandaag, mode]);
   const alleLezingen = rooster?.[kerkDag.ymd];
+  // Tropaar van de dag (10-12-2026): de hymne uit De betekenis van vandaag (feest, Paastijd, Geboorte en Theofanie), anders
+  // het tropaar van het feesticoon. Alleen bestaande teksten; op een gewone dag zonder tropaar geen kaart.
+  const tropaar = useMemo(() => {
+    const h = betekenisVoor(kerkDag, mode)?.hymne;
+    if (h) return { soort: h.soort ?? 'Tropaar', tekst: h.tekst };
+    return feestIcoon?.troparion ? { soort: `Tropaar · ${feestIcoon.naam}`, tekst: feestIcoon.troparion } : null;
+  }, [kerkDag, mode, feestIcoon]);
+  // Psalter vandaag: de kathisma's van de Metten en de Vespers (lib/psalterlezing.ts); een tik opent het eerste kathisma
+  const psalter = useMemo(() => {
+    const p = psalterlezingen(dag.ymd, mode);
+    const tekst = (r: Psalterlezing) => (r.lezingen.length ? lezingTekst(r.lezingen).replace(/, kathisma /g, ', ') : r.status === 'geen' ? 'geen kathisma' : (STATUS_TEKST[r.status] ?? ''));
+    const eerste = [...p.metten.lezingen, ...p.vespers.lezingen].flatMap((l) => (l.soort === 'keuze' ? l.opties : [l])).find((l) => l.soort === 'kathisma' || l.soort === 'deel');
+    return { metten: tekst(p.metten), vespers: tekst(p.vespers), href: eerste && 'nr' in eerste ? `#psalmen/kathisma/${eerste.nr}?datum=${dag.ymd}` : '#psalmen' };
+  }, [dag.ymd, mode]);
+  const namen = useGedachtenis();
+  const gedachtenis = { levenden: namen.filter((n) => n.lijst === 'levenden').length, ontslapenen: namen.filter((n) => n.lijst === 'ontslapenen').length, zaterdag: dag.weekdag === 6 };
   const mobielKaarten = (
     <VandaagMobiel
       cyclus={thema?.cyclus ?? null}
@@ -143,10 +161,13 @@ export default function Vandaag() {
           : { label: 'Feesten & heiligen', naam: heiligenRegel, meer: heilige ? aantalHeiligen - 1 : 0, open: () => openDagHeiligen(kerkDag.ymd) }),
         naamdagen,
       }}
-      lezingen={{ lijst: lezingen?.length ? lezingen : alleLezingen, geladen: !!rooster, open: () => openDagLezingen(kerkDag.ymd) }}
+      lezingen={{ lijst: lezingen?.length ? lezingen : alleLezingen, geladen: !!rooster, open: () => openDagLezingen(kerkDag.ymd), lees: (l) => openLezing({ ref: l.ref, tag: l.tag, julianKey: kerkDag.julianKey, civil: kerkDag.civil }) }}
       ritme={cyclusNu === 'pascha' ? { href: '#pascha', onClick: () => openDagPascha(dag.ymd) } : { href: cyclusNu === 'geboorte' ? '#geboorte' : '#jaar' }}
       aftelling={aftelling}
-      betekenis={betekenis && !feest ? <BetekenisVanVandaag dag={dag} compact /> : undefined}
+      tropaar={tropaar}
+      weekthema={`${hoofdletter(kerkDag.weekdagNaam)} · ${WEEKTHEMAS[kerkDag.weekdag].titel}`}
+      psalter={psalter}
+      gedachtenis={gedachtenis}
     />
   );
   const lezingRij = (l: HtcLezingRef, i: number) => {
@@ -226,16 +247,6 @@ export default function Vandaag() {
                   </Actie>
                 )}
                 <p className="vg-feest-sub">{feestNaam}</p>
-                {/* Kerst- en Paschatijd: de betekenis van vandaag klapt hier uit, in plaats van onderaan de pagina */}
-                {betekenis && (
-                  <details className="vg-feest-betekenis">
-                    <summary className="vg-rij vg-rij-kop">
-                      <span>De betekenis van vandaag</span>
-                      <ChevronRight aria-hidden="true" />
-                    </summary>
-                    <BetekenisVanVandaag dag={dag} kop={false} />
-                  </details>
-                )}
               </div>
             </div>
           </section>
@@ -383,7 +394,6 @@ export default function Vandaag() {
                     <ChevronRight aria-hidden="true" />
                   </a>
                 )}
-                {!feest && <BetekenisVanVandaag dag={dag} />}
               </>
             )}
           </div>

@@ -109,7 +109,7 @@
 .oh-open b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; }
 .oh-open span { font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
 #top#top#top#top#top#top#top#top#top .oh-bewerk { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-family: var(--font-lees); font-size: 15px; color: #7d5218 !important; text-decoration: underline; text-underline-offset: 3px; }
-.oh-leeg { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: #5d4630; }
+.oh-leeg { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gedempt); }
 .oh-laag { background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
 .oh-papier { padding: 8px 16px 32px; text-align: left; }
 #top#top#top#top#top#top#top#top#top .oh-titel { margin: 8px 0 4px; font-family: var(--font-lees) !important; font-size: 28px; font-weight: 400 !important; letter-spacing: normal; text-align: center; text-transform: none; color: var(--inkt); }

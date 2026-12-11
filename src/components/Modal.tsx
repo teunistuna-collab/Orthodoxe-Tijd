@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode }
 import { X } from 'lucide-react';
 import { useSwipe } from '../lib/swipe';
 import { useTerugSluit } from '../lib/terug';
-import { rustig, useSluiten } from '../lib/sluiten';
+import { SLUITDUUR, rustig, useSluiten } from '../lib/sluiten';
 import { houdFocusBinnen } from '../lib/focus';
 import Leesbediening, { type Deel } from './Leesbediening';
 import { useSchermAan } from '../lib/schermAan';
@@ -129,46 +129,131 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
     papier.animate(stil ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${r === 'r' ? 8 : -8}px)` }, { opacity: 1, transform: 'none' }], { duration: stil ? 150 : 180, easing: 'cubic-bezier(.22, 1, .36, 1)' });
   }, [inhoudSleutel]);
 
-  // Mobiel: de sheet aan de bovenbalk naar beneden trekken om te sluiten (10-12-2026). Het venster volgt de vinger, naar
-  // boven met toenemende weerstand. Bij loslaten telt waar de beweging heen gaat (snelheid meegerekend, zoals iOS): voorbij
-  // de helft sluit hij vanaf de plek waar hij is, anders veert hij terug. Knoppen in de balk blijven gewoon knoppen.
+  // Mobiel: de sheet naar beneden trekken om te sluiten (10-12-2026). Aan de bovenbalk altijd; op de inhoud alleen als die
+  // bovenaan staat en de beweging omlaag gaat (anders scrollt of bladert hij gewoon). Het venster volgt de vinger, naar boven
+  // met toenemende weerstand, en de verduistering erachter wordt lichter naarmate het zakt. Bij loslaten telt waar de
+  // beweging heen gaat (snelheid meegerekend, zoals iOS): voorbij de helft glijdt hij met de vaart van de vinger verder weg
+  // (afremmend, niet eerst stil en dan versnellen), anders veert hij terug. Knoppen in de balk blijven gewoon knoppen.
   const sleep = useRef<{ y: number; t: number; dy: number; v: number } | null>(null);
+  const sleepBegin = (y: number, t: number) => {
+    sleep.current = { y, t, dy: 0, v: 0 };
+  };
+  const sleepNaar = (y: number, t: number) => {
+    const s = sleep.current;
+    const frame = frameRef.current;
+    if (!s || !frame) return;
+    const dy = y - s.y;
+    const dt = t - s.t;
+    if (dt > 0) s.v = ((dy - s.dy) / dt) * 1000;
+    s.dy = dy;
+    s.t = t;
+    const h = frame.offsetHeight;
+    const ty = dy >= 0 ? dy : (dy * h * 0.55) / (h - 0.55 * dy); // rubberband naar boven
+    frame.style.animation = 'none';
+    frame.style.transition = 'none';
+    frame.style.transform = `translateY(${ty}px)`;
+    const achter = frame.parentElement;
+    if (achter) {
+      achter.style.animation = 'none';
+      achter.style.transition = 'none';
+      achter.style.opacity = String(1 - Math.max(0, ty) / h);
+    }
+  };
+  const sleepEind = (t: number) => {
+    const s = sleep.current;
+    const frame = frameRef.current;
+    sleep.current = null;
+    if (!s || !frame || s.dy === 0) return;
+    if (t - s.t > 100) s.v = 0; // stilgehouden voor het loslaten: geen vaart meer
+    const h = frame.offsetHeight;
+    const achter = frame.parentElement;
+    const eind = s.dy + ((s.v / 1000) * 0.998) / (1 - 0.998); // waar de beweging uitkomt (projectie van iOS)
+    if (s.dy > 0 && eind > h / 2) {
+      const duur = rustig() ? 0 : Math.min(SLUITDUUR, Math.max(100, ((h - s.dy) / Math.max(s.v, 1)) * 1000));
+      frame.style.transition = `transform ${duur}ms cubic-bezier(.2, .6, .4, 1)`;
+      frame.style.transform = `translateY(${h}px)`;
+      if (achter) {
+        achter.style.transition = `opacity ${duur}ms linear`;
+        achter.style.opacity = '0';
+      }
+      sluit();
+      // Sluit de ouder het venster toch niet, dan staat het er weer gewoon
+      window.setTimeout(() => {
+        if (!frame.isConnected) return;
+        frame.style.cssText = '';
+        achter?.style.removeProperty('animation');
+        achter?.style.removeProperty('transition');
+        achter?.style.removeProperty('opacity');
+      }, SLUITDUUR + 60);
+      return;
+    }
+    const zacht = !rustig();
+    frame.style.transition = zacht ? 'transform .3s cubic-bezier(.22, 1, .36, 1)' : 'none';
+    frame.style.transform = '';
+    if (achter) {
+      achter.style.transition = zacht ? 'opacity .3s ease' : 'none';
+      achter.style.opacity = '';
+    }
+  };
   const kopSleep = {
     onPointerDown: (e: PointerEvent<HTMLElement>) => {
       if (e.pointerType === 'mouse' || !window.matchMedia('(max-width: 767.98px)').matches || (e.target as HTMLElement).closest('button')) return;
       e.currentTarget.setPointerCapture(e.pointerId);
-      sleep.current = { y: e.clientY, t: e.timeStamp, dy: 0, v: 0 };
+      sleepBegin(e.clientY, e.timeStamp);
     },
-    onPointerMove: (e: PointerEvent<HTMLElement>) => {
-      const s = sleep.current;
-      const frame = frameRef.current;
-      if (!s || !frame) return;
-      const dy = e.clientY - s.y;
-      const dt = e.timeStamp - s.t;
-      if (dt > 0) s.v = ((dy - s.dy) / dt) * 1000;
-      s.dy = dy;
-      s.t = e.timeStamp;
-      const h = frame.offsetHeight;
-      const y = dy >= 0 ? dy : (dy * h * 0.55) / (h - 0.55 * dy); // rubberband naar boven
-      frame.style.animation = 'none';
-      frame.style.transition = 'none';
-      frame.style.transform = `translateY(${y}px)`;
-    },
-    onPointerUp: () => {
-      const s = sleep.current;
-      const frame = frameRef.current;
-      sleep.current = null;
-      if (!s || !frame || s.dy === 0) return;
-      const eind = s.dy + ((s.v / 1000) * 0.998) / (1 - 0.998); // waar de beweging uitkomt (projectie van iOS)
-      if (s.dy > 0 && eind > frame.offsetHeight / 2) {
-        frame.style.animation = ''; // de uitgang (popup.css) start vanaf de huidige plek
-        sluit();
-        return;
-      }
-      frame.style.transition = rustig() ? 'none' : 'transform .3s cubic-bezier(.22, 1, .36, 1)';
-      frame.style.transform = '';
-    },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => sleepNaar(e.clientY, e.timeStamp),
+    onPointerUp: (e: PointerEvent<HTMLElement>) => sleepEind(e.timeStamp),
   };
+  // Trekken op de inhoud: met touch-events, want alleen die kunnen het scrollen tegenhouden zodra duidelijk is dat de vinger
+  // het blad omlaag trekt
+  const sleepRef = useRef({ sleepBegin, sleepNaar, sleepEind });
+  useEffect(() => {
+    sleepRef.current = { sleepBegin, sleepNaar, sleepEind };
+  });
+  useEffect(() => {
+    const papier = papierRef.current;
+    if (!open || !papier || !window.matchMedia('(max-width: 767.98px)').matches || papier.closest('.exact-modal-frame')?.querySelector('.keuze-menu')) return;
+    let start: { x: number; y: number } | null = null;
+    let trekt = false;
+    const begin = (e: TouchEvent) => {
+      const t = e.touches[0];
+      start = e.touches.length === 1 && papier.scrollTop <= 0 ? { x: t.clientX, y: t.clientY } : null;
+      trekt = false;
+    };
+    const beweeg = (e: TouchEvent) => {
+      if (!start) return;
+      const t = e.touches[0];
+      if (!trekt) {
+        const dx = t.clientX - start.x;
+        const dy = t.clientY - start.y;
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        // Omhoog (scrollen) of opzij (bladeren): niet trekken
+        if (dy <= Math.abs(dx) || papier.scrollTop > 0) {
+          start = null;
+          return;
+        }
+        trekt = true;
+        sleepRef.current.sleepBegin(t.clientY, e.timeStamp);
+      }
+      e.preventDefault();
+      sleepRef.current.sleepNaar(t.clientY, e.timeStamp);
+    };
+    const eind = (e: TouchEvent) => {
+      if (trekt) sleepRef.current.sleepEind(e.timeStamp);
+      start = null;
+      trekt = false;
+    };
+    papier.addEventListener('touchstart', begin, { passive: true });
+    papier.addEventListener('touchmove', beweeg, { passive: false });
+    papier.addEventListener('touchend', eind);
+    papier.addEventListener('touchcancel', eind);
+    return () => {
+      papier.removeEventListener('touchstart', begin);
+      papier.removeEventListener('touchmove', beweeg);
+      papier.removeEventListener('touchend', eind);
+      papier.removeEventListener('touchcancel', eind);
+    };
+  }, [open]);
 
   if (!open) return null;
 

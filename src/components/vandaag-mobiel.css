@@ -404,3 +404,19 @@ html:not(.donker) .vm2-gebeden::after { content: ''; position: absolute; inset: 
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin: 0; padding: 0 8px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 16px; font-style: italic; line-height: 1.25; text-align: left; color: #7d5218; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag svg { flex: none; width: 16px; height: 16px; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { color: #e8b54f !important; }
+
+/* Vandaag aangevuld (10-12-2026). Tropaar van de dag: boven de periode, de tekst zelf in de leesletter; opschrift in het
+   goud van het gebedspaneel, het feest en de toon klein en cursief eronder. */
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-tropaar { margin: 24px 0 0; padding: 8px; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-tropaar-soort { margin: 4px 0 0; font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-tropaar-tekst { margin: 8px 0 0; font-family: var(--font-lees); font-size: 20px; line-height: 1.45; color: var(--gp-inkt); text-wrap: pretty; }
+/* Schriftlezingen: elke verwijzing een eigen knop (48 px hoog) met pijl; daaronder het venster met alle lezingen */
+.vm2-rij-lezingen { cursor: default; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: inherit; text-align: left; text-decoration: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing + .vm2-lezing { border-top: 1px solid var(--gp-lijn, rgba(185, 148, 85, .4)); }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing:active { background: rgba(90, 60, 25, .07); }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing svg { flex: none; width: 20px; height: 20px; }
+/* De knoppen lopen door tot de pijlkolom, zodat hun pijlen onder die van de andere rijen staan */
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij-lezingen .vm2-tekst { grid-column: 2 / -1; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-alle span { font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #7d5218; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-alle span { color: #e8b54f; }
