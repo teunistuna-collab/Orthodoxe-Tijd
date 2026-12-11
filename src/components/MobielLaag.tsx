@@ -4,7 +4,7 @@ import { vergrendelScroll } from '../lib/scrollLock';
 import { SLUITDUUR, grijpTerug, losLaten, rustig } from '../lib/sluiten';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
-import { huidigAdres, vorigeAdres } from '../lib/vorigAdres';
+import { huidigAdres, vervangAdres, vorigeAdres } from '../lib/vorigAdres';
 import { markeerTerug } from '../lib/navigatie';
 import Leesbediening from './Leesbediening';
 import { useBegrippen } from './Begrippen';
@@ -254,16 +254,6 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
     // Bij "minder beweging" is de uitgang een korte vervaging (index.css). Tijdens de uitgang is de laag terug te grijpen:
     // aanraken breekt het sluiten af en de laag veert terug (11-12-2026).
     const laag = e.currentTarget.closest<HTMLElement>('.am-laag:not(.gw):not(.is-weg)');
-    // Terug naar het vorige hoofdstuk (na "Volgende"): meteen terug; de laag schuift dan weg terwijl het vorige hoofdstuk
-    // eronder terugkomt (Laag, is-terugkomst). Zonder eerst de uitgang te spelen, anders zie je even de pagina.
-    const vorig = vorigeAdres();
-    const nu = huidigAdres();
-    const naarHoofdstuk = slim && !!vorig && vorig !== nu && vorig !== terug && vorig.split('/')[0] === nu.split('/')[0] && vorig.includes('/') && !vorig.startsWith(`${nu}/`);
-    if (laag && naarHoofdstuk) {
-      e.preventDefault();
-      gaTerug();
-      return;
-    }
     if (laag) {
       e.preventDefault();
       if (laag.classList.contains('is-sluitend')) return;
@@ -350,7 +340,13 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         <Sierlijn />
         {/* Doorlezen naar het volgende hoofdstuk van de verdieping, zonder eerst terug te gaan (11-12-2026) */}
         {volgende && [volgende].flat().map((v) => (
-          <a key={v.href} className="am-volgende" href={v.href} onClick={() => (volgendeOp = performance.now())}>
+          <a key={v.href} className="am-volgende" href={v.href} onClick={(e) => {
+            // Binnen dezelfde pagina zonder nieuwe stap in de geschiedenis: Terug gaat dan meteen naar het overzicht
+            if (v.href.split('/')[0] !== huidigAdres().split('/')[0]) return;
+            e.preventDefault();
+            volgendeOp = performance.now();
+            vervangAdres(v.href);
+          }}>
             <span><small>{v.label ?? 'Volgende'}</small>{v.titel}</span>
             <ChevronRight aria-hidden="true" />
           </a>

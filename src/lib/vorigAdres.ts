@@ -2,10 +2,19 @@
 // voor schermen die willen weten waar je vandaan kwam (de psalmlezer vanuit Etmaal).
 let vorig = '';
 let huidig = window.location.hash;
+let vervangen = false;
 window.addEventListener('hashchange', () => {
-  vorig = huidig;
+  // Een vervangen adres (vervangAdres) telt niet als stap: het vorige adres blijft waar je vandaan kwam
+  if (!vervangen) vorig = huidig;
+  vervangen = false;
   huidig = window.location.hash;
 });
+/** Naar `href` zonder nieuwe stap in de geschiedenis (11-12-2026): "Volgende" tussen hoofdstukken, zodat Terug meteen naar
+ *  het overzicht gaat in plaats van eerst alle gelezen hoofdstukken langs. */
+export function vervangAdres(href: string) {
+  vervangen = true;
+  window.location.replace(href);
+}
 export const vorigeAdres = () => vorig;
 export const huidigAdres = () => huidig;
 

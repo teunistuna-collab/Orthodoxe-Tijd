@@ -56,8 +56,8 @@ Ids: `oorsprong`, `voorbereiding`, `proskomidie`, `grote-litanie`, `kleine-intoc
 Route `#liturgie` (nieuwe pagina in `App.tsx`), component `LiturgieMobiel.tsx` in het patroon van Week/Etmaal/Jaar:
 
 - **Banner:** aangeleverd beeld (iconostase met kaars, Moeder Gods, Christus, het Lam en de kelk op de heilige tafel),
-  `public/images/liturgie/banner-800.webp` en `-1672.webp` (nieuw beeld 11-12-2026), volledig bovenaan in de banner en
-  onderaan overlopend in het donker; de titel daaronder. Titel "Goddelijke Liturgie", onderregel "Wat er gebeurt en wat
+  `public/images/liturgie/banner-800.webp` en `-1672.webp` (nieuw beeld 11-12-2026), op mobiel vullend zoals Week en
+  Etmaal (object-position 90 %: gordijn, Christus, Lam en kelk); het volledige brede beeld was op een telefoon te klein. Titel "Goddelijke Liturgie", onderregel "Wat er gebeurt en wat
   het betekent", Terug naar Ontdek. Uitsnede op mobiel rond het midden.
 - **Perkament** (huisstijl van Week/Etmaal/Jaar, 11-12-2026: alleen rijen): groep "Vooraf" met de rijen Inleiding (leeslaag:
   de twee inleidende alinea's en de alinea over de indeling van de dienst), "Waar gebeurt wat in de kerk" en stap 1; dan de
