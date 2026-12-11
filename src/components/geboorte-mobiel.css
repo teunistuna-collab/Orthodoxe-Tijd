@@ -151,3 +151,5 @@ html.donker #top#top#top#top#top#top#top#top#top .gm-rij:active { background-col
 /* Bladeren tussen de perioden: de laag blijft staan, alleen de periode schuift in (lib/bladeren.ts) */
 .am-laag:is(.gm-periodelaag, .gm-lees).is-blader:not(.is-sluitend) { animation: none; }
 :is(.gm-veeg, .gm-lees .am-lees-vlak) { touch-action: pan-y pinch-zoom; }
+/* Vastenbeeld zoals op Vandaag (11-12-2026) */
+#top#top#top#top#top#top .gm-info-teken .vasten-beeld { display: block; width: 40px; height: 40px; object-fit: contain; }

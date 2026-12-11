@@ -11,5 +11,10 @@ export const HANDEN = pad(<path d="M11 3v10l-5 8-4-3 5-7 2-7q1-3 2-1Zm2 0v10l5 8
 export const BLAD = pad(<path d="M5 22Q7 11 18 3M9 15q-7 0-6-6 6 0 6 6ZM12 11q-2-7 4-9 3 5-4 9ZM13 14q7-5 9 0-4 5-9 0ZM8 19q6-4 10 0-5 5-10 0Z" />);
 export const KRUIS = pad(<path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6Z" />);
 export const KERK = pad(<path d="M4 22V10h5m6 0h5v12M8 22V10q0-5 4-7 4 2 4 7v12M3 22h18M10 22v-6a2 2 0 0 1 4 0v6M10 2h4M12 0v4M5 14h1M18 14h1" />);
-/** Orthodox kruis met drie dwarsbalken: de titelplank, de armen en de schuine voetplank, links (de rechterkant van Christus) omhoog (10-12-2026). */
-export const SIERKRUIS = pad(<path d="M12 2v20M9 5h6M6 9h12M8.5 15.5l7 3" />);
+/** Het aangeleverde gouden sierkruis (11-12-2026, public/images/ui/sierkruis.webp), in een svg van 24 x 24 zodat het overal
+ *  dezelfde maat krijgt als het lijnsymbool dat het vervangt; de kleur zit in het beeld (goud), niet in currentColor. */
+export const SIERKRUIS = (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <image href="/images/ui/sierkruis.webp" x="0" y="0" width="24" height="24" preserveAspectRatio="xMidYMid meet" />
+  </svg>
+);

@@ -2,7 +2,6 @@ import type { MouseEventHandler, ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { dagInfo, type Mode } from '../lib/kalender';
 import { vastenGroep } from '../lib/vasten';
-import { VastenSymbool } from './ui';
 import { SIERKRUIS } from './symbolen';
 import { Sierlijn } from './MobielLaag';
 import './etmaal-mobiel.css';
@@ -55,7 +54,7 @@ export function InfoRegels({ datum, mode, plaats }: { datum: Date; mode: Mode; p
   return (
     <ul className="gm-info">
       <li>
-        <span className="gm-info-teken" aria-hidden="true">{groep ? <VastenSymbool groep={groep} className="gm-vasten" /> : SIERKRUIS}</span>
+        <span className="gm-info-teken" aria-hidden="true">{/* Hetzelfde vastenbeeld als op Vandaag (11-12-2026) */}<img className="vasten-beeld" src={`/images/vandaag/iconen/${groep ? 'wel-vasten' : 'geen-vasten'}.webp`} alt="" width={160} height={160} decoding="async" /></span>
         <span><b>Vasten</b><span>{d.vasten.label}</span></span>
       </li>
       {plaats && (

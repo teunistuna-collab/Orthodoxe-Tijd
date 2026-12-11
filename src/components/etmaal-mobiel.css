@@ -44,7 +44,7 @@
 .em-dienst-onder { max-width: 22em; margin: 8px auto 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.4; color: var(--am-ivoor, #f6ead2); }
 .em-kaarten { position: relative; z-index: 2; display: grid; gap: 8px; padding: 12px 8px; background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
 #top#top#top#top#top#top#top#top .em-kaart { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 8px 8px 8px 12px; border: 1px solid rgba(185, 148, 85, .45); border-radius: 5px; background: rgba(255, 250, 238, .55); color: var(--inkt) !important; text-align: left; text-decoration: none; }
-.em-kaart-kruis { display: inline-flex; flex: none; width: 26px; height: 26px; color: var(--goud-pijl); }
+.em-kaart-kruis { display: inline-flex; flex: none; width: 32px; height: 32px; color: var(--goud-pijl); }
 .em-kaart-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; }
 .em-kaart-tekst b { font-family: var(--font-lees); font-size: 20px; font-weight: 400; line-height: 1.2; }
 .em-kaart-tekst span { font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt); }
@@ -166,7 +166,7 @@ html.donker :is(.em-lijst a, .em-nu, .em-kaart)::before { background: rgba(232, 
 .cy-tekst > span { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 :is(#jaar, #liturgie) .cy-tekst b { font-size: 18px; }
 .cy-nu { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; vertical-align: 2px; color: #7d5218; }
-.cy-kruis { display: inline-flex; width: 15px; height: 15px; transform: translateY(-2px); }
+.cy-kruis { display: inline-flex; width: 18px; height: 18px; transform: translateY(-2px); }
 .cy-kruis svg { width: 100%; height: 100%; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cy-nu { color: #e8b54f !important; }
 

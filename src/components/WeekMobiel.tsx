@@ -9,7 +9,6 @@ import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
 import { SIERKRUIS } from './symbolen';
 import Psalterlezing from './Psalterlezing';
-import { VastenSymbool } from './ui';
 import { vastenGroep } from '../lib/vasten';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import './etmaal-mobiel.css';
@@ -175,7 +174,8 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
             {/* Op een vastendag de regel van die datum, met een tik naar de Vasten-pagina */}
             {groep && (
               <a className="em-kaart wm-vasten" href={`#vasten/${ymd(datum)}`}>
-                <span className="em-kaart-kruis wm-vasten-symbool"><VastenSymbool groep={groep} className="wm-symbool" /></span>
+                {/* Hetzelfde vastenbeeld als op Vandaag (11-12-2026) */}
+                <span className="em-kaart-kruis wm-vasten-symbool"><img className="vasten-beeld" src="/images/vandaag/iconen/wel-vasten.webp" alt="" width={160} height={160} decoding="async" /></span>
                 <span className="em-kaart-tekst">
                   <b>{info.vasten.label}</b>
                   <span>Wat mag ik eten?</span>
