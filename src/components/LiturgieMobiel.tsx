@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { GROEPEN, LITURGIE_DIENST_INDELING, LITURGIE_INLEIDING, STAPPEN, WAAR_IN_DE_KERK, stapVan } from '../lib/liturgie';
+import { communieTitel } from '../lib/communie';
 import { volgendeVan } from '../lib/navigatie';
 import { Kop, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
@@ -71,7 +72,7 @@ export default function LiturgieMobiel() {
       {inhoud && (
         <LeesWeergave key={id} slim className="em-laag em-lees lm-lees" titel={inhoud.title} ondertitel={inhoud.eyebrow} terug="#liturgie" deelPad={`liturgie/lees/${id}`}
           // Na stap 10: verder naar Communie en biecht, of de dienst opnieuw vanaf het begin
-          volgende={id === 'communie' ? [{ href: '#communie', titel: 'Communie en biecht' }, { href: '#liturgie/lees/inleiding', titel: 'Inleiding', label: 'Opnieuw vanaf het begin' }] : volgendeVan(VOLGORDE, id, 'liturgie')}
+          volgende={id === 'communie' ? [{ href: '#communie', titel: communieTitel() }, { href: '#liturgie/lees/inleiding', titel: 'Inleiding', label: 'Opnieuw vanaf het begin' }] : volgendeVan(VOLGORDE, id, 'liturgie')}
           boven={<img className="lm-stap-beeld" src={stapBeeld(id)} alt="" width={960} height={400} decoding="async" />}>
           <PopupTekst inhoud={inhoud} />
         </LeesWeergave>

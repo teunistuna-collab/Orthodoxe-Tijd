@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { BRON, KANTEN, KANT_TITEL, UITLEG, alineas, leesAdres, splitsRubrieken, zichtbaar, type Kant, type Onderdeel } from '../lib/communie';
+import { BRON, KANT_TITEL, communieTitel, kantenMetTekst, UITLEG, alineas, leesAdres, splitsRubrieken, zichtbaar, type Kant, type Onderdeel } from '../lib/communie';
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { herkomstVan } from '../lib/vorigAdres';
@@ -16,12 +16,19 @@ import './communie.css';
 // ook stap voor stap bidden in de gebedshoek (#communie/<id>/bid/<n>). Alle teksten zijn aangeleverd door de gebruiker.
 
 /** Tekst letterlijk, in alinea's en regels; aanwijzingen tussen haakjes klein en rood (gw-rubriek) */
-function GebedTekst({ tekst, className }: { tekst: string; className?: string }) {
+// Een psalm (opschrift gezet): opschrift gedempt cursief, versnummers klein in de kantlijn, "diapsalma" gedempt. De tekst
+// zelf blijft letterlijk (12-12-2026).
+function GebedTekst({ tekst, className, opschrift }: { tekst: string; className?: string; opschrift?: number }) {
+  const psalm = opschrift != null;
   return (
     <>
       {alineas(tekst).map((regels, i) => (
-        <p key={i} className={className}>
-          {regels.map((regel, j) => (
+        <p key={i} className={[className, opschrift != null && (i < opschrift ? 'cm-opschrift' : i === opschrift ? 'cm-vers is-begin' : 'cm-vers')].filter(Boolean).join(' ') || undefined}>
+          {regels.map((r, j) => {
+            const nr = opschrift != null && i >= opschrift && j === 0 ? r.match(/^(\d+) (.*)$/) : null;
+            const dia = psalm ? r.match(/^(.*?)\s*(diapsalma)$/) : null;
+            const regel = (dia ? dia[1] : r).replace(nr ? /^\d+ / : /^$/, '');
+            return (
             <Fragment key={j}>
               {j > 0 && <br />}
               {splitsRubrieken(regel).map((d, k) =>
@@ -33,8 +40,13 @@ function GebedTekst({ tekst, className }: { tekst: string; className?: string })
                   <Fragment key={k}>{d.tekst}</Fragment>
                 ),
               )}
+              {dia && <span className="cm-diapsalma"> {dia[2]}</span>}
             </Fragment>
-          ))}
+            );
+          })}
+          {/* Versnummer na de tekst in de DOM (rechts in de kantlijn, zoals het Psalter): zo krijgt de eerste letter van
+              het vers de rode initiaal */}
+          {opschrift != null && i >= opschrift && /^\d+ /.test(regels[0]) && <span className="cm-versnr"> {regels[0].split(' ')[0]}</span>}
         </p>
       ))}
     </>
@@ -45,7 +57,20 @@ const Bron = () => (BRON ? <p className="cm-bron">Bron: {BRON}</p> : null);
 
 // Het leesvenster: titel, wanneer, de delen onder elkaar. Sluiten (× of Escape) doet de Kop (slim): een echte stap terug
 // als je van de pagina kwam.
-function Leesvenster({ o }: { o: Onderdeel }) {
+function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
+  // Eén gebed of psalm (rij onder de kop van het onderdeel), of het hele onderdeel. "Volgende" naar het volgende gebed of
+  // de volgende psalm van hetzelfde onderdeel (12-12-2026); Terug gaat meteen naar het overzicht (vervangAdres).
+  if (deel != null) {
+    const d = o.delen[deel];
+    const v = o.delen[deel + 1];
+    return (
+      <LeesWeergave titel={d.titel} ondertitel={o.titel} terug="#communie" deelPad={`communie/${o.id}/${deel + 1}`} className="cm-lees" slim
+        volgende={v && { href: `#communie/${o.id}/${deel + 2}`, titel: v.titel }}>
+        <GebedTekst tekst={d.tekst} opschrift={d.opschrift} />
+        <Bron />
+      </LeesWeergave>
+    );
+  }
   return (
     <LeesWeergave titel={o.titel} ondertitel={o.wanneer} terug="#communie" deelPad={`communie/${o.id}`} className="cm-lees" slim>
       {o.bidbaar && (
@@ -58,7 +83,7 @@ function Leesvenster({ o }: { o: Onderdeel }) {
       {o.delen.map((d, i) => (
         <section key={i} className="cm-deel">
           <h2>{d.titel}</h2>
-          <GebedTekst tekst={d.tekst} />
+          <GebedTekst tekst={d.tekst} opschrift={d.opschrift} />
         </section>
       ))}
       <Bron />
@@ -98,6 +123,7 @@ export default function Communie() {
     if (adres) setKant(adres.onderdeel.kant);
   }, [adres]);
 
+  const kanten = kantenMetTekst();
   const rijen = zichtbaar(kant);
   const uitleg = UITLEG[kant];
   return (
@@ -106,45 +132,50 @@ export default function Communie() {
         <img src="/images/communie/banner-800.webp" alt="" width={800} height={1307} decoding="async" />
         <Kop terug={terug} merk slim />
         <div className="em-banner-tekst">
-          <h1 className="em-titel">Communie en biecht</h1>
+          <h1 className="em-titel">{communieTitel()}</h1>
           <Sierlijn />
           <p className="am-onder">Voorbereiding en dankgebeden</p>
         </div>
       </header>
       <div className="mm-papier cm-papier">
-        <div className="gd-lijstkeuze" role="group" aria-label="Onderwerp">
-          {KANTEN.map((k) => (
+        {/* De keuze alleen als beide kanten tekst hebben; zolang Biecht leeg is alleen Communie (12-12-2026) */}
+        {kanten.length > 1 && <div className="gd-lijstkeuze" role="group" aria-label="Onderwerp">
+          {kanten.map((k) => (
             <button key={k} type="button" aria-pressed={kant === k} onClick={() => setKant(k)}>
               {KANT_TITEL[k]}
             </button>
           ))}
-        </div>
+        </div>}
         <h2 className="sr-only">{KANT_TITEL[kant]}</h2>
         {uitleg.length > 0 && (
           <div className="cm-uitleg">
             <PopupTekst inhoud={{ title: KANT_TITEL[kant], paragraphs: uitleg }} />
           </div>
         )}
-        {rijen.length > 0 && (
-          <ul className="ov-lijst cm-rijen">
-            {rijen.map((o) => (
-              <li key={o.id}>
-                <a className="ov-rij is-zonder-beeld" href={`#communie/${o.id}`}>
-                  <span className="ov-tekst">
-                    <b>{o.titel}</b>
-                    <span>{o.wanneer}</span>
-                  </span>
-                  <ChevronRight className="ov-pijl" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* Per onderdeel een kop, daaronder elk gebed en elke psalm als eigen rij (12-12-2026) */}
+        {rijen.map((o) => (
+          <section key={o.id} className="cm-groep">
+            <h3 className="am-label em-kop cm-kop">{o.titel}</h3>
+            <ul className="ov-lijst cm-rijen">
+              {o.delen.map((d, i) => (
+                <li key={i}>
+                  <a className="ov-rij is-zonder-beeld" href={`#communie/${o.id}/${i + 1}`}>
+                    <span className="ov-tekst">
+                      <b>{d.titel}</b>
+                      {d.onder && <span>{d.onder}</span>}
+                    </span>
+                    <ChevronRight className="ov-pijl" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
         {!uitleg.length && !rijen.length && <p className="cm-leeg">De teksten worden binnenkort toegevoegd.</p>}
         <Bron />
       </div>
       {/* Tijdens het bidden niet: twee lagen tegelijk maken elkaar inert (Laag) */}
-      {adres && adres.stap == null && <Leesvenster key={adres.onderdeel.id} o={adres.onderdeel} />}
+      {adres && adres.stap == null && <Leesvenster key={`${adres.onderdeel.id}/${adres.deel ?? ''}`} o={adres.onderdeel} deel={adres.deel} />}
       {adres?.stap != null && adres.onderdeel.bidbaar && (
         <Gebedshoek
           context={KANT_TITEL[adres.onderdeel.kant]}

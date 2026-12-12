@@ -74,7 +74,7 @@ assert.equal(om(1), 118); // Middernachtdienst 00:00
 assert.equal(om(10), 24); // Derde Uur 09:00
 
 // Zoeken: Septuagint- en Hebreeuws nummer, dienst, woord uit de tekst.
-assert.deepEqual(zoekPsalmen(PSALMEN, '24', null).map((p) => p.septuagintNumber), [24]);
+assert.deepEqual(zoekPsalmen(PSALMEN, '24', null).map((p) => p.septuagintNumber), [24, 23]); // 23 = Hebreeuws 24
 assert.deepEqual(zoekPsalmen(PSALMEN, 'Psalm 51', null).map((p) => p.septuagintNumber), [51, 50]);
 assert.deepEqual(zoekPsalmen(PSALMEN, 'vespers', null).map((p) => p.septuagintNumber), [103, 116, 129, 140, 141]);
 assert.ok(zoekPsalmen(PSALMEN, 'allerhoogste', teksten).some((p) => p.septuagintNumber === 90));

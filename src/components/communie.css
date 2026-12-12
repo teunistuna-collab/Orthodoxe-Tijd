@@ -14,3 +14,19 @@
 /* Stap voor stap bij de biecht: de lezenaar met evangelieboek en kruis (aangeleverd 9-12) in plaats van de gebedshoek, zonder kaarsen */
 .gw.is-kort.gd-bid.is-biecht { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/communie/biecht-800.webp') center top / cover no-repeat, #150b06; }
 .gw.is-kort.gd-bid.is-biecht::before { content: none; }
+
+/* Kop per onderdeel ("Gebeden vóór de communie") boven de rijen met elk gebed en elke psalm (12-12-2026) */
+.cm-groep + .cm-groep { margin-top: 24px; }
+.cm-kop { margin: 24px 0 0; }
+
+/* Psalmen in het leesvenster (12-12-2026), zoals het Psalter (psalter-mobiel.css): opschrift rood, versnummer klein en
+   rood rechts in de kantlijn, de eerste letter van elk vers rood en vet, het eerste vers met een grote rode initiaal;
+   "diapsalma" klein en gedempt. De tekst zelf blijft letterlijk. */
+.cm-lees { --cm-rood: #8f2a20; }
+html.donker .cm-lees, html.lees-nacht .cm-lees { --cm-rood: #c4574a; }
+#top#top#top#top#top#top#top#top#top .cm-lees .lees-tekst p.cm-opschrift { color: var(--cm-rood); }
+.cm-lees .cm-vers { position: relative; padding-right: 24px; }
+.cm-lees .cm-vers::first-letter { font-weight: 700; color: var(--cm-rood); }
+.cm-lees .cm-vers.is-begin::first-letter { float: left; margin: .06em .1em 0 0; font-size: 2.6em; font-weight: 400; line-height: .82; }
+#top#top#top#top#top#top#top#top#top .cm-lees .cm-versnr { position: absolute; top: .25em; right: 0; font-size: 12.5px; color: var(--cm-rood); }
+#top#top#top#top#top#top#top#top#top .cm-lees .cm-diapsalma { font-style: italic; font-size: .85em; color: #6a5a48; }

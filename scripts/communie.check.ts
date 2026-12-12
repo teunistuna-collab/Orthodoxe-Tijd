@@ -65,3 +65,14 @@ assert.deepEqual(fouten([O('voor', 'communie', [D('Een')]), O('voor', 'communie'
 assert.deepEqual(fouten([{ ...O('na', 'communie', [D('Een')]), wanneer: '' }]), ['na: zonder wanneer']);
 
 console.log('communie: alle controles geslaagd');
+
+// Adres per deel: #communie/<id>/<n> opent alleen dat gebed of die psalm; buiten bereik het hele onderdeel
+{
+  const t = [O('voor', 'communie', [D('Een'), D('Twee')])];
+  assert.deepEqual(leesAdres('#communie/voor/2', t), { onderdeel: t[0], stap: null, deel: 1 });
+  assert.deepEqual(leesAdres('#communie/voor/3', t), { onderdeel: t[0], stap: null });
+  assert.deepEqual(leesAdres('#communie/voor/0', t), { onderdeel: t[0], stap: null });
+}
+// Echte gegevens: het Communiegebed staat vóór de twee psalmen
+assert.deepEqual(ONDERDELEN.find((o) => o.id === 'voor')?.delen.map((d) => d.titel), ['Communiegebed', 'Psalm 22', 'Psalm 23']);
+console.log('communie: per-deel-adres en volgorde in orde');

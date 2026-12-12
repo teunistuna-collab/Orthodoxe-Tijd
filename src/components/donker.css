@@ -158,6 +158,9 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-pijlgebed-
    gerichte regels hierboven voorgaan) ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :where(b, strong, h1, h2, h3, h4, p, span, small, a, li, label, summary, button, dt, dd, time):not(:where(.vg-kop, .am-banner, .km-banner, .bd-banner, .em-banner, .mm-kop, .gw-banner, .bottom-nav, .speler, .gw.is-kort) *) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .opening-titel { color: #efe4cc !important; }
+/* Communie: psalmen met rood opschrift en rode versnummers, zoals het Psalter (12-12-2026) */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cm-lees :is(p.cm-opschrift, .cm-versnr) { color: #c4574a !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cm-lees .cm-diapsalma { color: #c9b896 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .exact-content { background-color: #17110d !important; background-blend-mode: multiply !important; }
 /* Boeken: de filterknoppen */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bkm-filters button { background: rgba(42, 31, 23, .85) !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }

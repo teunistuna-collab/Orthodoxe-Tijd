@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import { naamVan, slugVan } from '../lib/etmaal';
 import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
-import { heeftInhoud } from '../lib/communie';
+import { communieTitel, heeftInhoud } from '../lib/communie';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { Sierlijn } from './MobielLaag';
 import './bidden.css';
@@ -27,7 +27,7 @@ const REGELS: Regel[] = [
   { href: '#adem/bidden', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
   { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/bidden/banner-800.webp', positie: '50% 40%' },
   // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
-  ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: 'Communie en biecht', onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
+  ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
   // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
   ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Voor verschillende momenten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
 ];

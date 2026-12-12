@@ -40,14 +40,17 @@ const A = (n: number) => `/audio/psalmen/psalm-${String(n).padStart(3, '0')}.mp3
 export const PSALM_BRONNEN: Record<number, { tekst?: true; mt?: number; audio?: string }> = {
   // Psalm 3, 37, 87 en 142: de tekst uit de Hexapsalm (parochie, 20-11-2026), zonder aanwijzingen (scripts/psalmen-uit-pdf.mjs)
   // Psalm 5, 69, 100, 116, 129, 141, 148, 149 en 150: uit "Bidden met de Vroege Kerk" (public/data/vroege-kerk-psalmen.json,
-  // gecontroleerd 28-11-2026); Psalm 16, 53, 54, 83 en 85: aangeleverd 28-11-2026 (public/data/psalmen-los.json)
+  // gecontroleerd 28-11-2026); Psalm 16, 53, 54, 83 en 85: aangeleverd 28-11-2026, Psalm 22, 23 en 33: 12-12-2026 (public/data/psalmen-los.json)
   // Opnames: aangeleverd 27-11-2026 in twee zendingen (public/audio/psalmen); psalmen met alleen een opname hebben geen "tekst"
   3: { tekst: true, mt: 3, audio: A(3) },
   5: { tekst: true, mt: 5, audio: A(5) },
   16: { tekst: true, mt: 17, audio: A(16) },
   19: { mt: 20, audio: A(19) },
   20: { mt: 21, audio: A(20) },
+  22: { tekst: true, mt: 23 },
+  23: { tekst: true, mt: 24 },
   24: { tekst: true, mt: 25, audio: A(24) },
+  33: { tekst: true, mt: 34 },
   37: { tekst: true, mt: 38, audio: A(37) },
   50: { tekst: true, mt: 51, audio: A(50) },
   53: { tekst: true, mt: 54, audio: A(53) },
