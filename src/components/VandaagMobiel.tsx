@@ -192,7 +192,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
         {/* Psalter vandaag (10-12-2026): de kathisma's van de Metten en de Vespers; een tik opent het eerste kathisma */}
         <Kaart className="vm2-rij" href={psalter.href}>
           <span className="vm2-icoon" aria-hidden="true">
-            <img src={`${ICONEN}/05_lezingen_boek.webp`} alt="" width={68} height={63} decoding="async" />
+            <img src={`${ICONEN}/psalter_lier.webp`} alt="" width={160} height={160} decoding="async" />
           </span>
           <span className="vm2-tekst">
             <h2 className="vm2-label">Psalter vandaag</h2>
