@@ -5,7 +5,7 @@ import { ETMAAL_INFO, ETMAAL_INLEIDING } from '../lib/cyclusTeksten';
 import { useDienstNu } from '../lib/gebedstijden';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { OPEN_DIENST_EVENT } from '../lib/events';
-import { gaNaar, terugNaarGroep, volgendeVan } from '../lib/navigatie';
+import { gaNaar, terugNaarGroep, volgendeVan, vorigeVan } from '../lib/navigatie';
 import { herkomstVan, vorigeAdres } from '../lib/vorigAdres';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
 import Psalterlezing from './Psalterlezing';
@@ -211,7 +211,7 @@ function EtmaalLees({ info }: { info: InfoKey }) {
   // Eén herkomst voor alle hoofdstukken: na "Volgende" gaat Terug nog naar de ingang (bijv. Ontdek)
   const [terug] = useState(() => herkomstVan('#etmaal/lees', '#etmaal', (v) => v.startsWith('#etmaal/lees/')));
   return (
-    <LeesWeergave volgende={volgendeVan(VERDIEPING, info, 'etmaal')} slim className="em-laag em-lees" titel={ETMAAL_INFO[info].title} ondertitel={ETMAAL_INFO[info].subtitle} onder={ETMAAL_INLEIDING[info]} terug={terug} deelPad={`etmaal/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+    <LeesWeergave volgende={volgendeVan(VERDIEPING, info, 'etmaal')} vorige={vorigeVan(VERDIEPING, info, 'etmaal')} slim className="em-laag em-lees" titel={ETMAAL_INFO[info].title} ondertitel={ETMAAL_INFO[info].subtitle} onder={ETMAAL_INLEIDING[info]} terug={terug} deelPad={`etmaal/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
       <PopupTekst inhoud={ETMAAL_INFO[info]} />
       {/* Van buiten Etmaal (Ontdek): verder naar de uren zelf en de andere verdiepingen */}
       {terug !== '#etmaal' && (

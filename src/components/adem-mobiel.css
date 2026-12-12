@@ -227,6 +227,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background
 .am-volgende > span { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .am-volgende small { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7d5218; }
 .am-volgende svg { flex: none; width: 20px; height: 20px; color: #7a5a2a; }
+#top#top#top#top#top#top#top#top .am-volgende.am-vorige { padding: 8px 16px 8px 8px; }
 .am-volgende:active { background: rgba(90, 60, 25, .07); }
 .am-volgende:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
 html:is(.donker, .lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .am-volgende { border-color: rgba(232, 181, 79, .45); color: #efe4cc !important; }

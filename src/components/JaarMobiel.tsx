@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { JAAR_INFO } from '../lib/cyclusTeksten';
 import { bereikLang } from '../lib/kalender';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
-import { volgendeVan } from '../lib/navigatie';
+import { volgendeVan, vorigeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
 import { SIERKRUIS } from './symbolen';
@@ -243,7 +243,7 @@ export default function JaarMobiel({ tijden, teksten, noten, nu, grenzen, komend
         />
       )}
       {info && (
-        <LeesWeergave key={info} volgende={volgendeVan(VERDIEPING, info, 'jaar')} slim className="em-laag em-lees" titel={JAAR_INFO[info].title} ondertitel={JAAR_INFO[info].subtitle} terug="#jaar" deelPad={`jaar/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+        <LeesWeergave key={info} volgende={volgendeVan(VERDIEPING, info, 'jaar')} vorige={vorigeVan(VERDIEPING, info, 'jaar')} slim className="em-laag em-lees" titel={JAAR_INFO[info].title} ondertitel={JAAR_INFO[info].subtitle} terug="#jaar" deelPad={`jaar/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
           <PopupTekst inhoud={JAAR_INFO[info]} />
         </LeesWeergave>
       )}

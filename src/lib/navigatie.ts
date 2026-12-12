@@ -39,9 +39,11 @@ export function groepVan(pagina: string): Groep | null {
 /** Terugpijl van Adem en Etmaal: naar het overzicht waarvandaan je kwam. */
 export const terugNaarGroep = () => (laatste === 'bidden' ? '#bidden' : '#cycli');
 
-/** Het hoofdstuk na `key` in een verdieping, voor LeesWeergave `volgende`; het laatste hoofdstuk heeft er geen. */
-export function volgendeVan(items: { key: string; titel: string }[], key: string, pad: string) {
+/** Het hoofdstuk na (stap 1) of voor (stap -1) `key` in een verdieping, voor LeesWeergave `volgende` en `vorige`. */
+function buurVan(items: { key: string; titel: string }[], key: string, pad: string, stap: 1 | -1) {
   const i = items.findIndex((x) => x.key === key);
-  const v = i < 0 ? undefined : items[i + 1];
+  const v = i < 0 ? undefined : items[i + stap];
   return v && { href: `#${pad}/lees/${v.key}`, titel: v.titel };
 }
+export const volgendeVan = (items: { key: string; titel: string }[], key: string, pad: string) => buurVan(items, key, pad, 1);
+export const vorigeVan = (items: { key: string; titel: string }[], key: string, pad: string) => buurVan(items, key, pad, -1);

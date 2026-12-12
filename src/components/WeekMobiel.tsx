@@ -4,7 +4,7 @@ import { useApp } from '../lib/context';
 import { addDays, bepaalToon, dagInfo, formatDag, ymd } from '../lib/kalender';
 import { WEEK_INFO } from '../lib/cyclusTeksten';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
-import { volgendeVan } from '../lib/navigatie';
+import { volgendeVan, vorigeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
 import { SIERKRUIS } from './symbolen';
@@ -216,7 +216,7 @@ export default function WeekMobiel({ dagen, vandaagKey }: { dagen: Record<WeekDa
       <Overzicht dagen={dagen} vandaagKey={vandaagKey} />
       {dag && <Dag key={dag} dag={dag} tekst={dagen[dag]} />}
       {info && (
-        <LeesWeergave key={info} volgende={volgendeVan(VERDIEPING, info, 'week')} slim className="em-laag em-lees" titel={WEEK_INFO[info].title} ondertitel={WEEK_INFO[info].subtitle} terug="#week" deelPad={`week/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+        <LeesWeergave key={info} volgende={volgendeVan(VERDIEPING, info, 'week')} vorige={vorigeVan(VERDIEPING, info, 'week')} slim className="em-laag em-lees" titel={WEEK_INFO[info].title} ondertitel={WEEK_INFO[info].subtitle} terug="#week" deelPad={`week/lees/${info}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
           <PopupTekst inhoud={WEEK_INFO[info]} />
         </LeesWeergave>
       )}

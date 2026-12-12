@@ -311,7 +311,7 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
 /** Een kaart onderaan een leeslaag; het label is standaard 'Volgende' */
 type Volgende = { href: string; titel: string; label?: string };
 
-export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: Volgende | Volgende[]; children: ReactNode }) {
+export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, vorige, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: Volgende | Volgende[]; vorige?: Volgende; children: ReactNode }) {
   const [bediening, setBediening] = useState(false);
   return (
     <Laag className={`am-lees ${className}`} label={titel}>
@@ -351,6 +351,18 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
             <ChevronRight aria-hidden="true" />
           </a>
         ))}
+        {/* Terug naar het vorige hoofdstuk (12-12-2026): ook zonder geschiedenisstap, met de beweging van Terug */}
+        {vorige && (
+          <a className="am-volgende am-vorige" href={vorige.href} onClick={(e) => {
+            if (vorige.href.split('/')[0] !== huidigAdres().split('/')[0]) return;
+            e.preventDefault();
+            terugOp = performance.now();
+            vervangAdres(vorige.href);
+          }}>
+            <ChevronLeft aria-hidden="true" />
+            <span><small>{vorige.label ?? 'Vorige'}</small>{vorige.titel}</span>
+          </a>
+        )}
       </article>
     </Laag>
   );
