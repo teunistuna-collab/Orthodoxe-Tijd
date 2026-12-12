@@ -42,6 +42,32 @@ export async function laadVermelding(id: string): Promise<Vermelding | null> {
   return null;
 }
 
+export type Tekening = { src: string; alt: string };
+
+/** De tekeningen uit het Heiligenjaar bij een vermelding: sourceImages ('illustr/hj-0103-a.jpg') wijst naar
+ *  public/images/heiligenjaar/hj-0103-a.webp; het onderschrift komt uit het Beeldregister (heiligenjaarBeelden.json,
+ *  aangeleverd 12-12-2026). Leeg zolang ze laden of als de vermelding geen tekening heeft. */
+export function useHeiligenjaarTekeningen(id: string | undefined): Tekening[] {
+  const [beelden, setBeelden] = useState<{ id: string; lijst: Tekening[] } | null>(null);
+  useEffect(() => {
+    if (!id) return;
+    let actief = true;
+    Promise.all([laadVermelding(id), import('./heiligenjaarBeelden.json')])
+      .then(([v, json]) => {
+        if (!actief) return;
+        const labels = json.default as Record<string, string>;
+        const lijst = (v?.sourceImages ?? [])
+          .map((s) => s.replace(/^.*\//, '').replace(/\.jpg$/, ''))
+          .filter((n) => n in labels)
+          .map((n) => ({ src: `/images/heiligenjaar/${n}.webp`, alt: `Tekening uit het Heiligenjaar: ${labels[n]}` }));
+        setBeelden({ id, lijst });
+      })
+      .catch(() => {});
+    return () => { actief = false; };
+  }, [id]);
+  return id && beelden?.id === id ? beelden.lijst : [];
+}
+
 /** De alinea's van een vermelding uit het Heiligenjaar; null zolang ze laden (of zonder id). */
 export function useHeiligenjaarTekst(id: string | undefined): string[] | null {
   const [tekst, setTekst] = useState<{ id: string; alineas: string[] } | null>(null);

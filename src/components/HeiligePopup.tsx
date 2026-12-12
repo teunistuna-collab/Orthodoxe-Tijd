@@ -5,7 +5,7 @@ import { useMobiel } from '../lib/desktop';
 import { civilVanKerkdatum, formatDag, formatKort, formatMd } from '../lib/kalender';
 import { lageLandenTekst } from '../lib/heiligenIconen';
 import type { Resultaat } from '../lib/heiligenPopup';
-import { useHeiligenjaarTekst } from '../lib/heiligenjaarTekst';
+import { useHeiligenjaarTekeningen, useHeiligenjaarTekst, type Tekening } from '../lib/heiligenjaarTekst';
 import { ToevoegenInLeesvenster } from './OnzeHeiligen';
 
 // Leesvenster van één heilige of gedachtenis, als een blad uit het Synaxarion: bovenaan de kerkelijke datum met
@@ -14,6 +14,15 @@ import { ToevoegenInLeesvenster } from './OnzeHeiligen';
 // vorige/volgende heilige van dezelfde dag. Gebruikt door Vandaag, Kalender, Heiligen en Zoeken.
 
 const LADEN = ['De tekst wordt geladen…'];
+
+// Tekening uit het Heiligenjaar: inkt op het perkament (wit valt weg), zoals in het boek bij het begin van de vermelding.
+function TekeningBeeld({ t, eerste }: { t: Tekening; eerste?: boolean }) {
+  return (
+    <figure className={eerste ? 'synax-tekening synax-tekening-kop' : 'synax-tekening'}>
+      <img src={t.src} alt={t.alt} decoding="async" loading={eerste ? 'eager' : 'lazy'} />
+    </figure>
+  );
+}
 
 function sorteerMd(a: string, b: string) {
   const [am, ad] = a.split('-').map(Number);
@@ -59,7 +68,9 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
     if (h) setActief({ ...h, md, bron: h.nl ? 'nl' : 'hj' });
   };
 
-  const tekst = useHeiligenjaarTekst(actief ? (actief.nl ? actief.heiligenjaar : actief.id) : undefined);
+  const hjId = actief ? (actief.nl ? actief.heiligenjaar : actief.id) : undefined;
+  const tekst = useHeiligenjaarTekst(hjId);
+  const [kopBeeld, ...meerBeelden] = useHeiligenjaarTekeningen(hjId);
   if (!actief) return null;
   const eigen = actief.nl ? lageLandenTekst(actief) ?? (actief.kort ? [actief.kort] : null) : null;
   const alineas = eigen ?? (actief.nl && !actief.heiligenjaar ? [] : tekst ?? LADEN);
@@ -83,9 +94,11 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
       maxWidth="max-w-3xl"
     >
       <div className="exact-popup-reading synax">
+        {kopBeeld && <TekeningBeeld key={kopBeeld.src} t={kopBeeld} eerste />}
         <div className="exact-popup-prose">
           {alineas.map((p, i) => <p key={`${actief.id}-${i}`}>{p}</p>)}
         </div>
+        {meerBeelden.map((b) => <TekeningBeeld key={b.src} t={b} />)}
         {/* Onze heiligen (alleen vanaf de Heiligen-pagina, mobiel) */}
         {toevoegen && actief.type === 'saint' && <ToevoegenInLeesvenster key={actief.id} heilige={actief} />}
         {eigen && actief.heiligenjaar && (

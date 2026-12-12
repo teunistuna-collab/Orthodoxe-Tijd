@@ -1815,6 +1815,11 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 #top#top#top#top#top .synax-bladeren button:first-child{justify-self:start;text-align:left}
 #top#top#top#top#top .synax-bladeren button:last-child{justify-self:end;text-align:right;color:var(--pk-bordeaux)!important}
 #top#top#top#top .synax-krul{width:60px;aspect-ratio:900/204;background:var(--sierlijn)}
+/* Tekening uit het Heiligenjaar (12-12-2026): de eerste boven de tekst, zoals in het boek, klein genoeg dat de eerste regels
+   zichtbaar blijven; verdere tekeningen onder de tekst. Wit valt weg in het perkament (multiply). */
+#top#top#top#top .synax-tekening{margin:4px auto 24px;display:flex;justify-content:center}
+#top#top#top#top .synax-tekening img{display:block;max-width:min(100%,320px);max-height:min(30vh,300px);width:auto;height:auto;mix-blend-mode:multiply}
+#top#top#top#top .exact-popup-prose + .synax-tekening{margin-top:24px}
 @media(max-width:640px){#top#top#top#top .synax-blok{padding:12px 16px 16px}#top#top#top#top#top .synax-blok button,#top#top#top#top#top .synax-bladeren button{font-size:16px!important}}
 /* Vasten: de weekdagen tonen weer een symbool, nu de aangeleverde medaillons (geen eigen cirkel eromheen) */
 #top#top#top#top#top .mlr .mlr-icoon{display:flex!important;background:none!important;border:0!important;box-shadow:none!important}
