@@ -16,7 +16,7 @@ import { PSALMEN, laadPsalmTeksten, type PsalmTeksten } from '../lib/psalmen';
 import { useSchermAan } from '../lib/schermAan';
 import { Gebedsregels } from './AdemMobiel';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
-import { Verzen } from './PsalterMobiel';
+import { PsalmMiniatuur, Verzen } from './PsalterMobiel';
 import { useHexaPsalm, type HexaStrofe } from '../lib/hexapsalm';
 import { heeftOpname, speel } from '../lib/speler';
 import { LuisterKnop } from './Speler';
@@ -358,10 +358,12 @@ function PsalmStap({ nr, titel, d }: { nr: number; titel: string; d: ServiceMapp
   const tekst = teksten?.[nr];
   return (
     <>
+      <PsalmMiniatuur plek="boven" />
       <h1 className="gw-titel" tabIndex={-1}>{titel}</h1>
       <Sierlijn />
       <LuisterKnop nr={nr} titel={naamVan(d)} />
       {tekst ? <Verzen verzen={tekst.verzen} idVoorvoegsel="gw-vers" /> : <p className="gw-noot">{fout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>}
+      {tekst && <PsalmMiniatuur plek="onder" />}
     </>
   );
 }

@@ -226,6 +226,16 @@ export function PsalterKathisma({ k, datum }: { k: Kathisma; datum: string | nul
 /** De verzen van een psalm: grote rode beginletter per vers, versnummer rechts, regels in de leeskolom. */
 // Initialen zoals de uitgave: een grote initiaal aan het begin van de psalm (PsalmBlok.begin, lib/psalmen.ts), daarna een
 // rode, vette hoofdletter op regelhoogte bij elk vers dat met een hoofdletter begint.
+/** Miniaturen uit een psalter (aangeleverd 12-12-2026): Christus met engelen boven elke psalm, Christus aan het kruis
+ *  eronder; op elke plek waar een psalm gelezen wordt (Psalter, kathisma, gebedsuren, communie). */
+export function PsalmMiniatuur({ plek }: { plek: 'boven' | 'onder' }) {
+  return plek === 'boven' ? (
+    <img className="pm-miniatuur is-boven" src="/images/psalmen/christus-engelen.webp" alt="" width={560} height={560} decoding="async" />
+  ) : (
+    <img className="pm-miniatuur is-onder" src="/images/psalmen/christus-kruis.webp" alt="" width={480} height={580} loading="lazy" decoding="async" />
+  );
+}
+
 export function Verzen({ verzen, idVoorvoegsel }: { verzen: PsalmBlok[]; idVoorvoegsel: string }) {
   return (
     <div className="pm-verzen lees-tekst">
@@ -380,6 +390,7 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
       <LeesKop terug={terug} slim={!!herkomst} titel={psalm.title} deelPad={pad} leeg={!psalm.hasText} />
       <article ref={vlakRef} className="pm-lees-vlak lees-vlak" {...veegTekst}>
         <header className="pm-lees-kop">
+          {psalm.hasText && <PsalmMiniatuur plek="boven" />}
           {k && <p className="pm-context">Kathisma {k.nr}{stap ? ` · Stasis ${stap.deel}` : ''}</p>}
           <h1 className="pm-nummer" tabIndex={-1}>
             {psalm.septuagintNumber}
@@ -397,7 +408,7 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
         ) : (
           <p className="pm-melding">{!psalm.hasText ? `${NIET_BESCHIKBAAR}.` : laadFout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>
         )}
-        {verzen && <Sierlijn />}
+        {verzen && <PsalmMiniatuur plek="onder" />}
       </article>
       <nav className="pm-blader" aria-label="Bladeren door de psalmen">
         {vorige ? (
@@ -436,11 +447,13 @@ export function PsalterGeheel({ k, teksten, laadFout, datum }: { k: Kathisma; te
           return (
             <section key={j} className="pm-geheel-psalm" aria-label={stukNaam(s)}>
               {(j === 0 || stappen[j - 1].deel !== s.deel) && <p className="am-label pm-geheel-stasis">Stasis {s.deel}</p>}
+              {deel && <PsalmMiniatuur plek="boven" />}
               <h2 className="pm-geheel-titel">
                 Psalm {nummer(psalm)}
                 {s.vanVers ? <small> · verzen {s.vanVers}–{s.totVers}</small> : null}
               </h2>
               {deel ? <Verzen verzen={deel} idVoorvoegsel={`pm-geheel-${j}`} /> : <p className="pm-melding">{!psalm.hasText ? `${NIET_BESCHIKBAAR}.` : laadFout ? 'De tekst kon niet worden geladen.' : tekst && deel === null ? 'De afzonderlijke versgedeelten zijn nog niet beschikbaar.' : 'De tekst wordt geladen…'}</p>}
+              {deel && <PsalmMiniatuur plek="onder" />}
             </section>
           );
         })}

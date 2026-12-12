@@ -21,7 +21,7 @@ import './Vandaag.css';
 import './ontwerp.css';
 import './psalmen-knoppen.css';
 import { useMobiel } from '../lib/desktop';
-import { PsalterBanner, PsalterGeheel, PsalterKathisma, PsalterLezer, PsalterOverzicht, PsalterVandaag, VerderLezen } from './PsalterMobiel';
+import { PsalmMiniatuur, PsalterBanner, PsalterGeheel, PsalterKathisma, PsalterLezer, PsalterOverzicht, PsalterVandaag, VerderLezen } from './PsalterMobiel';
 import { KATHISMA_UITLEG } from './psalmenAdres';
 import { LAATST, LEESPLEK, NIET_BESCHIKBAAR, kathismaPad, leesLaatst, leesPlek, stukNaam } from './psalmenAdres';
 
@@ -726,6 +726,7 @@ export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zon
           <p className="ps-leeg">{laadFout ? 'De tekst kon niet worden geladen.' : 'Tekst wordt geladen…'}</p>
         ) : (
           <>
+            <PsalmMiniatuur plek="boven" />
             <div className={`ps-verzen lees-tekst${ontwerp ? ' ot-verzen' : ''}`}>
               {tekst.verzen.map((v, k) =>
                 v.kop ? (
@@ -742,6 +743,7 @@ export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zon
                 ),
               )}
             </div>
+            <PsalmMiniatuur plek="onder" />
             <p className="ps-bron">Nederlandse vertaling naar de Septuagint.</p>
           </>
         )}

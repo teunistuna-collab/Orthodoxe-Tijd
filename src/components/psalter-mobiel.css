@@ -218,3 +218,10 @@ html.donker .pm { --pm-lijn: rgba(232, 181, 79, .3); }
 @media (hover: hover) { #top#top#top#top#top#top#top#top#top :is(.pm-verder, .pm-stasis, a.pm-psalm):hover { background: rgba(90, 60, 25, .04); } }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.pm-verder, .pm-vandaag, .psr-rij, .pm-stasis, .pm-psalm, .pm-verder-boek, .pm-tegel) { background: none !important; border-color: transparent !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .pm-verder { border-bottom-color: var(--pm-lijn) !important; }
+
+/* Miniaturen boven en onder elke psalm (12-12-2026): het perkament van de miniatuur valt weg in het papier van de
+   lezer (multiply); in donker en de avondweergave als beeld met afgeronde hoeken */
+.pm-miniatuur { display: block; height: auto; margin: 0 auto; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); }
+.pm-miniatuur.is-boven { width: min(56vw, 224px); margin-bottom: 8px; }
+.pm-miniatuur.is-onder { width: min(48vw, 184px); margin-top: 24px; margin-bottom: 16px; }
+html:is(.donker, .lees-nacht) .pm-miniatuur { mix-blend-mode: normal; border-radius: 8px; opacity: .92; }

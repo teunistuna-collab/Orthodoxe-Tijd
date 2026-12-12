@@ -1,3 +1,4 @@
+import { PsalmMiniatuur } from './PsalterMobiel';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { BRON, KANT_TITEL, communieTitel, kantenMetTekst, UITLEG, alineas, leesAdres, splitsRubrieken, zichtbaar, type Kant, type Onderdeel } from '../lib/communie';
@@ -66,7 +67,9 @@ function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
     return (
       <LeesWeergave titel={d.titel} ondertitel={o.titel} terug="#communie" deelPad={`communie/${o.id}/${deel + 1}`} className="cm-lees" slim
         volgende={v && { href: `#communie/${o.id}/${deel + 2}`, titel: v.titel }}>
+        {d.opschrift != null && <PsalmMiniatuur plek="boven" />}
         <GebedTekst tekst={d.tekst} opschrift={d.opschrift} />
+        {d.opschrift != null && <PsalmMiniatuur plek="onder" />}
         <Bron />
       </LeesWeergave>
     );
@@ -82,8 +85,10 @@ function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
       )}
       {o.delen.map((d, i) => (
         <section key={i} className="cm-deel">
+          {d.opschrift != null && <PsalmMiniatuur plek="boven" />}
           <h2>{d.titel}</h2>
           <GebedTekst tekst={d.tekst} opschrift={d.opschrift} />
+          {d.opschrift != null && <PsalmMiniatuur plek="onder" />}
         </section>
       ))}
       <Bron />
