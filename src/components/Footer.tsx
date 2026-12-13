@@ -8,8 +8,8 @@ type Bron = { kop: string; tekst: string; desktop: string };
 const BRONNEN: Bron[] = [
   {
     kop: 'Heiligen en feestteksten',
-    tekst: 'Het Heiligenjaar, teksten samengesteld door archimandriet Adriaan (eeuwige gedachtenis), overgenomen met toestemming van het klooster St. Jan de Voorloper in Den Haag.',
-    desktop: 'Heiligen en feestteksten: het Heiligenjaar, teksten samengesteld door archimandriet Adriaan (eeuwige gedachtenis), overgenomen met toestemming van het klooster St. Jan de Voorloper in Den Haag.',
+    tekst: 'Het Heiligenjaar, teksten samengesteld door archimandriet Adriaan (eeuwige gedachtenis), illustraties door matj. Johanna (eeuwige gedachtenis), overgenomen met toestemming van het klooster St. Jan de Voorloper in Den Haag.',
+    desktop: 'Heiligen en feestteksten: het Heiligenjaar, teksten samengesteld door archimandriet Adriaan (eeuwige gedachtenis), illustraties door matj. Johanna (eeuwige gedachtenis), overgenomen met toestemming van het klooster St. Jan de Voorloper in Den Haag.',
   },
   { kop: 'Leesrooster', tekst: '(Juliaanse kalender, 2026 t/m 2035).', desktop: 'Leesrooster: holytrinityorthodox.com (Juliaanse kalender, 2026 t/m 2035).' },
   { kop: 'Pascha', tekst: 'Volgens de Alexandrijnse paasregel (Nicea 325) op de Juliaanse kalender.', desktop: 'Pascha volgens de Alexandrijnse paasregel (Nicea 325) op de Juliaanse kalender.' },

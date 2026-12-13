@@ -134,7 +134,7 @@ export default function Feesten() {
           <div className="ot-fs-kop">
             <h1 className="ot-titel">De feesten</h1>
             <Sierlijn />
-            <img className="ot-fs-icoon" src="/images/Moeder-Gods-icoon.webp" alt="Icoon van de Moeder Gods met het Kind" width={640} height={640} loading="lazy" decoding="async" />
+            <img className="ot-fs-icoon" src="/images/Moeder-Gods-icoon.webp" alt="Ikoon van de Moeder Gods met het Kind" width={640} height={640} loading="lazy" decoding="async" />
             <p className="ot-fs-intro">Het kerkelijk jaar ontvouwt het leven van Christus en de Moeder Gods in vaste en beweeglijke feesten.</p>
           </div>
 
@@ -142,7 +142,7 @@ export default function Feesten() {
           {eerstvolgende && (
             <article className="ot-fs-nu">
               {eerstvolgende.f.id === 'pascha' ? (
-                <img className="ot-fs-nu-icoon" src="/images/Pascha-icoon.webp" alt="Icoon van de Verrijzenis" width={640} height={640} loading="lazy" decoding="async" />
+                <img className="ot-fs-nu-icoon" src="/images/Pascha-icoon.webp" alt="Ikoon van de Verrijzenis" width={640} height={640} loading="lazy" decoding="async" />
               ) : (
                 <p className="ot-fs-nu-datum" aria-hidden="true">
                   <span>{eerstvolgende.datum.getUTCDate()}</span>

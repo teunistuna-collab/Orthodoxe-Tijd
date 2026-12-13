@@ -665,11 +665,11 @@ button.vt-tegel-binnen { cursor: pointer; }
 @media (max-width: 767.98px) {
   /* 1. Lagere banners: dezelfde beelden, minder hoog, zodat de eerste inhoud direct zichtbaar is (Etmaal en Vandaag niet) */
   #top#top .em-banner:is(.hm-banner, .fm-banner, .vsm-banner, .vg-ontdek-banner) { height: min(56vw, 232px); }
-  #top#top .bd-banner { height: min(60vw, 246px); }
+  #top#top .bd-banner { height: min(56vw, 232px); }
   #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-banner, .fm-banner, .vsm-banner, .vg-ontdek-banner) .em-titel { font-size: 36px; }
   #top#top#top#top#top#top#top#top#top#top#top#top .bd-titel { font-size: 38px; }
   #top#top :is(.hm-banner, .fm-banner, .vsm-banner, .vg-ontdek-banner) .em-banner-tekst { bottom: 26px; }
-  #top#top .bd-banner-tekst { bottom: 24px; }
+  #top#top .bd-banner-tekst { bottom: 26px; }
   #top#top :is(.hm-banner, .fm-banner, .vsm-banner, .vg-ontdek-banner, .bd-banner) .am-onder,
   #top#top .bd-banner-onder { font-size: 16px; }
   /* Het merk staat in Ontdek en Bidden los boven de titel; in een lagere banner iets hoger */
@@ -747,8 +747,10 @@ button.vt-tegel-binnen { cursor: pointer; }
   /* Onderaan ruimte voor de onderbalk (68 px, waar de pagina onder doorloopt) en eventueel de spelerbalk: anders blijft de
      laatste regel bij het eind van het scrollen achter de onderbalk */
   #top#top .bd-kaarten.is-lijst { display: block; padding: 14px 12px calc(100px + var(--speler-hoogte, 0px) + env(safe-area-inset-bottom)); }
-  .bd-nu { gap: 0; margin-bottom: 14px; }
-  #top#top#top#top#top#top#top#top .bd-ander { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-height: 44px; margin: 0 0 4px; padding: 0 4px; font-family: var(--font-lees); font-size: 16px; color: #6e4a20 !important; text-decoration: underline; text-decoration-color: rgba(176, 126, 37, .6); text-underline-offset: 3px; }
+  /* Compact (8-12-2026): .vm2 zet gap 12px, daarom met #top; de link houdt 44 px tikhoogte */
+  #top#top#top#top#top#top#top#top#top#top .bd-nu { gap: 0; margin-bottom: 2px; }
+  #top#top#top#top#top#top#top#top#top#top .bd-nu .vm2-kaart.vm2-uur { margin-bottom: 0; }
+  #top#top#top#top#top#top#top#top .bd-ander { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-height: 44px; margin: 0; padding: 0 4px; font-family: var(--font-lees); font-size: 16px; color: #6e4a20 !important; text-decoration: underline; text-decoration-color: rgba(176, 126, 37, .6); text-underline-offset: 3px; }
   .bd-ander svg { width: 16px; height: 16px; }
   #top#top#top#top#top#top#top#top .bd-ander:focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
 }

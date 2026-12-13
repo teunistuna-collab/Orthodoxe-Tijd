@@ -262,7 +262,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
             </picture>
           }
         >
-          <img className="ot-ps-icoon" src="/images/psalmen/david-icoon.webp" alt="Icoon van de heilige profeet en koning David" width={600} height={726} decoding="async" />
+          <img className="ot-ps-icoon" src="/images/psalmen/david-icoon.webp" alt="Ikoon van de heilige profeet en koning David" width={600} height={726} decoding="async" />
         </NisKop>
         )}
         <div className={`vg-papier ot-inhoud${lijstMobiel ? ' pm-papier' : ''}`}>

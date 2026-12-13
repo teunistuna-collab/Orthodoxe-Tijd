@@ -254,7 +254,7 @@ const GEDACHTENIS: Record<string, string> = {
   'Equal-to-the-Apostles': 'de apostelgelijke', 'Equals-to-the-Apostles': 'de apostelgelijke', 'Equals-to-the Apostles': 'de apostelgelijke',
   Angel: 'de engel', Angels: 'de engelen', Departed: 'de overledenen', Ancestors: 'de voorvaderen', 'Passion-bearers': 'de lijdensdragers',
   'Royal Martyrs': 'de keizerlijke martelaren', Protomartyr: 'de eerste martelaar', Cross: 'het Kruis', Meeting: 'de Ontmoeting des Heren',
-  Circumcision: 'de Besnijdenis des Heren', Robe: 'het Gewaad van de Moeder Gods', Image: 'het icoon niet door mensenhanden gemaakt',
+  Circumcision: 'de Besnijdenis des Heren', Robe: 'het Gewaad van de Moeder Gods', Image: 'het ikoon niet door mensenhanden gemaakt',
   'The Universal Exaltation': 'de Kruisverheffing',
 };
 
@@ -397,7 +397,7 @@ const FRASEN: [RegExp, string][] = [
   [/the Most Holy Theotokos/g, 'de Allerheiligste Moeder Gods'],
   [/Most Holy Theotokos/g, 'Allerheiligste Moeder Gods'],
   [/Our Lord Jesus Christ/g, 'onze Heer Jezus Christus'],
-  [/Icon of the Mother of God/g, 'Icoon van de Moeder Gods'],
+  [/Icon of the Mother of God/g, 'Ikoon van de Moeder Gods'],
   [/the Mother of God/g, 'de Moeder Gods'],
   [/Mother of God/g, 'Moeder Gods'],
   [/Theotokos/g, 'Moeder Gods'],

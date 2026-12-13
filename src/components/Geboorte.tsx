@@ -37,14 +37,14 @@ const INFO: Record<GeboorteInfoKey, PopupInhoud> = {
     sections: [{ heading: 'Gregorius de Theoloog', paragraphs: [KERKVADERS.geboorte.tekst, `Bron: ${KERKVADERS.geboorte.bron}.`] }, CONCEPT_NOOT],
   },
   iconen: {
-    title: 'De iconen',
+    title: 'De ikonen',
     eyebrow: 'Concept · De Geboortecyclus',
-    image: { src: '/images/feesten/kerst.jpg', alt: 'Icoon van de Geboorte van Christus' },
+    image: { src: '/images/feesten/kerst.jpg', alt: 'Ikoon van de Geboorte van Christus' },
     paragraphs: [
-      'Op de traditionele icoon van de Geboorte ligt het Kind in een kribbe in een grot, gewikkeld in doeken; de os en de ezel buigen zich over Hem. De Moeder Gods rust naast de kribbe. Boven straalt de ster; engelen verkondigen het nieuws aan de herders en de wijzen naderen met hun geschenken. Onderaan zit Jozef in gedachten, terwijl het Kind wordt gewassen (Lucas 2:1–20; Matteüs 2:1–12).',
-      'Op de icoon van Theofanie staat Christus in de Jordaan; Johannes de Voorloper legt zijn hand op Zijn hoofd. Van boven daalt de Heilige Geest neer als een duif, in een lichtstraal uit de hemel waar de stem van de Vader klinkt; aan de oever staan engelen met doeken (Matteüs 3:13–17).',
+      'Op de traditionele ikoon van de Geboorte ligt het Kind in een kribbe in een grot, gewikkeld in doeken; de os en de ezel buigen zich over Hem. De Moeder Gods rust naast de kribbe. Boven straalt de ster; engelen verkondigen het nieuws aan de herders en de wijzen naderen met hun geschenken. Onderaan zit Jozef in gedachten, terwijl het Kind wordt gewassen (Lucas 2:1–20; Matteüs 2:1–12).',
+      'Op de ikoon van Theofanie staat Christus in de Jordaan; Johannes de Voorloper legt zijn hand op Zijn hoofd. Van boven daalt de Heilige Geest neer als een duif, in een lichtstraal uit de hemel waar de stem van de Vader klinkt; aan de oever staan engelen met doeken (Matteüs 3:13–17).',
     ],
-    sections: [{ heading: 'Belangrijke iconen van de cyclus', items: ['De heilige voorouders van Christus', 'De heilige vaders vóór de Geboorte', 'De Geboorte van Christus', 'De Synaxis van de Moeder Gods', 'De heilige Jozef de Verloofde', 'De Besnijdenis des Heren', 'De heilige Basilius de Grote', 'De Doop van Christus (Theofanie)', 'De Synaxis van Johannes de Voorloper'] }, CONCEPT_NOOT],
+    sections: [{ heading: 'Belangrijke ikonen van de cyclus', items: ['De heilige voorouders van Christus', 'De heilige vaders vóór de Geboorte', 'De Geboorte van Christus', 'De Synaxis van de Moeder Gods', 'De heilige Jozef de Verloofde', 'De Besnijdenis des Heren', 'De heilige Basilius de Grote', 'De Doop van Christus (Theofanie)', 'De Synaxis van Johannes de Voorloper'] }, CONCEPT_NOOT],
   },
   liturgie: {
     title: 'Voorbereiding en viering',

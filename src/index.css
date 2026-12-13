@@ -2575,3 +2575,6 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-balk { 
   #top .am-laag.is-wijkend{animation:vt-wijk .4s cubic-bezier(.32,.72,0,1) forwards;box-shadow:none;pointer-events:none}
   #top .am-laag.is-terugkomst:not(.is-sluitend){animation:vt-kom-terug .24s cubic-bezier(.32,.72,0,1);box-shadow:none}
 }
+
+/* Bronnen: geen sierlijn onder de kop (12-12-2026) */
+#top#top#top#top#top#top#top#top .exact-content>section#bronnen .opening-sierlijn{display:none!important}

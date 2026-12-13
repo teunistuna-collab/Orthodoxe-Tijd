@@ -13,7 +13,7 @@ assert.deepEqual(GROEPEN[0].stappen, ['voorbereiding', 'proskomidie']);
 assert.ok(LITURGIE_DIENST_INDELING.startsWith('Na de voorbereiding (nummer 2 en 3) valt de dienst in twee delen'));
 assert.deepEqual(GROEPEN.map((g) => g.titel), ['De voorbereiding', 'De dienst van het Woord', 'De dienst van de Eucharistie']);
 // Bron letterlijk: steekproeven
-assert.ok(LITURGIE_INLEIDING[0].startsWith('De Goddelijke Liturgie is de belangrijkste dienst van de orthodoxe kerk'));
+assert.ok(LITURGIE_INLEIDING[0].startsWith('De Goddelijke Liturgie is de belangrijkste dienst van de Orthodoxe kerk'));
 assert.equal(STAPPEN[0].inhoud.sections?.[0].heading, 'Waar het op teruggaat');
 assert.equal(STAPPEN[1].inhoud.sections?.[0].heading, 'Wat er gebeurt');
 assert.ok(STAPPEN.every((s) => s.inhoud.sections?.some((x) => x.heading === 'Wat het betekent')));

@@ -29,10 +29,10 @@ export const BEGRIPPEN: Begrip[] = [
     id: 'ikonostase',
     woord: 'Ikonostase',
     vormen: ['iconostase', 'ikonostasis', 'iconostasis'],
-    kort: 'De wand met iconen tussen het schip van de kerk en het heiligdom met het altaar.',
+    kort: 'De wand met ikonen tussen het schip van de kerk en het heiligdom met het altaar.',
     uitleg: [
-      'De ikonostase is de wand met iconen die het schip, waar de gelovigen staan, scheidt van het heiligdom met de heilige tafel. Hij heeft drie deuren: in het midden de koninklijke deuren, aan weerszijden de diakendeuren.',
-      'De iconen staan in een vaste orde: rechts van de koninklijke deuren Christus, links de Moeder Gods. De wand verbergt het heiligdom niet, maar toont wie daar aanwezig zijn: Christus en zijn heiligen.',
+      'De ikonostase is de wand met ikonen die het schip, waar de gelovigen staan, scheidt van het heiligdom met de heilige tafel. Hij heeft drie deuren: in het midden de koninklijke deuren, aan weerszijden de diakendeuren.',
+      'De ikonen staan in een vaste orde: rechts van de koninklijke deuren Christus, links de Moeder Gods. De wand verbergt het heiligdom niet, maar toont wie daar aanwezig zijn: Christus en zijn heiligen.',
     ],
     zie: ['koninklijke-deuren', 'altaar', 'icoon'],
     concept: true,
@@ -75,8 +75,8 @@ export const BEGRIPPEN: Begrip[] = [
   },
   {
     id: 'icoon',
-    woord: 'Icoon',
-    vormen: ['iconen', 'ikoon', 'ikonen'],
+    woord: 'Ikoon',
+    vormen: ['ikonen', 'icoon', 'iconen'],
     kort: 'Afbeelding van Christus, de Moeder Gods, de heiligen, de hoogfeesten.',
     uitleg: [
       'Letterlijk: beeld. Afbeelding van Christus, de Moeder Gods, de heiligen, de hoogfeesten. De verering van de ikonen werd bevestigd op het Zevende Oecumenische Concilie in 787 als reactie op de ikonoklasten, die de verering van ikonen afwezen. Gods openbaring in het vlees maakt mogelijk wat voorheen onmogelijk was (Ex 20:4-5): het afbeelden van het aangezicht van de Mensgeworden God (Joh 14:9, Kol 1:15). Noch de Vader, noch de Geest kunnen worden afgebeeld.',
@@ -88,9 +88,9 @@ export const BEGRIPPEN: Begrip[] = [
     id: 'lampada',
     woord: 'Lampada',
     vormen: ['lampade', 'olielampje'],
-    kort: 'Een olielampje dat brandt voor een icoon, in de kerk en in de gebedshoek thuis.',
+    kort: 'Een olielampje dat brandt voor een ikoon, in de kerk en in de gebedshoek thuis.',
     uitleg: [
-      'Een lampada is een klein olielampje, vaak van gekleurd glas, dat voor een icoon brandt. Het licht staat voor het gebed dat opstijgt en voor de aanwezigheid van Christus, het Licht van de wereld.',
+      'Een lampada is een klein olielampje, vaak van gekleurd glas, dat voor een ikoon brandt. Het licht staat voor het gebed dat opstijgt en voor de aanwezigheid van Christus, het Licht van de wereld.',
       'Thuis wordt de lampada in de gebedshoek vaak aangestoken bij het ochtend- en avondgebed, of brandt hij op zon- en feestdagen.',
     ],
     zie: ['icoon', 'wierook'],
@@ -102,7 +102,7 @@ export const BEGRIPPEN: Begrip[] = [
     vormen: ['wierookvat', 'wierookoffer'],
     kort: 'Geurige hars die in de diensten wordt gebrand, als teken van gebed en eerbied.',
     uitleg: [
-      'Wierook wordt in de diensten gebrand in een wierookvat aan kettingen. De priester of diaken bewierookt het altaar, de iconen en de gelovigen.',
+      'Wierook wordt in de diensten gebrand in een wierookvat aan kettingen. De priester of diaken bewierookt het altaar, de ikonen en de gelovigen.',
       'De opstijgende rook is een beeld van het gebed: "Laat mijn gebed als wierook naar U opstijgen" (Psalm 140), gezongen in elke Vespers. Wie bewierookt wordt, buigt het hoofd als teken van wederzijdse eerbied.',
     ],
     zie: ['vespers', 'lampada'],
@@ -221,7 +221,7 @@ export const BEGRIPPEN: Begrip[] = [
     vormen: ['mysterie van de boete'],
     kort: 'Het mysterie van berouw en vergeving, waarin je je zonden belijdt in aanwezigheid van een priester.',
     uitleg: [
-      'In de biecht belijdt de gelovige zijn zonden voor God, met de priester als getuige. Meestal staan beiden voor een icoon van Christus of bij het Evangelieboek.',
+      'In de biecht belijdt de gelovige zijn zonden voor God, met de priester als getuige. Meestal staan beiden voor een ikoon van Christus of bij het Evangelieboek.',
       'Aan het einde legt de priester het epitrachelion over het hoofd van de biechteling en bidt het gebed van vergeving. De biecht is geen rechtbank, maar een geneesmiddel: een nieuw begin.',
     ],
     zie: ['epitrachelion', 'mysterie'],
@@ -774,7 +774,7 @@ export const BEGRIPPEN: Begrip[] = [
     vormen: [],
     kort: 'Letterlijk: rechtgelovig, rechte lofprijzing.',
     uitleg: [
-      'Letterlijk: rechtgelovig, rechte lofprijzing. Het bijvoeglijk naamwoord orthodox wordt niet confessioneel maar kwalitatief begrepen; een geloofsleer die trouw is aan het getuigenis van de apostelen (Joh 15:27) en een eredienst in Geest en in waarheid (Joh 4:23).',
+      'Letterlijk: rechtgelovig, rechte lofprijzing. Het bijvoeglijk naamwoord Orthodox wordt niet confessioneel maar kwalitatief begrepen; een geloofsleer die trouw is aan het getuigenis van de apostelen (Joh 15:27) en een eredienst in Geest en in waarheid (Joh 4:23).',
     ],
     concept: false,
   },

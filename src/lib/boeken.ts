@@ -30,7 +30,7 @@ const CATEGORIE_BEELD: Record<string, string> = {
   'Liturgie en sacramenten': 'liturgie_en_sacramenten',
   'Theologie en geloofsleer': 'theologie_en_geloofsleer',
   Kinderboeken: 'kinderboeken',
-  'Iconen en kerkelijke kunst': 'iconen_en_kerkelijke_kunst',
+  'Ikonen en kerkelijke kunst': 'iconen_en_kerkelijke_kunst',
   'Verhalen en getuigenissen': 'verhalen_en_getuigenissen',
   'Bijbel en kerkvaders': 'bijbel_en_kerkvaders',
   'Kerk en samenleving': 'kerk_en_samenleving',
@@ -67,7 +67,7 @@ export const FILTERS: Array<{ id: string; label: string; categorie?: string }> =
   { id: 'theologie', label: 'Theologie', categorie: 'Theologie en geloofsleer' },
   { id: 'kerkvaders', label: 'Bijbel en kerkvaders', categorie: 'Bijbel en kerkvaders' },
   { id: 'kinderen', label: 'Kinderboeken', categorie: 'Kinderboeken' },
-  { id: 'iconen', label: 'Iconen', categorie: 'Iconen en kerkelijke kunst' },
+  { id: 'iconen', label: 'Ikonen', categorie: 'Ikonen en kerkelijke kunst' },
   { id: 'verhalen', label: 'Verhalen', categorie: 'Verhalen en getuigenissen' },
   { id: 'samenleving', label: 'Kerk en samenleving', categorie: 'Kerk en samenleving' },
 ];

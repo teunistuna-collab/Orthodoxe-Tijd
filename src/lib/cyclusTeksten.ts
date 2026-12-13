@@ -523,7 +523,7 @@ export const PASCHA_INFO: Record<'wat' | 'cyclus' | 'betekenis' | 'tradities', P
       {
         "heading": "De zondagen van de Grote Vasten",
         "items": [
-          "Eerste zondag — Zondag van de Orthodoxie: de overwinning van het Orthodoxe geloof en de herstelling van de heilige iconen.",
+          "Eerste zondag — Zondag van de Orthodoxie: de overwinning van het Orthodoxe geloof en de herstelling van de heilige ikonen.",
           "Tweede zondag — Heilige Gregorius Palamas: het leven in Gods genade en het gebed van het hart.",
           "Derde zondag — Verering van het kostbare en levenschenkende Kruis: midden in de vasten wordt het Kruis tot versterking en hoop opgericht.",
           "Vierde zondag — Heilige Johannes Climacus: de geestelijke opgang en de strijd tegen de hartstochten.",

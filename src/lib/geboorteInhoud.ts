@@ -41,17 +41,17 @@ export const GEBOORTE_UITLEG: Record<GeboorteKey, string> = {
 /** Eén weetje per periode. */
 export const GEBOORTE_WEETJES: Record<GeboorteKey, string> = {
   vasten: 'De Geboortevasten duurt veertig dagen, net als de Grote Vasten en zoals Mozes veertig dagen op de berg bleef voordat hij de Wet ontving.',
-  voorouders: 'De ster op de icoon van de Geboorte wijst met één straal recht naar het Kind: de hemel zelf toont waar de Verlosser te vinden is.',
+  voorouders: 'De ster op de ikoon van de Geboorte wijst met één straal recht naar het Kind: de hemel zelf toont waar de Verlosser te vinden is.',
   vaders: 'De wijzen brengen goud, wierook en mirre: goud voor de Koning, wierook voor God, en mirre die al vooruitwijst naar Zijn begrafenis.',
-  voorfeest: 'De icoon van de Geboorte toont Christus in een grot, niet in een stal: de donkere grot verwijst naar de wereld in duisternis, waarin het Licht wordt geboren, en naar het graf.',
-  vooravond: 'Op de icoon ligt de Moeder Gods uitgestrekt naast de kribbe: zij rust en overweegt het mysterie. Volgens de traditie baarde zij zonder pijn.',
+  voorfeest: 'De ikoon van de Geboorte toont Christus in een grot, niet in een stal: de donkere grot verwijst naar de wereld in duisternis, waarin het Licht wordt geboren, en naar het graf.',
+  vooravond: 'Op de ikoon ligt de Moeder Gods uitgestrekt naast de kribbe: zij rust en overweegt het mysterie. Volgens de traditie baarde zij zonder pijn.',
   geboorte: 'De os en de ezel bij de kribbe verwijzen naar Jesaja: ‘Een os kent zijn eigenaar en een ezel de kribbe van zijn heer’ (Jesaja 1:3).',
-  nafeest: 'De doeken waarin het Kind gewikkeld ligt, lijken op grafdoeken: al bij de Geboorte wijst de icoon vooruit naar Pascha.',
+  nafeest: 'De doeken waarin het Kind gewikkeld ligt, lijken op grafdoeken: al bij de Geboorte wijst de ikoon vooruit naar Pascha.',
   besnijdenis: 'De naam Jezus betekent ‘de Heer redt’. Hij werd gegeven zoals de engel had gezegd (Lucas 1:31).',
   'voorfeest-theofanie': 'Christus had de doop van bekering niet nodig. Hij laat Zich dopen om het water te heiligen en de weg te openen voor onze doop.',
   'vooravond-theofanie': 'Bij de Grote Waterwijding wordt het kruis driemaal in het water gedompeld. Het gewijde water wordt het hele jaar bewaard.',
   theofanie: 'Theofanie betekent ‘verschijning van God’: bij de Doop van Christus worden de Vader, de Zoon en de Heilige Geest tegelijk geopenbaard.',
-  'nafeest-theofanie': 'Johannes de Voorloper wordt op iconen vaak met vleugels afgebeeld: hij is de ‘bode’ (letterlijk engel) die voor de Heer uit gaat (Maleachi 3:1).',
+  'nafeest-theofanie': 'Johannes de Voorloper wordt op ikonen vaak met vleugels afgebeeld: hij is de ‘bode’ (letterlijk engel) die voor de Heer uit gaat (Maleachi 3:1).',
 };
 
 /** Woord van de kerkvaders (conceptvertaling van een authentieke passage). */
@@ -70,7 +70,7 @@ export const GEBOORTE_GEBRUIKEN: Partial<Record<GeboorteKey, { soort: string; te
   vasten: { soort: 'Kerkelijke traditie', tekst: 'De Geboortevasten wordt beleefd met vasten naar de regels van de Kerk (zie Vasten), met meer gebed, het lezen van de Schrift en aandacht voor wie hulp nodig heeft. Een vast moment van gebed thuis helpt om de weken naar het feest bewust te leven.' },
   voorfeest: { soort: 'Kerkelijke traditie', tekst: 'In de laatste dagen vóór het feest wordt strenger gevast. Veel gezinnen bereiden zich voor door te biechten en samen te bidden, zodat het feest geen drukte wordt maar ontmoeting.' },
   geboorte: { soort: 'Kerkelijke traditie', tekst: 'De kerstgroet luidt ‘Christus is geboren!’ en het antwoord ‘Verheerlijkt Hem!’. Zo groet men elkaar tot het einde van het nafeest.' },
-  'voorfeest-theofanie': { soort: 'Kerkelijke traditie', tekst: 'Neem een schone fles mee naar de kerk voor het gewijde water. Thuis wordt het met eerbied bewaard, bij de iconen.' },
+  'voorfeest-theofanie': { soort: 'Kerkelijke traditie', tekst: 'Neem een schone fles mee naar de kerk voor het gewijde water. Thuis wordt het met eerbied bewaard, bij de ikonen.' },
 };
 
 /* ---------- Geboortecyclus-pagina: algemene inhoud (het hele jaar) ---------- */
@@ -81,7 +81,7 @@ export const GEBOORTE_INTRO =
 export type GeboorteInfoKey = 'menswording' | 'iconen' | 'liturgie' | 'gebruiken';
 export const GEBOORTE_VERDIEPING: Array<{ key: GeboorteInfoKey; title: string; intro: string }> = [
   { key: 'menswording', title: 'De menswording', intro: 'Waarom God mens werd: het hart van het kerstfeest.' },
-  { key: 'iconen', title: 'De iconen', intro: 'De Geboorte en Theofanie in de iconografie, en hun betekenis.' },
+  { key: 'iconen', title: 'De ikonen', intro: 'De Geboorte en Theofanie in de iconografie, en hun betekenis.' },
   { key: 'liturgie', title: 'Voorbereiding en viering', intro: 'Van de Geboortevasten tot de Grote Waterwijding.' },
   { key: 'gebruiken', title: 'Gebruiken en symboliek', intro: 'Hoe Orthodoxe gezinnen de Geboortecyclus beleven.' },
 ];
@@ -90,40 +90,40 @@ export const GEBOORTE_VERDIEPING: Array<{ key: GeboorteInfoKey; title: string; i
  *  dag of periode maar is niet de feesticoon van die dag. Theofanie geldt van het voorfeest t/m het nafeest. */
 export interface DagIcoon { bestand: string; breedte: number; hoogte: number; naam: string; betekenis: string; schrift?: string; periode?: boolean }
 const THEOFANIE_ICOON: Omit<DagIcoon, 'periode'> = {
-  bestand: 'theofanie.webp', breedte: 557, hoogte: 800, naam: 'Icoon van Theofanie, de Doop van Christus',
+  bestand: 'theofanie.webp', breedte: 557, hoogte: 800, naam: 'Ikoon van Theofanie, de Doop van Christus',
   betekenis: 'Christus staat in de Jordaan; Johannes de Voorloper legt zijn hand op Zijn hoofd. Van boven daalt een lichtstraal uit de hemel, het teken van de Vader en de Heilige Geest; aan de oever wachten engelen met doeken. Hier wordt de Heilige Drie-eenheid geopenbaard.',
   schrift: 'Matteüs 3:13–17',
 };
 export const GEBOORTE_DAGICONEN: Record<string, DagIcoon> = {
   '11-15': {
-    bestand: 'filippus.webp', breedte: 434, hoogte: 648, naam: 'Icoon van de heilige apostel Filippus', periode: true,
+    bestand: 'filippus.webp', breedte: 434, hoogte: 648, naam: 'Ikoon van de heilige apostel Filippus', periode: true,
     betekenis: 'De apostel Filippus uit Betsaïda bracht Natanaël bij Christus met de woorden „Kom en zie”. Zijn gedachtenis op 14 november gaat direct aan de Geboortevasten vooraf; daarom heet deze vasten ook de Filippusvasten.',
     schrift: 'Johannes 1:43–51',
   },
   '11-21': {
-    bestand: 'opdracht-moeder-gods.webp', breedte: 586, hoogte: 800, naam: 'Icoon van de Intrede van de Moeder Gods in de tempel',
+    bestand: 'opdracht-moeder-gods.webp', breedte: 586, hoogte: 800, naam: 'Ikoon van de Intrede van de Moeder Gods in de tempel',
     betekenis: 'Joachim en Anna brengen de driejarige Maria naar de tempel, vergezeld door meisjes met brandende kaarsen. De hogepriester Zacharias ontvangt haar; linksboven zit zij in het Heilige der Heiligen en ontvangt zij voedsel van een engel. Zij die zelf de tempel van God zal worden, wordt in de tempel gebracht.',
   },
   '12-6': {
-    bestand: 'nicolaas.webp', breedte: 342, hoogte: 500, naam: 'Icoon van de heilige Nicolaas van Myra',
+    bestand: 'nicolaas.webp', breedte: 342, hoogte: 500, naam: 'Ikoon van de heilige Nicolaas van Myra',
     betekenis: 'De heilige Nicolaas, aartsbisschop van Myra in Lycië (4e eeuw), in bisschoppelijk gewaad met kruisen, zegenend en met het Evangelieboek. Hij wordt vereerd als beschermer van armen, kinderen, zeelieden en reizigers.',
   },
   '12-26': {
-    bestand: 'synaxis-moeder-gods.webp', breedte: 618, hoogte: 800, naam: 'Icoon van de Synaxis van de Moeder Gods',
+    bestand: 'synaxis-moeder-gods.webp', breedte: 618, hoogte: 800, naam: 'Ikoon van de Synaxis van de Moeder Gods',
     betekenis: 'De dag na de Geboorte eert de Kerk de Moeder Gods die Christus ter wereld bracht. Zij troont met het Kind, omringd door wat de schepping Hem aanbiedt: de engelen hun lofzang, de hemel de ster, de wijzen hun geschenken, de herders hun verwondering, de aarde de grot en de woestijn de kribbe, en wij de Maagd als Moeder.',
   },
   '12-27': {
-    bestand: 'stefanus.webp', breedte: 616, hoogte: 800, naam: 'Icoon van de heilige Stefanus',
+    bestand: 'stefanus.webp', breedte: 616, hoogte: 800, naam: 'Ikoon van de heilige Stefanus',
     betekenis: 'De heilige Stefanus, aartsdiaken en eerste martelaar, in het gewaad van een diaken met het wierookvat. Hij werd in Jeruzalem gestenigd en bad voor wie hem doodden: „Heer, reken hun deze zonde niet aan.”',
     schrift: 'Handelingen 6–7',
   },
   '12-29': {
-    bestand: 'kinderen-bethlehem.webp', breedte: 800, hoogte: 519, naam: 'Icoon van de kinderen van Bethlehem',
+    bestand: 'kinderen-bethlehem.webp', breedte: 800, hoogte: 519, naam: 'Ikoon van de kinderen van Bethlehem',
     betekenis: 'Herodes laat in Bethlehem en omgeving alle jongens van twee jaar en jonger doden, in de hoop het Kind te treffen. De Kerk eert deze kinderen als de eerste martelaren voor Christus; rechtsboven dragen engelen hun zielen naar de hemel.',
     schrift: 'Matteüs 2:16–18',
   },
   '1-1': {
-    bestand: 'besnijdenis.webp', breedte: 600, hoogte: 677, naam: 'Icoon van de Besnijdenis des Heren',
+    bestand: 'besnijdenis.webp', breedte: 600, hoogte: 677, naam: 'Ikoon van de Besnijdenis des Heren',
     betekenis: 'Op de achtste dag wordt het Kind besneden en ontvangt Het de naam Jezus, zoals de engel had gezegd. Links staat de heilige Basilius de Grote, wiens gedachtenis op dezelfde dag valt.',
     schrift: 'Lucas 2:21',
   },
@@ -133,7 +133,7 @@ export const GEBOORTE_DAGICONEN: Record<string, DagIcoon> = {
   '1-5': { ...THEOFANIE_ICOON, periode: true },
   '1-6': THEOFANIE_ICOON,
   '1-7': {
-    bestand: 'synaxis-johannes.webp', breedte: 670, hoogte: 800, naam: 'Icoon van de heilige Johannes de Voorloper',
+    bestand: 'synaxis-johannes.webp', breedte: 670, hoogte: 800, naam: 'Ikoon van de heilige Johannes de Voorloper',
     betekenis: 'De dag na Theofanie komt de Kerk samen om Johannes de Voorloper en Doper te eren, die de Heer in de Jordaan mocht dopen en Hem aanwees als „het Lam Gods, dat de zonde der wereld wegneemt”.',
     schrift: 'Johannes 1:29–34',
   },
@@ -143,7 +143,7 @@ export const GEBOORTE_DAGICONEN: Record<string, DagIcoon> = {
 /** Zondag van de Voorouders en Zondag van de Heilige Vaders (beweeglijk): het icoon van Christus de Ware Wijnstok,
  *  als icoon van de periode (een eigen icoon van deze zondagen ontbreekt nog). */
 export const GEBOORTE_ZONDAGICOON: DagIcoon = {
-  bestand: 'wijnstok.webp', breedte: 450, hoogte: 599, naam: 'Icoon van Christus de Ware Wijnstok', periode: true,
+  bestand: 'wijnstok.webp', breedte: 450, hoogte: 599, naam: 'Ikoon van Christus de Ware Wijnstok', periode: true,
   betekenis: 'Christus zit in de stam van de wijnstok met het geopende Evangelie; op de ranken zitten de apostelen. Op de zondagen vóór de Geboorte gedenkt de Kerk de voorouders van Christus en de rechtvaardigen van het Oude Verbond: zoals ranken aan de wijnstok groeit heel het volk van God naar Hem toe.',
   schrift: 'Johannes 15:1–8',
 };

@@ -36,15 +36,15 @@ export default function BetekenisVanVandaag({ dag, opPascha = false, kop = true,
   if (b.icoon)
     kaarten.push({
       sleutel: 'icoon',
-      titel: 'Icoon van de dag',
+      titel: 'Ikoon van de dag',
       // Compact: "Icoon van de Geboorte van Christus (icoon van de periode)" wordt "De Geboorte van Christus"; het venster zegt het volledig
       kort: compact ? hoofdletter(b.icoon.naam.replace(/ \(icoon van de periode\)$/, '').replace(/^Icoon van (de |het )?/, (_, l?: string) => l ?? '')) : b.icoon.naam,
       icoon: <img className="bv-icoon bv-icoon-rond" src={b.icoon.beeld} alt="" aria-hidden="true" width={b.icoon.breedte} height={b.icoon.hoogte} decoding="async" />,
       popup: {
         title: b.icoon.naam,
-        eyebrow: b.icoon.periodeIcoon ? 'Icoon van de periode' : 'Icoon van de dag',
+        eyebrow: b.icoon.periodeIcoon ? 'Ikoon van de periode' : 'Ikoon van de dag',
         image: { src: b.icoon.beeld, alt: b.icoon.naam },
-        paragraphs: [b.icoon.betekenis, ...(b.icoon.schrift ? [`Schrift: ${b.icoon.schrift}.`] : []), ...(b.icoon.periodeIcoon ? ['Dit icoon past bij de periode; het is niet de icoon die aan deze dag is verbonden.'] : [])],
+        paragraphs: [b.icoon.betekenis, ...(b.icoon.schrift ? [`Schrift: ${b.icoon.schrift}.`] : []), ...(b.icoon.periodeIcoon ? ['Dit ikoon past bij de periode; het is niet de ikoon die aan deze dag is verbonden.'] : [])],
         sections: [{ note: `Bron: ${b.icoon.bron}` }],
       },
     });

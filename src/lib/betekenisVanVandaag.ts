@@ -139,14 +139,14 @@ function betekenisPascha(dag: DagInfo): BetekenisVanVandaag | null {
         beeld: `/images/feesten/${dagIcoon.bestand}`,
         breedte: dagIcoon.breedte,
         hoogte: dagIcoon.hoogte,
-        naam: dagIcoon.periode ? `${dagIcoon.naam} (icoon van de periode)` : dagIcoon.naam,
+        naam: dagIcoon.periode ? `${dagIcoon.naam} (ikoon van de periode)` : dagIcoon.naam,
         periodeIcoon: !!dagIcoon.periode,
         betekenis: dagIcoon.betekenis,
         ...(dagIcoon.schrift ? { schrift: dagIcoon.schrift } : {}),
-        bron: 'Aangeleverd icoon (map Pascha icons); herkomst en gebruiksrecht nog vast te stellen. Tekst: ' + BRON_CONCEPT,
+        bron: 'Aangeleverd ikoon (map Pascha icons); herkomst en gebruiksrecht nog vast te stellen. Tekst: ' + BRON_CONCEPT,
       }
     : off >= 0 && off <= 6
-      ? { beeld: '/images/feesten/pascha.webp', breedte: 569, hoogte: 800, naam: 'Icoon van de Verrijzenis van Christus', betekenis: alinea('pascha', 0, 0) ?? '', bron: 'Icoon van de site (Pascha-pagina); tekst: ' + BRON_DOCX }
+      ? { beeld: '/images/feesten/pascha.webp', breedte: 569, hoogte: 800, naam: 'Ikoon van de Verrijzenis van Christus', betekenis: alinea('pascha', 0, 0) ?? '', bron: 'Ikoon van de site (Pascha-pagina); tekst: ' + BRON_DOCX }
       : undefined;
 
   return {
@@ -197,22 +197,22 @@ function betekenisGeboorte(dag: DagInfo, mode: Mode): BetekenisVanVandaag | null
         beeld: `/images/feesten/${dagIcoon.bestand}`,
         breedte: dagIcoon.breedte,
         hoogte: dagIcoon.hoogte,
-        naam: dagIcoon.periode ? `${dagIcoon.naam} (icoon van de periode)` : dagIcoon.naam,
+        naam: dagIcoon.periode ? `${dagIcoon.naam} (ikoon van de periode)` : dagIcoon.naam,
         periodeIcoon: !!dagIcoon.periode,
         betekenis: dagIcoon.betekenis,
         ...(dagIcoon.schrift ? { schrift: dagIcoon.schrift } : {}),
-        bron: 'Aangeleverd icoon; herkomst en gebruiksrecht nog vast te stellen. Tekst: ' + BRON_CONCEPT,
+        bron: 'Aangeleverd ikoon; herkomst en gebruiksrecht nog vast te stellen. Tekst: ' + BRON_CONCEPT,
       }
     : metIcoon
     ? {
         beeld: '/images/feesten/kerst.jpg',
         breedte: 474,
         hoogte: 714,
-        naam: feestIcoon ? 'Icoon van de Geboorte van Christus' : 'Icoon van de Geboorte van Christus (icoon van de periode)',
+        naam: feestIcoon ? 'Ikoon van de Geboorte van Christus' : 'Ikoon van de Geboorte van Christus (ikoon van de periode)',
         periodeIcoon: !feestIcoon,
-        betekenis: 'Op de traditionele icoon van de Geboorte ligt het Kind in een kribbe in een grot, gewikkeld in doeken; de os en de ezel buigen zich over Hem. De Moeder Gods rust naast de kribbe. Boven straalt de ster; engelen verkondigen het nieuws aan de herders en de wijzen naderen met hun geschenken. Onderaan zit Jozef in gedachten, terwijl het Kind wordt gewassen.',
+        betekenis: 'Op de traditionele ikoon van de Geboorte ligt het Kind in een kribbe in een grot, gewikkeld in doeken; de os en de ezel buigen zich over Hem. De Moeder Gods rust naast de kribbe. Boven straalt de ster; engelen verkondigen het nieuws aan de herders en de wijzen naderen met hun geschenken. Onderaan zit Jozef in gedachten, terwijl het Kind wordt gewassen.',
         schrift: 'Lucas 2:1–20; Matteüs 2:1–12',
-        bron: 'Icoon van de site (Feesten); herkomst en gebruiksrecht nog vast te stellen. Tekst: ' + BRON_CONCEPT,
+        bron: 'Ikoon van de site (Feesten); herkomst en gebruiksrecht nog vast te stellen. Tekst: ' + BRON_CONCEPT,
       }
     : undefined;
 

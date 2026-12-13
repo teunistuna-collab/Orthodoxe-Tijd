@@ -104,7 +104,7 @@ const GROTE_FEESTEN: Record<string, LeefTekst> = {
   palmzondag: {
     overweeg: 'Christus trekt Jeruzalem binnen als de Koning van de vrede, op weg naar Zijn lijden. Het volk juicht Hem toe met palmtakken; de Kerk doet dat vandaag met hen.',
     bid: 'Bid vandaag om trouw, ook wanneer de weg met Christus moeilijk wordt.',
-    praktijk: 'Neem de gewijde takken mee naar huis en zet ze bij uw iconen.',
+    praktijk: 'Neem de gewijde takken mee naar huis en zet ze bij uw ikonen.',
     link: PAASCYCLUS,
     schrift: nbv('Johannes 12:13'),
   },
@@ -333,7 +333,7 @@ function gedachtenis(naam: string): LeefTekst {
     return {
       overweeg: `Vandaag gedenkt de Kerk: ${naam}. De Moeder Gods wijst ons steeds de weg naar haar Zoon.`,
       bid: 'Vraag vandaag in uw gebed de voorspraak van de Moeder Gods.',
-      praktijk: 'Neem vandaag een moment van stilte bij een icoon van de Moeder Gods.',
+      praktijk: 'Neem vandaag een moment van stilte bij een ikoon van de Moeder Gods.',
       link: GEBEDSUUR,
       schrift: nbv('Johannes 2:5'),
     };

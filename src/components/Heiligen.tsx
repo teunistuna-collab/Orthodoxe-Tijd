@@ -237,7 +237,7 @@ export default function Heiligen() {
           }
         >
           {/* Web: het icoon van Christus de Wijnstok met de apostelen in de nis (mobiel staat het al in de banner) */}
-          <img className="vg-hl-icoon" src="/images/ontwerp/heiligen-wijnstok-300.webp" srcSet="/images/ontwerp/heiligen-wijnstok-300.webp 300w, /images/ontwerp/heiligen-wijnstok-430.webp 430w" sizes="150px" alt="Icoon van Christus de Wijnstok met de apostelen" width={430} height={582} loading="lazy" decoding="async" />
+          <img className="vg-hl-icoon" src="/images/ontwerp/heiligen-wijnstok-300.webp" srcSet="/images/ontwerp/heiligen-wijnstok-300.webp 300w, /images/ontwerp/heiligen-wijnstok-430.webp 430w" sizes="150px" alt="Ikoon van Christus de Wijnstok met de apostelen" width={430} height={582} loading="lazy" decoding="async" />
         </NisKop>
       )}
       <div className={`vg-papier${mobiel ? ' hm-papier' : ''}`}>

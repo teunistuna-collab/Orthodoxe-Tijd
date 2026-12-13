@@ -232,7 +232,7 @@ function LeesPeriode({ stap, vorige, volgende, mode }: { stap: GeboorteStap; vor
 function periodeInhoud(stap: GeboorteStap, mode: Mode): PopupInhoud {
   const kerk = kerkDatum(stap.van, mode);
   const md = `${kerk.getUTCMonth() + 1}-${kerk.getUTCDate()}`;
-  const icoon = stap.key === 'geboorte' ? { bestand: '', naam: 'Icoon van de Geboorte van Christus' } : stap.key === 'voorouders' || stap.key === 'vaders' ? GEBOORTE_ZONDAGICOON : GEBOORTE_DAGICONEN[md];
+  const icoon = stap.key === 'geboorte' ? { bestand: '', naam: 'Ikoon van de Geboorte van Christus' } : stap.key === 'voorouders' || stap.key === 'vaders' ? GEBOORTE_ZONDAGICOON : GEBOORTE_DAGICONEN[md];
   const vader = KERKVADERS[KERKVADER_PER_PERIODE[stap.key]];
   const gebruik = GEBOORTE_GEBRUIKEN[stap.key];
   return {

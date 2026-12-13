@@ -55,7 +55,7 @@ En leid ons niet in verzoeking, maar verlos ons van den boze.`,
   {
     id: 'morgengebeden-pdf',
     titel: 'Morgengebeden',
-    wanneer: 'Bij het ontwaken, vóór de iconen',
+    wanneer: 'Bij het ontwaken, vóór de ikonen',
     rubriek: 'Met de drie-eenheidstroparen, Psalm 50, de geloofsbelijdenis en de gebeden van de heilige Makarios de Grote.',
     bron: BRON,
     categorie: 'ochtend',

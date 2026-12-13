@@ -44,7 +44,7 @@ type CategorieDef = {
 
 // Groepering is uitsluitend een presentatielaag boven de bestaande GEBEDEN-dataset; geen nieuwe gebedsdata.
 const CATEGORIEN: CategorieDef[] = [
-  { id: 'ochtend', label: 'Ochtendgebeden', omschrijving: 'Gebeden bij het ontwaken, vóór de iconen.', match: (g) => g.categorie === 'ochtend' },
+  { id: 'ochtend', label: 'Ochtendgebeden', omschrijving: 'Gebeden bij het ontwaken, vóór de ikonen.', match: (g) => g.categorie === 'ochtend' },
   { id: 'avond', label: 'Avondgebeden', omschrijving: 'Gebeden voor het slapengaan.', match: (g) => g.categorie === 'avond' },
   { id: 'jezusgebed', label: 'Het Jezusgebed', omschrijving: 'Het onophoudelijke gebed, door de dag heen met het gebedssnoer.', match: (g) => g.id === 'jezusgebed' },
   { id: 'moeder-gods', label: 'Gebeden tot de Moeder Gods', omschrijving: 'Akathist en aanroepingen tot de Moeder Gods.', match: (g) => g.id === 'akathist-moeder-gods' },

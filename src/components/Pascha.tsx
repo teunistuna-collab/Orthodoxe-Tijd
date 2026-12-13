@@ -315,7 +315,7 @@ function PaschaInhoud({
         {/* Pascha en de Lichte Week: de feestgroet met het bestaande icoon (volledig, eigen verhouding) en het paastroparion */}
         {isNu && PAASFEEST.includes(huidige!) && (
           <div className="ot-pc-feestgroet">
-            <img className="ot-pc-icoon" src="/images/feesten/pascha.webp" alt="Icoon van de Verrijzenis van Christus" width={569} height={800} decoding="async" />
+            <img className="ot-pc-icoon" src="/images/feesten/pascha.webp" alt="Ikoon van de Verrijzenis van Christus" width={569} height={800} decoding="async" />
             <div>
               <p className="vg-label">{off === 0 ? 'Vandaag vieren wij' : 'In de Lichte Week vieren wij'}</p>
               <p className="ot-pc-groet">
@@ -448,7 +448,7 @@ function PaschaInhoud({
             {/* Pascha en de Lichte Week: de feestgroet met het bestaande icoon en het paastroparion */}
             {isNu && PAASFEEST.includes(huidige!) && (
               <div className="ot-pc-feestgroet">
-                <img className="ot-pc-icoon" src="/images/feesten/pascha.webp" alt="Icoon van de Verrijzenis van Christus" width={569} height={800} decoding="async" />
+                <img className="ot-pc-icoon" src="/images/feesten/pascha.webp" alt="Ikoon van de Verrijzenis van Christus" width={569} height={800} decoding="async" />
                 <div>
                   <p className="vg-label">{off === 0 ? 'Vandaag vieren wij' : 'In de Lichte Week vieren wij'}</p>
                   <p className="ot-pc-groet">

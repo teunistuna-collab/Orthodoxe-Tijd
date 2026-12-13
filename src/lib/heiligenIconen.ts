@@ -27,7 +27,7 @@ function maakIcoon(h: { slug: string; naam: string }): HeiligeIcoon {
   return {
     ...h,
     src: `/images/heiligen/${h.slug}.webp`,
-    alt: `Icoon van de heilige ${h.naam}, detail uit ‘Heiligen van de Lage Landen’`,
+    alt: `Ikoon van de heilige ${h.naam}, detail uit ‘Heiligen van de Lage Landen’`,
   };
 }
 

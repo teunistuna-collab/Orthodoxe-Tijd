@@ -124,7 +124,7 @@ function Banner() {
   return (
     <div className={`em-banner fm-banner${feest ? ' is-feest' : ''}`}>
       {feest ? (
-        <img src={icoonVan(feest.id)!} alt={`Icoon: ${titels(feest).titel}`} decoding="async" />
+        <img src={icoonVan(feest.id)!} alt={`Ikoon: ${titels(feest).titel}`} decoding="async" />
       ) : (
         <img src="/images/feesten/laatste-avondmaal-banner.webp" alt="" width={500} height={231} decoding="async" />
       )}
@@ -416,7 +416,7 @@ function Detail({ item, terug }: { item: FeestItem; terug: string }) {
     <Laag className="em-laag fm-laag fm-detail" label={t.titel}>
       <Kop terug={terug} merk slim />
       <div className={`fm-icoon${icoon ? '' : ' is-leeg'}`}>
-        {icoon ? <img src={icoon} alt={`Icoon: ${t.titel}`} decoding="async" /> : <span className="hm-kader"><KRUIS /></span>}
+        {icoon ? <img src={icoon} alt={`Ikoon: ${t.titel}`} decoding="async" /> : <span className="hm-kader"><KRUIS /></span>}
       </div>
       <div className="fm-laag-papier">
         <h1 className="fm-titel" tabIndex={-1}>{t.titel}</h1>

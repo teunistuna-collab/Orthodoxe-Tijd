@@ -6,9 +6,9 @@ import type { PopupInhoud } from './cyclusTeksten';
 export type StapId = 'oorsprong' | 'voorbereiding' | 'proskomidie' | 'grote-litanie' | 'kleine-intocht' | 'lezingen' | 'grote-intocht' | 'anafora' | 'mysterie' | 'communie';
 export type Stap = { id: StapId; nr: number; titel: string; kort: string; inhoud: PopupInhoud };
 
-export const LITURGIE_INLEIDING: string[] = ["De Goddelijke Liturgie is de belangrijkste dienst van de orthodoxe kerk: de gemeente bidt en zingt, hoort de Schrift en ontvangt de Heilige Communie. Wie voor het eerst binnenkomt, ziet veel tegelijk: processies, wierook, zang, gewaden, deuren die opengaan en dichtgaan. Vrijwel niets daarvan is toeval.", "Hieronder staat de dienst in volgorde. Bij elk onderdeel lees je wat er gebeurt en wat het betekent, zodat je de dienst kunt volgen zonder iets anders erbij nodig te hebben. De uitleg steunt op de kerkvaders en heilige leraren die de liturgie eeuwenlang hebben toegelicht: Johannes Chrysostomos, Maximus de Belijder, Germanus van Constantinopel, Symeon van Thessaloniki, Nicolaas Kabasilas, Johannes van Damascus, Isaak de Syriër en Ignatius de Godbaarder."];
+export const LITURGIE_INLEIDING: string[] = ["De Goddelijke Liturgie is de belangrijkste dienst van de Orthodoxe kerk: de gemeente bidt en zingt, hoort de Schrift en ontvangt de Heilige Communie. Wie voor het eerst binnenkomt, ziet veel tegelijk: processies, wierook, zang, gewaden, deuren die opengaan en dichtgaan. Vrijwel niets daarvan is toeval.", "Hieronder staat de dienst in volgorde. Bij elk onderdeel lees je wat er gebeurt en wat het betekent, zodat je de dienst kunt volgen zonder iets anders erbij nodig te hebben. De uitleg steunt op de kerkvaders en heilige leraren die de liturgie eeuwenlang hebben toegelicht: Johannes Chrysostomos, Maximus de Belijder, Germanus van Constantinopel, Symeon van Thessaloniki, Nicolaas Kabasilas, Johannes van Damascus, Isaak de Syriër en Ignatius de Godbaarder."];
 
-export const WAAR_IN_DE_KERK: PopupInhoud = { title: "Waar gebeurt wat in de kerk", paragraphs: ["De kerk heeft twee delen. In de kerkruimte staan de gelovigen en het koor. Voorin, achter de iconostase, ligt het altaar. De iconostase is de wand met iconen die beide ruimtes scheidt. In het midden daarvan zitten de koninklijke deuren, die op bepaalde momenten open- en dichtgaan.", "In het altaar staat de heilige tafel, waarop de gaven worden gewijd. Aan de zijkant staat de offertafel, de prothesis, waar brood en wijn worden voorbereid. Achter de heilige tafel staat de zetel van de priester of bisschop, de “hoge plaats”."] };
+export const WAAR_IN_DE_KERK: PopupInhoud = { title: "Waar gebeurt wat in de kerk", paragraphs: ["De kerk heeft twee delen. In de kerkruimte staan de gelovigen en het koor. Voorin, achter de ikonostase, ligt het altaar. De ikonostase is de wand met ikonen die beide ruimtes scheidt. In het midden daarvan zitten de koninklijke deuren, die op bepaalde momenten open- en dichtgaan.", "In het altaar staat de heilige tafel, waarop de gaven worden gewijd. Aan de zijkant staat de offertafel, de prothesis, waar brood en wijn worden voorbereid. Achter de heilige tafel staat de zetel van de priester of bisschop, de “hoge plaats”."] };
 
 const stap = (id: StapId, nr: number, titel: string, kort: string, sections: NonNullable<PopupInhoud['sections']>): Stap => ({
   id, nr, titel, kort, inhoud: { title: titel, eyebrow: `Stap ${nr} van 10`, paragraphs: [], sections },
@@ -19,7 +19,7 @@ export const STAPPEN: Stap[] = [
     {
       "heading": "Waar het op teruggaat",
       "paragraphs": [
-        "De orthodoxe kerk gelooft dat Christus zelf de eerste liturgie vierde, tijdens het Laatste Avondmaal. Hij gaf zijn leerlingen brood en wijn en zei dat dit zijn lichaam en zijn bloed waren. Hij droeg hun op dit tot zijn gedachtenis te blijven doen (Mattheüs 26:26-28, Lucas 22:19)."
+        "De Orthodoxe kerk gelooft dat Christus zelf de eerste liturgie vierde, tijdens het Laatste Avondmaal. Hij gaf zijn leerlingen brood en wijn en zei dat dit zijn lichaam en zijn bloed waren. Hij droeg hun op dit tot zijn gedachtenis te blijven doen (Mattheüs 26:26-28, Lucas 22:19)."
       ]
     },
     {
@@ -49,7 +49,7 @@ export const STAPPEN: Stap[] = [
     {
       "heading": "Wat er gebeurt",
       "paragraphs": [
-        "De proskomidie vindt plaats aan de offertafel, achter de iconostase. De priester neemt het brood en de wijn die straks worden gewijd en maakt ze klaar."
+        "De proskomidie vindt plaats aan de offertafel, achter de ikonostase. De priester neemt het brood en de wijn die straks worden gewijd en maakt ze klaar."
       ],
       "items": [
         "Hij wast zijn handen.",
@@ -63,7 +63,7 @@ export const STAPPEN: Stap[] = [
       "heading": "Wat het betekent",
       "items": [
         "Handen staan voor ons handelen. Door ze te wassen laat de priester zien dat al onze daden zuiver en onberispelijk moeten zijn (Germanus).",
-        "De offertafel staat voor de grot van Bethlehem, waar Christus werd geboren. Daarom staat er vaak een icoon van de geboorte bij. God verscheen in Bethlehem voor het eerst in het vlees, en daarom verschijnt Christus in de liturgie als eerste hier (Symeon van Thessaloniki).",
+        "De offertafel staat voor de grot van Bethlehem, waar Christus werd geboren. Daarom staat er vaak een ikoon van de geboorte bij. God verscheen in Bethlehem voor het eerst in het vlees, en daarom verschijnt Christus in de liturgie als eerste hier (Symeon van Thessaloniki).",
         "Het brood bestaat uit veel korrels die je niet meer los ziet. Zo zijn wij, hoe velen ook, één lichaam in Christus (1 Korintiërs 10:17, Chrysostomos).",
         "De gebeden bij het snijden van het Lam verwijzen naar Jesaja 53, over het lam dat naar de slachting wordt geleid, en naar de soldaat die Christus’ zijde doorstak, waaruit bloed en water kwamen (Johannes 19:34). Al aan het begin wijst de dienst dus vooruit naar Christus’ lijden.",
         "De deeltjes en de namen brengen de hele kerk, in hemel en op aarde, rond één tafel. Volgens Nicolaas Kabasilas ontvangen de overledenen zo vergeving, door de gebeden van de priesters en de genade van de gewijde gaven. Zijn alle namen genoemd, dan is de hele gemeenschap van God verzameld en zijn we allen één (Symeon).",
@@ -98,7 +98,7 @@ export const STAPPEN: Stap[] = [
       "heading": "Wat het betekent",
       "items": [
         "Volgens Chrysostomos levert geestelijke zang veel nut en heiliging op en kan ze het fundament zijn van het hele geestelijke leven. De woorden zuiveren de ziel en de Heilige Geest komt direct binnen in wie zingt.",
-        "In de orthodoxe kerk gebruikt men geen muziekinstrumenten. De gelovigen worden zelf het instrument van het gebed.",
+        "In de Orthodoxe kerk gebruikt men geen muziekinstrumenten. De gelovigen worden zelf het instrument van het gebed.",
         "Het afwisselend zingen door twee koren gaat terug op Ignatius de Godbaarder. Hij zag in een visioen twee koren engelen die elkaar afwisselden in de lof op de Drie-eenheid. In veel parochies gebeurt dat tegenwoordig niet meer.",
         "De kaars staat voor Johannes de Voorloper, die de weg voor Christus bereidde. De intocht zelf verbeeldt de komst van de Zoon van God in de wereld."
       ]
@@ -179,9 +179,9 @@ export const STAPPEN: Stap[] = [
     {
       "heading": "Wat het betekent",
       "items": [
-        "Johannes van Damascus spoort aan te naderen met brandend verlangen, de handen kruislings, om het lichaam van de gekruisigde Heer te ontvangen. Het vuur van onze liefde wordt dan aangestoken door het goddelijke vuur. Dat verbrandt onze zonden en verlicht onze harten. Wie hieraan deelneemt, vat zelf vuur en wordt “vergoddelijkt”: de orthodoxe kerk spreekt van theosis, het deelkrijgen aan Gods leven.",
+        "Johannes van Damascus spoort aan te naderen met brandend verlangen, de handen kruislings, om het lichaam van de gekruisigde Heer te ontvangen. Het vuur van onze liefde wordt dan aangestoken door het goddelijke vuur. Dat verbrandt onze zonden en verlicht onze harten. Wie hieraan deelneemt, vat zelf vuur en wordt “vergoddelijkt”: de Orthodoxe kerk spreekt van theosis, het deelkrijgen aan Gods leven.",
         "Chrysostomos vraagt ons met vrees en beven te naderen, met een zuiver geweten, na vasten en gebed, en zonder lawaai. Waarom zou je haast hebben, alsof je werk wacht? Het is het teken van een hart van steen als je op dat moment denkt dat je op aarde staat in plaats van in een koor van engelen.",
-        "De liturgie neemt een hoge plaats in in het hart van de orthodoxe christen. Uitleg kan helpen de grootsheid van de dienst te zien, maar niets vervangt de eigen ervaring van de genade en liefde van Jezus Christus."
+        "De liturgie neemt een hoge plaats in in het hart van de Orthodoxe christen. Uitleg kan helpen de grootsheid van de dienst te zien, maar niets vervangt de eigen ervaring van de genade en liefde van Jezus Christus."
       ]
     }
   ]),

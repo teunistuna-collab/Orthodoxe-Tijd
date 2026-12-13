@@ -215,7 +215,7 @@ export default function Vandaag() {
         <h1 className="vg-datum"><span className="sr-only">{`Vandaag, ${dag.weekdagNaam} ${formatDag(dag.civil)}`}</span><time dateTime={dag.ymd} aria-hidden="true">{dag.weekdagNaam} · {formatDag(dag.civil)}</time></h1>
         {/* Mobiel, bij de oude kalender: de kerkelijke datum klein onder de burgerlijke */}
         {mobiel && <p className="vg-kop-kerkdatum">{kerkDatumTekst}</p>}
-        {mobiel && <p className="sr-only">Icoon van Christus Pantocrator in kaarslicht</p>}
+        {mobiel && <p className="sr-only">Ikoon van Christus Pantocrator in kaarslicht</p>}
         <img className="vg-sierboog" src={`${BEELD}/sierboog.svg`} alt="" aria-hidden="true" width={1000} height={140} />
       </div>
 
