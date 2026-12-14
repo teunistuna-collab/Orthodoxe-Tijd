@@ -127,6 +127,9 @@
 /* Afsluiting "Een moment van stilte" op mobiel: onder het perkament, zonder eigen vlak (het perkament loopt door) */
 @media (max-width: 767.98px) {
   #vandaag .vg-stilte { margin-top: 0; padding: 24px 0 0; background: none; } /* onderbanner van rand tot rand, onderkant landt op de navigatiebalk (11-12-2026) */
+  /* Minder lege ruimte boven de kaars (15-12-2026): de vervaagde bovenkant van het beeld schuift onder de laatste rij;
+     klikken gaan erdoorheen naar die rij */
+  #top#top#top#top#top#top #vandaag .vg-stilte { margin-top: -48px; padding-top: 0; pointer-events: none; }
 }
 
 /* ---------- Verfijning 04-11-2026: rustiger kaarten, duidelijkere hiërarchie, kleinere symbolen ---------- */
@@ -444,4 +447,18 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-al
   #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-achter::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 32px; background: url('/images/vandaag/christus-kaarslicht-800.webp') center bottom / 100% auto no-repeat; transform: scaleY(-1); pointer-events: none; }
   html.donker #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { border-top: 1px solid rgba(214, 165, 64, .45); }
   #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top #vandaag .vm2-gebeden { box-shadow: 0 1px 4px rgba(40, 20, 8, .08); }
+}
+
+/* Gebedspaneel met gouden lijst (15-12-2026): een volle gouden rand met een fijne binnenlijn, zoals een verluchte kader in
+   een getijdenboek, zodat het paneel boven de lijst uitspringt. In donker warm en half doorzichtig over het donkere
+   papyrus in plaats van een egaal grijsbruin vlak. */
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden {
+  border: 2px solid #a8802e;
+  background: transparent; /* zelfde perkament als het blad eromheen, alleen de gouden lijst maakt het paneel los */
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px #c49a48, 0 6px 18px rgba(60, 32, 10, .22);
+}
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden {
+  border-color: #d6a540;
+  background: rgba(72, 38, 14, .45);
+  box-shadow: inset 0 0 0 3px rgba(20, 10, 4, .35), inset 0 0 0 4px rgba(214, 165, 64, .45), 0 4px 16px rgba(0, 0, 0, .4);
 }
