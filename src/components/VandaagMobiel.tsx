@@ -223,7 +223,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
 
   return (
     <div className="vm2">
-      {/* Gebedspaneel (9-12-2026): pijlgebed en huidig gebedsuur samen direct onder de Christusicoon, in één paneel met
+      {/* Gebedspaneel (9-12-2026, herontworpen 14-12-2026 zonder aparte actieregels: de pijl is de actie): pijlgebed en huidig gebedsuur samen direct onder de Christusicoon, in één paneel met
           een oudgouden omlijsting en afgeschuinde hoeken. Twee gelijkwaardige rijen op dezelfde assen (tekst, pijl; de
           ronde beelden zijn weg sinds 9-12-2026); elke rij is als geheel één link. */}
       <div className="vm2-gebeden">
@@ -231,7 +231,6 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           <span className="vm2-gebedtekst">
             <h2 className="vm2-gebedlabel">Pijlgebed</h2>
             <b className="vm2-gebedtitel">{pijlgebed}</b>
-            <span className="vm2-gebedactie">Open het pijlgebed</span>
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </a>
@@ -240,7 +239,6 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             <h2 className="vm2-gebedlabel">Huidige gebedsuur</h2>
             <b className="vm2-gebedtitel">{uur.titel}</b>
             <span className="vm2-gebedonder">{uur.onder}</span>
-            <span className="vm2-gebedactie">Bid dit uur</span>
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </Kaart>
@@ -250,7 +248,6 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             <h2 className="vm2-gebedlabel">Gedachtenis</h2>
             <b className="vm2-gebedtitel">{gedachtenis.zaterdag ? 'Gedenk wie ons zijn voorgegaan' : 'Bid voor wie je liefhebt'}</b>
             <span className="vm2-gebedonder">{namenRegel || 'Schrijf de namen op van wie je wilt gedenken'}</span>
-            <span className="vm2-gebedactie">{namenRegel ? 'Bid voor hen' : 'Namen toevoegen'}</span>
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </a>

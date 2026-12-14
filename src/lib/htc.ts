@@ -273,9 +273,17 @@ export interface LezingGroep {
  *  een groep zonder lezingen komt er niet. */
 export function groepeerLezingen(lijst: HtcLezingRef[]): LezingGroep[] {
   const groepen = new Map<string, LezingGroep>();
+  // Het Mettenevangelie van de vaste kalender ("Matins Gospel" zonder haakjes) hoort bij het feest of de heilige van de
+  // dag, niet bij de lezingen van de dag (14-12-2026, melding parochie: Intrede in de tempel). Het zondagse
+  // opstandingsevangelie ("(2nd Matins Gospel)") blijft bij de dag.
+  const mettenFeest: LezingInGroep[] = [];
   for (const l of lijst) {
     const tag = l.tag.replace(/^\(|\)$/g, '').replace(/�/g, '-').replace(/\b(Sts?)\.(?=\S)/g, '$1. ').replace(/\s+/g, ' ').trim();
     const refNl = vertaalRef(l.ref);
+    if (l.tag.trim() === 'Matins Gospel') {
+      mettenFeest.push({ ...l, refNl, type: 'Evangelie van de Metten' });
+      continue;
+    }
     const soort = SOORT_LABEL[lezingSoort(refNl)];
     // "Epistle, Theotokos" / "Vespers, Theotokos": het deel na de komma is de gedachtenis
     const m = /^(Epistle|Gospel|Vespers), (.+)$/.exec(tag);
@@ -294,6 +302,16 @@ export function groepeerLezingen(lijst: HtcLezingRef[]): LezingGroep[] {
     const g = groepen.get(sleutel) ?? { titel, lezingen: [] };
     g.lezingen.push({ ...l, refNl, type });
     groepen.set(sleutel, g);
+  }
+  if (mettenFeest.length) {
+    // Bij het eerste feest of de eerste heilige van de dag, vóór de lezingen van de Liturgie; is er geen, dan bij de dag
+    const feest = [...groepen.entries()].find(([k]) => k !== '')?.[1];
+    if (feest) feest.lezingen.unshift(...mettenFeest);
+    else {
+      const dag = groepen.get('') ?? { titel: 'Lezingen van de dag', lezingen: [] };
+      dag.lezingen.push(...mettenFeest);
+      groepen.set('', dag);
+    }
   }
   // De lezingen van de dag altijd eerst
   return [...groepen.entries()].sort(([a], [b]) => (a === '' ? -1 : b === '' ? 1 : 0)).map(([, g]) => g);

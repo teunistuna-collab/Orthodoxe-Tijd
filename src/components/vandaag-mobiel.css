@@ -14,15 +14,15 @@
 .vm2-pijlgebed .em-nu-tekst b { font-size: 24px; line-height: 1.2; }
 
 /* Kaarten */
-#top#top#top#top#top#top#top#top .vm2-kaart { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 80px; padding: 8px 8px 8px 12px; border: 1px solid var(--kaartrand, #b99455); border-radius: 5px; background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .35), 0 4px 12px rgba(20, 10, 4, .45); font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
+#top#top#top#top#top#top#top#top .vm2-kaart { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 80px; padding: 8px 8px 8px 12px; border: 1px solid var(--kaartrand, #b99455); border-radius: 5px; background: #f3e5c6 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .35), 0 4px 12px rgba(20, 10, 4, .45); font: inherit; color: var(--inkt) !important; text-align: left; text-decoration: none; }
 .vm2-icoon { display: grid; flex: none; place-items: center; width: 52px; height: 52px; }
 .vm2-icoon img { max-width: 50px; max-height: 46px; width: auto; height: auto; object-fit: contain; }
 .vm2-icoon img.vm2-chirho { max-height: 50px; }
-.vm2-vasten { width: 40px; height: 40px; color: #7a5a2a; }
+.vm2-vasten { width: 40px; height: 40px; color: #6b4512; }
 .vm2-tekst { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; font-family: var(--font-lees); }
 .vm2-label { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; color: #5d4630; }
 .vm2-tekst b { font-size: 20px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
-.vm2-tekst > span:not(.vm2-label) { font-size: 15px; line-height: 1.3; color: var(--gedempt, #6a5a48); }
+.vm2-tekst > span:not(.vm2-label) { font-size: 15px; line-height: 1.3; color: var(--gedempt, #5d4a38); }
 .vm2-pijl { flex: none; width: 22px; height: 22px; color: #4a3220; }
 
 /* Gecentreerde kaarten: het gebedsuur en de aftelling naar de Geboorte */
@@ -38,7 +38,7 @@
 .vm2-duo .vm2-label { font-size: 10px; letter-spacing: .08em; }
 .vm2-duo .vm2-pijl { width: 18px; height: 18px; }
 
-#top#top#top#top#top#top#top#top :is(.vm2-kaart, .vm2-pijlgebed):focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.vm2-kaart, .vm2-pijlgebed):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 
 /* Banneronderrand zoals op de andere nieuwe pagina's: geen sierboog maar een rechte kop, waarop het perkament met zacht
    afgeronde hoeken begint; het pijlgebed ligt er half overheen, zoals het actuele gebedsuur op Etmaal. */
@@ -46,7 +46,7 @@
   #vandaag .vg-sierboog { display: none; }
   #vandaag .vg-kop-achter { -webkit-mask: none; mask: none; }
   #vandaag .vg-papier.vm2-papier { background: none; }
-  #vandaag .vg-papier.vm2-papier:before { content: ""; position: absolute; z-index: -1; top: 16px; left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+  #vandaag .vg-papier.vm2-papier:before { content: ""; position: absolute; z-index: -1; top: 16px; left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 }
 
 /* Merk bovenin de banner: gecentreerd, zonder kruis, in dezelfde stijl als op de andere mobiele pagina's (.am-merk);
@@ -63,7 +63,7 @@
 .vm2 { --inkt: #2b1d12; }
 
 /* Het pijlgebed: het stille middelpunt, groter dan de rest, zonder kruis of kaartrand-tegel */
-#top#top#top#top#top#top#top#top .vm2-pijlgebed { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; padding: 16px 16px 8px; border: 1px solid var(--kaartrand, #b99455); border-radius: 6px; background: #f6ead0 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 3px rgba(255, 248, 232, .45), inset 0 0 0 4px rgba(185, 148, 85, .35), 0 6px 16px rgba(20, 10, 4, .45); color: var(--inkt) !important; text-align: center; text-decoration: none; }
+#top#top#top#top#top#top#top#top .vm2-pijlgebed { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; padding: 16px 16px 8px; border: 1px solid var(--kaartrand, #b99455); border-radius: 6px; background: #f6ead0 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 3px rgba(255, 248, 232, .45), inset 0 0 0 4px rgba(185, 148, 85, .35), 0 6px 16px rgba(20, 10, 4, .45); color: var(--inkt) !important; text-align: center; text-decoration: none; }
 .vm2-pijlgebed b { font-family: var(--font-lees); font-size: clamp(25px, 7.4vw, 29px); font-weight: 500; font-style: italic; line-height: 1.22; }
 .vm2-pijlgebed-onder { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
 .vm2-pijlgebed-onder svg { width: 16px; height: 16px; }
@@ -78,7 +78,7 @@
 #top#top#top#top#top#top#top#top .vm2-duo h2.vm2-label { font-size: 12px; letter-spacing: .04em; }
 /* Halve kaarten blijven netjes bij een lange feestnaam */
 .vm2-duo .vm2-tekst b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-.vm2-geenvasten { display: grid; place-items: center; width: 30px; height: 30px; color: #7a5a2a; }
+.vm2-geenvasten { display: grid; place-items: center; width: 30px; height: 30px; color: #6b4512; }
 .vm2-geenvasten svg { width: 100%; height: 100%; }
 .vm2-aftel { color: #5d4630 !important; }
 .vm2-chirho { max-height: 46px !important; }
@@ -88,7 +88,7 @@
 .vm2-jul { display: block; margin-top: 4px; font-family: var(--font-lees); font-size: 15px; letter-spacing: .02em; text-transform: none; color: #f0dcb0; }
 
 /* Eén warme focusrand */
-#top#top#top#top#top#top#top#top#top .vm2 :is(a, button):focus-visible { outline: 3px solid #7d5218 !important; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .vm2 :is(a, button):focus-visible { outline: 3px solid #6b4512 !important; outline-offset: 2px; }
 
 /* Woordmerk iets beter leesbaar op de lichte plekken van het beeld */
 @media (max-width: 767.98px) {
@@ -208,7 +208,7 @@
    perkament (geen kaart, geen grote sectietitel) */
 .vm2-scheiding { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 0 4px; }
 .vm2-scheiding .am-sierlijn { width: min(82%, 300px); margin: 0 auto; }
-#top#top#top#top#top#top#top#top#top .vm2-scheiding p { margin: 0; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; color: #7d5218; }
+#top#top#top#top#top#top#top#top#top .vm2-scheiding p { margin: 0; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; color: #6b4512; }
 
 /* Aanraken: de hele kaart reageert, alsof een oude bladzijde wordt aangeraakt: het perkament wordt heel licht donkerder en de
    rand iets dieper goud. Geen beweging, geen hover-effect; de blauwe tikflits van de browser uit. */
@@ -261,7 +261,7 @@
 #top#top#top#top#top#top#top#top#top #vandaag.is-licht .vm2 .vm2-kaart:not(:active) { box-shadow: 0 0 0 1px rgba(201, 162, 39, .35), 0 2px 10px rgba(201, 162, 39, .18); }
 
 /* Vandaag in de cyclus */
-.vm2-cyclus-voortgang { display: block; margin-top: 4px; font-family: var(--font-lees); font-size: 14.5px; color: #7d5218; }
+.vm2-cyclus-voortgang { display: block; margin-top: 4px; font-family: var(--font-lees); font-size: 14.5px; color: #6b4512; }
 /* Gecentreerd zoals het actuele gebedsuur erboven */
 #top#top#top#top#top#top#top#top#top .vm2 .vm2-cyclus .vm2-tekst { align-items: center; text-align: center; }
 
@@ -286,13 +286,13 @@
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst b { font-family: var(--font-lees); font-size: 19px; font-weight: 500; line-height: 1.25; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-tekst > span { font-family: var(--font-lees); font-size: 15px; line-height: 1.3; color: #4a3826; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-pijl { width: 20px; height: 20px; color: #4a3220; }
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij:focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij:focus-visible { outline: 3px solid #6b4512; outline-offset: -3px; }
 
 /* Vandaag mobiel: de kerkelijke datum klein onder de burgerlijke (alleen bij de oude kalender; lib/kalender.ts) */
 #top #vandaag .vg-kop .vg-kop-kerkdatum { position: relative; z-index: 2; margin: 4px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; letter-spacing: .02em; color: #f3e3bf; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
 
 /* Pijlgebed: een zichtbare actie onder de sierlijn (de hele kaart is de link) */
-#top#top #vandaag .vm2-pijlgebed .vm2-kader-actie { order: 10; display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #7d5218; }
+#top#top #vandaag .vm2-pijlgebed .vm2-kader-actie { order: 10; display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #6b4512; }
 #top#top #vandaag .vm2-pijlgebed .vm2-kader-actie svg { width: 16px; height: 16px; }
 
 /* Compacter gebedsgedeelte (17-11-2026): minder verticale witruimte rond het pijlgebed en het actuele gebedsuur, zodat op
@@ -318,20 +318,27 @@
    omlijsting met klein afgeschuinde hoeken (clip-path: de gouden laag is de rand, ::before het vlak 1px erbinnen), twee
    gestapelde rijen met één gouden scheidingslijn; per rij beeld 48px, 16px ertussen, tekst en pijl op dezelfde assen.
    Licht: perkamentvlak met donkerbruine tekst; donker: warmbruin met ivoor. */
-.vm2 { --gp-rand: #b8913f; --gp-vlak: linear-gradient(rgba(255, 250, 236, .62), rgba(255, 250, 236, .62)); --gp-inkt: #2b1d12; --gp-zacht: #5d4630; --gp-goud: #7d5218; --gp-lijn: rgba(184, 145, 63, .7); }
+.vm2 { --gp-rand: #b8913f; --gp-vlak: linear-gradient(rgba(255, 250, 236, .62), rgba(255, 250, 236, .62)); --gp-inkt: #2b1d12; --gp-zacht: #5d4630; --gp-goud: #6b4512; --gp-lijn: rgba(184, 145, 63, .7); }
 html.donker .vm2 { --gp-rand: #d6a540; --gp-vlak: linear-gradient(180deg, #33231a, #251810); --gp-inkt: #f4e6c8; --gp-zacht: #d8c8a8; --gp-goud: #e8b54f; --gp-lijn: rgba(214, 163, 64, .6); } /* voller goud, 9-12-2026 */
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { --hoek: 10px; position: relative; isolation: isolate; display: grid; margin: 0; padding: 0; background: var(--gp-rand); clip-path: polygon(var(--hoek) 0, calc(100% - var(--hoek)) 0, 100% var(--hoek), 100% calc(100% - var(--hoek)), calc(100% - var(--hoek)) 100%, var(--hoek) 100%, 0 calc(100% - var(--hoek)), 0 var(--hoek)); filter: drop-shadow(0 4px 12px rgba(40, 20, 8, .16)); }
-.vm2-gebeden::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--gp-vlak), url('/images/ui/perkament.webp') center / cover; clip-path: polygon(calc(var(--hoek) - .4px) 0, calc(100% - var(--hoek) + .4px) 0, 100% calc(var(--hoek) - .4px), 100% calc(100% - var(--hoek) + .4px), calc(100% - var(--hoek) + .4px) 100%, calc(var(--hoek) - .4px) 100%, 0 calc(100% - var(--hoek) + .4px), 0 calc(var(--hoek) - .4px)); }
-html.donker .vm2-gebeden::before { background: var(--gp-vlak); }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; column-gap: 16px; width: 100%; min-height: 0; margin: 0; padding: 16px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; text-decoration: none; color: var(--gp-inkt); font: inherit; cursor: pointer; }
-.vm2-gebedrij + .vm2-gebedrij::before { content: ''; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--gp-lijn); }
 .vm2-gebedtekst { display: grid; gap: 4px; min-width: 0; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedlabel { margin: 0; font-family: var(--font-titel) !important; font-size: 12px; font-weight: 500; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; color: var(--gp-goud) !important; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedtitel { font-family: var(--font-display); font-size: 24px; font-weight: 600; font-style: normal; line-height: 1.2; color: var(--gp-inkt) !important; overflow-wrap: anywhere; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedonder { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht) !important; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedactie { font-family: var(--font-display); font-size: 18px; font-style: italic; font-weight: 500; line-height: 1.3; color: var(--gp-goud) !important; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedpijl { width: 24px; height: 24px; color: var(--gp-goud) !important; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: -4px; }
+/* Gebedspaneel herontworpen (14-12-2026): dezelfde vormtaal als de rest van Vandaag. Afgeronde hoeken van 12px zoals het
+   perkament (geen afgeschuinde hoeken meer), één fijne oudgouden lijn, en rijen met de typografie van de lijst eronder
+   (.vm2-rij): opschrift, titel in de leesletter, onderregel rechtop, pijl van 20px, scheidingslijnen in hetzelfde goud.
+   Het paneel blijft een dicht vlak met een zachte schaduw, omdat het deels over de icoon bovenaan valt. */
+.vm2 { --gp-pijl: #4a3220; }
+html.donker .vm2 { --gp-pijl: #e8b54f; }
+html:not(.donker) .vm2-gebeden { --gp-rand: #a8823c; --gp-lijn: rgba(185, 148, 85, .45); --gp-zacht: #4a3826; }
+html.donker .vm2-gebeden { --gp-rand: rgba(214, 165, 64, .5); --gp-lijn: rgba(214, 163, 64, .28); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { position: relative; display: grid; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--gp-rand); border-radius: 12px; background: #f5e6c8 var(--perkament-beeld) center / cover; box-shadow: 0 4px 16px rgba(40, 20, 8, .18); }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { background: var(--gp-vlak); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; column-gap: 16px; width: 100%; min-height: 64px; margin: 0; padding: 16px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; text-decoration: none; color: var(--gp-inkt); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij:active { background: rgba(90, 60, 25, .07); }
+.vm2-gebedrij + .vm2-gebedrij::before { content: ''; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--gp-lijn); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden .vm2-gebedtitel { font-family: var(--font-lees); font-size: 20px; font-weight: 500; font-style: normal; line-height: 1.25; color: var(--gp-inkt) !important; overflow-wrap: break-word; text-wrap: balance; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedonder { font-family: var(--font-lees); font-size: 15px; font-style: normal; line-height: 1.3; color: var(--gp-zacht) !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedpijl { width: 20px; height: 20px; color: var(--gp-pijl) !important; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: -4px; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-cyclustitel { font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.25; color: var(--gp-inkt) !important; }
 
 /* Onderste deel van Vandaag (9-12-2026, volgens het goedgekeurde beeld): onder het gebedspaneel geen kaders meer, alleen
@@ -343,7 +350,7 @@ html.donker .vm2 { --gp-spoor: rgba(232, 181, 79, .22); }
 /* 1. De periode: opschrift, titel, datumbereik met de voortgang, pijl rechts; daaronder een dunne voortgangslijn */
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 16px; margin: 16px 0 0; padding: 8px; color: var(--gp-inkt); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:active { background: rgba(90, 60, 25, .07); }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 0; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 0; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode .vm2-cyclustitel { font-size: 26px; font-weight: 500; line-height: 1.2; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode-regel { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht); }
 .vm2-periode-balk { grid-column: 1 / -1; overflow: hidden; height: 6px; border-radius: 3px; background: var(--gp-spoor); }
@@ -388,20 +395,15 @@ html.donker .vm2-gloed::before { content: ''; position: absolute; inset: 0; z-in
 /* Gebedspaneel in licht (9-12-2026): geen eigen geel vlak meer; het paneel krijgt hetzelfde perkament als de pagina
    (papyrus-licht, zonder lichte waas erover), zodat alleen de fijne oudgouden omlijsting het paneel aangeeft. Het vlak
    blijft dicht, omdat het paneel deels over de icoon bovenaan valt. Donker houdt het warmbruine paneel. */
-html:not(.donker) .vm2-gebeden::before { background: #f5e6c8 url('/images/vandaag/papyrus-licht.webp') center / cover; }
-html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { filter: none; }
 
 /* Gebedspaneel in licht duidelijker (10-12-2026): de oude rand #b8913f haalde op het perkament maar 2,4:1 en viel onderaan
    weg. Nu een dubbele lijst zoals bij een icoonrand: buiten diep oudgoud #8f6a24 (4,0:1), daarbinnen 1px licht perkament
    (::before), dan het vlak (::after, 2px binnen de rand). De scheidingslijn tussen de rijen in hetzelfde goud, dekkend.
    Donker blijft zoals het was. */
-html:not(.donker) .vm2-gebeden { --gp-rand: #8f6a24; --gp-lijn: #8f6a24; }
-html:not(.donker) .vm2-gebeden::before { background: #fbf4e4; }
-html:not(.donker) .vm2-gebeden::after { content: ''; position: absolute; inset: 2px; z-index: -1; background: #f5e6c8 url('/images/vandaag/papyrus-licht.webp') center / cover; clip-path: polygon(calc(var(--hoek) - .8px) 0, calc(100% - var(--hoek) + .8px) 0, 100% calc(var(--hoek) - .8px), 100% calc(100% - var(--hoek) + .8px), calc(100% - var(--hoek) + .8px) 100%, calc(var(--hoek) - .8px) 100%, 0 calc(100% - var(--hoek) + .8px), 0 calc(var(--hoek) - .8px)); }
 
 /* Onze heiligen (10-12-2026): naamdagen onder Feesten & heiligen, ingesprongen tot de tekstkolom; elk een eigen knop */
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdagen { display: grid; margin: -8px 0 8px; padding-left: 72px; }
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin: 0; padding: 0 8px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 16px; font-style: italic; line-height: 1.25; text-align: left; color: #7d5218; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin: 0; padding: 0 8px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 16px; font-style: italic; line-height: 1.25; text-align: left; color: #6b4512; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag svg { flex: none; width: 16px; height: 16px; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag { color: #e8b54f !important; }
 
@@ -418,7 +420,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-naamdag {
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing svg { flex: none; width: 20px; height: 20px; }
 /* De knoppen lopen door tot de pijlkolom, zodat hun pijlen onder die van de andere rijen staan */
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij-lezingen .vm2-tekst { grid-column: 2 / -1; }
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-alle span { font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #7d5218; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-alle span { font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #6b4512; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-alle span { color: #e8b54f; }
 
 /* Overgang perkament → onderbanner zonder harde rand (11-12-2026): het papierblad loopt onderaan uit in de

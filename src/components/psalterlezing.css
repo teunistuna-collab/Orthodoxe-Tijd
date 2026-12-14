@@ -10,7 +10,7 @@
 .psl a.psl-kathisma { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid rgba(167, 118, 52, .45); border-radius: 7px; background: rgba(255, 250, 238, .55); font-size: 17px; line-height: 1.2; text-decoration: none !important; color: var(--inkt, #2b1a0e) !important; }
 .psl a.psl-kathisma small { font-size: 15px; color: var(--gedempt, #5d5040); }
 @media (hover: hover) { .psl a.psl-kathisma:hover { background: rgba(255, 248, 229, .95); border-color: var(--kaartrand, #b99455); } }
-.psl a:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
+.psl a:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 .psl-polyeleos { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 4px; font-size: 17px; }
 .psl-polyeleos small { margin-left: 4px; font-size: 14px; color: var(--gedempt, #5d5040); }
 .psl-optie { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }

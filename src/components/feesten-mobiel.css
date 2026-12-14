@@ -28,7 +28,7 @@
 .fm-aantal { margin: 0 4px; font-family: var(--font-lees); font-size: 15px; color: var(--gedempt); }
 
 /* Lagen: zoekresultaten, grote feesten, een feest */
-.fm-laag { background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
+.fm-laag { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; }
 .fm-laag > .am-kop { background: #1d1009; }
 .fm-laag-papier { padding: 16px 12px 32px; text-align: left; }
 #top#top#top#top#top#top#top#top#top#top .fm-titel { margin: 4px 4px 0; font-family: var(--font-lees) !important; font-size: clamp(28px, 8vw, 34px); font-weight: 500; line-height: 1.12; letter-spacing: 0; text-align: center; text-transform: none; color: var(--inkt) !important; outline: none; }
@@ -61,10 +61,10 @@
 .fm-icoon.is-leeg .hm-kader { width: 84px; height: 84px; }
 /* Focus: goud op donker, warm bruin op perkament; het zoekveld en de datum met één rand */
 #top#top#top#top#top#top#top#top#top#top .hm .fm-banner .am-kop :is(a, button):focus-visible { outline-color: #e0b95a !important; }
-#top#top#top#top#top#top#top#top#top .fm-laag .fm-laag-papier :is(a, button):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
-#top#top#top#top#top#top#top#top#top .fm-laag .vg-hl-zoek:focus-within { outline: 3px solid #7d5218; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .fm-laag .fm-laag-papier :is(a, button):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .fm-laag .vg-hl-zoek:focus-within { outline: 3px solid #6b4512; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top#top :is(.hm, .fm-laag) :is(.vg-hl-zoek, .hm-datum) input:focus-visible { outline: none !important; }
-#top#top#top#top#top#top#top#top#top#top .fm-wis:focus-visible { outline: 3px solid #7d5218 !important; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top#top .fm-wis:focus-visible { outline: 3px solid #6b4512 !important; outline-offset: 2px; }
 /* Het kruis van de site in een kader zonder icoon */
 #top#top#top#top#top#top#top#top :is(.hm-beeld, .fm-icoon) .hm-kader img.fm-kruis { position: static; width: auto; height: 100%; max-height: 64px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(60, 35, 15, .25)); }
 #top#top#top#top#top#top#top#top .fm-icoon.is-leeg .hm-kader { flex: none; width: 96px; height: 96px; padding: 16px; box-sizing: border-box; border-radius: 6px; }
@@ -78,7 +78,7 @@
 .fm-lezing:active { background: rgba(90, 60, 25, .07); }
 .fm-lezing small { display: block; font-family: var(--font-titel); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #7a6248; }
 .fm-lezing b { display: block; font-family: var(--font-lees); font-size: 18px; font-weight: 500; }
-.fm-lezing svg { flex: none; width: 20px; height: 20px; color: #7d5218; }
+.fm-lezing svg { flex: none; width: 20px; height: 20px; color: #6b4512; }
 
 /* Banner op de dag van een feest (FeestenMobiel Banner): het icoon van het feest met dezelfde uitsnede als de detailpagina */
 .fm-banner.is-feest img { object-position: 50% 22%; }
@@ -89,7 +89,7 @@
 .fm-rijen li { border-bottom: 1px solid rgba(185, 148, 85, .6); }
 #top#top#top#top#top#top#top#top .fm-rij { display: grid; grid-template-columns: 58px minmax(0, 1fr) 20px; align-items: center; column-gap: 12px; min-height: 64px; padding: 12px 4px 12px 0; color: var(--inkt, #2b1d12) !important; text-decoration: none; text-align: left; -webkit-tap-highlight-color: transparent; }
 .fm-rij:active { background: rgba(90, 60, 25, .07); }
-#top#top#top#top#top#top#top#top .fm-rij:focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
+#top#top#top#top#top#top#top#top .fm-rij:focus-visible { outline: 3px solid #6b4512; outline-offset: -3px; }
 .fm-rij-datum { display: flex; flex-direction: column; align-items: center; line-height: 1; color: #3b2314; }
 .fm-rij-datum b { font-family: var(--font-lees); font-size: 27px; font-weight: 500; font-variant-numeric: lining-nums; }
 .fm-rij-datum small { margin-top: 4px; font-family: var(--font-titel); font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4a3220; }

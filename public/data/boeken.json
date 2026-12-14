@@ -443,7 +443,7 @@
     ],
     "opVoorraad": true,
     "link": "https://shop.bijbelgenootschap.nl/boeken/geloofsopbouw/een-inleiding-tot-de-oosters-orthodoxe-theologie/",
-    "omslag": "https://shop.bijbelgenootschap.nl/app/data/uploads/sites/2/2026/06/Inleiding-tot-de-OOT-omslag-2D.png",
+    "omslag": "/images/boeken/omslagen/een-inleiding-tot-de-oosters-orthodoxe-theologie.webp",
     "samenvatting": "Toegankelijke inleiding van theoloog en aartspriester Andrew Louth op leer en praktijk van de Orthodoxe Kerk, gebaseerd op zijn colleges aan de Vrije Universiteit, met de ontmoeting tussen mens en God in het gebed als rode draad."
   },
   {
@@ -861,7 +861,7 @@
     ],
     "opVoorraad": true,
     "link": "https://shop.bijbelgenootschap.nl/boeken/geloofsopbouw/orthodox-psalter/",
-    "omslag": "https://shop.bijbelgenootschap.nl/app/data/uploads/sites/2/2026/06/2D-orthodox-psalter.png",
+    "omslag": "/images/boeken/omslagen/orthodox-psalter.webp",
     "samenvatting": "Gebonden uitgave van de 151 psalmen en de eerste negen oden uit de Septuaginta in hedendaags Nederlands (vertaling van Psalmen van de Vroege Kerk), met gerestaureerde miniaturen uit Griekse en Slavische handschriften."
   },
   {
@@ -907,7 +907,7 @@
     ],
     "opVoorraad": true,
     "link": "https://shop.bijbelgenootschap.nl/boeken/geloofsopbouw/psalmen-van-de-vroege-kerk/",
-    "omslag": "https://shop.bijbelgenootschap.nl/app/data/uploads/sites/2/2024/09/Psalmen-van-de-Vroege-Kerk-1-e1775742005799.png",
+    "omslag": "/images/boeken/omslagen/psalmen-van-de-vroege-kerk.webp",
     "samenvatting": "Nieuwe vertaling van de psalmen uit de Septuaginta in hedendaags Nederlands, gemaakt voor de Orthodoxe kerk in Nederland en Vlaanderen en geschikt voor liturgisch en persoonlijk gebed."
   },
   {
@@ -1094,7 +1094,7 @@
     ],
     "opVoorraad": true,
     "link": "https://shop.bijbelgenootschap.nl/boeken/geloofsopbouw/zoals-in-de-schriften-staat/",
-    "omslag": "https://shop.bijbelgenootschap.nl/app/data/uploads/sites/2/2026/06/zoals-in-de-schriften-2d.png",
+    "omslag": "/images/boeken/omslagen/zoals-in-de-schriften-staat.webp",
     "samenvatting": "John Behr laat aan de hand van Irenaeus van Lyon en andere vroege kerkvaders zien hoe de eerste christenen de Schriften lazen in het licht van Christus' kruisiging en opstanding."
   }
 ]

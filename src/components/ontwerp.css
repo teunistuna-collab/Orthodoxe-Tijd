@@ -119,7 +119,7 @@
 .vg.vg-losse-balk { background: none; }
 @media (min-width: 768px) { .vg.vg-losse-balk { display: none; } }
 /* Bronnen: de inhoud op hetzelfde perkament als de andere pagina's (eerst donker "bark"), met donkere tekst */
-.bronnen-inhoud { background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; color: var(--inkt); font-family: var(--font-lees); }
+.bronnen-inhoud { background: var(--papyrus) var(--perkament-beeld) center top / 100% auto; color: var(--inkt); font-family: var(--font-lees); }
 /* Tekstkleuren zoals op de andere pagina's: koppen en tekst in nachtblauw/inkt, het citaat gedempt, het kruis goud */
 #top#top#top#top#top#top#top#top .bronnen-inhoud :is(p, li, h3, span, a) { color: var(--inkt) !important; }
 #top#top#top#top#top#top#top#top .bronnen-inhoud h3 { color: var(--nachtblauw) !important; }
@@ -368,7 +368,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-knoppen > b
 /* ---------- Psalmlezer: compacte balk, Meer-menu, vorige/volgende ---------- */
 .ot-lezer-vlak { padding-top: 0; }
 /* Balk bovenaan; op mobiel blijft hij staan bij scrollen (daar is geen sitekop), op web staat de sitekop al vast */
-.ot-lezer .ot-lezer-balk { position: relative; z-index: 3; display: flex; align-items: center; gap: 4px; min-height: 52px; margin: 0 calc(var(--rand) * -1); padding: 2px calc(var(--rand) - 6px); border-bottom: 1px solid var(--lijn); background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100vw auto; }
+.ot-lezer .ot-lezer-balk { position: relative; z-index: 3; display: flex; align-items: center; gap: 4px; min-height: 52px; margin: 0 calc(var(--rand) * -1); padding: 2px calc(var(--rand) - 6px); border-bottom: 1px solid var(--lijn); background: var(--papyrus) var(--perkament-beeld) center top / 100vw auto; }
 @media (max-width: 767.98px) { .ot-lezer .ot-lezer-balk { position: sticky; top: 0; } }
 /* Web: bij hervatten of een verslink komt het vers onder de vaste sitekop (±97 px) in beeld */
 @media (min-width: 768px) { #top#top#top#top#top#top .ot-lezer .ot-verzen .ps-vers { scroll-margin-top: 120px; } }
@@ -393,7 +393,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-knoppen > b
 .ot-lezer :is(.ot-lezer-knoppen > button, .ot-lezer-meer > summary, .ot-terug, .ot-lezer-menu button, .ot-lezer-blader a):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* Meer: avondweergave, audio, delen */
 .ot-lezer .ot-lezer-meer { position: relative; }
-.ot-lezer .ot-lezer-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; display: grid; min-width: 210px; padding: 6px; border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 600px auto; box-shadow: 0 10px 28px rgba(6, 14, 24, .25); }
+.ot-lezer .ot-lezer-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; display: grid; min-width: 210px; padding: 6px; border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: var(--papyrus) var(--perkament-beeld) center top / 600px auto; box-shadow: 0 10px 28px rgba(6, 14, 24, .25); }
 #top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px !important; padding: 0 10px; border: 0 !important; border-image: none !important; border-radius: 3px; background: none !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 17px; text-align: left; color: var(--ot-inkt); cursor: pointer; }
 .ot-lezer .ot-lezer-menu button + button { border-top: 1px solid var(--lijn-zacht) !important; }
 .ot-lezer .ot-lezer-menu button:hover { background: rgba(255, 251, 236, .6) !important; }
@@ -567,7 +567,7 @@ button.vt-tegel-binnen { cursor: pointer; }
 .ot-vasten .ot-vs-betekenis p { margin: 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.55; color: var(--ot-inkt); }
 .ot-vasten .ot-vs-betekenis .ot-vs-noot { margin-top: 10px; font-size: 16px; font-style: italic; line-height: 1.45; color: var(--ot-gedempt); }
 .ot-vasten .ot-vs-morgen { margin: 14px 0 0; text-align: center; }
-.ot-vasten .ot-vs-morgen .ot-tekstknop { color: #7a5a2a; font-size: 17px; }
+.ot-vasten .ot-vs-morgen .ot-tekstknop { color: #6b4512; font-size: 17px; }
 @media (prefers-reduced-motion: reduce) { .vt-tegel-binnen, .vt-tegel-binnen img, .vt-teken, .vt-teken svg, .ot-vasten .vt-gerecht { transition: none; } }
 /* Psalmlezer op de smalste telefoons: de drie tabs passen naast elkaar zonder dat de laatste wordt afgesneden */
 @media (max-width: 359.98px) { .ot-lezer .ps-tabs { gap: 14px; } }
@@ -579,7 +579,7 @@ button.vt-tegel-binnen { cursor: pointer; }
 }
 /* Vasten, Pascha, Geboorte en Jaar: het onderste deel krijgt hetzelfde papyrus als de bovenkant, in plaats van de vaste
    achtergrond van de site (die een andere schaal heeft) */
-#top#top :is(#vasten, #pascha, #geboorte, #jaar) + .exact-design-page { background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto !important; }
+#top#top :is(#vasten, #pascha, #geboorte, #jaar) + .exact-design-page { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto !important; }
 
 /* Bouw 205 — één ontwerptaal: het onderste deel van de cycluspagina's, Vasten en Gebeden (ExactPageFrame) en Bronnen in
    de hoofdstijl: geen ingezet kader, EB Garamond in inkt en gedempt, labels 13 px in donker goud, het citaat gecentreerd.
@@ -628,7 +628,7 @@ button.vt-tegel-binnen { cursor: pointer; }
 /* Bronnen mobiel: één doorlopend perkament achter de kop en de inhoud (geen naad tussen de twee vlakken) */
 @media (max-width: 767.98px) {
   /* Perkament achter de doorlopende tekst, even warm als Kalender (geen lichte waas meer, 7-12-2026) */
-  #top#top#top .exact-content:has(> div > .bronnen-inhoud) { background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto !important; }
+  #top#top#top .exact-content:has(> div > .bronnen-inhoud) { background: var(--papyrus) var(--perkament-beeld) center top / 100% auto !important; }
   .exact-content:has(> div > .bronnen-inhoud) .bronnen-inhoud { background: none; }
 }
 /* Psalmverzen (desktop en de psalmen in Etmaal): inspringen zoals de uitgave, zie psalter-mobiel.css */
@@ -647,7 +647,7 @@ button.vt-tegel-binnen { cursor: pointer; }
   #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .bronnen-lijst dt { font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--inkt, #0b1b2a); }
   #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .bronnen-lijst dd { margin: 2px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.5; color: var(--gedempt, #5d5040); }
   #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .bronnen-lijst a { font-family: var(--font-lees) !important; font-size: 17px !important; color: var(--bordeaux-diep, #850d17) !important; text-decoration: underline; text-underline-offset: 2px; }
-  #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud a:focus-visible { outline: 3px solid #7d5218 !important; outline-offset: 2px; border-radius: 2px; }
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud a:focus-visible { outline: 3px solid #6b4512 !important; outline-offset: 2px; border-radius: 2px; }
   #top#top#top#top#top#top#top#top#top#top#top#top#top .vg-losse-balk :focus-visible { outline: 3px solid #e0b95a !important; outline-offset: 2px; }
 }
 
@@ -692,7 +692,7 @@ button.vt-tegel-binnen { cursor: pointer; }
   #top#top#top#top#top#top#top#top#top .ov-rij { display: grid; grid-template-columns: 56px minmax(0, 1fr) 20px; align-items: center; column-gap: 14px; width: 100%; min-height: 72px; margin: 0; padding: 10px 4px 10px 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: inherit; color: #2b1d12 !important; text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #top#top#top#top#top#top#top#top#top .ov-rij.is-zonder-beeld { grid-template-columns: minmax(0, 1fr) 20px; min-height: 64px; padding-left: 6px; }
   .ov-rij:active { background: rgba(90, 60, 25, .07) !important; }
-  #top#top#top#top#top#top#top#top#top .ov-rij:focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
+  #top#top#top#top#top#top#top#top#top .ov-rij:focus-visible { outline: 3px solid #6b4512; outline-offset: -3px; }
   .ov-beeld { width: 56px; height: 56px; overflow: hidden; border: 1px solid rgba(185, 148, 85, .7); border-radius: 4px; background: #2a1a10; }
   /* Heilige zonder eigen icoon: geen leeg vak, de naam krijgt de volle breedte */
   #top#top#top#top#top#top#top#top#top .ov-rij:has(> .ov-beeld.is-leeg) { grid-template-columns: minmax(0, 1fr) 20px; padding-left: 6px; }
@@ -702,7 +702,7 @@ button.vt-tegel-binnen { cursor: pointer; }
   .ov-tekst { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .ov-tekst b { font-family: var(--font-lees); font-size: 21px; font-weight: 500; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; color: #2b1d12; }
   .ov-tekst > span { font-family: var(--font-lees); font-size: 16px; line-height: 1.3; color: #4a3826; overflow-wrap: break-word; }
-  .ov-tekst > .ov-nu { font-size: 15px; color: #7d5218; }
+  .ov-tekst > .ov-nu { font-size: 15px; color: #6b4512; }
   .ov-pijl { justify-self: end; width: 20px; height: 20px; color: #4a3220; }
   .vg-papier.vg-ontdek { padding: 10px 12px 24px; text-align: left; }
 
@@ -752,5 +752,5 @@ button.vt-tegel-binnen { cursor: pointer; }
   #top#top#top#top#top#top#top#top#top#top .bd-nu .vm2-kaart.vm2-uur { margin-bottom: 0; }
   #top#top#top#top#top#top#top#top .bd-ander { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-height: 44px; margin: 0; padding: 0 4px; font-family: var(--font-lees); font-size: 16px; color: #6e4a20 !important; text-decoration: underline; text-decoration-color: rgba(176, 126, 37, .6); text-underline-offset: 3px; }
   .bd-ander svg { width: 16px; height: 16px; }
-  #top#top#top#top#top#top#top#top .bd-ander:focus-visible { outline: 3px solid #7d5218; outline-offset: -3px; }
+  #top#top#top#top#top#top#top#top .bd-ander:focus-visible { outline: 3px solid #6b4512; outline-offset: -3px; }
 }

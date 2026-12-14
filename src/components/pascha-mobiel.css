@@ -63,7 +63,7 @@
 .pm2-laag .gm-tekst, .pm2-laag .gm-laag-onder, .pm2 .gm-tekst { color: #4f4030; }
 
 /* Eén warme focusrand: diep goud op perkament, kaarsgoud op de donkere banner (ook de aftelkaart) */
-#top#top#top#top#top#top#top#top#top :is(.pm2, .pm2-laag) :is(a, button, summary):focus-visible { outline: 3px solid #7d5218 !important; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top :is(.pm2, .pm2-laag) :is(a, button, summary):focus-visible { outline: 3px solid #6b4512 !important; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top :is(.pm2, .pm2-laag) .am-kop :is(a, button):focus-visible { outline-color: #e0b95a !important; }
 
 /* Sfeer per periode, duidelijker (alleen kleur en licht) */

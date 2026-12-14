@@ -26,7 +26,7 @@ const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURICompone
 /** De omslag in vaste verhouding 2 : 3. Zolang de echte omslagen uit staan: de tijdelijke afbeelding van de categorie
  *  (lib/boeken.ts), anders een rustig perkamentvlak met een boeksymbool. */
 function Omslag({ boek, groot, direct }: { boek: Boek; groot?: boolean; direct?: boolean }) {
-  const echt = OMSLAGEN_AAN && boek.omslag;
+  const echt = (OMSLAGEN_AAN || boek.omslag?.startsWith('/')) && boek.omslag;
   const src = echt ? boek.omslag : tijdelijkeOmslag(boek);
   return (
     <span className={`bkm-omslag${groot ? ' is-groot' : ''}${src && !echt ? ' is-tijdelijk' : ''}`} aria-hidden="true">

@@ -16,7 +16,7 @@
 .wm-dagweergave .em-dienst-tekst { text-align: center; }
 .wm-dagweergave .am-sierlijn { margin-inline: auto; }
 .wm-lb { position: relative; z-index: 6; }
-.wm-tekst { position: relative; z-index: 3; margin-top: -16px; padding: 16px 24px 40px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
+.wm-tekst { position: relative; z-index: 3; margin-top: -16px; padding: 16px 24px 40px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
 .wm-tekst section + section { margin-top: 8px; }
 .wm-tekst .am-sierlijn { margin: 16px auto 16px; color: rgba(172, 121, 47, .75); }
 #top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { margin: 0 0 8px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
@@ -50,8 +50,8 @@
 .wm-toon a { color: #6e4a20; text-decoration: underline; text-decoration-color: rgba(172, 121, 47, .5); text-underline-offset: 3px; }
 .wm-blader { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(172, 121, 47, .35); }
 #top#top#top#top#top#top#top#top .wm-blader a { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; font-family: var(--font-lees); font-size: 17px; color: #4a3220 !important; text-decoration: none; }
-.wm-blader svg { width: 20px; height: 20px; color: #7a5a2a; }
-#top#top#top#top#top#top#top#top#top :is(.wm, .wm-dagweergave) :is(a, button):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+.wm-blader svg { width: 20px; height: 20px; color: #6b4512; }
+#top#top#top#top#top#top#top#top#top :is(.wm, .wm-dagweergave) :is(a, button):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top .wm-dagweergave .am-kop :is(a, button):focus-visible { outline-color: #e0b95a; }
 
 /* Avondweergave in de dagweergave: donker vlak, ivoren tekst, gouden labels en lijnen */
@@ -82,7 +82,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .jm-datum { color: #e0b765; }
 /* Dagpagina: de kathisma's van de dag en, op een vastendag, de vastenregel (met een tik naar de Vasten-pagina) */
 .wm-kathisma { margin-top: 0; }
 .wm-vasten { margin-bottom: 8px; }
-.wm-vasten-symbool { color: #7a5a2a; }
+.wm-vasten-symbool { color: #6b4512; }
 .wm-symbool { width: 22px; height: 22px; }
 
 /* Kathisma's van deze dag uitklapbaar: de kop is de knop (zelfde letter als de andere kopjes), met een pijl die meedraait */
@@ -91,7 +91,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .jm-datum { color: #e0b765; }
 .wm-uitklap svg { flex: none; width: 22px; height: 22px; stroke-width: 1.6; transition: transform .25s ease; }
 .wm-uitklap svg.is-open { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .wm-uitklap svg { transition: none; } }
-#top#top#top#top#top#top#top#top#top .wm-uitklap:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .wm-uitklap:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 /* Compact: de sierlijn boven het kader, dicht alleen de kop (kleine binnenruimte) */
 #top#top#top#top#top#top#top#top#top .wm-kathisma { margin-top: 4px; padding: 0 12px; }
 #top#top#top#top#top#top#top#top#top .wm-kathisma .am-label.wm-uitklap-kop { margin: 0; }

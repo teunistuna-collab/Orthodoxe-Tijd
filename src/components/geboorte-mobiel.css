@@ -2,7 +2,7 @@
    .am-sierlijn, .am-label) en etmaal-mobiel.css (.em-laag, .em-titel). Kerstsfeer met licht en warmte: een gouden
    gloed achter de aftelling, kaarslicht onderaan, perkament met dubbele gouden lijn; geen ronde iconen in de dagenlijst. */
 
-.gm { --gm-goud: #a97720; --gm-rood: #8e1b1b; --gm-inkt: #2b1a0e; --gm-gedempt: #6a5a48; min-height: 100dvh; margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: var(--nav-ruimte, 64px); background: #1d1009; text-align: center; color: var(--gm-inkt); }
+.gm { --gm-goud: #a97720; --gm-rood: #8e1b1b; --gm-inkt: #2b1a0e; --gm-gedempt: #5d4a38; min-height: 100dvh; margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: var(--nav-ruimte, 64px); background: #1d1009; text-align: center; color: var(--gm-inkt); }
 
 /* Banners: gelijke hoogte als de andere nieuwe pagina's; het geboorte-icoon zonder de lichte onderrand van het beeld */
 .gm-banner { position: relative; height: min(82vw, 350px); overflow: hidden; background: #150b06; color: var(--am-ivoor, #f6ead2); }
@@ -19,7 +19,7 @@
 .gm-titels .am-sierlijn { margin: 8px auto 0; }
 
 /* Perkament met afgeronde overgang */
-.gm-papier { position: relative; z-index: 3; margin-top: -16px; padding: 16px 12px 8px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+.gm-papier { position: relative; z-index: 3; margin-top: -16px; padding: 16px 12px 8px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 
 /* Kaarten: verweerd perkament, dubbele gouden lijn, zachte schaduw */
 .gm-kaart { position: relative; display: block; margin: 0 0 12px; padding: 16px 16px 16px; border: 1px solid rgba(185, 148, 85, .75); border-radius: 6px; background: rgba(250, 240, 218, .82); box-shadow: inset 0 0 0 3px rgba(250, 240, 218, .9), inset 0 0 0 4px rgba(185, 148, 85, .4), 0 3px 10px rgba(60, 35, 15, .18); color: var(--gm-inkt); text-decoration: none; }
@@ -70,7 +70,7 @@
 .gm-slot { display: block; width: 100%; height: 170px; margin-top: 16px; object-fit: cover; object-position: 50% 60%; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
 
 /* Lagen: overzicht en periode */
-.gm-laag { background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; text-align: center; color: var(--gm-inkt); --gm-goud: #a97720; --gm-rood: #8e1b1b; --gm-inkt: #2b1a0e; --gm-gedempt: #6a5a48; }
+.gm-laag { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; text-align: center; color: var(--gm-inkt); --gm-goud: #a97720; --gm-rood: #8e1b1b; --gm-inkt: #2b1a0e; --gm-gedempt: #5d4a38; }
 .gm-periodelaag > .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
 .gm-laag-papier { position: relative; z-index: 3; padding: 16px 16px 32px; }
 .gm-periodelaag .gm-laag-papier { margin-top: -16px; border-radius: 16px 16px 0 0; background: inherit; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
@@ -89,7 +89,7 @@
 .gm-feestkaart > span { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; border-radius: 6px; background: rgba(250, 240, 218, .94); font-family: var(--font-lees); font-size: 18px; color: var(--gm-inkt); box-shadow: 0 2px 8px rgba(30, 15, 5, .3); }
 .gm-feestkaart svg { width: 18px; height: 18px; }
 
-#top#top#top#top#top#top#top#top :is(.gm-rij, .gm-knop, .gm-feestkaart, .gm-aftel):focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.gm-rij, .gm-knop, .gm-feestkaart, .gm-aftel):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 .gm-lees-icoon { display: block; width: min(70%, 260px); height: auto; margin: 8px auto 8px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; box-shadow: 0 4px 12px rgba(60, 35, 15, .25); }
 .gm-banner.is-kerst img { object-position: 50% 40%; }
 /* In de laag (flex-kolom) niet laten krimpen, anders valt de banner weg en daarmee de afgeronde overgang */
@@ -104,9 +104,9 @@
 .gm-aftel .gm-groet { margin: 0; font-size: 22px; }
 
 /* Gedeelde aftelkaart (CyclusMobiel.tsx): voetregel en de feestgroet met een zachte gouden gloed */
-.gm-voet { display: block; margin-top: 4px; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--gedempt, #6a5a48); }
+.gm-voet { display: block; margin-top: 4px; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--gedempt, #5d4a38); }
 .gm-aftel .gm-groet > span { display: block; }
-#top#top#top#top#top#top#top#top .gm-aftel.is-feest { background: radial-gradient(70% 90% at 45% 50%, rgba(255, 222, 150, .75), rgba(243, 229, 198, 0) 75%), #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center / cover; }
+#top#top#top#top#top#top#top#top .gm-aftel.is-feest { background: radial-gradient(70% 90% at 45% 50%, rgba(255, 222, 150, .75), rgba(243, 229, 198, 0) 75%), #f3e5c6 var(--perkament-beeld) center / cover; }
 .gm-aftel.is-feest .gm-groet { color: var(--gm-rood, #8e1b1b); line-height: 1.2; }
 
 /* Lijstregel met een korte datum links (Paschacyclus) */

@@ -25,7 +25,7 @@
 .am-lees .am-sierlijn, .am-verdieping .am-sierlijn { color: rgba(172, 121, 47, .75); }
 
 /* Verdieping */
-.am-verdieping { padding: 16px 12px 24px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; text-align: left; }
+.am-verdieping { padding: 16px 12px 24px; background: var(--papyrus) var(--perkament-beeld) center top / 100% auto; text-align: left; }
 .am-label { margin: 0 8px; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud-pijl); }
 #top#top#top#top#top#top#top#top#top#top .am-verd-kop { margin: 4px 8px 12px; font-family: var(--font-lees) !important; font-size: 25px; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--inkt) !important; }
 .am-lijst, .am-vormen-lijst { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -49,7 +49,7 @@
 .am-knopje svg { width: 21px; height: 21px; stroke-width: 1.5; }
 /* Focus: goud op donker, warm bruin op perkament */
 #top#top#top#top#top#top#top#top :is(.am-terug, .am-knopje, .am-begin, .am-tempo button, .am-start):focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
-#top#top#top#top#top#top#top#top#top :is(.am-rij, .am-vorm, .am-kop.is-licht .am-terug, .am-kop.is-licht .am-knopje):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top :is(.am-rij, .am-vorm, .am-kop.is-licht .am-terug, .am-kop.is-licht .am-knopje):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 
 /* 2. De gebedsweergave */
 .am-bid { --am-ivoor: #f6ead2; background: #120904; color: var(--am-ivoor); }
@@ -68,7 +68,7 @@
 /* 3. Leesweergave en 4. gebedsvorm: warm perkament */
 /* Leesteksten (14-11-2026): achter de doorlopende tekst een lichter, gelijkmatig perkamentvlak; de textuur blijft sterker aan
    de randen */
-.am-lees { background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; color: var(--inkt); }
+.am-lees { background: var(--papyrus) var(--perkament-beeld) center top / 100% auto; color: var(--inkt); }
 .am-kop.is-licht { border-bottom: 1px solid rgba(172, 121, 47, .25); }
 .am-kop.is-licht .am-merk { font-size: 12px; color: var(--inkt); }
 #top#top#top#top#top#top#top#top .am-kop.is-licht :is(.am-terug, .am-knopje) { color: var(--inkt) !important; }
@@ -182,7 +182,7 @@ html:not(.lees-nacht) .am-lees { --inkt: #2b1d12; }
 #top#top#top#top#top#top#top#top :is(.am-tempo button, .am-start)[aria-pressed="true"] { border-color: rgba(232, 181, 79, .6); background: rgba(232, 181, 79, .16); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); color: var(--am-goud, #e0b765); }
 /* Gekozen gebedsvorm: de zachte standaard met een vinkje (zoals de keuzes in Instellingen) */
 #top#top#top#top#top#top#top#top .am-vorm.is-gekozen { border-color: transparent; background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); }
-.am-vink { flex: none; width: 20px; height: 20px; color: #7d5218; }
+.am-vink { flex: none; width: 20px; height: 20px; color: #6b4512; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .am-vorm.is-gekozen { background: rgba(232, 181, 79, .16) !important; border-color: transparent !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); }
 html.donker .am-vink { color: #e8b54f; }
 /* Tikreactie: een zachte tint op het moment van aanraken; op het donkere gebedsscherm goud */
@@ -216,7 +216,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.am-rij, .a
 /* Leeslagen (10-12-2026): de kopbalk met Terug, Aa en Delen blijft bovenaan staan (was alleen zo in Etmaal), nu ook in Adem
    en de Psalmen. Bij verder lezen schuift hij weg, een stukje terugscrollen haalt hem terug (Laag in MobielLaag.tsx zet
    .is-verborgen); met het toetsenbord erin blijft hij staan. De dagweergave (week-mobiel.css) stond al vast. */
-#top#top#top#top#top#top#top#top .am-lees > .am-kop { position: sticky; top: 0; z-index: 6; background: #f3e4c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 1px 0 rgba(172, 121, 47, .3); }
+#top#top#top#top#top#top#top#top .am-lees > .am-kop { position: sticky; top: 0; z-index: 6; background: #f3e4c6 var(--perkament-beeld) center top / 100% auto; box-shadow: 0 1px 0 rgba(172, 121, 47, .3); }
 html.lees-nacht #top#top#top#top#top#top#top#top .am-lees > .am-kop { background: var(--nacht-vlak, #17110d); box-shadow: 0 1px 0 rgba(224, 183, 101, .2); }
 html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background: #1c120c; }
 .am-laag > .am-kop { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
@@ -225,10 +225,10 @@ html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background
 /* Leeslaag: "Volgende" onderaan, naar het volgende hoofdstuk van de verdieping (MobielLaag.tsx LeesWeergave) */
 #top#top#top#top#top#top#top#top .am-volgende { display: flex; align-items: center; gap: 12px; min-height: 64px; margin-top: 16px; padding: 8px 8px 8px 16px; border: 1px solid rgba(185, 148, 85, .65); border-radius: 5px; font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; text-decoration: none; }
 .am-volgende > span { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.am-volgende small { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7d5218; }
-.am-volgende svg { flex: none; width: 20px; height: 20px; color: #7a5a2a; }
+.am-volgende small { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6b4512; }
+.am-volgende svg { flex: none; width: 20px; height: 20px; color: #6b4512; }
 #top#top#top#top#top#top#top#top .am-volgende.am-vorige { padding: 8px 16px 8px 8px; }
 .am-volgende:active { background: rgba(90, 60, 25, .07); }
-.am-volgende:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+.am-volgende:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 html:is(.donker, .lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .am-volgende { border-color: rgba(232, 181, 79, .45); color: #efe4cc !important; }
 html:is(.donker, .lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .am-volgende :is(small, svg) { color: #e8b54f !important; }

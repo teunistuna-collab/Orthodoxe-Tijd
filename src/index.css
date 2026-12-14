@@ -17,7 +17,7 @@
   --color-gold: #c9a227;
   --color-gold-light: #e8cf7a;
   --color-gold-pale: #f6ebc6;
-  --color-gold-deep: #7d5218;
+  --color-gold-deep: #6b4512;
   --color-wine: #5a2424;
   --color-wine-deep: #3b1515;
   --color-bark: #160b08;
@@ -177,7 +177,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: .15em;
   text-transform: uppercase;
-  color: #7d5218;
+  color: #6b4512;
   transition: color .18s ease, transform .18s ease;
 }
 .today-link:hover { color:#2b1a0e; transform: translateX(2px); }
@@ -186,7 +186,7 @@ section[id] {
 :root { color-scheme: light; }
 /* Ook wat de browser zelf tekent hoort bij het perkament: tekstselectie in goud, de cursor in diep goud */
 ::selection { background: rgba(196, 147, 50, .32); color: inherit; }
-:root { caret-color: #7d5218; }
+:root { caret-color: #6b4512; }
 main > section[id] > img {
   width:100%;
   max-height:560px;
@@ -202,7 +202,7 @@ main > section[id] > img {
 }
 @media (prefers-reduced-motion: reduce){ * { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
 
-/* Vandaag v4 — rustige, gelaagde liturgische startpagina */.today-link{display:inline-block;margin-top:16px;border:0;background:none;padding:0;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7d5218;cursor:pointer;text-decoration:none}.today-link:hover{color:#2b1a0e}
+/* Vandaag v4 — rustige, gelaagde liturgische startpagina */.today-link{display:inline-block;margin-top:16px;border:0;background:none;padding:0;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6b4512;cursor:pointer;text-decoration:none}.today-link:hover{color:#2b1a0e}
 
 /* Exacte designbasis: alle hoofdpagina's gebruiken dezelfde boekvorm als Vandaag. */
 .exact-design-page{background:radial-gradient(circle at 50% 0%,#392314 0,#1b0e09 44%,#110806 100%);padding:40px 16px 64px;color:#2b1b12}
@@ -224,7 +224,7 @@ main > section[id] > img {
 .exact-modal-paper{position:relative;min-height:0;overflow-y:auto;padding:32px 40px 40px;background-color:#f5ecd8;background-image:radial-gradient(circle at 10% 5%,rgba(193,145,48,.09),transparent 27%),radial-gradient(circle at 92% 92%,rgba(111,61,30,.07),transparent 30%);box-shadow:inset 0 0 35px rgba(103,66,27,.08);color:#352117}.exact-modal-vlak:before,.exact-modal-vlak:after{content:'❦';position:absolute;pointer-events:none;color:rgba(164,118,41,.24);font-size:34px}.exact-modal-vlak:before{left:10px;top:9px}.exact-modal-vlak:after{right:10px;bottom:8px;transform:rotate(180deg)}
 .exact-modal-paper h1,.exact-modal-paper h2,.exact-modal-paper h3,.exact-modal-paper h4{font-family:var(--font-display);font-weight:500;color:#2b1a0e}.exact-modal-paper p{line-height:1.65}.exact-modal-paper svg{stroke-width:1.5}.exact-modal-paper .rounded-2xl,.exact-modal-paper .rounded-xl,.exact-modal-paper .rounded-lg,.exact-modal-paper .rounded-md{border-radius:2px!important}.exact-modal-paper [class*="shadow-"]{box-shadow:none!important}.exact-modal-paper [class*="bg-white"]{background:rgba(255,244,219,.17)!important}.exact-modal-paper [class*="bg-parchment"]{background:rgba(239,227,203,.48)!important}.exact-modal-paper button:not(.exact-modal-close),.exact-modal-paper a{border-radius:2px!important}
 .exact-modal-paper .gold-rule{height:1px!important;background:linear-gradient(90deg,transparent,rgba(168,120,37,.62),transparent)!important}.exact-modal-paper blockquote{font-family:var(--font-display);color:#2b1a0e}
-.exact-popup-reading{position:relative;z-index:1;max-width:660px;margin:0 auto}.exact-popup-subtitle{text-align:center;margin:0 0 16px!important;font-size:9px!important;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#7d5218}.exact-popup-highlight{margin:0 0 24px;padding:16px 16px;border-top:1px solid rgba(138,91,35,.28);border-bottom:1px solid rgba(138,91,35,.28);text-align:center;font-size:20px;line-height:1.35;font-style:italic;background:rgba(239,227,203,.42)}.exact-popup-prose{font-size:15px;line-height:1.75;color:#5e4938}.exact-popup-prose p{margin:0 0 16px}.exact-popup-prose p:last-child{margin-bottom:0}
+.exact-popup-reading{position:relative;z-index:1;max-width:660px;margin:0 auto}.exact-popup-subtitle{text-align:center;margin:0 0 16px!important;font-size:9px!important;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#6b4512}.exact-popup-highlight{margin:0 0 24px;padding:16px 16px;border-top:1px solid rgba(138,91,35,.28);border-bottom:1px solid rgba(138,91,35,.28);text-align:center;font-size:20px;line-height:1.35;font-style:italic;background:rgba(239,227,203,.42)}.exact-popup-prose{font-size:15px;line-height:1.75;color:#5e4938}.exact-popup-prose p{margin:0 0 16px}.exact-popup-prose p:last-child{margin-bottom:0}
 @media(max-width:640px){.exact-modal-backdrop{padding:8px;align-items:stretch}.exact-modal-frame{width:100%;max-height:calc(100vh - 14px);margin:auto}.exact-modal-paper{padding:24px 16px 32px}.exact-modal-vlak:before,.exact-modal-vlak:after{font-size:26px}.exact-popup-highlight{font-size:18px;padding:16px 8px}}
 
 /* Designronde 10 — goedgekeurde Orthodoxe Tijd kaarttaal */
@@ -525,12 +525,12 @@ header>nav>div{justify-content:space-between!important}
    hun (lichte) tekst moet daar donker zijn. Donkere kaarten erin behouden hun gouden tekst (hogere specificiteit hierboven). */
 .exact-content > section:not(:first-child)[class*="bg-bark"] :is(p,li,.text-ink-soft){color:#583b2b!important;opacity:1!important}
 .exact-content > section:not(:first-child)[class*="bg-bark"] :is(blockquote,.font-display.italic){color:#2b1a0e!important;opacity:1!important}
-.exact-content > section:not(:first-child)[class*="bg-bark"] :is([class*="text-gold-light"],a.border){color:#7d5218!important}
+.exact-content > section:not(:first-child)[class*="bg-bark"] :is([class*="text-gold-light"],a.border){color:#6b4512!important}
 .exact-content > section:not(:first-child)[class*="bg-bark"] :is([class*="text-cream"],h1,h2,h3){color:#2b1d12!important}
 
 /* Bouw 23 — tijdlijn en jaarkiezer stonden op perkament met crème tekst */
 .exact-content .v15-cycle-timeline .timeline-title{color:#5a3523!important;opacity:1!important}
-.exact-content .v17-year-next{color:#7d5218}
+.exact-content .v17-year-next{color:#6b4512}
 
 /* Bouw 24 — één knopstijl voor alle actieknoppen (referentie: de gebedskaarten).
    Lichte vlakken: gouddiepe pil; donkere vlakken: goudlichte pil. Hover: gouden vulling.
@@ -539,7 +539,7 @@ header>nav>div{justify-content:space-between!important}
   display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;min-height:0!important;max-width:100%;
   padding:8px 16px!important;border:1px solid rgba(138,90,30,.65)!important;border-radius:9999px!important;
   background:transparent!important;background-image:none!important;box-shadow:none!important;
-  color:#7d5218!important;font-family:inherit;font-size:12px!important;font-weight:700!important;letter-spacing:.14em!important;line-height:1.3!important;
+  color:#6b4512!important;font-family:inherit;font-size:12px!important;font-weight:700!important;letter-spacing:.14em!important;line-height:1.3!important;
   text-align:center;text-transform:uppercase!important;text-decoration:none!important;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;
 }
 #top#top :is(.btn-pill,.vandaag-main-button) svg{width:14px;height:14px;flex:none}
@@ -570,7 +570,7 @@ header>nav>div{justify-content:space-between!important}
 
 /* Bouw 32 — Etmaal: venster met de tekst van een dienst (uur, psalmen, PDF-tekst) */
 #top#top .etmaal-popup-keuze{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 8px}
-#top#top .etmaal-popup-keuze .btn-pill.is-actief{background:#7d5218!important;border-color:#7d5218!important;color:#fbf3df!important}
+#top#top .etmaal-popup-keuze .btn-pill.is-actief{background:#6b4512!important;border-color:#6b4512!important;color:#fbf3df!important}
 #top#top .etmaal-pdf-melding{text-align:center;color:#5b402e;margin:24px 0 8px;font-size:15px}
 #top#top .etmaal-pdf{margin-top:16px;text-align:left}
 #top#top .etmaal-pdf-pagina{padding:16px 0}
@@ -613,10 +613,10 @@ header>nav>div{justify-content:space-between!important}
 #top#top .exact-popup-sectie ul{list-style:none;margin:8px 0 16px;padding:0}
 #top#top .exact-popup-sectie li{position:relative;padding:4px 0 4px 24px;font-size:15.5px;line-height:1.6;color:#3b2518}
 #top#top .exact-popup-sectie li:before{content:"✣";position:absolute;left:0;top:7px;font-size:11px;color:#b88628}
-#top#top .exact-popup-sectie p.exact-popup-note{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7d5218;margin-top:-4px}
+#top#top .exact-popup-sectie p.exact-popup-note{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b4512;margin-top:-4px}
 #top#top .exact-popup-tabel-wrap{overflow-x:auto;margin:8px 0 12px}
 #top#top .exact-popup-tabel{width:100%;border-collapse:collapse;font-size:15px}
-#top#top .exact-popup-tabel th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7d5218;padding:8px 8px;border-bottom:2px solid rgba(169,119,32,.5)}
+#top#top .exact-popup-tabel th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6b4512;padding:8px 8px;border-bottom:2px solid rgba(169,119,32,.5)}
 #top#top .exact-popup-tabel td{padding:8px 8px;border-bottom:1px solid rgba(169,119,32,.25);color:#3b2518;vertical-align:top;line-height:1.45}
 #top#top .exact-popup-tabel tr:nth-child(even) td{background:rgba(201,162,39,.07)}
 #top#top .exact-popup-tabel td:first-child{font-family:var(--font-display);font-weight:600;color:#2b1d12}
@@ -640,7 +640,7 @@ header>nav>div{justify-content:space-between!important}
 header>nav{background:linear-gradient(180deg,#f8efdb,#f0e3c5)!important;border-top:1px solid rgba(184,134,40,.3)!important;border-bottom:1px solid rgba(184,134,40,.5)!important;color:#4a2b1d!important}
 header>nav a,header>nav button{color:#5b402e!important}
 header>nav a:hover,header>nav button:hover{color:#2b1d12!important}
-header>nav [class*="text-gold-light"]{color:#7d5218!important}
+header>nav [class*="text-gold-light"]{color:#6b4512!important}
 header>nav svg{color:inherit}
 /* uitklapmenu's (Cycli) */
 header>nav [class*="bg-[#1b110d]"]{background:#fbf3e3!important;border-color:rgba(184,134,40,.6)!important;box-shadow:0 18px 36px rgba(70,42,18,.22)!important}
@@ -816,7 +816,7 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 #top#top .mlr:hover,#top#top .mlr:focus-visible{background:rgba(201,162,39,.09)}
 #top#top .mlr-links{display:flex;flex:0 0 50px;flex-direction:column;align-items:center;gap:1px;font-family:var(--font-display);line-height:1.05;color:#2b1a0e}
 #top#top .mlr-links b{font-size:22px;font-weight:600}
-#top#top .mlr-links small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7d5218}
+#top#top .mlr-links small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b4512}
 #top#top .mlr-icoon{display:grid;flex:0 0 auto;place-items:center}
 #top#top .mlr-tekst{display:flex;min-width:0;flex:1;flex-direction:column;gap:4px}
 #top#top .mlr-titel{font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.25;color:#2b1d12;text-transform:none;letter-spacing:0}
@@ -830,7 +830,7 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 
 /* Bouw 64 — centrale typografie: één stijl voor labels, sectietitels, subtitels, kaarttitels en lopende tekst.
    Klassen: .ot-label (+ .ot-label-licht op donker), .ot-sectietitel, .ot-subtitel, .ot-tekst. Oudere Heiligen-/Feesten-koppen volgen mee. */
-#top#top#top .ot-label{font-family:var(--font-body);font-size:13px;font-weight:800;line-height:1.45;letter-spacing:.16em;text-transform:uppercase;color:#7a5a2a}
+#top#top#top .ot-label{font-family:var(--font-body);font-size:13px;font-weight:800;line-height:1.45;letter-spacing:.16em;text-transform:uppercase;color:#6b4512}
 #top#top#top .ot-label.ot-label-licht{color:#e3c27a}
 #top#top#top :is(.ot-sectietitel,.saints-section-head h2){font-family:var(--font-display);font-size:clamp(26px,3.2vw,36px);font-weight:600;line-height:1.15;letter-spacing:.01em;text-transform:none;color:#2b1d12}
 #top#top#top :is(.ot-subtitel,.saints-rule-title h2){font-family:var(--font-display);font-size:clamp(21px,2.2vw,26px);font-weight:600;line-height:1.2;letter-spacing:.01em;text-transform:none;color:#2b1d12}
@@ -982,14 +982,14 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 .ps-paneel{padding-top:12px}
 .ps-verzen{max-width:64ch;padding:4px 4px;border-radius:4px;background:#f7eedb}
 .ps-vers{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;margin:0 0 8px}
-.ps-versnr{padding-top:4px;font-family:var(--font-display);font-size:13px;line-height:1.5;text-align:right;color:#7d5218}
+.ps-versnr{padding-top:4px;font-family:var(--font-display);font-size:13px;line-height:1.5;text-align:right;color:#6b4512}
 .ps-vers p{margin:0;font-family:var(--font-display);font-size:18px;line-height:1.5;color:#2b1d12}
 .ps-vers p span{display:block}
-.ps-stasis{margin:16px 0 8px 32px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7d5218}
+.ps-stasis{margin:16px 0 8px 32px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b4512}
 .ps-bron{margin:12px 0 0;font-size:12.5px;color:#6b5540}
 .ps-gebruik{margin:0;padding:0;list-style:none}
 .ps-gebruik li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:8px 0;border-bottom:1px solid rgba(184,134,40,.25);font-family:var(--font-display);font-size:18px;color:#2b1d12}
-.ps-gebruik a{display:inline-flex;align-items:center;min-height:48px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7d5218;text-decoration:none}
+.ps-gebruik a{display:inline-flex;align-items:center;min-height:48px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b4512;text-decoration:none}
 
 @media(min-width:768px){
   .ps-lezer{padding:16px 24px 24px}
@@ -1052,13 +1052,13 @@ html.lees-nacht #top .lees-vlak :is(img,.leesbediening){filter:invert(1) hue-rot
 /* Bouw 75 — Psalmen: Etmaal-weergave per dienst, gouden lijn onder de kop in het leesvenster */
 .ps-groep{display:flex;flex-direction:column;gap:8px}
 .ps-groep+.ps-groep{margin-top:8px}
-.ps-groep h3{display:flex;align-items:baseline;gap:8px;margin:0;padding:4px 4px 0;font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d5218}
+.ps-groep h3{display:flex;align-items:baseline;gap:8px;margin:0;padding:4px 4px 0;font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b4512}
 .ps-groep h3 span{font-weight:500;letter-spacing:.04em;color:#6b5540}
 .ps-groep h4{margin:4px 0 0;padding:0 4px;font-family:var(--font-display);font-size:15px;font-style:italic;font-weight:500;color:#5b402e}
 
 /* Bouw 76 — deelknop (components/DeelKnop.tsx), links naar het psalter vanuit Etmaal en Vandaag */
 .dag-deel svg{width:18px;height:18px}
-.etmaal-naar-psalter{display:inline-flex;align-items:center;min-height:48px;margin-top:4px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7d5218;text-decoration:none}
+.etmaal-naar-psalter{display:inline-flex;align-items:center;min-height:48px;margin-top:4px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b4512;text-decoration:none}
 .etmaal-naar-psalter:hover{text-decoration:underline}
 /* Psalmen: op mobiel lopen de filters door op een tweede regel in plaats van zijwaarts te scrollen */
 /* Psalmen: themakeuze onder de filters (zelfde knoppen als de kathisma-keuze) */
@@ -1074,14 +1074,14 @@ html.lees-nacht #top .lees-vlak :is(img,.leesbediening){filter:invert(1) hue-rot
 :where(a[href],button,select,input,textarea,summary,[role=button],[role=link],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #b88628;outline-offset:2px}
 /* Schuifbalken en tekstcursor in de goudtint (scrollbar-color erft door naar pop-ups en lijsten); op het donkere zoekpaneel lichter goud */
 html{scrollbar-color:rgba(138,90,30,.55) transparent}
-:where(input,textarea){caret-color:#7d5218}
+:where(input,textarea){caret-color:#6b4512}
 .zoek-paneel{scrollbar-color:rgba(232,207,122,.45) transparent}
 .zoek-veld input{caret-color:#e8cf7a}
 
 /* Bouw 79 — uit de critique van de mobiele versie (.impeccable/critique):
    Vandaag mobiel: onder Vasten, Schriftlezingen en Heiligen staat meteen het antwoord van vandaag (max. 2 regels) */
 /* Bronvermelding onder een citaat in de (licht gemaakte) overgangsblokken: was lichtgoud op perkament (±1,5:1) */
-#top#top#top .exact-content > section:not(:first-child)[class*="bg-bark"] cite.ot-label{color:#7d5218!important}
+#top#top#top .exact-content > section:not(:first-child)[class*="bg-bark"] cite.ot-label{color:#6b4512!important}
 /* De pop-up krijgt de focus bij openen (Modal.tsx); het venster zelf hoeft geen ring */
 .exact-modal-frame:focus{outline:none}
 /* Zeer smal scherm of 200% zoom (onder 300px): niets meer buiten beeld of over elkaar */
@@ -1480,12 +1480,12 @@ main#inhoud:focus{outline:none}
    Een vaste laag (position:fixed) in plaats van background-attachment:fixed, omdat dat laatste op iPhone niet werkt. */
 /* eigen stapellaag, zodat het vaste perkament (z-index -1) boven de achtergrondkleur van #top komt en onder de inhoud */
 #top#top{position:relative;z-index:0;background:#f7e4bb}
-#top#top::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/images/ui/perkament.webp) center/100% 100% no-repeat;pointer-events:none}
+#top#top::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--perkament-beeld) center/100% 100% no-repeat;pointer-events:none}
 #top#top :is(.exact-design-page,.vandaag-design-page){background:none!important}
 #top#top :is(.exact-frame,.exact-content,.vandaag-frame){background:transparent!important}
 #top#top .exact-content>section:not(:first-child){background-color:transparent!important;background-image:none!important}
 /* afdekvlakjes rond siertekens (✣ op een lijn of ring): hetzelfde vaste perkament, zodat ze in de achtergrond opgaan */
-#top#top#top :is(.vandaag-dayhead,.saints-today-panel)::after{background:#f7e4bb url(/images/ui/perkament.webp) center/100% 100% fixed!important}
+#top#top#top :is(.vandaag-dayhead,.saints-today-panel)::after{background:#f7e4bb var(--perkament-beeld) center/100% 100% fixed!important}
 
 /* Bouw 123 — Vandaag (mobiel): het Christus-icoon groter. De gestippelde cirkel en de vier kruisjes erom zijn weg (het icoon heeft
    zelf al een sierrand met vier knoppen); de dunne ring in de liturgische kleur van de dag blijft, vlak om het icoon. */
@@ -1495,14 +1495,14 @@ main#inhoud:focus{outline:none}
    drie panelen op Vasten en het kader op Feesten. De dunne goudrand blijft als ordening; kaarten, rijen en tegels houden hun vlak. */
 #top#top#top#top :is(.kal-intro,.cyclus-paneel,.snoer,.vlak){background-color:transparent!important;background-image:none!important;box-shadow:none!important}
 /* de kruisjes op de ring rond het Christus-icoon (Adem) staan nu direct op het perkament */
-#top#top#top .rounded-full.h-6.w-6[class*="bg-[#f8f1e3]"]{background:#f7e4bb url(/images/ui/perkament.webp) center/100% 100% fixed!important}
+#top#top#top .rounded-full.h-6.w-6[class*="bg-[#f8f1e3]"]{background:#f7e4bb var(--perkament-beeld) center/100% 100% fixed!important}
 /* ook de stroken in de kalender (maand/jaar-balk, legenda, onderste rij) en het introductievak bij Psalmen */
 #top#top#top#top :is(.kal-legenda,.vlak [class*="bg-[#f3e9d2]"]){background-color:transparent!important;background-image:none!important;box-shadow:none!important}
 
 /* Bouw 125 — pop-ups: dezelfde perkamentachtergrond als de pagina. Het vel ligt op het vaste vlak van de pop-up
    (het leesvlak zelf scrolt en is doorzichtig); kaarten in de pop-up houden hun lichte vlak. In de avondweergave krijgt het leesvlak
    weer een effen ondergrond, anders zou de omkering (invert) lichte tekst op licht perkament geven. */
-#top#top#top .exact-modal-vlak{background:#f7e4bb url(/images/ui/perkament.webp) center/100% 100% no-repeat}
+#top#top#top .exact-modal-vlak{background:#f7e4bb var(--perkament-beeld) center/100% 100% no-repeat}
 #top#top#top .exact-modal-paper{background-color:transparent!important;background-image:none!important}
 html.lees-nacht #top#top#top .exact-modal-paper{background-color:#f5ecd8!important}
 
@@ -1538,7 +1538,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 /* Bouw 136 — knoppen, kaarten en zoekvensters: hetzelfde perkament als de achtergrond, een paar tinten lichter, met
    een verweerde, gedrukte dubbele inktrand (public/images/ui/knop-rand.png, scripts/knop-rand.mjs; 9-slice, dus de rand
    blijft overal even dik). Hoekig zoals oud drukwerk. */
-:root{--knop-vlak:linear-gradient(rgba(255,250,236,.5),rgba(255,250,236,.5)),url(/images/ui/perkament.webp) center/cover}
+:root{--knop-vlak:linear-gradient(rgba(255,250,236,.5),rgba(255,250,236,.5)),var(--perkament-beeld) center/cover}
 #top#top#top#top#top#top :is(.vm-rij,.dienst-kaart,.ornate-card,.prayer-choice-card,.saints-category-grid>button,.ps-rij,.vandaag-item,.btn-pill,.saints-search-button,.saints-gold-button,.saints-outline-button,.vandaag-main-button,.cyclus-verder,.ot-zoek input,.ps-zoek,.saints-search-row>label,.saints-select){
   background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 15px stretch!important;border-radius:0!important;
   box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important;transition:transform .12s,filter .12s}
@@ -1574,14 +1574,14 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
   background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 15px stretch!important;border-radius:0!important;box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important}
 #top#top#top#top#top#top :is(.saints-days-grid button,.feast-day-grid button,.kal-knop){border-image-width:11px!important}
 #top#top#top#top#top#top :is(.kal-vandaag,.saints-text-link){font-family:var(--font-titel)!important;font-weight:500!important;letter-spacing:.06em!important}
-#top#top#top#top#top#top :is(.kal-vandaag,.saints-month-grid button.active,.feast-month-grid button.active,.saints-days-grid button.active,.feast-day-grid button.active,.saints-category-grid>button.active,.saints-outline-button.active){background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),url(/images/ui/perkament.webp) center/cover!important;color:var(--color-ink)!important;font-weight:600!important}
+#top#top#top#top#top#top :is(.kal-vandaag,.saints-month-grid button.active,.feast-month-grid button.active,.saints-days-grid button.active,.feast-day-grid button.active,.saints-category-grid>button.active,.saints-outline-button.active){background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),var(--perkament-beeld) center/cover!important;color:var(--color-ink)!important;font-weight:600!important}
 #top#top#top#top#top#top :is(.kal-knop,.kal-vandaag,.saints-text-link,.saints-month-grid button,.feast-month-grid button,.saints-days-grid button,.feast-day-grid button):active{filter:brightness(.95)}
 /* Bouw 145 — knoppen in de vensters: dagnavigatie, delen, lezingen, "Meer heiligen …" en de leesbediening
    (A+, A−, avond, bladwijzer, delen) in dezelfde gedrukte perkamentstijl, vierkant. */
 #top#top#top#top#top#top :is(.dag-navrij button,.dag-navrij a,.dag-lezing,.dag-meer summary,.leesbediening button,.leesbediening a){
   background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 12px stretch!important;border-radius:0!important;box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important}
 #top#top#top#top#top#top :is(.leesbediening button,.leesbediening a,.dag-deel){border-image-width:10px!important}
-#top#top#top#top#top#top .leesbediening [aria-pressed="true"]{background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),url(/images/ui/perkament.webp) center/cover!important}
+#top#top#top#top#top#top .leesbediening [aria-pressed="true"]{background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),var(--perkament-beeld) center/cover!important}
 #top#top#top#top#top#top :is(.dag-navrij button,.dag-lezing,.dag-meer summary,.leesbediening button):active{filter:brightness(.95)}
 /* de balk onder het leesvenster: perkament in plaats van wit */
 #top#top#top#top#top#top .leesbediening :is(button,a) :is(span,i){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
@@ -1590,7 +1590,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 /* Bouw 146 — Gebeden: categorie- en gebedskaarten en de zoekbalk als panelen uit één oud gebedenboek (referentie
    "Ochtendgebeden"): licht perkament met craquelé, dubbele donkerbruine/goud-okerkader en vier manuscript-hoekornamenten
    (public/images/ui/kaart-rand.png, scripts/kaart-rand.mjs; 9-slice). Alle kaarten gelijk, geen kleurverschillen. */
-.exact-content:has(>#gebeden){--kaart-vlak:linear-gradient(rgba(252,244,224,.55),rgba(252,244,224,.55)),url(/images/ui/perkament.webp) center/cover;--kaart-rand:url(/images/ui/kaart-rand.png) 130 / 32px stretch}
+.exact-content:has(>#gebeden){--kaart-vlak:linear-gradient(rgba(252,244,224,.55),rgba(252,244,224,.55)),var(--perkament-beeld) center/cover;--kaart-rand:url(/images/ui/kaart-rand.png) 130 / 32px stretch}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card,.ot-zoek input){
   background:var(--kaart-vlak)!important;border:2px solid transparent!important;border-image:var(--kaart-rand)!important;border-radius:3px!important;
   box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s ease,filter .18s ease,background .18s ease}
@@ -1601,7 +1601,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.vm-rij-tekst b){font-size:19px!important;line-height:1.15!important}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ornate-card h3{font-size:22px!important}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.vm-rij-tekst small,.ornate-card p,.prayer-choice-card .ot-label){font-family:var(--font-display)!important;color:#5c4330!important}
-#top#top#top#top#top#top#top .exact-content:has(>#gebeden) .pijl{color:#7d5218!important;font-size:26px!important}
+#top#top#top#top#top#top#top .exact-content:has(>#gebeden) .pijl{color:#6b4512!important;font-size:26px!important}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ornate-card h3::after{display:none!important}
 /* zoekbalk: zelfde paneel, icoon in antiek goud, gedempte bruine plaatsaanduiding */
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ot-zoek input{min-height:64px!important;padding:0 40px 0 64px!important;font-family:var(--font-display)!important;font-size:18px!important;color:#3b2314!important}
@@ -1609,7 +1609,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ot-zoek>svg{left:38px!important;width:20px!important;height:20px!important;color:#8a5a1e!important;z-index:1}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ot-zoek>button{right:30px!important}
 /* hover (desktop): iets warmer perkament, kader iets duidelijker, 1 px omhoog */
-@media(hover:hover){#top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),url(/images/ui/perkament.webp) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
+@media(hover:hover){#top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),var(--perkament-beeld) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card):active{transform:none;translate:none}
 /* mobiel: compacter, ornamenten blijven */
 @media(max-width:767.98px){
@@ -1626,18 +1626,18 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
   #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .prayer-category-grid .ornate-card h3{grid-column:1;margin:0!important;text-align:left!important;font-size:24px!important;line-height:1.15!important}
   #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .prayer-category-grid .ornate-card p{grid-column:1;margin:4px 0 0!important;text-align:left!important;font-size:17px!important}
   #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .prayer-category-grid .ornate-card .btn-pill{display:none!important}
-  #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .prayer-category-grid .ornate-card::after{content:"›"!important;display:block!important;position:static!important;grid-column:2;grid-row:1/3;align-self:center;font-family:var(--font-display);font-size:34px;line-height:1;color:#7d5218;background:none!important;border:0!important;inset:auto!important;width:auto!important;height:auto!important}
+  #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .prayer-category-grid .ornate-card::after{content:"›"!important;display:block!important;position:static!important;grid-column:2;grid-row:1/3;align-self:center;font-family:var(--font-display);font-size:34px;line-height:1;color:#6b4512;background:none!important;border:0!important;inset:auto!important;width:auto!important;height:auto!important}
 }
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .pijl{font-weight:600!important}
-@media(min-width:768px){#top#top#top#top#top#top#top#top .exact-content:has(>#gebeden) .prayer-category-grid .ornate-card::after{transform:none!important;rotate:none!important;font-size:54px!important;font-weight:700!important;line-height:.6!important;opacity:1!important;color:#7d5218!important}}
+@media(min-width:768px){#top#top#top#top#top#top#top#top .exact-content:has(>#gebeden) .prayer-category-grid .ornate-card::after{transform:none!important;rotate:none!important;font-size:54px!important;font-weight:700!important;line-height:.6!important;opacity:1!important;color:#6b4512!important}}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) .pijl{font-size:36px!important;font-weight:700!important}
 /* Gebeden: zoekbalk een paar tinten donkerder perkament dan de kaarten, zodat hij zich duidelijk onderscheidt */
-#top#top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ot-zoek input{background:linear-gradient(rgba(150,100,45,.26),rgba(150,100,45,.26)),url(/images/ui/perkament.webp) center/cover!important;box-shadow:inset 0 2px 6px rgba(70,40,15,.18)!important}
+#top#top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ot-zoek input{background:linear-gradient(rgba(150,100,45,.26),rgba(150,100,45,.26)),var(--perkament-beeld) center/cover!important;box-shadow:inset 0 2px 6px rgba(70,40,15,.18)!important}
 #top#top#top#top#top#top#top#top .exact-content:has(>#gebeden) .ot-zoek input::placeholder{color:#5c4330!important}
 /* Bouw 147 — de manuscriptkaarten van Gebeden op alle pagina's: rijen, kaarten en tegels krijgen het dubbele kader met
    de vier hoekornamenten (kaart-rand.png); zoekvelden en keuzemenu's hetzelfde kader op een donkerder perkament.
    Kleine actieknoppen (pillen, maand- en dagknoppen) houden de eenvoudige gedrukte rand: daar passen geen hoekornamenten. */
-:root{--kaart-vlak:linear-gradient(rgba(252,244,224,.55),rgba(252,244,224,.55)),url(/images/ui/perkament.webp) center/cover;--veld-vlak:linear-gradient(rgba(150,100,45,.26),rgba(150,100,45,.26)),url(/images/ui/perkament.webp) center/cover}
+:root{--kaart-vlak:linear-gradient(rgba(252,244,224,.55),rgba(252,244,224,.55)),var(--perkament-beeld) center/cover;--veld-vlak:linear-gradient(rgba(150,100,45,.26),rgba(150,100,45,.26)),var(--perkament-beeld) center/cover}
 #top#top#top#top#top#top#top :is(.vm-rij,.ps-rij,.dienst-kaart,.ornate-card,.vandaag-item,.prayer-choice-card,.gebed-rij,.saints-category-grid>button){
   background:var(--kaart-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/kaart-rand.png) 130 / 22px stretch!important;border-radius:3px!important;
   box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s ease,filter .18s ease,background .18s ease}
@@ -1655,13 +1655,13 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 #top#top#top#top#top#top#top :is(.ps-zoek,.saints-search-row>label){min-height:56px!important;padding-left:24px!important;padding-right:16px!important}
 #top#top#top#top#top#top#top :is(.ps-zoek,.saints-search-row>label,.ot-zoek) input::placeholder{color:#5c4330!important;opacity:1}
 /* hover (web): iets warmer, kader iets duidelijker, 1 px omhoog */
-@media(hover:hover){#top#top#top#top#top#top#top :is(.vm-rij,.ps-rij,.dienst-kaart,.ornate-card,.vandaag-item,.prayer-choice-card,.gebed-rij,.saints-category-grid>button):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),url(/images/ui/perkament.webp) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
+@media(hover:hover){#top#top#top#top#top#top#top :is(.vm-rij,.ps-rij,.dienst-kaart,.ornate-card,.vandaag-item,.prayer-choice-card,.gebed-rij,.saints-category-grid>button):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),var(--perkament-beeld) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
 /* ook de lijstrijen (Feesten, Vasten-week), de heiligenrijen, de Paascyclus-uitklapper en de vastenvakjes */
 #top#top#top#top#top#top#top :is(.mlr,.bieb-rij,.ot-kaart,.fasting-food-item){
   background:var(--kaart-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/kaart-rand.png) 130 / 22px stretch!important;border-radius:3px!important;
   box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s ease,filter .18s ease,background .18s ease}
 #top#top#top#top#top#top#top :is(.mlr,.bieb-rij,.ot-kaart){min-height:64px!important;padding:8px 24px 8px 24px!important}
-@media(hover:hover){#top#top#top#top#top#top#top :is(.mlr,.bieb-rij,.ot-kaart):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),url(/images/ui/perkament.webp) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
+@media(hover:hover){#top#top#top#top#top#top#top :is(.mlr,.bieb-rij,.ot-kaart):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),var(--perkament-beeld) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
 /* Bouw 148 — Vandaag (alleen web): minder lege ruimte. Kleiner icoon dichter bij de datum, compactere dagkop en
    kaarten zo hoog als hun inhoud. */
 /* Bouw 149 — web: de sierkop scrollt mee weg (alleen op mobiel blijft hij vast staan) */
@@ -1707,7 +1707,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
   background:var(--veld-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/kaart-rand.png) 130 / 32px stretch!important;border-radius:3px!important;
   box-shadow:inset 0 2px 6px rgba(70,40,15,.18)!important;color:#3b2314!important}
 #top#top#top#top#top#top#top#top :is(.ps-zoek,.saints-search-row>label,.zoek-veld)>svg{flex:none!important;width:20px!important;height:20px!important;margin:0!important;color:#8a5a1e!important;stroke-width:1.75}
-#top#top#top#top#top#top#top#top :is(.ps-zoek,.saints-search-row>label,.zoek-veld) input{flex:1;min-width:0;height:100%!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font-family:var(--font-display)!important;font-size:18px!important;font-weight:400!important;color:#3b2314!important;caret-color:#7d5218}
+#top#top#top#top#top#top#top#top :is(.ps-zoek,.saints-search-row>label,.zoek-veld) input{flex:1;min-width:0;height:100%!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font-family:var(--font-display)!important;font-size:18px!important;font-weight:400!important;color:#3b2314!important;caret-color:#6b4512}
 #top#top#top#top#top#top#top#top :is(.ps-zoek,.saints-search-row>label,.zoek-veld) input::placeholder{color:#5c4330!important;opacity:1}
 #top#top#top#top#top#top#top#top :is(.ps-zoek,.saints-search-row>label):focus-within{outline:none;filter:contrast(1.06)}
 /* zoekvenster van de site: de balk vrij in het donkere paneel, sluitknop in inkt */
@@ -1738,7 +1738,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
    "Alle dagen" in de gedrukte knopstijl */
 #top#top#top#top#top#top#top :is(.saints-days-panel,.feast-days-panel){background:transparent!important;border:1px solid color-mix(in srgb,var(--color-gold-deep) 35%,transparent)!important;box-shadow:none!important}
 #top#top#top#top#top#top#top :is(.saints-days-panel,.feast-days-panel)>div:first-child>button{background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 11px stretch!important;border-radius:0!important;box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important;font-family:var(--font-titel)!important;font-weight:500!important;letter-spacing:.06em}
-#top#top#top#top#top#top#top :is(.saints-days-panel,.feast-days-panel)>div:first-child>button.active{background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),url(/images/ui/perkament.webp) center/cover!important;font-weight:600!important}
+#top#top#top#top#top#top#top :is(.saints-days-panel,.feast-days-panel)>div:first-child>button.active{background:linear-gradient(color-mix(in srgb,var(--color-gold) 40%,transparent),color-mix(in srgb,var(--color-gold) 40%,transparent)),var(--perkament-beeld) center/cover!important;font-weight:600!important}
 /* Bouw 161 — tekst-dividers (lijn ✣ lijn) vervangen door de sierlijn met kruis (public/images/ui/sierlijn.webp,
    scripts/sierlijn.mjs), op alle pagina's, web en mobiel. Verhouding 900 : 204, nooit uitgerekt. */
 :root{--sierlijn:url(/images/ui/sierlijn.webp) center/contain no-repeat}
@@ -1760,7 +1760,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
    Bovenbalk: vorige · datum (bordeaux) · volgende · sluiten, blijft staan. Op het blad: sierbalk met kruismedaillon
    (public/images/ui/sierbalk.webp), klein label, titel in bordeaux, ondertitel, sierlijn; daaronder de leesbediening en de tekst.
    Het perkament is lichter dan op de pagina's, zodat venster en pagina te onderscheiden zijn. */
-:root{--pk-vlak:linear-gradient(rgba(255,251,240,.62),rgba(255,251,240,.62)),url(/images/ui/perkament.webp) center/cover;--pk-bordeaux:var(--ot-titel)}
+:root{--pk-vlak:linear-gradient(rgba(255,251,240,.62),rgba(255,251,240,.62)),var(--perkament-beeld) center/cover;--pk-bordeaux:var(--ot-titel)}
 #top#top#top#top .exact-modal-frame.pk{background:var(--pk-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 14px stretch!important;box-shadow:0 24px 70px rgba(30,15,5,.55)!important;color:#2e1a0f}
 #top#top#top#top .pk .exact-modal-vlak{background:transparent!important}
 #top#top#top#top .pk .exact-modal-vlak::before,#top#top#top#top .pk .exact-modal-vlak::after{display:none!important}
@@ -1951,7 +1951,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 }
 /* Psalmen, leesvenster op mobiel en tablet: vorige · psalm · volgende onderaan, blijft in beeld tijdens het lezen */
 /* Psalmen: het leesvenster in warm perkament, bijna zoals de pagina (de andere vensters houden het lichtere vlak) */
-#top#top#top#top#top .exact-modal-frame.pk:has(.psr-blader){--pk-vlak:linear-gradient(rgba(255,248,232,.2),rgba(255,248,232,.2)),url(/images/ui/perkament.webp) center/cover}
+#top#top#top#top#top .exact-modal-frame.pk:has(.psr-blader){--pk-vlak:linear-gradient(rgba(255,248,232,.2),rgba(255,248,232,.2)),var(--perkament-beeld) center/cover}
 
 /* Bouw 172 — Feesten als feestelijk hoofdstuk (Feesten.tsx). Rijk: de opening en het feest van vandaag of het eerstvolgende
    feest (manuscriptrand); middel: de sectiekoppen; rustig: registers zonder kaders of hoekversiering; één donker vlak: de
@@ -2309,7 +2309,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 
 /* Bouw 204 — de achtergrond van alle pagina's: het lichte papyrus van Vandaag (public/images/vandaag/papyrus-licht.webp). */
 #top#top#top{background-color:#f5e6c8}
-#top#top#top::before{background:#f5e6c8 url(/images/vandaag/papyrus-licht.webp) center top/cover no-repeat}
+#top#top#top::before{background:#f5e6c8 var(--perkament-beeld) center top/cover no-repeat}
 
 /* Mobiel: de bovenbalk van een venster past altijd. De datum breekt af in plaats van × en "volgende" uit beeld te duwen;
    vorige/volgende alleen als pijl (met aria-label), met een tikvlak van 44 px. */
@@ -2362,7 +2362,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 /* Mobiel: de kaarten van Bidden, Ontdek en Meer in dezelfde stijl als op Vandaag (vandaag-mobiel.css .vm2-kaart):
    perkament met papyrus-textuur, zachte goudrand, kleine hoek en dezelfde lichte schaduw (verfijning 04-11-2026). */
 @media (max-width:767.98px){
-  #top#top#top#top#top#top#top#top#top#top :is(.bd-kaart,.vg-ontdek-kaart,.mm-kaart){border:1px solid rgba(185,148,85,.6);border-radius:5px;background:#f3e5c6 url('/images/vandaag/papyrus-licht.webp') center/cover;box-shadow:inset 0 0 0 2px rgba(255,248,232,.3),0 1px 3px rgba(20,10,4,.2)}
+  #top#top#top#top#top#top#top#top#top#top :is(.bd-kaart,.vg-ontdek-kaart,.mm-kaart){border:1px solid rgba(185,148,85,.6);border-radius:5px;background:#f3e5c6 var(--perkament-beeld) center/cover;box-shadow:inset 0 0 0 2px rgba(255,248,232,.3),0 1px 3px rgba(20,10,4,.2)}
 }
 
 /* Mobiel: kaartvorm "kader" (aftelling Geboorte en Pascha, pijlgebed op Vandaag). Een kader met ingebogen hoeken: een
@@ -2377,7 +2377,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
     filter:drop-shadow(0 4px 6px rgba(20,10,4,.45));
   }
   #top#top#top#top#top#top#top#top#top#top .m-kader::before{
-    content:'';position:absolute;inset:-16px;z-index:-1;background:#f3e5c6 url('/images/vandaag/papyrus-licht.webp') center/cover;
+    content:'';position:absolute;inset:-16px;z-index:-1;background:#f3e5c6 var(--perkament-beeld) center/cover;
     -webkit-mask:radial-gradient(circle at 0 0,#0000 9px,#000 9.5px) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 9px,#000 9.5px) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 9px,#000 9.5px) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 9px,#000 9.5px) 100% 100%/51% 51% no-repeat;
     mask:radial-gradient(circle at 0 0,#0000 9px,#000 9.5px) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 9px,#000 9.5px) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 9px,#000 9.5px) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 9px,#000 9.5px) 100% 100%/51% 51% no-repeat;
   }
@@ -2388,7 +2388,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
   #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-onder{order:2;margin-top:4px;font-family:var(--font-lees);font-size:15px;font-style:italic;line-height:1.3;color:var(--gedempt,#5d5040)}
   #top#top#top#top#top#top#top#top#top#top .m-kader .am-sierlijn{order:3;margin:4px auto 4px}
   #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-pil{order:4;display:inline-block;margin:0;padding:4px 4px;border:0;border-radius:0;background:none;box-shadow:none;font-family:var(--font-lees)!important;font-size:16px;font-weight:500;font-style:normal;letter-spacing:0;text-transform:none;line-height:1.4;color:#5d4630!important;text-decoration:underline;text-decoration-color:#b99455;text-decoration-thickness:1px;text-underline-offset:4px}
-  #top#top#top#top#top#top#top#top#top#top .m-kader:focus-visible{outline:3px solid var(--color-gold-deep,#7d5218);outline-offset:-6px}
+  #top#top#top#top#top#top#top#top#top#top .m-kader:focus-visible{outline:3px solid var(--color-gold-deep,#6b4512);outline-offset:-6px}
 }
 
 /* Hallmark-audit stap 1 (05-11-2026), ALLEEN desktop (vanaf 768 px); mobiel blijft ongewijzigd.
@@ -2399,7 +2399,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 @media (min-width: 768px) {
   #top#top#top#top#top#top :focus-visible { transition: none !important; }
   #top#top#top#top#top#top button:disabled { cursor: not-allowed; }
-  #top#top#top#top .ot-zoek input:focus-visible { outline: 2px solid var(--color-gold-deep, #7d5218); outline-offset: 2px; }
+  #top#top#top#top .ot-zoek input:focus-visible { outline: 2px solid var(--color-gold-deep, #6b4512); outline-offset: 2px; }
   .exact-modal-frame { width: min(1180px, 100%) !important; }
   #top#top#top .exact-modal-frame:has(.keuze-menu) { width: min(560px, 100%) !important; }
 }
@@ -2450,10 +2450,10 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
    - Meer, Instellingen, Woordenlijst: zachtere textuur over het hele vlak, voor snel leesbare omschrijvingen.
    - Langere teksten (leesweergave, een uur bidden): een rustige leeskolom in het midden, structuur alleen langs de zijkant.
    Ontdek blijft zoals het is. Donker heeft geen perkament en blijft ongemoeid. */
-html:not(.donker) .km-maand { background-image: radial-gradient(ellipse 72% 68% at 50% 52%, rgba(243, 228, 198, .9) 55%, rgba(243, 228, 198, 0) 100%), url('/images/vandaag/papyrus-licht.webp'); }
-html:not(.donker) #top#top#top#top#top#top#top#top#top #bidden .bd-nu { background-image: radial-gradient(ellipse 130% 120% at 45% 50%, rgba(245, 230, 200, .72) 30%, rgba(245, 230, 200, 0) 100%), url('/images/vandaag/papyrus-licht.webp'); }
-html:not(.donker) :is(.mm-papier, .ism-papier) { background-image: linear-gradient(rgba(245, 230, 200, .5), rgba(245, 230, 200, .5)), url('/images/vandaag/papyrus-licht.webp'); }
-html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-image: linear-gradient(90deg, rgba(245, 230, 200, 0), rgba(245, 230, 200, .7) 12%, rgba(245, 230, 200, .7) 88%, rgba(245, 230, 200, 0)), url('/images/vandaag/papyrus-licht.webp'); }
+html:not(.donker) .km-maand { background-image: radial-gradient(ellipse 72% 68% at 50% 52%, rgba(243, 228, 198, .9) 55%, rgba(243, 228, 198, 0) 100%), var(--perkament-beeld); }
+html:not(.donker) #top#top#top#top#top#top#top#top#top #bidden .bd-nu { background-image: radial-gradient(ellipse 130% 120% at 45% 50%, rgba(245, 230, 200, .72) 30%, rgba(245, 230, 200, 0) 100%), var(--perkament-beeld); }
+html:not(.donker) :is(.mm-papier, .ism-papier) { background-image: linear-gradient(rgba(245, 230, 200, .5), rgba(245, 230, 200, .5)), var(--perkament-beeld); }
+html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-image: linear-gradient(90deg, rgba(245, 230, 200, 0), rgba(245, 230, 200, .7) 12%, rgba(245, 230, 200, .7) 88%, rgba(245, 230, 200, 0)), var(--perkament-beeld); }
 /* Gelijktrekken (9-12-2026), mobiel:
    - inkt: in licht viel elke pagina zonder eigen inktkleur terug op nachtblauw (var(--inkt, #2b1a0e)); nu overal de warme
      donkerbruine inkt, zoals Vandaag, Bidden en Boeken. Donker zet zelf --inkt en blijft dus ongewijzigd.
@@ -2543,20 +2543,20 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
 @media (max-width: 767.98px) {
   #top#top#top#top#top#top#top#top#top#top#top#top#top .bd-titel { font-size: 36px; }
   #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vm2-gebedlabel, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label) { font-size: 13px !important; font-weight: 600 !important; letter-spacing: .14em !important; }
-  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label):not(.pm-kop) { color: #7a5a2a !important; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label):not(.pm-kop) { color: #6b4512 !important; }
 }
 
 /* Leesbaarheid (11-12-2026, review contrast licht en donker; norm 4,5:1 voor tekst tot 17pt):
    - Donker: bronlinks op Bronnen waren bordeaux #850d17 op #17110d (1,8:1); nu goud #e8c37a (11,2:1).
-   - Donker: het label "Lezen in de NBV21" in het lezingvenster was #7a5a2a op #2e2518 (2,4:1); nu #d9a441 (6,7:1).
+   - Donker: het label "Lezen in de NBV21" in het lezingvenster was #6b4512 op #2e2518 (2,4:1); nu #d9a441 (6,7:1).
    - Banners met een beeld (Pascha, Geboorte, Etmaal/Week/Jaar): "Orthodoxe Tijd" en "Terug" krijgen dezelfde donkere
      schaduw als de titel en het merk een lichter goud, zodat ze ook op een licht, druk deel van de icoon te lezen zijn.
-   - Vasten: "Vandaag" als knop die uit staat (je staat al op vandaag) #8a7a64 op #f9eed7 (3,6:1); nu #6a5a48 (5,8:1). */
+   - Vasten: "Vandaag" als knop die uit staat (je staat al op vandaag) #8a7a64 op #f9eed7 (3,6:1); nu #5d4a38 (5,8:1). */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .bronnen-lijst a { color: #e8c37a !important; }
 html.donker #top#top#top#top#top .lz-nbv .ot-label { color: #d9a441 !important; }
 #top#top#top#top :is(.gm-banner, .em-banner) .am-kop :is(.am-merk, .am-terug) { text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 6px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .8); }
 #top#top#top#top :is(.gm-banner, .em-banner) .am-kop .am-merk { color: #f3dfae; } /* lichter goud: los van het goud in de icoon */
-#top#top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag[aria-disabled="true"] { color: #6a5a48; }
+#top#top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag[aria-disabled="true"] { color: #5d4a38; }
 
 /* Geen blauw meer in de interface (11-12-2026): balken, avondvlakken en focusranden in de warme bruintinten van de site.
    Deze regels gaan voor de blauwe waarden in components/ontwerp.css. Blauw blijft alleen waar het iets betekent: de
@@ -2566,7 +2566,7 @@ html.donker #top#top#top#top#top .lz-nbv .ot-label { color: #d9a441 !important; 
 /* Na het omkeren (invert + hue-rotate) geeft #f2ece8 het warme avondvlak #17110d */
 html.lees-nacht #top#top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-balk { background: #f2ece8 !important; }
 #top .vt-tegel-binnen { color: #2b1a0e; } /* alleen de basiskleur; de tekens hebben eigen kleuren */
-#top#top .vt-tegel-binnen:focus-visible { outline-color: #7d5218; }
+#top#top .vt-tegel-binnen:focus-visible { outline-color: #6b4512; }
 
 /* Tussen hoofdstukken van een leeslaag (11-12-2026, review beweging Liturgie; MobielLaag.tsx Laag): "Volgende" legt het
    nieuwe hoofdstuk over het oude, dat iets naar links en donkerder wegwijkt (zoals een pagina heen); Terug naar het vorige
@@ -2578,3 +2578,9 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-balk { 
 
 /* Bronnen: geen sierlijn onder de kop (12-12-2026) */
 #top#top#top#top#top#top#top#top .exact-content>section#bronnen .opening-sierlijn{display:none!important}
+
+/* Eén perkament voor de hele app (15-12-2026): alle perkamentvlakken gebruiken var(--perkament-beeld), het papyrus zonder
+   losse donkere spikkels (die als leestekens konden lezen). Met "Verhoog contrast" (prefers-contrast: more) valt het beeld
+   weg en blijft alleen de egale perkamentkleur van elk vlak over. */
+:root { --perkament-beeld: url('/images/vandaag/papyrus-licht.webp'); }
+@media (prefers-contrast: more) { :root { --perkament-beeld: none; } }

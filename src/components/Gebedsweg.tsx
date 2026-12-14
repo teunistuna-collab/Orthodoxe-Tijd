@@ -205,7 +205,7 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg
   const begin = bidPad(slug);
   useStartVan(begin, i === 0);
   return (
-    <Laag className={`gw gw-bid${weg === 'kort' ? ' is-kort' : nacht ? ' is-nacht' : ''}`} label={`${gebedTitel(d)}, ${i + 1} van ${aantal}`}>
+    <Laag className={`gw gw-bid${weg === 'kort' ? ` is-kort gw-kort ${i === 0 ? 'is-ontsteek' : 'is-aan'}` : nacht ? ' is-nacht' : ''}`} label={`${gebedTitel(d)}, ${i + 1} van ${aantal}`}>
       <div className="am-kop">
         <a className="am-terug" href={begin} onClick={sluitNaar(begin)} aria-label="Stoppen en terug naar het begin van het uur">×</a>
         <span className="gw-context">{naamVan(d)}</span>

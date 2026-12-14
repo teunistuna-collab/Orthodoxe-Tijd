@@ -8,7 +8,7 @@
 .pm-merk { position: absolute; top: 18px; left: 0; right: 0; z-index: 2; text-align: center; }
 .pm-banner-tekst { position: relative; z-index: 2; padding: 0 16px 16px; text-align: center; }
 #top#top#top#top#top#top#top#top#top#top .pm-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 42px; font-weight: 400; line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--am-ivoor, #f6ead2) !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
-.pm-papier { padding: 16px 12px 24px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; text-align: left; }
+.pm-papier { padding: 16px 12px 24px; background: var(--papyrus) var(--perkament-beeld) center top / 100% auto; text-align: left; }
 #top#top#top#top#top#top#top#top .pm-zoek { display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 0 0 12px; padding: 0 12px; border: 1px solid rgba(185, 148, 85, .55); border-radius: 4px; background: rgba(255, 250, 238, .7); }
 .pm-zoek svg { flex: none; width: 20px; height: 20px; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top .pm-zoek input { flex: 1; min-width: 0; height: 48px; border: 0; background: none; font-family: var(--font-lees); font-size: 17px; color: var(--inkt); outline: none; box-shadow: none; }
@@ -84,7 +84,7 @@
 .pm-geheel-stasis { margin: 0 0 8px !important; text-align: center; color: var(--pm-rood) !important; }
 #top#top#top#top#top#top#top#top#top#top .pm-geheel-titel { margin: 0 0 12px; font-family: var(--font-lees) !important; font-size: 26px; font-weight: 500; text-align: center; letter-spacing: 0; text-transform: none; color: var(--pm-rood) !important; }
 .pm-geheel-titel small { font-size: .6em; font-weight: 400; color: var(--gedempt); }
-.pm-blader { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; padding: 0 8px env(safe-area-inset-bottom); border-top: 1px solid rgba(172, 121, 47, .35); background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center bottom / 100% auto; }
+.pm-blader { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; padding: 0 8px env(safe-area-inset-bottom); border-top: 1px solid rgba(172, 121, 47, .35); background: #f3e5c6 var(--perkament-beeld) center bottom / 100% auto; }
 #top#top#top#top#top#top#top#top .pm-blader a { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 8px; font-family: var(--font-lees); font-size: 15px; color: var(--inkt) !important; text-decoration: none; }
 .pm-blader a.is-volgende { justify-self: end; }
 .pm-blader svg { width: 18px; height: 18px; color: var(--pm-rood); }
@@ -120,8 +120,8 @@ html.lees-nacht .pm-blader-nr { color: rgba(234, 220, 198, .7); }
 /* Warme inkt (DESIGN.md: #2B1D12) in plaats van het koele nachtblauw, ook in de bediening van de psalmlijst */
 .pm, .pm .psalm-controls { --inkt: #2b1d12; --pc-ink: #2b1d12; }
 /* Eén warme focusrand: diep goud, 3 px (contrast ≥ 3:1 op perkament) */
-#top#top#top#top#top#top#top#top#top .pm :is(a, button, input, summary, [tabindex]):focus-visible { outline: 3px solid #7d5218 !important; outline-offset: 2px; }
-#top#top#top#top#top#top#top#top#top .pm .ot-zoekveld:focus-within, #top#top#top#top#top#top#top#top#top .pm .pm-zoek:focus-within { outline: 3px solid #7d5218; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .pm :is(a, button, input, summary, [tabindex]):focus-visible { outline: 3px solid #6b4512 !important; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .pm .ot-zoekveld:focus-within, #top#top#top#top#top#top#top#top#top .pm .pm-zoek:focus-within { outline: 3px solid #6b4512; outline-offset: 2px; }
 /* Zoektekst leesbaar (≥ 4,5:1) */
 .pm input::placeholder { color: #6b5b45; opacity: 1; }
 

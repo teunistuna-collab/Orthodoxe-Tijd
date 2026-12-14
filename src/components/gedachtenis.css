@@ -24,8 +24,8 @@
 .gd .oh-veld select { min-height: 48px; padding: 0 12px; border: 1px solid #b99455; border-radius: 6px; background: rgba(255, 250, 238, .8); font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
 /* Toevoegen is een eigen deel, geen groep: een dunne gouden lijn en meer ruimte erboven */
 .gd-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.gd-opslag { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 15px; line-height: 1.45; font-style: italic; color: #6a5a48; }
-#top#top#top#top#top#top#top#top#top .gd :is(a, button, input, select):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+.gd-opslag { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 15px; line-height: 1.45; font-style: italic; color: #5d4a38; }
+#top#top#top#top#top#top#top#top#top .gd :is(a, button, input, select):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 
 /* Gebedsscherm (zoals Bid kort): de gebedshoek van de gebruiker (8-12-2026), eerst met gedoofde kaarsen. "Steek de kaarsen
    aan" laat de foto met brandende kaarsen (::before, dezelfde opbouw) zacht invloeien; de tekst staat onderaan op het
@@ -41,9 +41,9 @@
 /* "Steek de kaarsen aan" is een knop met de opmaak van Verder; een algemene knopregel zet knoppen op 44px */
 #top#top#top#top#top#top#top#top#top#top#top#top .gd-bid button.gw-verder { min-height: 56px !important; }
 /* "+ Naam toevoegen" onder de bidknop: een stille tekstknop in diep goud */
-#top#top#top#top#top#top#top#top#top .gd-plus { display: block; min-height: 48px; margin: 4px auto 8px; padding: 0 16px; border: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 17px; color: #7d5218; text-decoration: underline; text-decoration-color: rgba(125, 82, 24, .4); text-underline-offset: 4px; cursor: pointer; }
+#top#top#top#top#top#top#top#top#top .gd-plus { display: block; min-height: 48px; margin: 4px auto 8px; padding: 0 16px; border: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 17px; color: #6b4512; text-decoration: underline; text-decoration-color: rgba(125, 82, 24, .4); text-underline-offset: 4px; cursor: pointer; }
 /* Het venster voor een nieuwe naam (ToevoegVenster): klein perkament in het midden; de pagina erachter zacht en wazig */
-.gd-venster { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(172, 121, 47, .7); border-radius: 12px; background: #f3e2bd url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: 0 24px 48px rgba(27, 13, 9, .35); color: #2b1d12; }
+.gd-venster { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(172, 121, 47, .7); border-radius: 12px; background: #f3e2bd var(--perkament-beeld) center / cover; box-shadow: 0 24px 48px rgba(27, 13, 9, .35); color: #2b1d12; }
 .gd-venster-binnen { position: relative; padding: 24px 16px 16px; }
 .gd-venster h2 { margin: 0 40px; font-family: var(--font-lees); font-size: 24px; font-weight: 500; line-height: 1.2; text-align: center; }
 .gd-venster-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 15px; text-align: center; color: #6b5b45; }

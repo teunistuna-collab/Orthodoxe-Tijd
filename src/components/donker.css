@@ -26,7 +26,7 @@ html.donker :is(:root, body, .vg, .vm2, .am, .am-lees, .ism, .ism-laag, .pm, .pm
   --inkt: #efe4cc; --pc-ink: #efe4cc; --gedempt: #cdbd9c; --goud-pijl: #e8b54f; --papyrus: #17110d; --ivoor: #efe4cc;
   --color-ink: #efe4cc; --color-ink-soft: #cdbd9c; --color-gold-deep: #e8b54f; --ot-ink: #efe4cc;
   --lijn: rgba(214, 163, 64, .55); --lijn-zacht: rgba(214, 163, 64, .35); --kaartrand: rgba(214, 163, 64, .55); --focus: #e8b54f; --gw-accent: #e8b54f;
-  --knop-vlak: linear-gradient(rgba(42, 31, 23, .92), rgba(42, 31, 23, .92)), url(/images/ui/perkament.webp) center/cover;
+  --knop-vlak: linear-gradient(rgba(42, 31, 23, .92), rgba(42, 31, 23, .92)), var(--perkament-beeld) center/cover;
 }
 html.donker body { background-color: #17110d; color: #efe4cc; }
 html.donker #top#top#top#top { background-color: #17110d !important; } /* ook onder de inhoud (achter de onderbalk) geen licht perkament, 9-12-2026 */
@@ -240,6 +240,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-regel-beeld { b
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-regel-tekst b { color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-regel:active { background: rgba(232, 181, 79, .08); }
 /* Bidden: paneel van het huidige gebedsuur in donker (9-12-2026), zelfde warmbruin als de kaarten. */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu { background: #2a1f17 url('/images/vandaag/papyrus-licht.webp') center / cover !important; background-blend-mode: multiply !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu { background: #2a1f17 var(--perkament-beeld) center / cover !important; background-blend-mode: multiply !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .vm2-kaart { background: none !important; border-color: transparent !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .bd-ander { border-top-color: rgba(214, 163, 64, .3) !important; }

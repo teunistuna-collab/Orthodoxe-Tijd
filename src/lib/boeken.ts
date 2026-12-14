@@ -18,7 +18,8 @@ export interface Boek {
   opVoorraad?: boolean;
 }
 
-/** Omslagen pas aanzetten na toestemming (de definitieve omslagen worden later aangeleverd). */
+/** Omslagen pas aanzetten na toestemming (de definitieve omslagen worden later aangeleverd). Aangeleverde omslagen in
+ *  public/images/boeken/omslagen (een lokaal pad in boeken.json, 14-12-2026) staan altijd aan. */
 export const OMSLAGEN_AAN = false;
 
 /** Tijdelijke afbeelding per categorie (aangeleverd 04-11-2026, vrijstaand uitgesneden, public/images/boeken; geen echte omslag):
@@ -77,7 +78,7 @@ const GEEN_ONDERWERP = new Set(['Iveron boeken', 'Partneruitgeverijen', 'Abdij B
 export const onderwerpen = (b: Boek) => b.categorieen.filter((c) => !GEEN_ONDERWERP.has(c));
 
 /** Aanbevolen boeken (aanpasbaar): slugs uit de catalogus. */
-export const AANBEVOLEN = ['orthodox-psalter', 'een-inleiding-tot-de-oosters-orthodoxe-theologie', 'zoals-in-de-schriften-staat'];
+export const AANBEVOLEN = ['orthodox-psalter', 'een-inleiding-tot-de-oosters-orthodoxe-theologie', 'zoals-in-de-schriften-staat', 'psalmen-van-de-vroege-kerk'];
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 /** Zoeken op titel, auteur, categorie en samenvatting, binnen een filter. */

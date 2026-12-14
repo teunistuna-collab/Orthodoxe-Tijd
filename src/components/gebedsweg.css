@@ -1,6 +1,6 @@
 /* De gebedsweg op mobiel (Gebedsweg.tsx): het begin van een gebedsuur, één onderdeel tegelijk bidden en de afsluiting.
    Licht: perkament, zoals de rest van de app. Donker (.is-nacht): de nachtkleuren van de leesweergave. */
-.gw { --gw-tekst: var(--inkt, #2b1a0e); --gw-zacht: var(--gedempt, #5d5040); --gw-accent: var(--goud-pijl, #7a5a2a); --gw-lijn: rgba(172, 121, 47, .4); background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center / cover; color: var(--gw-tekst); }
+.gw { --gw-tekst: var(--inkt, #2b1a0e); --gw-zacht: var(--gedempt, #5d5040); --gw-accent: var(--goud-pijl, #6b4512); --gw-lijn: rgba(172, 121, 47, .4); background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center / cover; color: var(--gw-tekst); }
 .gw.is-nacht { --gw-tekst: #e9dcc0; --gw-zacht: #b9a98a; --gw-accent: #d9b56e; --gw-lijn: rgba(217, 181, 110, .35); background: #17110b; }
 .gw .am-sierlijn { color: var(--gw-accent); }
 
@@ -12,7 +12,7 @@
 #top#top#top#top#top#top#top#top#top .gw-banner-tekst h1 { margin: 0; font-family: var(--font-lees) !important; font-weight: 400 !important; font-size: 32px; line-height: 1.1; letter-spacing: normal; text-transform: none; color: #f5e6c8; text-shadow: 0 2px 10px rgba(0, 0, 0, .8); }
 .gw-banner-tekst h1:focus { outline: none; }
 .gw-banner-tekst p { margin-top: 4px; font-family: var(--font-lees); font-size: 18px; font-style: italic; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
-.gw-papier { position: relative; z-index: 2; flex: 1; margin-top: -32px; padding: 0 16px 32px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
+.gw-papier { position: relative; z-index: 2; flex: 1; margin-top: -32px; padding: 0 16px 32px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; }
 .gw-label { font-family: var(--font-titel); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24; }
 /* De Kerk vandaag: de kaartvorm van het pijlgebed (.m-kader, index.css), maar compact en ingetogen (dunne rand, geen
    sierlijn, kleine onderregels), zodat de keuze om te bidden het middelpunt blijft; half over de onderrand van de banner */
@@ -21,15 +21,15 @@
 #top#top#top#top#top#top#top#top#top#top#top .gw-kerk .m-kader-titel { font-size: 20px; font-weight: 400; }
 #top#top#top#top#top#top#top#top#top#top#top .gw-kerk .m-kader-onder { margin-top: 1px; font-size: 13.5px; line-height: 1.3; }
 .gw-keuzes { display: grid; gap: 8px; margin-top: 4px; }
-#top#top#top#top#top#top#top#top#top .gw-keuze { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 80px; margin: 0; padding: 12px 16px; border: 1px solid var(--kaartrand, #b99455); border-radius: 6px; background: #f6ead0 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .3), 0 1px 3px rgba(20, 10, 4, .2); color: var(--gw-tekst) !important; text-decoration: none; }
-#top#top#top#top#top#top#top#top#top .gw-keuze.is-hoofd { background: linear-gradient(rgba(214, 176, 108, .38), rgba(214, 176, 108, .38)), #ead3a6 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: inset 0 0 0 3px rgba(255, 250, 238, .6), 0 1px 3px rgba(20, 10, 4, .2); }
+#top#top#top#top#top#top#top#top#top .gw-keuze { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 80px; margin: 0; padding: 12px 16px; border: 1px solid var(--kaartrand, #b99455); border-radius: 6px; background: #f6ead0 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .3), 0 1px 3px rgba(20, 10, 4, .2); color: var(--gw-tekst) !important; text-decoration: none; }
+#top#top#top#top#top#top#top#top#top .gw-keuze.is-hoofd { background: linear-gradient(rgba(214, 176, 108, .38), rgba(214, 176, 108, .38)), #ead3a6 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 3px rgba(255, 250, 238, .6), 0 1px 3px rgba(20, 10, 4, .2); }
 .gw-keuze.is-uit { opacity: .55; }
 .gw-keuze b { font-family: var(--font-lees); font-weight: 500; font-size: 23px; color: #2b1d12; }
 .gw-keuze-onder { font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
 /* Uitnodiging om te tikken (kritiek 06-11-2026): een klein pijltje rechts en een zachte reactie bij aanraken, zoals de
    kaarten op Vandaag; Kort soberder dan Het hele uur */
 #top#top#top#top#top#top#top#top#top .gw-keuze { position: relative; padding-inline: 32px; -webkit-tap-highlight-color: transparent; }
-.gw-keuze-pijl { position: absolute; top: 50%; right: 12px; width: 20px; height: 20px; transform: translateY(-50%); color: #7d5218; }
+.gw-keuze-pijl { position: absolute; top: 50%; right: 12px; width: 20px; height: 20px; transform: translateY(-50%); color: #6b4512; }
 #top#top#top#top#top#top#top#top#top a.gw-keuze:active { border-color: rgba(125, 82, 24, .75); box-shadow: inset 0 0 0 999px rgba(90, 60, 25, .08), 0 1px 2px rgba(20, 10, 4, .2); }
 #top#top#top#top#top#top#top#top#top .gw-keuze.is-hoofd { min-height: 88px; }
 #top#top#top#top#top#top#top#top#top .gw-keuze.is-sober { min-height: 64px; border-color: rgba(185, 148, 85, .55); background: rgba(255, 250, 238, .35); box-shadow: none; }
@@ -41,7 +41,7 @@
 .gw-inhoud li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 12px; border-bottom: 1px solid var(--gw-lijn); font-family: var(--font-lees); font-size: 17px; }
 #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 -12px; padding: 0 8px 0 12px; font-size: 17px; font-style: normal; color: var(--gw-tekst) !important; text-decoration: none; }
 .gw-inhoud-link .am-pijl { flex: none; width: 18px; height: 18px; color: var(--gw-accent); }
-#top#top#top#top#top#top#top#top#top .gw-inhoud-link:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: -3px; }
+#top#top#top#top#top#top#top#top#top .gw-inhoud-link:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: -3px; }
 #top#top#top#top#top#top#top#top#top .gw-inhoud :is(em, a:not(.gw-inhoud-link)) { font-size: 14px; font-style: italic; color: var(--gw-zacht) !important; }
 
 /* Bidden: één onderdeel; lange teksten scrollen binnen het vlak, de voet blijft staan */
@@ -73,12 +73,20 @@
 #top#top#top#top#top#top#top#top#top .gw .pm-verzen { text-align: left; color: var(--gw-tekst); }
 .gw-voet { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); }
 #top#top#top#top#top#top#top#top#top .gw-verder { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 56px; padding: 0 24px; border: 1px solid var(--gw-accent); border-radius: 999px; font-family: var(--font-titel); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--gw-accent) !important; text-decoration: none; }
-#top#top#top#top#top#top#top#top#top .gw-verder:focus-visible, #top#top#top#top#top#top#top#top#top .gw-keuze:focus-visible { outline: 3px solid var(--focus, #7d5218); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top .gw-verder:focus-visible, #top#top#top#top#top#top#top#top#top .gw-keuze:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 .gw-teller { font-family: var(--font-lees); font-size: 14px; color: var(--gw-zacht); }
 
 /* Kort: dezelfde achtergrond als het pijlgebed op Vandaag (vandaag-mobiel.css, .vm2-bidden), tekst licht en onderaan */
 .gw.is-kort { --gw-tekst: #f6ead2; --gw-zacht: #e0c48a; --gw-accent: #e0b95a; background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 42%, rgba(21, 11, 6, .82) 66%, rgba(21, 11, 6, .94)), url('/images/vandaag/pijlgebed-hoek.webp') center top / cover no-repeat, #150b06; }
 /* Bid kort: de tekst onderaan op het beeld; bij lange tekst gewoon vanaf boven te scrollen (geen flex-end, zelfde reden) */
+/* Bid kort (14-12-2026): eigen gebedshoek, eerst met gedoofde kaarsen; bij de eerste stap gaan ze zacht aan (::before),
+   daarna branden ze meteen (is-aan). Dezelfde opbouw als de gebedshoek van de gedachtenislijst (gedachtenis.css). */
+.gw.is-kort.gw-kort, .gw.is-kort.gw-kort::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/bidden/kort-uit.webp') center top / cover no-repeat, #150b06; }
+.gw.is-kort.gw-kort::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/bidden/kort-aan.webp'); opacity: 0; pointer-events: none; }
+.gw.is-kort.gw-kort.is-aan::before { opacity: 1; }
+.gw.is-kort.gw-kort.is-ontsteek::before { animation: gw-ontsteek 1.6s ease-out .3s forwards; }
+@keyframes gw-ontsteek { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gw.is-kort.gw-kort.is-ontsteek::before { animation: none; opacity: 1; } }
 .gw.is-kort .gw-vlak { justify-content: flex-start; padding-bottom: 12px; }
 .gw.is-kort .gw-vlak::after { margin-bottom: 0; }
 .gw.is-kort .gw-groot { text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
@@ -109,7 +117,7 @@
    (zoals de leesweergave van Adem en Etmaal); tekst in donker inktbruin. De nachtweergave en Bid kort (beeld van het
    pijlgebed, lichte tekst) houden hun eigen kleuren. */
 .gw:not(.is-nacht, .is-kort) { --gw-tekst: #2b1d12; }
-.gw-bid:not(.is-nacht, .is-kort) { background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center / cover; }
+.gw-bid:not(.is-nacht, .is-kort) { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center / cover; }
 
 /* Rode initialen (18-11-2026): de vetgedrukte hoofdletter aan het begin van elk vers en de grote beginletter in rood, zoals
    in het Psalter (psalter-mobiel.css, --pm-rood); in de nachtweergave een lichter rood. */

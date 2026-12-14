@@ -14,7 +14,7 @@
 
 .em-papier { position: relative; z-index: 3; margin-top: -56px; padding: 0 8px 24px; background: linear-gradient(transparent 54px, var(--papyrus) 54px) ; text-align: left; }
 .em-papier > .am-sierlijn { margin: 12px auto 8px; color: rgba(172, 121, 47, .75); }
-#top#top#top#top#top#top#top#top .em-nu { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 8px 8px 8px 16px; border: 1px solid var(--kaartrand); border-radius: 5px; background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center / cover; box-shadow: 0 4px 12px rgba(40, 20, 8, .35); color: var(--inkt) !important; text-decoration: none; }
+#top#top#top#top#top#top#top#top .em-nu { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 8px 8px 8px 16px; border: 1px solid var(--kaartrand); border-radius: 5px; background: #f3e5c6 var(--perkament-beeld) center / cover; box-shadow: 0 4px 12px rgba(40, 20, 8, .35); color: var(--inkt) !important; text-decoration: none; }
 .em-kaart-kruis svg, .em-ornament svg { width: 100%; height: 100%; }
 .em-nu-tekst { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
 .em-nu-tekst .am-label { margin: 0; font-size: 12px; }
@@ -42,7 +42,7 @@
 .em-dienst-beeld:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(10, 5, 2, .55), rgba(10, 5, 2, .1) 25%, rgba(10, 5, 2, .35) 55%, rgba(20, 10, 5, .92)); }
 .em-dienst-tekst { position: relative; z-index: 2; width: 100%; padding: 0 24px 24px; }
 .em-dienst-onder { max-width: 22em; margin: 8px auto 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.4; color: var(--am-ivoor, #f6ead2); }
-.em-kaarten { position: relative; z-index: 2; display: grid; gap: 8px; padding: 12px 8px; background: #f3e5c6 url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; }
+.em-kaarten { position: relative; z-index: 2; display: grid; gap: 8px; padding: 12px 8px; background: #f3e5c6 var(--perkament-beeld) center top / 100% auto; }
 #top#top#top#top#top#top#top#top .em-kaart { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 8px 8px 8px 12px; border: 1px solid rgba(185, 148, 85, .45); border-radius: 5px; background: rgba(255, 250, 238, .55); color: var(--inkt) !important; text-align: left; text-decoration: none; }
 .em-kaart-kruis { display: inline-flex; flex: none; width: 32px; height: 32px; color: var(--goud-pijl); }
 .em-kaart-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; }
@@ -86,7 +86,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top .em-dienst-pdf .etmaal-pdf 
 .em-dienst .em-klooster { margin-top: 0; }
 /* Overzicht: het perkament onder de banner met zacht afgeronde hoeken, geen harde lijn */
 .em-papier { background: none; }
-.em-papier:before { content: ""; position: absolute; z-index: -1; top: 40px; left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+.em-papier:before { content: ""; position: absolute; z-index: -1; top: 40px; left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 
 /* ---------- Kritiek 30-10-2026: tijden, leesweergave, avondweergave en afwerking ---------- */
 /* De tijd van elke dienst in het overzicht en onder de titel */
@@ -111,9 +111,9 @@ html.lees-nacht #top#top#top#top#top#top#top#top .em-psalmlinks a { color: #e0b7
 html.lees-nacht #top#top#top#top#top#top#top#top .am-lees-vlak .am-lees-onder { color: #e9dcc0; }
 
 /* Eén warme focusrand, ook op de kaart van het actuele uur in het overzicht */
-#top#top#top#top#top#top#top#top#top :is(.em, .em-laag) :is(.em-nu, .em-kaart, .em-psalm, .em-lijst a, .em-psalmlinks a):focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top#top :is(.em, .em-laag) :is(.em-nu, .em-kaart, .em-psalm, .em-lijst a, .em-psalmlinks a):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top .em-laag .am-kop :is(a, button):focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
-html:not(.lees-nacht) #top#top#top#top#top#top#top#top#top .em-laag .am-kop.is-licht :is(a, button):focus-visible { outline-color: #7d5218; }
+html:not(.lees-nacht) #top#top#top#top#top#top#top#top#top .em-laag .am-kop.is-licht :is(a, button):focus-visible { outline-color: #6b4512; }
 
 /* De knoppen voor de kathisma's minstens 44 px */
 #top#top#top#top#top#top#top#top .em-kathisma .psl a.psl-kathisma { min-height: 48px; }
@@ -165,7 +165,7 @@ html.donker :is(.em-lijst a, .em-nu, .em-kaart)::before { background: rgba(232, 
 .cy-tekst b { font-weight: 400; line-height: 1.2; }
 .cy-tekst > span { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 :is(#jaar, #liturgie) .cy-tekst b { font-size: 18px; }
-.cy-nu { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; vertical-align: 2px; color: #7d5218; }
+.cy-nu { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; vertical-align: 2px; color: #6b4512; }
 .cy-kruis { display: inline-flex; width: 18px; height: 18px; transform: translateY(-2px); }
 .cy-kruis svg { width: 100%; height: 100%; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cy-nu { color: #e8b54f !important; }
@@ -177,7 +177,7 @@ html.donker .em-verdieping { --em-lijn: rgba(232, 181, 79, .3); }
 .em-verdieping > summary::-webkit-details-marker { display: none; }
 .em-verdieping > summary svg { transition: transform .2s cubic-bezier(.32, .72, 0, 1); }
 .em-verdieping[open] > summary svg { transform: rotate(180deg); }
-.em-verdieping > summary:focus-visible { outline: 3px solid #7d5218; outline-offset: 2px; }
+.em-verdieping > summary:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 .em-verdieping > .em-lijst li:last-child { border-bottom: 0; }
 #top#top#top#top#top#top#top#top#top .em-verdieping .em-lijst a { padding-left: 32px; }
 /* Geen kaart meer die over de banner valt: het eerste kopje begint op het perkament */
@@ -194,5 +194,5 @@ html.donker .em-verdieping { --em-lijn: rgba(232, 181, 79, .3); }
 /* Liturgie-leeslaag (11-12-2026): een beeld bovenaan de stap (in een gouden lijst, in plaats van het sierkruis) en de
    gezongen woorden in goud (Begrippen.tsx gezongen) */
 #top#top#top#top#top#top .lm-lees .lm-stap-beeld { display: block; width: 100%; height: auto; aspect-ratio: 960 / 400; object-fit: cover; margin: 8px auto 16px; border: 1px solid rgba(184, 145, 63, .7); border-radius: 4px; box-shadow: 0 8px 24px rgba(43, 26, 14, .22); }
-#top#top#top#top#top#top .lm-lees .bg-gezang { color: #7a5a2a; font-style: italic; }
+#top#top#top#top#top#top .lm-lees .bg-gezang { color: #6b4512; font-style: italic; }
 html.donker #top#top#top#top#top#top .lm-lees .bg-gezang { color: #e8c37a; }

@@ -19,6 +19,7 @@ import '@fontsource/eb-garamond/400-italic.css'
 import './index.css'
 import App from './App.tsx'
 import Vangnet from './components/Vangnet.tsx'
+import { stilleOpening } from './lib/stilleOpening'
 
 // Alleen voor de melding "Geen verbinding" (public/sw.js); niet in de ontwikkelserver.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -68,6 +69,8 @@ if (window.top === window && breed.matches) {
     </StrictMode>,
   )
 }
+
+stilleOpening()
 
 // Intro (index.html, alleen mobiel): weg zodra de eerste pagina staat en het bovenste beeld klaar is, hooguit 2,5 s na het laden.
 const intro = document.getElementById('intro')

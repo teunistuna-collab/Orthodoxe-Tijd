@@ -9,7 +9,7 @@
   border: 1px solid rgba(172, 121, 47, .7) !important;
   border-image: none !important;
   border-radius: 4px !important;
-  background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto !important;
+  background: var(--papyrus) var(--perkament-beeld) center top / 100% auto !important;
   box-shadow: 0 24px 60px rgba(14, 9, 5, .45), inset 0 0 0 3px rgba(246, 231, 201, .55) !important;
   color: #221812;
 }
@@ -80,7 +80,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 
 /* ---------- Zoeken (eigen venster, Zoeken.tsx): zelfde stijl als de vensters ---------- */
 #top#top#top#top#top#top#top#top#top .zoek-achtergrond { background: rgba(14, 9, 5, .78); }
-#top#top#top#top#top#top#top#top#top .zoek-paneel { border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: var(--papyrus) url('/images/vandaag/papyrus-licht.webp') center top / 100% auto; color: #221812; scrollbar-color: rgba(172, 121, 47, .5) transparent; }
+#top#top#top#top#top#top#top#top#top .zoek-paneel { border: 1px solid rgba(172, 121, 47, .7); border-radius: 4px; background: var(--papyrus) var(--perkament-beeld) center top / 100% auto; color: #221812; scrollbar-color: rgba(172, 121, 47, .5) transparent; }
 /* Zoekbalk in de nachtblauwe bovenbalk, het veld zelf zoals het zoekveld op de pagina's */
 #top#top#top#top#top#top#top#top#top .zoek-veld { padding: 8px 8px 8px 8px; border: 0; border-bottom: 1px solid rgba(201, 154, 69, .75); background: linear-gradient(180deg, #3a2818, var(--nachtblauw)); }
 #top#top#top#top#top#top#top#top#top#top .zoek-veld { height: 64px !important; min-height: 64px !important; padding: 0 8px 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(201, 154, 69, .75) !important; border-image: none !important; border-radius: 0 !important; box-shadow: none !important; background: linear-gradient(180deg, #3a2818, var(--nachtblauw)) !important; color: var(--ivoor) !important; }
@@ -115,7 +115,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 }
 
 /* Notitie onder een uitleg (bron, concept): klein en rustig, geen vette hoofdletters (7-12-2026) */
-#top#top#top#top#top#top#top#top#top#top .pk .exact-popup-sectie p.exact-popup-note { margin: 16px 0 0; padding-top: 8px; border-top: 1px solid rgba(172, 121, 47, .3); font-size: 14px !important; font-style: italic; font-weight: 400; line-height: 1.45 !important; letter-spacing: 0; text-transform: none; color: #6a5a48 !important; }
+#top#top#top#top#top#top#top#top#top#top .pk .exact-popup-sectie p.exact-popup-note { margin: 16px 0 0; padding-top: 8px; border-top: 1px solid rgba(172, 121, 47, .3); font-size: 14px !important; font-style: italic; font-weight: 400; line-height: 1.45 !important; letter-spacing: 0; text-transform: none; color: #5d4a38 !important; }
 
 /* Alinea's in een leestekst (heilige, uitleg) met lucht ertussen, zodat een lange tekst niet één blok wordt (10-12-2026) */
 #top#top#top#top#top#top#top#top#top#top .pk :is(.exact-popup-prose, .exact-popup-sectie) p + p { margin-top: 12px; }
@@ -125,7 +125,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
    hun eigen kleuren. */
 @media (max-width: 767.98px) {
   html:not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk-kop { background: linear-gradient(180deg, #2b1a0f, #1c110a); }
-  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk-label { color: #7a5a2a; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk-label { color: #6b4512; }
   html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk .pk-titel,
   html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk .exact-modal-paper :is(h3, h4) { color: #2b1d12 !important; }
   html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top .pk :is(.exact-popup-prose, .exact-popup-sectie) p { color: #2b1d12 !important; }
