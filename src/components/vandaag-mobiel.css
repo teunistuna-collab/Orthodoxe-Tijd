@@ -46,7 +46,7 @@
   #vandaag .vg-sierboog { display: none; }
   #vandaag .vg-kop-achter { -webkit-mask: none; mask: none; }
   #vandaag .vg-papier.vm2-papier { background: none; }
-  #vandaag .vg-papier.vm2-papier:before { content: ""; position: absolute; z-index: -1; top: 16px; left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+  #vandaag .vg-papier.vm2-papier:before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 }
 
 /* Merk bovenin de banner: gecentreerd, zonder kruis, in dezelfde stijl als op de andere mobiele pagina's (.am-merk);
@@ -271,9 +271,6 @@
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-pijl { width: 16px; height: 16px; }
 #top#top#top#top#top#top#top#top#top#top .vm2-duo .vm2-tekst b { font-size: 15.5px; overflow-wrap: normal; word-break: normal; }
 
-/* Feesttijd: het label "Vandaag vieren wij" op het perkament, niet in de doorzichtige strook boven de afgeronde rand
-   (het perkament begint 16 px lager, zie .vm2-papier:before) */
-@media (max-width: 767.98px) { #vandaag .vg-papier.vm2-papier > .vg-feest { padding-top: 24px; } }
 
 /* De liturgische dag als lijst (13-11-2026): icoon links, tekst, pijl rechts; dunne lijnen ertussen, geen kaarten */
 .vm2-rijen { margin: 0 0 8px; padding: 0; list-style: none; }
@@ -432,3 +429,19 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-al
 }
 /* Zondag: de rij Goddelijke Liturgie met de kelk als rond beeld (11-12-2026) */
 #top .vm2-icoon-rond img { width: 48px; max-width: none; height: 48px; max-height: none; border: 1px solid rgba(184, 145, 63, .6); border-radius: 50%; object-fit: cover; }
+
+/* Overgang banner en pagina (15-12-2026): één perkamentblad met afgeronde bovenhoeken van 24 px dat over de banner schuift,
+   met een zachte schaduw naar boven; het gebedspaneel (hoeken 12 px) ligt 16 px binnen het blad in plaats van over de rand.
+   Zo is er één bocht in plaats van het paneel plus twee "oortjes" van het perkament ernaast. Tussen de kerkelijke datum en
+   het blad 24 px lucht; de banner is 20 px lager zodat het gebedsuur op een klein scherm (390 x 664) boven de onderbalk
+   blijft. In donker een fijne gouden lijn langs de bovenrand, anders verdwijnt de bocht tegen de nis. */
+@media (max-width: 767.98px) {
+  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-christus { margin-bottom: -20px; }
+  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier { margin-top: -8px; padding-top: 16px; }
+  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { box-shadow: 0 -6px 18px rgba(20, 10, 4, .35); }
+  /* Achter de afgeronde hoeken van het blad loopt de banner gespiegeld 32 px door; anders verschijnt daar het lichte perkament
+     van .vg met een rechte lijn op de onderrand van de banner */
+  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-achter::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 32px; background: url('/images/vandaag/christus-kaarslicht-800.webp') center bottom / 100% auto no-repeat; transform: scaleY(-1); pointer-events: none; }
+  html.donker #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { border-top: 1px solid rgba(214, 165, 64, .45); }
+  #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top #vandaag .vm2-gebeden { box-shadow: 0 1px 4px rgba(40, 20, 8, .08); }
+}

@@ -2579,8 +2579,10 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-balk { 
 /* Bronnen: geen sierlijn onder de kop (12-12-2026) */
 #top#top#top#top#top#top#top#top .exact-content>section#bronnen .opening-sierlijn{display:none!important}
 
-/* Eén perkament voor de hele app (15-12-2026): alle perkamentvlakken gebruiken var(--perkament-beeld), het papyrus zonder
-   losse donkere spikkels (die als leestekens konden lezen). Met "Verhoog contrast" (prefers-contrast: more) valt het beeld
+/* Eén perkament voor de hele app (15-12-2026): alle perkamentvlakken gebruiken var(--perkament-beeld). Licht: papyrus met
+   horizontale vezels, donker: donkerbruin papyrus (beide aangeleverd 15-12-2026); boven- en onderrand eraf en gespiegeld
+   onder elkaar gezet, zodat het naadloos herhaalt op lange pagina's. Met "Verhoog contrast" (prefers-contrast: more) valt het beeld
    weg en blijft alleen de egale perkamentkleur van elk vlak over. */
-:root { --perkament-beeld: url('/images/vandaag/papyrus-licht.webp'); }
-@media (prefers-contrast: more) { :root { --perkament-beeld: none; } }
+:root { --perkament-beeld: url('/images/ui/perkament-licht.webp'); }
+html.donker { --perkament-beeld: url('/images/ui/perkament-donker.webp'); }
+@media (prefers-contrast: more) { :root, html.donker { --perkament-beeld: none; } }

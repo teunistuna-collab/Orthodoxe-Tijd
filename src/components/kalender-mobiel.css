@@ -27,7 +27,7 @@
 .km-weekdag { padding: 4px 0 4px; font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-align: center; text-transform: uppercase; color: #4a3220; }
 #top#top#top#top#top#top#top#top .km-cel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 auto; padding: 0; border: 0; border-radius: 50%; background: none; color: #2b1a0e; font-family: var(--font-lees); }
 .km-nr { font-size: 17px; line-height: 1; font-variant-numeric: lining-nums; }
-.km-tekens { display: flex; gap: 4px; align-items: center; height: 9px; margin-top: 1px; color: #8a5f2c; }
+.km-tekens { display: flex; gap: 4px; align-items: center; height: 9px; margin-top: 1px; color: #6b4512; }
 .km-teken { font-size: 9px; line-height: 1; }
 .km-teken.is-groot { font-size: 10px; color: #850d17; }
 .km-teken svg { width: 9px; height: 9px; }

@@ -3,9 +3,46 @@
 // (Vandaag.css, html.stille-opening). Wacht tot de verantwoording (public/verantwoording) weg is. Een tik, scroll of toets
 // rondt de opening meteen af: alles gaat vanaf de huidige stand kort naar de eindstand (CSS-transities, geen keyframes).
 // Alleen mobiel en alleen bij het openen; bij "minder beweging" alleen vervagen, zonder schalen of schuiven.
+// Uitzoomen (15-12-2026): eerst vult het ikoon bijna het hele scherm; daarna zoomt het beeld rustig uit tot de banner.
+// Een vaste kopie van het bannerbeeld (.stille-zoom) wordt zo geschaald dat het kader van het ikoon ~86 % van de
+// schermhoogte vult, en gaat dan met één transitie terug naar precies de plek van de banner (FLIP); daar neemt de echte
+// banner het over.
 
 const OPEN = ['', '#', '#vandaag', '#vandaag/'];
 const DUUR = 4000; // tot ook de onderbalk staat (Vandaag.css)
+const DUUR_ZOOM = 6600; // met uitzoomen (html.met-zoom in Vandaag.css)
+const LANDING = 5150; // uitzoomen klaar: de echte banner neemt het over
+// Het kader van het ikoon in christus-kaarslicht-*.webp, als deel van het beeld (links, boven, rechts, onder)
+const KADER = [0.297, 0.1, 0.7, 0.813];
+
+/** Vaste kopie van het bannerbeeld, ingezoomd op het ikoon; geeft null als het niet kan (geen beeld, minder beweging) */
+function maakZoom(beeld: HTMLImageElement | null) {
+  if (!beeld || !beeld.naturalWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const b = beeld.getBoundingClientRect();
+  const [px, py] = getComputedStyle(beeld).objectPosition.split(' ').map((w) => parseFloat(w) / 100);
+  const m = Math.max(b.width / beeld.naturalWidth, b.height / beeld.naturalHeight);
+  const w = beeld.naturalWidth * m, h = beeld.naturalHeight * m;
+  const x = b.left + (b.width - w) * px, y = b.top + (b.height - h) * py;
+  const kw = (KADER[2] - KADER[0]) * w, kh = (KADER[3] - KADER[1]) * h;
+  const cx = x + (KADER[0] + KADER[2]) / 2 * w, cy = y + (KADER[1] + KADER[3]) / 2 * h;
+  const s = Math.min((innerHeight * 0.86) / kh, (innerWidth * 0.96) / kw);
+  const laag = document.createElement('div');
+  laag.className = 'stille-zoom';
+  laag.setAttribute('aria-hidden', 'true');
+  const kopie = document.createElement('img');
+  kopie.src = beeld.currentSrc || beeld.src;
+  kopie.alt = '';
+  Object.assign(kopie.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  // Eindstand is de bannerplek; begin: het kadermidden in het schermmidden, s keer zo groot
+  const ty = innerHeight / 2 - s * cy + (s - 1) * y;
+  kopie.style.transform = `translate(${innerWidth / 2 - s * cx + (s - 1) * x}px, ${ty}px) scale(${s})`;
+  laag.append(kopie);
+  // Het perkament glijdt mee met de onderrand van het beeld (beide lineair in dezelfde voortgang), zodat er onder het
+  // ikoon geen bruin vlak verschijnt. Daarom staat de laag in #vandaag (onder .vg-papier, z-index 3) en niet in body.
+  document.documentElement.style.setProperty('--stil-glij', ty + (s - 1) * h + 'px');
+  (document.getElementById('vandaag') ?? document.body).append(laag);
+  return laag;
+}
 
 export function stilleOpening() {
   const html = document.documentElement;
@@ -13,7 +50,8 @@ export function stilleOpening() {
   html.classList.add('stille-opening');
 
   let klaar = false;
-  const opruimen = () => html.classList.remove('stille-opening', 'is-ontmoet', 'is-klaar');
+  let zoom: HTMLDivElement | null = null;
+  const opruimen = () => { html.classList.remove('stille-opening', 'is-ontmoet', 'is-klaar', 'met-zoom', 'is-geland'); zoom?.remove(); html.style.removeProperty('--stil-glij'); };
   const afronden = (e?: Event) => {
     if (klaar) return;
     klaar = true;
@@ -24,7 +62,7 @@ export function stilleOpening() {
       window.addEventListener('click', slik, { capture: true, once: true });
       setTimeout(() => window.removeEventListener('click', slik, { capture: true }), 600);
     }
-    html.classList.add('is-ontmoet', 'is-klaar');
+    html.classList.add('is-ontmoet', 'is-klaar', 'is-geland');
     setTimeout(opruimen, 350);
   };
   const stoppen = new AbortController();
@@ -38,13 +76,17 @@ export function stilleOpening() {
     const geladen = beeld ? beeld.decode().catch(() => {}) : Promise.resolve();
     void Promise.race([geladen, new Promise((r) => setTimeout(r, 1500))]).then(() => {
       if (klaar) return;
-      requestAnimationFrame(() => html.classList.add('is-ontmoet'));
+      scrollTo(0, 0);
+      zoom = maakZoom(beeld);
+      if (zoom) html.classList.add('met-zoom');
+      requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('is-ontmoet')));
+      if (zoom) setTimeout(() => { if (!klaar) html.classList.add('is-geland'); }, LANDING);
       setTimeout(() => {
         if (klaar) return;
         klaar = true;
         stoppen.abort();
         opruimen();
-      }, DUUR + 200);
+      }, (zoom ? DUUR_ZOOM : DUUR) + 200);
     });
   };
 
