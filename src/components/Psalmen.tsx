@@ -21,7 +21,7 @@ import './Vandaag.css';
 import './ontwerp.css';
 import './psalmen-knoppen.css';
 import { useMobiel } from '../lib/desktop';
-import { PsalmMiniatuur, PsalterBanner, PsalterGeheel, PsalterKathisma, PsalterLezer, PsalterOverzicht, PsalterVandaag, VerderLezen } from './PsalterMobiel';
+import { PsalmMiniatuur, PsalterBanner, PsalterGeheel, PsalterKathisma, PsalterLezer, PsalterOverzicht, PsalterRooster, PsalterVandaag, VerderLezen } from './PsalterMobiel';
 import { KATHISMA_UITLEG } from './psalmenAdres';
 import { LAATST, LEESPLEK, NIET_BESCHIKBAAR, kathismaPad, leesLaatst, leesPlek, stukNaam } from './psalmenAdres';
 
@@ -92,6 +92,9 @@ export default function Psalmen({ actief }: { actief: boolean }) {
   const [laadFout, setLaadFout] = useState(false);
   const [lezen, setLezen] = useState(psalmUitHash);
   const [kat, setKat] = useState(kathismaUitHash);
+  // #psalmen/kathisma/rooster: uitleg met het weekrooster van de kathisma's (mobiel)
+  const roosterUitHash = () => window.location.hash === '#psalmen/kathisma/rooster';
+  const [rooster, setRooster] = useState(roosterUitHash);
   // Mobiel: de weergaven van de mock-up (PsalterMobiel.tsx). Het begin (#psalmen, ook het oude #psalmen/lijst) is de lijst
   // van alle psalmen met een knop naar de kathisma's (#psalmen/kathisma).
   const mobiel = useMobiel();
@@ -136,6 +139,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
       vorigeHash.current = h;
       setLezen(n);
       setKat(kathismaUitHash());
+      setRooster(roosterUitHash());
       // Alleen psalmen met tekst onthouden: anders wijst "Verder lezen" naar een lege pagina.
       if (n && PSALMEN[n.nr - 1].hasText) {
         try {
@@ -214,6 +218,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
   };
 
   if (mobiel) {
+    if (rooster) return <PsalterRooster />;
     if (lezen) return <PsalterLezer key={lezen.nr} nr={lezen.nr} vers={lezen.vers} tekst={teksten?.[lezen.nr]} laadFout={laadFout} />;
     if (kat?.k && kat.i !== null) {
       const psalm = kathismaStappen(kat.k)[kat.i].psalm;

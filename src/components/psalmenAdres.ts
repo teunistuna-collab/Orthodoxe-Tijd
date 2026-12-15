@@ -33,5 +33,7 @@ export const kathismaPad = (k: Kathisma | null, s?: KathismaStap, datum?: string
 /** "Psalm 18" of "Psalm 118, verzen 73–131" */
 export const stukNaam = (s: KathismaStuk) => `Psalm ${s.psalm}${s.vanVers ? `, verzen ${s.vanVers}–${s.totVers}` : ''}`;
 export const NIET_BESCHIKBAAR = 'Tekst nog niet beschikbaar';
+/** Binnen het lezen en bidden: geen technische melding, maar een rustige verwijzing naar het eigen psalter (advies 15-12-2026) */
+export const UIT_EIGEN_PSALTER = 'Bid deze psalm uit je eigen psalter.';
 /** Uitleg bij de kathisma's (dezelfde tekst als op de webversie). */
 export const KATHISMA_UITLEG = 'Het Psalter is verdeeld in twintig kathisma’s. Elk kathisma bestaat uit drie delen. De nummering volgt de Septuaginta.';

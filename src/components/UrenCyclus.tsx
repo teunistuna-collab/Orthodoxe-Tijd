@@ -236,7 +236,7 @@ export default function UrenCyclus() {
                   {WEEKDAGEN[vandaag.getUTCDay()]} {formatDag(vandaag)}
                   {currentService.title === 'Vespers' && ` (avond) · vesper van ${WEEKDAGEN[addDays(vandaag, 1).getUTCDay()]} ${formatDag(addDays(vandaag, 1))}`}
                 </p>
-                <Psalterlezing datum={vandaagYmd} mode={mode} dienst={currentService.title === 'Metten' ? 'metten' : 'vespers'} onKies={closeModal} />
+                <Psalterlezing datum={vandaagYmd} mode={mode} dienst={currentService.title === 'Metten' ? 'metten' : 'vespers'} inGebed onKies={closeModal} />
               </section>
             )}
             {modalState?.selectedPsalm && (

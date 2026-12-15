@@ -4,12 +4,12 @@ import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik, verzenVanStuk, zoekPsalmen, type Kathisma, type KathismaStap, type Psalm, type PsalmBlok, type PsalmTekst, type PsalmTeksten } from '../lib/psalmen';
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
-import { Kop, Laag, Sierlijn } from './MobielLaag';
+import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { LuisterKnop } from './Speler';
 import { vorigeAdres } from '../lib/vorigAdres';
 import { rustig } from '../lib/sluiten';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
-import { KATHISMA_UITLEG, LEESPLEK, NIET_BESCHIKBAAR, kathismaPad, leesPlek, stukNaam } from './psalmenAdres';
+import { KATHISMA_UITLEG, LEESPLEK, NIET_BESCHIKBAAR, UIT_EIGEN_PSALTER, kathismaPad, leesPlek, stukNaam } from './psalmenAdres';
 import { useApp } from '../lib/context';
 import Psalterlezing from './Psalterlezing';
 import { SIERKRUIS } from './symbolen';
@@ -109,7 +109,9 @@ export function PsalterOverzicht({ teksten }: { teksten: PsalmTeksten | null }) 
         ) : (
           <>
             <h2 className="am-label pm-kop">De twintig kathisma’s</h2>
-            <p className="pm-uitleg">{KATHISMA_UITLEG}</p>
+            <p className="pm-uitleg">
+              {KATHISMA_UITLEG} <a className="pm-uitleg-link" href="#psalmen/kathisma/rooster">Het weekrooster</a>
+            </p>
             <ul className="pm-raster">
               {KATHISMATA.map((k) => (
                 <li key={k.nr}>
@@ -124,6 +126,45 @@ export function PsalterOverzicht({ teksten }: { teksten: PsalmTeksten | null }) 
         )}
       </div>
     </section>
+  );
+}
+
+/** Uitleg: het gewone weekrooster van de kathisma's bij Metten en Vespers (zoals in het boek "Psalmen van de Vroege Kerk").
+ *  Dezelfde getallen als het gewone rooster ('gewoon-a') in lib/psalterlezing.ts. */
+const ROOSTER = {
+  title: 'Het weekrooster',
+  paragraphs: [
+    'In de Metten en de Vespers wordt elke dag uit het Psalter gelezen. Omdat de kerkelijke dag met de Vespers begint, opent de week met kathisma 1 op zaterdagavond: de Vespers van de zondag.',
+    'Het rooster hieronder geldt het grootste deel van het jaar.',
+  ],
+  sections: [
+    {
+      table: {
+        head: ['', 'Metten', 'Vespers'],
+        rows: [
+          ['Zondag', '2, 3', 'geen kathisma'],
+          ['Maandag', '4, 5', '6'],
+          ['Dinsdag', '7, 8', '9'],
+          ['Woensdag', '10, 11', '12'],
+          ['Donderdag', '13, 14', '15'],
+          ['Vrijdag', '19, 20', '18'],
+          ['Zaterdag', '16, 17', '1'],
+        ],
+      },
+    },
+    {
+      paragraphs: [
+        'In de herfst en de winter (van 22 september tot 19 december en van 15 januari tot de zondag van de Verloren Zoon) en in de Grote Vasten worden meer kathisma’s gelezen. Onder Vandaag in het Psalter staat steeds wat er die dag gelezen wordt.',
+      ],
+    },
+  ],
+};
+
+export function PsalterRooster() {
+  return (
+    <LeesWeergave slim className="em-laag em-lees" titel={ROOSTER.title} ondertitel="Kathisma’s bij Metten en Vespers" terug="#psalmen/kathisma" deelPad="psalmen/kathisma/rooster" boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+      <PopupTekst inhoud={ROOSTER} />
+    </LeesWeergave>
   );
 }
 
@@ -402,11 +443,10 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
           {/* Luisteren naar de aangeleverde opname (ook als de tekst nog volgt); via de ene speler van de app */}
           <LuisterKnop nr={psalm.septuagintNumber} titel="Psalter" />
         </header>
-        {deelVerzen === null && <p className="pm-melding">De afzonderlijke versgedeelten zijn nog niet beschikbaar; hieronder staat de volledige {psalm.title}.</p>}
         {verzen ? (
           <Verzen verzen={verzen} idVoorvoegsel="pm-vers" />
         ) : (
-          <p className="pm-melding">{!psalm.hasText ? `${NIET_BESCHIKBAAR}.` : laadFout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>
+          <p className="pm-melding">{!psalm.hasText ? UIT_EIGEN_PSALTER : laadFout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>
         )}
         {verzen && <PsalmMiniatuur plek="onder" />}
       </article>
@@ -452,7 +492,7 @@ export function PsalterGeheel({ k, teksten, laadFout, datum }: { k: Kathisma; te
                 Psalm {nummer(psalm)}
                 {s.vanVers ? <small> · verzen {s.vanVers}–{s.totVers}</small> : null}
               </h2>
-              {deel ? <Verzen verzen={deel} idVoorvoegsel={`pm-geheel-${j}`} /> : <p className="pm-melding">{!psalm.hasText ? `${NIET_BESCHIKBAAR}.` : laadFout ? 'De tekst kon niet worden geladen.' : tekst && deel === null ? 'De afzonderlijke versgedeelten zijn nog niet beschikbaar.' : 'De tekst wordt geladen…'}</p>}
+              {deel ? <Verzen verzen={deel} idVoorvoegsel={`pm-geheel-${j}`} /> : <p className="pm-melding">{!psalm.hasText || (tekst && deel === null) ? UIT_EIGEN_PSALTER : laadFout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>}
               {deel && <PsalmMiniatuur plek="onder" />}
             </section>
           );

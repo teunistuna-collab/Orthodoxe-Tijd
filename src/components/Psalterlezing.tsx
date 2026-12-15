@@ -39,10 +39,11 @@ const beschikbaarheid = (lezingen: Lezing[]) => {
 };
 
 /** Eén dienst: de lezingen of de status, met de toelichting. */
-export function PsalterDienst({ r, onKies, naam = true, verberg = [] }: { r: Uitkomst; onKies?: () => void; naam?: boolean; verberg?: string[] }) {
+export function PsalterDienst({ r, onKies, naam = true, verberg = [], inGebed = false }: { r: Uitkomst; onKies?: () => void; naam?: boolean; verberg?: string[]; inGebed?: boolean }) {
   const dag = parseYmd(r.liturgischeDag);
   const status = STATUS_TEKST[r.status];
-  const tekst = r.lezingen.length ? beschikbaarheid(r.lezingen) : null;
+  // Binnen een gebed (inGebed) geen melding over ontbrekende teksten: die haalt je uit je gebed (advies 15-12-2026)
+  const tekst = r.lezingen.length && !inGebed ? beschikbaarheid(r.lezingen) : null;
   // Wat voor beide diensten geldt, staat één keer onder het blok (Psalterlezing)
   return (
     <div className={`psl-dienst is-${r.status}`}>
@@ -64,17 +65,17 @@ export function PsalterDienst({ r, onKies, naam = true, verberg = [] }: { r: Uit
 }
 
 /** Metten en Vespers van één burgerlijke datum, naast elkaar (of één dienst met `dienst`). */
-export default function Psalterlezing({ datum, mode, dienst, onKies, className = '' }: { datum: string; mode: Mode; dienst?: Dienst; onKies?: () => void; className?: string }) {
+export default function Psalterlezing({ datum, mode, dienst, onKies, className = '', inGebed = false }: { datum: string; mode: Mode; dienst?: Dienst; onKies?: () => void; className?: string; inGebed?: boolean }) {
   const diensten: Dienst[] = dienst ? [dienst] : ['metten', 'vespers'];
   const uitkomsten = diensten.map((d) => psalterlezing(datum, d, mode));
   // Noten die bij elke dienst gelijk zijn (status, beschikbaarheid, toelichting): één keer onderaan in plaats van per dienst
-  const noten = uitkomsten.map((r) => [...(r.lezingen.length ? [STATUS_TEKST[r.status], beschikbaarheid(r.lezingen)] : []), ...r.toelichting].filter((t): t is string => !!t));
+  const noten = uitkomsten.map((r) => [...(r.lezingen.length ? [STATUS_TEKST[r.status], inGebed ? null : beschikbaarheid(r.lezingen)] : []), ...r.toelichting].filter((t): t is string => !!t));
   const gedeeld = uitkomsten.length > 1 ? noten[0].filter((t) => noten.every((n) => n.includes(t))) : [];
   return (
     <div className={`psl ${className}`}>
       <div className="psl-diensten">
         {uitkomsten.map((r) => (
-          <PsalterDienst key={r.dienst} r={r} onKies={onKies} naam={!dienst} verberg={gedeeld} />
+          <PsalterDienst key={r.dienst} r={r} onKies={onKies} naam={!dienst} verberg={gedeeld} inGebed={inGebed} />
         ))}
       </div>
       {gedeeld.length > 0 && (

@@ -232,3 +232,4 @@ html:is(.donker, .lees-nacht) .pm-miniatuur { mix-blend-mode: normal; border-rad
 html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top #psalmen .psl-noot { color: #5d4a38; }
 #top#top#top#top#top#top#top#top#top#top#top #psalmen .psr-pijl { flex: none; width: 20px; max-width: none; height: 20px; color: #6b4512; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top #psalmen .psr-pijl { color: #e8b54f; }
+.pm-uitleg-link { color: var(--goud-pijl, #6b4512); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
