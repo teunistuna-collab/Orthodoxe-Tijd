@@ -22,6 +22,7 @@ import './ontwerp.css';
 import './psalmen-knoppen.css';
 import { useMobiel } from '../lib/desktop';
 import { PsalmMiniatuur, PsalterBanner, PsalterGeheel, PsalterKathisma, PsalterLezer, PsalterOverzicht, PsalterRooster, PsalterVandaag, VerderLezen } from './PsalterMobiel';
+import { LuisterLijstKnop } from './Speler';
 import { KATHISMA_UITLEG } from './psalmenAdres';
 import { LAATST, LEESPLEK, NIET_BESCHIKBAAR, kathismaPad, leesLaatst, leesPlek, stukNaam } from './psalmenAdres';
 
@@ -312,6 +313,12 @@ export default function Psalmen({ actief }: { actief: boolean }) {
 
           {/* Bediening volgens het pakket "Psalmen tabbladen en boekrollen" (psalmen-knoppen.css): perkamenten tabbladen
               voor de filters, tekstkoppen op een gouden lijn voor de delen van vijftig. Zelfde state, filters en aantallen als hiervoor. */}
+          {/* De inleiding van de voorlezer (aangeleverd 15-12-2026, ca. 10 minuten): alleen op verzoek */}
+          {!(lijstMobiel && zoekt) && (
+            <div className="pm-inleiding">
+              <LuisterLijstKnop lijst={['inleiding']} titel="Psalter" label="Inleiding bij de Psalmen van de Vroege Kerk" />
+            </div>
+          )}
           <section className="psalm-controls" aria-label="Psalmen selecteren" hidden={lijstMobiel && zoekt}>
             <div className="pc-filters" role="group" aria-label="Psalmfilter">
               {FILTERS.map(([id, label]) => (

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { serviceConfig, slugVan } from '../src/lib/etmaal';
 import { heeftOpname } from '../src/lib/speler';
-import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, opnamesVan, stapIndex } from '../src/lib/gebedsweg';
+import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, opnamesVan, metPsalmenSlot, stapIndex } from '../src/lib/gebedsweg';
 
 const uur = (titel: string) => serviceConfig.find((d) => d.title === titel)!;
 const alles = () => true;
@@ -153,5 +153,15 @@ for (const d of serviceConfig) {
   assert.ok(o.totaal > 0 && o.lijst.length <= o.totaal, d.title);
 }
 assert.deepEqual(opnamesVan(uurMet('Negende Uur', 'negende-uur'), () => false).lijst, []);
+
+// Kleine uren (Plaatsing.txt): het slotfragment één keer na de derde psalm van de vaste reeks
+assert.deepEqual(luisterLijst(uurMet('Negende Uur', 'negende-uur'), heeftOpname, true), [83, 84, 85, 'psalmen-slot']);
+assert.deepEqual(luisterLijst(uurMet('Zesde Uur', 'zesde-uur'), heeftOpname, true), [53, 54, 90, 'psalmen-slot']);
+// Ontbreekt de derde opname, dan volgt het slot op de laatste beschikbare psalm daarvoor; zonder opnames geen slot
+assert.deepEqual(luisterLijst(uurMet('Zesde Uur', 'zesde-uur'), (nr) => nr !== 90, true), [53, 54, 'psalmen-slot']);
+assert.deepEqual(luisterLijst(uurMet('Zesde Uur', 'zesde-uur'), () => false, true), []);
+assert.equal(opnamesVan(uurMet('Zesde Uur', 'zesde-uur'), heeftOpname, true).opnames, 3);
+assert.ok(['Eerste Uur', 'Derde Uur', 'Zesde Uur', 'Negende Uur'].every((t) => metPsalmenSlot(uur(t))));
+assert.ok(!metPsalmenSlot(uur('Vespers')) && !metPsalmenSlot(uur('Metten')));
 
 console.log('gebedsweg: alle controles geslaagd');

@@ -5,7 +5,8 @@ import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik,
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
-import { LuisterKnop } from './Speler';
+import { LuisterKnop, LuisterLijstKnop } from './Speler';
+import { kathismaLijst } from '../lib/speler';
 import { vorigeAdres } from '../lib/vorigAdres';
 import { rustig } from '../lib/sluiten';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
@@ -250,6 +251,10 @@ export function PsalterKathisma({ k, datum }: { k: Kathisma; datum: string | nul
             <ChevronRight aria-hidden="true" />
           </a>
         )}
+        {/* Het volledige kathisma beluisteren, met de vaste overgangen van de voorlezer (lib/speler.ts, kathismaLijst) */}
+        <div className="pm-inleiding">
+          <LuisterLijstKnop lijst={kathismaLijst(k)} titel={`Kathisma ${k.nr}`} label="Beluister de volledige kathisma" />
+        </div>
         <Sierlijn />
         <h2 className="am-label pm-kop">Afzonderlijke psalmen</h2>
         <ul className="pm-lijst">

@@ -6,7 +6,7 @@ import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { AANBIDDING, SLOTGEBED, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand } from '../lib/gebedsweg';
+import { AANBIDDING, SLOTGEBED, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
@@ -117,8 +117,11 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
   // Derde en zesde uur samen: bij het Derde uur ook de psalmen van het Zesde uur beluisteren
   const samen = useGebedstijden().derdeZesdeSamen && d.title === 'Derde Uur';
   const zesdeDelen = useOnderdelen(samen ? ZESDE : null);
-  const alle = [...(delen ?? []), ...(samen && zesdeDelen ? zesdeDelen : [])];
-  const { lijst: luister, totaal: aantalPsalmen } = opnamesVan(alle, heeftOpname);
+  // Per uur (met het slotfragment na de derde psalm), bij Derde en Zesde samen achter elkaar
+  const uren = [opnamesVan(delen ?? [], heeftOpname, metPsalmenSlot(d)), ...(samen && zesdeDelen ? [opnamesVan(zesdeDelen, heeftOpname, true)] : [])];
+  const luister = uren.flatMap((u) => u.lijst);
+  const opnames = uren.reduce((n, u) => n + u.opnames, 0);
+  const aantalPsalmen = uren.reduce((n, u) => n + u.totaal, 0);
   return (
     <Laag className="gw gw-begin" label={gebedTitel(d)}>
       <div className="gw-banner">
@@ -161,7 +164,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
           {luister.length > 0 && (
             <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, samen ? 'Derde en zesde uur' : naamVan(d))}>
               <b>Beluister dit uur</b>
-              <span className="gw-keuze-onder">{`${luister.length} van ${aantalPsalmen} psalmen als opname`}</span>
+              <span className="gw-keuze-onder">{`${opnames} van ${aantalPsalmen} psalmen als opname`}</span>
               <Headphones className="gw-keuze-pijl" aria-hidden="true" />
             </button>
           )}

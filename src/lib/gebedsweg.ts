@@ -1,4 +1,5 @@
 import { GEBEDEN } from './gebeden';
+import type { Stuk } from './speler';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from './etmaal';
 import type { Feest } from './feesten';
 
@@ -142,15 +143,27 @@ export function heelUurLabel(delen: Onderdeel[]): string {
 
 /** "Beluister dit uur" (spec psalmaudio): de psalmen van het uur (ook de Hexapsalm) die een opname hebben, in de volgorde
  *  van het uur. */
-export function luisterLijst(onderdelen: Onderdeel[], heeftOpname: (nr: number) => boolean): number[] {
-  return onderdelen.flatMap((o) => ((o.soort === 'psalm' || o.soort === 'hexapsalm') && heeftOpname(o.nr) ? [o.nr] : []));
+export function luisterLijst(onderdelen: Onderdeel[], heeftOpname: (nr: number) => boolean, metSlot = false): Stuk[] {
+  const lijst: Stuk[] = [];
+  let psalmen = 0;
+  for (const o of onderdelen) {
+    if (o.soort !== 'psalm' && o.soort !== 'hexapsalm') continue;
+    if (heeftOpname(o.nr)) lijst.push(o.nr);
+    // Kleine uren (Plaatsing.txt): het slotfragment één keer na de derde psalm van de vaste reeks, ook als die psalm zelf
+    // (nog) geen opname heeft; dan volgt het op de laatste beschikbare psalm daarvoor
+    if (metSlot && o.soort === 'psalm' && ++psalmen === 3 && lijst.length) lijst.push('psalmen-slot');
+  }
+  return lijst;
 }
+/** Eerste, Derde, Zesde en Negende uur: na de drie psalmen klinkt het slotfragment. */
+export const metPsalmenSlot = (d: ServiceMapping) => ['Eerste Uur', 'Derde Uur', 'Zesde Uur', 'Negende Uur'].includes(d.title);
 
 /** De psalmen met een opname (lijst) en het aantal psalmen van het uur (totaal): "2 van 3 psalmen als opname". */
-export function opnamesVan(onderdelen: Onderdeel[], heeftOpname: (nr: number) => boolean) {
-  return { lijst: luisterLijst(onderdelen, heeftOpname), totaal: onderdelen.filter((o) => o.soort === 'psalm' || o.soort === 'hexapsalm').length };
+export function opnamesVan(onderdelen: Onderdeel[], heeftOpname: (nr: number) => boolean, metSlot = false) {
+  const lijst = luisterLijst(onderdelen, heeftOpname, metSlot);
+  return { lijst, opnames: lijst.filter((s) => typeof s === 'number').length, totaal: onderdelen.filter((o) => o.soort === 'psalm' || o.soort === 'hexapsalm').length };
 }
 
 /** De opnames van een uur, uit het aangeleverde uurbestand (zoals "Beluister dit uur"); voor de keuzelijst in de speler. */
 export const uurOpnames = (d: ServiceMapping, zonOfFeest: boolean, heeftOpname: (nr: number) => boolean) =>
-  laadUurBestand(slugVan(d)).then((b) => opnamesVan(onderdelenVan(d, b, () => true, true, zonOfFeest), heeftOpname));
+  laadUurBestand(slugVan(d)).then((b) => opnamesVan(onderdelenVan(d, b, () => true, true, zonOfFeest), heeftOpname, metPsalmenSlot(d)));

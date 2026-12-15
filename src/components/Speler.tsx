@@ -4,13 +4,13 @@ import { useApp } from '../lib/context';
 import { naamVan, serviceConfig } from '../lib/etmaal';
 import { isZonOfFeestdag, uurOpnames } from '../lib/gebedsweg';
 import { dagInfo } from '../lib/kalender';
-import { heeftOpname, sluit, speel, useSpeler, volgende, vorige, wissel } from '../lib/speler';
+import { type Stuk, heeftOpname, naamVanStuk, sluit, speel, useSpeler, volgende, vorige, wissel } from '../lib/speler';
 import './speler.css';
 
 // De spelerbalk (spec psalmaudio): smal, direct boven de onderbalk, alleen als er iets in de speler staat. Titel van de
 // psalm en van de lijst, vorige/volgende (alleen bij een lijst), afspelen/pauze en sluiten. Een tik op de titel opent de
 // keuzelijst van de diensten: kies een gebedsuur en de speler speelt de psalmen van dat uur met een opname.
-type Opnames = { lijst: number[]; totaal: number };
+type Opnames = { lijst: Stuk[]; opnames: number; totaal: number };
 
 export default function Speler() {
   const s = useSpeler();
@@ -41,7 +41,7 @@ export default function Speler() {
     setKiezen(false);
     knop.current?.focus();
   };
-  const nr = s.lijst[s.index];
+  const naam = naamVanStuk(s.lijst[s.index]);
   const lijst = s.lijst.length > 1;
   const onder = s.melding ?? (lijst ? `${s.titel} · ${s.index + 1} van ${s.lijst.length}` : s.titel);
   return (
@@ -66,7 +66,7 @@ export default function Speler() {
                     }}
                   >
                     <b>{naam}</b>
-                    <span>{!o ? 'Laden…' : o.lijst.length ? `${o.lijst.length} van ${o.totaal} psalmen als opname` : 'Nog geen opnames'}</span>
+                    <span>{!o ? 'Laden…' : o.lijst.length ? `${o.opnames} van ${o.totaal} psalmen als opname` : 'Nog geen opnames'}</span>
                   </button>
                 </li>
               );
@@ -74,14 +74,14 @@ export default function Speler() {
           </ul>
         </div>
       )}
-      <button ref={knop} type="button" className="speler-tekst speler-kies" aria-expanded={kiezen} aria-label={`Psalm ${nr}, ${onder}. Kies een gebedsuur`} onClick={() => setKiezen((k) => !k)}>
-        <b>Psalm {nr}</b>
+      <button ref={knop} type="button" className="speler-tekst speler-kies" aria-expanded={kiezen} aria-label={`${naam}, ${onder}. Kies een gebedsuur`} onClick={() => setKiezen((k) => !k)}>
+        <b>{naam}</b>
         <span>{onder}</span>
         {kiezen ? <ChevronDown className="speler-kies-pijl" aria-hidden="true" /> : <ChevronUp className="speler-kies-pijl" aria-hidden="true" />}
       </button>
-      <p className="sr-only" aria-live="polite">{`Psalm ${nr}${s.klaar ? ', afgelopen' : ''}`}</p>
+      <p className="sr-only" aria-live="polite">{`${naam}${s.klaar ? ', afgelopen' : ''}`}</p>
       {lijst && (
-        <button type="button" onClick={vorige} aria-label="Vorige psalm">
+        <button type="button" onClick={vorige} aria-label="Vorige">
           <SkipBack aria-hidden="true" />
         </button>
       )}
@@ -89,7 +89,7 @@ export default function Speler() {
         {s.klaar ? <RotateCcw aria-hidden="true" /> : s.speelt ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
       </button>
       {lijst && (
-        <button type="button" onClick={volgende} disabled={s.index >= s.lijst.length - 1} aria-label="Volgende psalm">
+        <button type="button" onClick={volgende} disabled={s.index >= s.lijst.length - 1} aria-label="Volgende">
           <SkipForward aria-hidden="true" />
         </button>
       )}
@@ -97,6 +97,21 @@ export default function Speler() {
         <X aria-hidden="true" />
       </button>
     </section>
+  );
+}
+
+/** Een luisterknop voor een vaste lijst (de inleiding, een volledig kathisma): start op verzoek; speelt deze lijst al,
+ *  dan pauzeren/hervatten. */
+export function LuisterLijstKnop({ lijst, titel, label }: { lijst: Stuk[]; titel: string; label: string }) {
+  const s = useSpeler();
+  if (!lijst.length) return null;
+  const deze = s.titel === titel && s.lijst.length === lijst.length && s.lijst.every((x, i) => x === lijst[i]);
+  const speelt = deze && s.speelt;
+  return (
+    <button type="button" className="luister-knop" aria-pressed={speelt} onClick={() => (deze ? wissel() : speel(lijst, titel))}>
+      {speelt ? <Pause aria-hidden="true" /> : <Headphones aria-hidden="true" />}
+      <span>{speelt ? 'Pauzeer' : label}</span>
+    </button>
   );
 }
 

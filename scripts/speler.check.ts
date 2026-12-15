@@ -1,6 +1,7 @@
 // Controle van de speler (lib/speler.ts): de pure staatfuncties. Draaien: npm run check:speler
 import assert from 'node:assert/strict';
-import { bronVan, hervat, heeftOpname, koppelMediaSession, naEinde, naFout, naVolgende, naVorige, opnieuw, pauze, type SpelerStaat } from '../src/lib/speler';
+import { KATHISMATA } from '../src/lib/psalmen';
+import { aantalPsalmen, bronVan, kathismaLijst, naamVanStuk, hervat, heeftOpname, koppelMediaSession, naEinde, naFout, naVolgende, naVorige, opnieuw, pauze, type SpelerStaat } from '../src/lib/speler';
 
 const s = (index: number, lijst = [83, 84, 85]): SpelerStaat => ({ lijst, index, speelt: true, titel: 'Negende uur', klaar: false, melding: null });
 
@@ -34,5 +35,20 @@ assert.equal(heeftOpname(1), false);
   assert.equal(gekoppeld.pause, pauze);
   assert.ok(typeof gekoppeld.nexttrack === 'function');
 }
+
+// Fragmenten van de voorlezer (Plaatsing.txt)
+assert.equal(bronVan('inleiding'), '/audio/psalmen/000_Inleiding.mp3');
+assert.equal(bronVan('psalmen-slot'), '/audio/psalmen/psalmen-slot.mp3');
+assert.equal(naamVanStuk(50), 'Psalm 50');
+assert.equal(naFout({ ...s(0), lijst: ['kathisma-begin', 1] }).melding, 'Begin van het kathisma kon niet worden geladen');
+assert.equal(aantalPsalmen(['kathisma-begin', 1, 2, 'psalmen-slot']), 2);
+// Volledig kathisma: begin, stase 1, tussen, stase 2, tussen, stase 3, slot
+const alle = () => true;
+assert.deepEqual(kathismaLijst(KATHISMATA[0], alle), ['kathisma-begin', 1, 2, 3, 'kathisma-tussen', 4, 5, 6, 'kathisma-tussen', 7, 8, 'psalmen-slot']);
+// Een stase zonder opname valt weg met zijn tussenfragment; zonder opnames geen lijst
+assert.deepEqual(kathismaLijst(KATHISMATA[0], (nr) => nr === 3 || nr === 8), ['kathisma-begin', 3, 'kathisma-tussen', 8, 'psalmen-slot']);
+assert.deepEqual(kathismaLijst(KATHISMATA[0], () => false), []);
+// Kathisma 17: Psalm 118 over drie stasen klinkt één keer
+assert.deepEqual(kathismaLijst(KATHISMATA[16], alle), ['kathisma-begin', 118, 'psalmen-slot']);
 
 console.log('speler: alle controles geslaagd');
