@@ -1,4 +1,5 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { JAAR_INFO } from '../lib/cyclusTeksten';
 import { bereikLang } from '../lib/kalender';
@@ -102,6 +103,9 @@ function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; kom
 const FEESTREGEL = /^(\d+ [a-z]+) — (.+)$/;
 
 function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: { tijd: JaarTijd; tekst: JaarTekst; noten: JaarNoot[]; grens?: [Date, Date]; isNu: boolean; vorige: JaarTijd; volgende: JaarTijd; elders: string[] }) {
+  const vlakRef = useRef<HTMLDivElement>(null);
+  const richting = useBladerIn(vlakRef);
+  const veeg = useVeegBlader(vlakRef, `#jaar/${vorige.key}`, `#jaar/${volgende.key}`);
   const [bediening, setBediening] = useState(false);
   const feesten = tekst.paragraphs.map((p) => p.match(FEESTREGEL)).filter((m): m is RegExpMatchArray => !!m);
   // Zonder de feestregels, de gedeelde noten en alinea's die bij een andere tijd volledig terugkomen (de vier
@@ -110,7 +114,7 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
   const gedeeld = noten.filter((n) => tekst.paragraphs.includes(n.tekst));
   const verbonden = VERBONDEN[tijd.key] ?? [];
   return (
-    <Laag className="em-laag em-dienst wm-dagweergave" label={tijd.label}>
+    <Laag className={`em-laag em-dienst wm-dagweergave${richting ? ' is-blader' : ''}`} label={tijd.label}>
       <Kop
         terug="#jaar"
         merk
@@ -129,6 +133,8 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
           <Leesbediening className="am-lb wm-lb" />
         </div>
       )}
+      {/* Vegen of de knoppen onderaan: naar de vorige of volgende tijd (lib/bladeren.ts, zoals Week) */}
+      <div ref={vlakRef} className="wm-veeg" {...veeg}>
       <div className="em-dienst-beeld wm-dag-beeld">
         <img src={BANNER.src} srcSet={BANNER.srcSet} sizes="100vw" alt="" width={1672} height={941} decoding="async" />
         <div className="em-dienst-tekst">
@@ -211,11 +217,12 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
           </section>
           {/* Verder door het jaar: de vorige en de volgende tijd */}
           <nav className="wm-blader" aria-label="Andere tijden van het jaar">
-            <a href={`#jaar/${vorige.key}`}><ChevronLeft aria-hidden="true" /> {vorige.label}</a>
-            <a href={`#jaar/${volgende.key}`}>{volgende.label} <ChevronRight aria-hidden="true" /></a>
+            <a href={`#jaar/${vorige.key}`} onClick={bladerKlik('vorige')}><ChevronLeft aria-hidden="true" /> {vorige.label}</a>
+            <a href={`#jaar/${volgende.key}`} onClick={bladerKlik('volgende')}>{volgende.label} <ChevronRight aria-hidden="true" /></a>
           </nav>
         </div>
       </article>
+      </div>
     </Laag>
   );
 }

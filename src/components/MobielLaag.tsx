@@ -6,6 +6,7 @@ import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
 import { huidigAdres, vervangAdres, vorigeAdres } from '../lib/vorigAdres';
 import { markeerTerug } from '../lib/navigatie';
+import { useVeegBlader } from '../lib/bladeren';
 import Leesbediening from './Leesbediening';
 import { useBegrippen } from './Begrippen';
 import './adem-mobiel.css';
@@ -313,6 +314,19 @@ type Volgende = { href: string; titel: string; label?: string };
 
 export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, vorige, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: Volgende | Volgende[]; vorige?: Volgende; children: ReactNode }) {
   const [bediening, setBediening] = useState(false);
+  // Vegen over de tekst naar het vorige of volgende hoofdstuk (lib/bladeren.ts), op dezelfde manier als de knoppen
+  // onderaan: binnen de pagina zonder geschiedenisstap. Een eigen `vlak` (met eigen vegen) gaat voor.
+  const vlakRef = useRef<HTMLElement>(null);
+  const naar = (v: Volgende | undefined, vooruit: boolean) =>
+    v &&
+    (() => {
+      if (v.href.split('/')[0] !== huidigAdres().split('/')[0]) return void (window.location.hash = v.href);
+      if (vooruit) volgendeOp = performance.now();
+      else terugOp = performance.now();
+      vervangAdres(v.href);
+    });
+  const veeg = useVeegBlader(vlakRef, naar(vorige, false), naar([volgende ?? []].flat()[0], true));
+  const vlakProps = vlak ?? (volgende || vorige ? { ref: vlakRef, ...veeg } : {});
   return (
     <Laag className={`am-lees ${className}`} label={titel}>
       <Kop
@@ -330,7 +344,7 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         }
       />
       {bediening && <Leesbediening className="am-lb" />}
-      <article className="am-lees-vlak lees-vlak" {...vlak}>
+      <article className="am-lees-vlak lees-vlak" {...vlakProps}>
         {boven}
         <h1 className="am-lees-titel" tabIndex={-1}>{titel}</h1>
         {ondertitel && <p className="am-lees-ondertitel">{ondertitel}</p>}
