@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { GEBEDEN, LIJSTEN, MAX_NAMEN, MAX_TEKST, WAARLIJK, hoortBij, vulGebed, type Lijst, type Naam } from '../lib/gedachtenis';
 import { useGedachtenis, verwijder, voegToe, wijzig } from '../lib/gedachtenisOpslag';
+import { formatDatum, parseYmd, vandaag, ymd } from '../lib/kalender';
 import { Aanbidding, Slotgebed } from './Gebedsweg';
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, Sierlijn } from './MobielLaag';
@@ -20,18 +21,22 @@ function NaamFormulier({ lijst, naam, onKlaar, onToegevoegd }: { lijst: Lijst; n
   const [tekst, setTekst] = useState(naam?.naam ?? '');
   const [groep, setGroep] = useState<string>(naam?.groep ?? '');
   const [notitie, setNotitie] = useState(naam?.notitie ?? '');
+  // Sterfdag (spec 2026-12-15-gedenkdagen): alleen bij ontslapenen, voor de gedenkdagen op Vandaag
+  const [sterfdag, setSterfdag] = useState(naam?.sterfdag ?? '');
   const [fout, setFout] = useState('');
   const opslaan = (e: FormEvent) => {
     e.preventDefault();
     if (!tekst.trim()) return setFout('Vul een naam in.');
     if (!hoortBij(lijst, groep)) return setFout('Kies een groep.');
-    if (naam) wijzig(naam.id, { naam: tekst, groep, notitie });
+    const dood = lijst === 'ontslapenen' && sterfdag ? sterfdag : undefined;
+    if (naam) wijzig(naam.id, { naam: tekst, groep, notitie, sterfdag: dood });
     else {
-      const id = voegToe({ lijst, groep, naam: tekst, notitie });
+      const id = voegToe({ lijst, groep, naam: tekst, notitie, sterfdag: dood });
       if (id) onToegevoegd?.(id);
       // De groep blijft staan: vaak volgen meer namen in dezelfde groep
       setTekst('');
       setNotitie('');
+      setSterfdag('');
     }
     setFout('');
     onKlaar?.();
@@ -63,6 +68,12 @@ function NaamFormulier({ lijst, naam, onKlaar, onToegevoegd }: { lijst: Lijst; n
           autoComplete="off"
         />
       </label>
+      {lijst === 'ontslapenen' && (
+        <label className="oh-veld">
+          <span>Sterfdag (niet verplicht)</span>
+          <input type="date" value={sterfdag} max={ymd(vandaag())} onChange={(e) => setSterfdag(e.target.value)} />
+        </label>
+      )}
       {fout && (
         <p className="oh-fout" role="alert">
           {fout}
@@ -122,6 +133,7 @@ function Namen({ namen, lijst: l, nieuw }: { namen: Naam[]; lijst: Lijst; nieuw:
                       <span className="gd-naam">
                         <b>{n.naam}</b>
                         {n.notitie && <span>{n.notitie}</span>}
+                        {n.sterfdag && <span>† {formatDatum(parseYmd(n.sterfdag))}</span>}
                       </span>
                       <button type="button" className="oh-bewerk" aria-label={`Wijzig ${n.naam}`} onClick={() => setBewerk(n.id)}>
                         Wijzig

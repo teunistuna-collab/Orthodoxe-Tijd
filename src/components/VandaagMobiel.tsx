@@ -96,7 +96,7 @@ export interface VandaagMobielProps {
   /** De kathisma's van vandaag (lib/psalterlezing.ts) */
   psalter: { metten: string; vespers: string; href: string };
   /** Eigen namen (Gedachtenis), op zaterdag de ontslapenen voorop */
-  gedachtenis: { namen: string[]; zaterdag: boolean };
+  gedachtenis: { namen: string[]; zaterdag: boolean; /** Gedenkdag van een ontslapene of zielenzaterdag (lib/gedachtenis.ts) */ gedenk: { titel: string; onder: string } | null };
 }
 
 export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus, tropaar, weekthema, psalter, gedachtenis }: VandaagMobielProps) {
@@ -243,11 +243,12 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </Kaart>
         {/* Gedachtenis (10-12-2026): de eigen namen van levenden en ontslapenen; op zaterdag de ontslapenen voorop */}
-        <a className="vm2-gebedrij" href="#gedachtenis">
+        {/* Op een gedenkdag (3e, 9e, 40e dag, jaardag, zielenzaterdag; spec 2026-12-15) opent de rij het gebed voor de ontslapenen */}
+        <a className="vm2-gebedrij" href={gedachtenis.gedenk ? '#gedachtenis/ontslapenen' : '#gedachtenis'}>
           <span className="vm2-gebedtekst">
             <h2 className="vm2-gebedlabel">Gedachtenis</h2>
-            <b className="vm2-gebedtitel">{gedachtenis.zaterdag ? 'Gedenk wie ons zijn voorgegaan' : 'Bid voor wie je liefhebt'}</b>
-            <span className="vm2-gebedonder">{namenRegel || 'Schrijf de namen op van wie je wilt gedenken'}</span>
+            <b className="vm2-gebedtitel">{gedachtenis.gedenk?.titel ?? (gedachtenis.zaterdag ? 'Gedenk wie ons zijn voorgegaan' : 'Bid voor wie je liefhebt')}</b>
+            <span className="vm2-gebedonder">{gedachtenis.gedenk?.onder ?? (namenRegel || 'Schrijf de namen op van wie je wilt gedenken')}</span>
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </a>

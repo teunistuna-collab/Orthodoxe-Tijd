@@ -5,7 +5,7 @@ import { usePaginaOpen } from '../lib/paginaOpen';
 import { usePijlgebed } from '../lib/pijlgebed';
 import { KruisTeken, VastenSymbool } from './ui';
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
-import { addDays, kerkRegel, dagInfo, formatDag, hoofdletter, ymd } from '../lib/kalender';
+import { addDays, kerkRegel, dagInfo, formatDag, hoofdletter, parseYmd, ymd } from '../lib/kalender';
 import { slugVan } from '../lib/etmaal';
 import { useDienstNu, useLiturgischeDatum } from '../lib/gebedstijden';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, type HtcLezingRef } from '../lib/htc';
@@ -26,6 +26,7 @@ import { useOnzeHeiligen } from '../lib/onzeHeiligenOpslag';
 import { betekenisVoor } from '../lib/betekenisVanVandaag';
 import { STATUS_TEKST, lezingTekst, psalterlezingen, type Psalterlezing } from '../lib/psalterlezing';
 import { useGedachtenis } from '../lib/gedachtenisOpslag';
+import { gedenkdagenOp, gedenkTitel } from '../lib/gedachtenis';
 import './Vandaag.css';
 import DonkerKnop from './DonkerKnop';
 
@@ -135,7 +136,9 @@ export default function Vandaag() {
   const namen = useGedachtenis();
   // Gedachtenis: de namen zelf, op zaterdag (dag van de ontslapenen) de ontslapenen voorop
   const zaterdag = dag.weekdag === 6;
-  const gedachtenis = { namen: [...namen].sort((a, b) => Number((a.lijst === 'ontslapenen') !== zaterdag) - Number((b.lijst === 'ontslapenen') !== zaterdag)).map((n) => n.naam), zaterdag };
+  // Gedenkdagen van ontslapenen (spec 2026-12-15-gedenkdagen): 3e, 9e, 40e dag, jaardag en zielenzaterdag
+  const gedenk = gedenkTitel(gedenkdagenOp(parseYmd(dag.ymd), namen));
+  const gedachtenis = { namen: [...namen].sort((a, b) => Number((a.lijst === 'ontslapenen') !== zaterdag) - Number((b.lijst === 'ontslapenen') !== zaterdag)).map((n) => n.naam), zaterdag, gedenk };
   const mobielKaarten = (
     <VandaagMobiel
       cyclus={thema?.cyclus ?? null}

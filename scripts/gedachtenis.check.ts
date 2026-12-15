@@ -1,7 +1,8 @@
 // Controle van de gedachtenislijst (lib/gedachtenis.ts; spec docs/superpowers/specs/2026-12-08-gedachtenislijst-design.md):
 // de brontekst, het invullen van de namen en het opschonen van de opslag. Draaien: npm run check:gedachtenis
 import assert from 'node:assert/strict';
-import { MAX_NAMEN, brontekst, samenvoegen, schoonNamen, vulGebed, type Groep, type Lijst, type Naam } from '../src/lib/gedachtenis';
+import { MAX_NAMEN, brontekst, gedenkdagenOp, gedenkTitel, samenvoegen, schoonNamen, vulGebed, type Groep, type Lijst, type Naam } from '../src/lib/gedachtenis';
+import { utc } from '../src/lib/kalender';
 
 const N = (id: string, lijst: Lijst, groep: Groep, naam: string, notitie = ''): Naam => ({ id, lijst, groep, naam, notitie });
 
@@ -69,5 +70,40 @@ assert.equal(lang.notitie.length, 80);
 assert.deepEqual(schoonNamen([N('1', 'levenden', 'ouders', 'A'), N('1', 'levenden', 'ouders', 'B')]).map((n) => n.naam), ['A']);
 // Hoogstens 100
 assert.equal(schoonNamen(Array.from({ length: 150 }, (_, i) => N(String(i), 'levenden', 'vrienden', `N${i}`))).length, MAX_NAMEN);
+
+// Gedenkdagen (spec 2026-12-15-gedenkdagen-design.md)
+const O = (id: string, naam: string, sterfdag?: string): Naam => ({ ...N(id, 'ontslapenen', 'familie', naam), ...(sterfdag ? { sterfdag } : {}) });
+const op = (y: number, m: number, d: number, n: Naam[]) => gedenkdagenOp(utc(y, m, d), n).map((g) => ('naam' in g ? `${g.soort}:${g.naam}` : g.soort));
+const maria = O('m', 'Maria', '2026-12-30');
+assert.deepEqual(op(2026, 12, 30, [maria]), []); // sterfdag zelf
+assert.deepEqual(op(2027, 1, 1, [maria]), ['3e:Maria']); // over de jaargrens
+assert.deepEqual(op(2027, 1, 7, [maria]), ['9e:Maria']);
+assert.deepEqual(op(2027, 2, 7, [maria]), ['40e:Maria']);
+assert.deepEqual(op(2027, 12, 30, [maria]), ['jaardag:Maria']);
+assert.deepEqual(op(2031, 12, 30, [maria]), ['jaardag:Maria']);
+const schrikkel = O('s', 'Jan', '2024-02-29');
+assert.deepEqual(op(2025, 2, 28, [schrikkel]), ['jaardag:Jan']);
+assert.deepEqual(op(2028, 2, 29, [schrikkel]), ['jaardag:Jan']);
+assert.deepEqual(op(2028, 2, 28, [schrikkel]), []);
+// Levenden tellen niet mee
+assert.deepEqual(gedenkdagenOp(utc(2027, 1, 1), [{ ...N('l', 'levenden', 'vrienden', 'Petrus'), sterfdag: '2026-12-30' }]), []);
+// Zielenzaterdag: Pascha 2027 = 2 mei; vleesdervingszaterdag = Pascha - 57 = 6 maart 2027; Pinksterzaterdag = Pascha + 48
+assert.deepEqual(op(2027, 3, 6, [O('z', 'Anna')]), ['zielenzaterdag']);
+assert.deepEqual(op(2027, 3, 6, []), []); // geen ontslapenen
+assert.deepEqual(op(2027, 6, 19, [O('z', 'Anna')]), ['zielenzaterdag']);
+// Titels
+assert.equal(gedenkTitel([]), null);
+assert.deepEqual(gedenkTitel([{ soort: '40e', naam: 'Maria' }]), { titel: '40e dag van Maria', onder: 'Bid voor de zielenrust' });
+assert.deepEqual(gedenkTitel([{ soort: 'jaardag', naam: 'Maria' }]), { titel: 'Jaardag van Maria', onder: 'Bid voor de zielenrust' });
+assert.deepEqual(gedenkTitel([{ soort: '3e', naam: 'Maria' }, { soort: '9e', naam: 'Jan' }]), { titel: 'Gedenkdag van Maria en Jan', onder: 'Bid voor de zielenrust' });
+assert.deepEqual(gedenkTitel([{ soort: 'zielenzaterdag' }]), { titel: 'Zielenzaterdag', onder: 'Gedenk al je ontslapenen' });
+assert.deepEqual(gedenkTitel([{ soort: 'zielenzaterdag' }, { soort: '3e', naam: 'Maria' }]), { titel: '3e dag van Maria', onder: 'Zielenzaterdag · bid voor de zielenrust' });
+// Opschonen van de sterfdag
+const schoon = (x: object) => schoonNamen([{ id: 'a', lijst: 'ontslapenen', groep: 'familie', naam: 'X', notitie: '', ...x }])[0];
+assert.equal(schoon({ sterfdag: '2026-11-03' }).sterfdag, '2026-11-03');
+assert.equal(schoon({ sterfdag: '2026-02-30' }).sterfdag, undefined);
+assert.equal(schoon({ sterfdag: '2999-01-01' }).sterfdag, undefined);
+assert.equal(schoon({ sterfdag: 'gisteren' }).sterfdag, undefined);
+assert.equal(schoonNamen([{ id: 'b', lijst: 'levenden', groep: 'vrienden', naam: 'Y', notitie: '', sterfdag: '2026-11-03' }])[0].sterfdag, undefined);
 
 console.log('check:gedachtenis in orde');
