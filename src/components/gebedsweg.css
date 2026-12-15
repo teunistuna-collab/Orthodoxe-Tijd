@@ -81,8 +81,8 @@
 /* Bid kort: de tekst onderaan op het beeld; bij lange tekst gewoon vanaf boven te scrollen (geen flex-end, zelfde reden) */
 /* Bid kort (14-12-2026): eigen gebedshoek, eerst met gedoofde kaarsen; bij de eerste stap gaan ze zacht aan (::before),
    daarna branden ze meteen (is-aan). Dezelfde opbouw als de gebedshoek van de gedachtenislijst (gedachtenis.css). */
-.gw.is-kort.gw-kort, .gw.is-kort.gw-kort::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/bidden/kort-uit.webp') center top / cover no-repeat, #150b06; }
-.gw.is-kort.gw-kort::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/bidden/kort-aan.webp'); opacity: 0; pointer-events: none; }
+.gw.is-kort.gw-kort, .gw.is-kort.gw-kort::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/bidden/kort-uit.webp') center top / cover no-repeat, #150b06; }
+.gw.is-kort.gw-kort::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/bidden/kort-aan.webp'); opacity: 0; pointer-events: none; }
 .gw.is-kort.gw-kort.is-aan::before { opacity: 1; }
 .gw.is-kort.gw-kort.is-ontsteek::before { animation: gw-ontsteek 1.6s ease-out .3s forwards; }
 @keyframes gw-ontsteek { to { opacity: 1; } }
@@ -157,3 +157,9 @@
 
 /* Bladeren in het gebed (10-12-2026): horizontaal vegen is voor de stappen, verticaal scrollen blijft (lib/bladeren.ts) */
 .gw-bid .gw-vlak { touch-action: pan-y pinch-zoom; }
+
+/* Leesbaarheid in de gebedshoek (15-12-2026): lange gebeden lopen tot over de foto met brandende kaarsen. De foto is in het
+   midden iets donkerder (40 %: .5) en de lichte tekst krijgt een zachte donkere rand, zodat hij ook op vlammen en goud leest. */
+.gw.is-kort .gw-vlak :is(.gw-gebed, .gw-groot, h1, .gw-rubriek) { text-shadow: 0 1px 2px rgba(10, 5, 2, .9), 0 0 14px rgba(10, 5, 2, .75); }
+/* De kop krijgt focus na bladeren (voor schermlezers), maar is geen bedieningselement: geen focuskader */
+.gw-bid .gw-vlak h1[tabindex="-1"]:focus { outline: none; }

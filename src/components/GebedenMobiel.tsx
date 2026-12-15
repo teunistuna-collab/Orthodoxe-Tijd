@@ -63,6 +63,9 @@ function Regel({ href, symbool, titel, onder }: { href: string; symbool: ReactNo
   );
 }
 
+// Al vrijgegeven (15-12-2026): deze gebeden zijn te lezen terwijl de rest nog uit staat (GEBEDEN_ZICHTBAAR)
+const VRIJ = ['onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf'];
+
 function Melding({ terug, titel = 'Dit gebed wordt binnenkort toegevoegd' }: { terug?: string; titel?: string }) {
   return (
     <div className="gbm-melding">
@@ -74,6 +77,9 @@ function Melding({ terug, titel = 'Dit gebed wordt binnenkort toegevoegd' }: { t
       <p className="gbm-intussen">Intussen kun je bidden met</p>
       <a className="gm-knop gbm-terug" href="#adem/bidden">Het Jezusgebed</a>
       <a className="gm-knop gbm-terug" href="#psalmen">De Psalter</a>
+      <a className="gm-knop gbm-terug" href="#gebeden/dagelijks/onze-vader">Onze Vader</a>
+      <a className="gm-knop gbm-terug" href="#gebeden/dagelijks/moeder-gods-en-maagd">Wees gegroet, Moeder Gods</a>
+      <a className="gm-knop gbm-terug" href="#gebeden/dagelijks/geloofsbelijdenis-pdf">Geloofsbelijdenis</a>
     </div>
   );
 }
@@ -169,7 +175,7 @@ export default function GebedenMobiel() {
       <Overzicht zoek={zoek} setZoek={setZoek} />
       {/* Categorieën en de leesweergave pas na vrijgave (GEBEDEN_ZICHTBAAR); daarvoor toont het overzicht de melding */}
       {GEBEDEN_ZICHTBAAR && cat && !gebedId && <Categorie cat={cat} />}
-      {GEBEDEN_ZICHTBAAR && cat && gebed && (
+      {(GEBEDEN_ZICHTBAAR || VRIJ.includes(gebed?.id ?? '')) && cat && gebed && (
         // 3. en 4. De leesweergave: licht, of donker via de avondweergave (Aa).
         <LeesWeergave className="em-laag em-lees gbm-lees" titel={gebed.titel} ondertitel="Orthodoxe gebeden" terug={`#gebeden/${cat.key}`} deelPad={`gebeden/${cat.key}/${gebed.id}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
           {gebed.tekst.split(/\n\s*\n/).map((alinea, i) => <p key={i} className="gbm-gebedstekst">{alinea}</p>)}

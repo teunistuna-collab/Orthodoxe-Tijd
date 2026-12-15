@@ -27,6 +27,8 @@ import { betekenisVoor } from '../lib/betekenisVanVandaag';
 import { STATUS_TEKST, lezingTekst, psalterlezingen, type Psalterlezing } from '../lib/psalterlezing';
 import { useGedachtenis } from '../lib/gedachtenisOpslag';
 import { gedenkdagenOp, gedenkTitel } from '../lib/gedachtenis';
+import { KORT, SAMENSTELLEN, momentVan, regelOnder } from '../lib/gebedsregel';
+import { useGebedsregel } from '../lib/gebedsregelOpslag';
 import './Vandaag.css';
 import DonkerKnop from './DonkerKnop';
 
@@ -138,6 +140,16 @@ export default function Vandaag() {
   const zaterdag = dag.weekdag === 6;
   // Gedenkdagen van ontslapenen (spec 2026-12-15-gedenkdagen): 3e, 9e, 40e dag, jaardag en zielenzaterdag
   const gedenk = gedenkTitel(gedenkdagenOp(parseYmd(dag.ymd), namen));
+  // Eigen gebedsregel (spec 2026-12-15-gebedsregel): de ochtend- of avondregel als uitnodiging, alleen als die er is en de
+  // gebeden beschikbaar zijn (lokaal altijd)
+  const gebedsregel = useGebedsregel();
+  const moment = momentVan(new Date().getHours());
+  // Zolang er niets samen te stellen valt, staat hier de korte regel van de H. Serafim
+  const regel = !SAMENSTELLEN
+    ? { href: '#gebedsregel/kort', titel: 'Korte regel van de H. Serafim', onder: regelOnder(KORT) }
+    : gebedsregel[moment].length
+      ? { href: `#gebedsregel/${moment}`, titel: `Je ${moment}gebed`, onder: regelOnder(gebedsregel[moment]) }
+      : null;
   const gedachtenis = { namen: [...namen].sort((a, b) => Number((a.lijst === 'ontslapenen') !== zaterdag) - Number((b.lijst === 'ontslapenen') !== zaterdag)).map((n) => n.naam), zaterdag, gedenk };
   const mobielKaarten = (
     <VandaagMobiel
@@ -172,6 +184,7 @@ export default function Vandaag() {
       weekthema={`${hoofdletter(kerkDag.weekdagNaam)} · ${WEEKTHEMAS[kerkDag.weekdag].titel}`}
       psalter={psalter}
       gedachtenis={gedachtenis}
+      regel={regel}
     />
   );
   const lezingRij = (l: HtcLezingRef, i: number) => {

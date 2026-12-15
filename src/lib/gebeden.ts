@@ -53,6 +53,30 @@ en vergeef ons onze schulden, zoals ook wij onze schuldenaren vergeven.
 En leid ons niet in verzoeking, maar verlos ons van den boze.`,
   },
   {
+    // Los gebed (15-12-2026), letterlijk zoals het in de inleidende gebeden hierboven staat
+    id: 'onze-vader',
+    titel: 'Onze Vader',
+    wanneer: 'Het gebed dat de Heer ons leerde',
+    bron: BRON,
+    categorie: 'dagelijks',
+    tekst: `Onze Vader, Die in de hemelen zijt,
+Uw Naam worde geheiligd,
+Uw Koninkrijk kome,
+Uw wil geschiede, zoals in de hemel, zo ook op aarde.
+Geef ons heden ons dagelijks brood,
+en vergeef ons onze schulden, zoals ook wij onze schuldenaren vergeven.
+En leid ons niet in verzoeking, maar verlos ons van den boze.`,
+  },
+  {
+    // Aangeleverd door de gebruiker (15-12-2026), letterlijk
+    id: 'moeder-gods-en-maagd',
+    titel: 'Wees gegroet, Moeder Gods',
+    wanneer: 'De groet van de engel aan de Moeder Gods',
+    bron: 'Aangeleverd (15-12-2026)',
+    categorie: 'dagelijks',
+    tekst: `Moeder Gods en Maagd, verheug U, Maria, vol van genade, de Heer is met U. Gezegend zijt Gij onder de vrouwen en gezegend is de vrucht van uw schoot, want Gij hebt de Redder van onze zielen gebaard.`,
+  },
+  {
     id: 'morgengebeden-pdf',
     titel: 'Morgengebeden',
     wanneer: 'Bij het ontwaken, vóór de ikonen',
@@ -125,7 +149,7 @@ dan zal men kalveren op Uw altaar offeren.`,
     titel: 'Geloofsbelijdenis',
     wanneer: 'In de gebedsregel en in de Liturgie',
     bron: BRON,
-    categorie: 'liturgisch',
+    categorie: 'dagelijks',
     tekst: `Ik geloof in één God: de almachtige Vader, Schepper van hemel en aarde, van al het zichtbare en onzichtbare.
 
 En in één Heer, Jezus Christus, de eniggeboren Zoon van God, geboren uit de Vader, vóór alle eeuwen.

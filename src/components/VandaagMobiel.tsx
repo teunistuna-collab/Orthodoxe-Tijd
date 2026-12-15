@@ -96,10 +96,12 @@ export interface VandaagMobielProps {
   /** De kathisma's van vandaag (lib/psalterlezing.ts) */
   psalter: { metten: string; vespers: string; href: string };
   /** Eigen namen (Gedachtenis), op zaterdag de ontslapenen voorop */
+  /** Eigen gebedsregel van dit moment (lib/gebedsregel.ts); null als er geen is */
+  regel: { href: string; titel: string; onder: string } | null;
   gedachtenis: { namen: string[]; zaterdag: boolean; /** Gedenkdag van een ontslapene of zielenzaterdag (lib/gedachtenis.ts) */ gedenk: { titel: string; onder: string } | null };
 }
 
-export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus, tropaar, weekthema, psalter, gedachtenis }: VandaagMobielProps) {
+export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus, tropaar, weekthema, psalter, gedachtenis, regel }: VandaagMobielProps) {
   const refs = (lezingen.lijst ?? []).slice(0, 2);
   const tropaarSoort = tropaar?.soort.replace(/^Tropaar( · |$)/, '');
   // De namen zelf in plaats van aantallen (11-12-2026): drie namen, daarna "en N anderen"
@@ -252,6 +254,17 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </a>
+        {/* Eigen gebedsregel (15-12-2026): een uitnodiging, geen taak; alleen als er voor dit moment een regel is */}
+        {regel && (
+          <a className="vm2-gebedrij" href={regel.href}>
+            <span className="vm2-gebedtekst">
+              <h2 className="vm2-gebedlabel">Gebedsregel</h2>
+              <b className="vm2-gebedtitel">{regel.titel}</b>
+              <span className="vm2-gebedonder">{regel.onder}</span>
+            </span>
+            <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
+          </a>
+        )}
       </div>
 
       {/* Tropaar van de dag (10-12-2026): boven de periode, de tekst zelf om te bidden; alleen als er een tropaar is */}

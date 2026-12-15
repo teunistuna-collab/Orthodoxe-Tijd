@@ -4,6 +4,7 @@ import { naamVan, slugVan } from '../lib/etmaal';
 import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
 import { communieTitel, heeftInhoud } from '../lib/communie';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
+import { SAMENSTELLEN } from '../lib/gebedsregel';
 import { Sierlijn } from './MobielLaag';
 import './bidden.css';
 import DonkerKnop from './DonkerKnop';
@@ -29,6 +30,8 @@ const REGELS: Regel[] = [
   // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
   ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
   // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
+  // Tot de gebeden zijn vrijgegeven alleen de korte regel van de H. Serafim (lib/gebedsregel.ts, SAMENSTELLEN)
+  { href: '#gebedsregel', titel: 'Mijn gebedsregel', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/bidden/kort-aan.webp', positie: '50% 40%' },
   ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Morgen, avond, maaltijd en akathisten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
 ];
 

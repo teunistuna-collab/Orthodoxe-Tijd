@@ -30,8 +30,8 @@
 /* Gebedsscherm (zoals Bid kort): de gebedshoek van de gebruiker (8-12-2026), eerst met gedoofde kaarsen. "Steek de kaarsen
    aan" laat de foto met brandende kaarsen (::before, dezelfde opbouw) zacht invloeien; de tekst staat onderaan op het
    donkere deel, zoals bij Bid kort. */
-.gw.is-kort.gd-bid, .gw.is-kort.gd-bid::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-uit.webp') center top / cover no-repeat, #150b06; }
-.gw.is-kort.gd-bid::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-aan.webp'); opacity: 0; transition: opacity 1.6s ease-out; pointer-events: none; }
+.gw.is-kort.gd-bid, .gw.is-kort.gd-bid::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-uit.webp') center top / cover no-repeat, #150b06; }
+.gw.is-kort.gd-bid::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-aan.webp'); opacity: 0; transition: opacity 1.6s ease-out; pointer-events: none; }
 .gw.is-kort.gd-bid.is-aan::before { opacity: 1; }
 /* Aanwijzingen op de donkere gebedshoek in het lichtere rood van de nachtweergave (gebedsweg.css) */
 .gw.is-kort.gd-bid { --pm-rood: #d0685a; }
@@ -94,3 +94,26 @@
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 0 0 1px rgba(184, 145, 63, .5); color: #2b1d12; }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button[aria-pressed="true"] { box-shadow: none; }
 .gd-lijstkeuze:not(.gd-groepkeuze)::before { background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 0 0 1px rgba(184, 145, 63, .5); }
+
+/* Persoonlijke gebedsregel (Gebedsregel.tsx, 15-12-2026): zelfde onderdelen als de gedachtenislijst */
+.gr-zin { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.5; color: #4a3826; }
+.gr .oh-veld { grid-template-columns: minmax(0, 1fr); margin: 12px 0 8px; }
+.gr .oh-veld select { width: 100%; min-width: 0; }
+.gr .gr-rij .gd-naam { flex: 1; }
+#top#top#top#top#top#top#top#top#top .gr .gr-icoon { justify-content: center; width: 44px; padding: 0; }
+.gr .gr-icoon svg { width: 20px; height: 20px; }
+.gr .gr-icoon:disabled { opacity: .3; }
+.gd-lijstkeuze.gr-aantallen { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 180px; margin: 8px 0 0; }
+#top#top#top#top#top#top#top#top#top .gd-bid .gr-stap .gw-gebed { text-align: left; }
+.gr-titel { margin: 0 0 16px; font-family: var(--font-lees); font-size: 24px; font-weight: 500; text-align: center; }
+.gr-aantal a { text-decoration: underline; text-underline-offset: 3px; }
+html.donker #top#top#top#top#top#top#top#top#top :is(.gr-zin) { color: #d8c8a8 !important; }
+/* Gebedsregel na ontwerpreview (15-12-2026): kopjes zoals Bidden/Ontdek, Wijzig-modus, melding met Terugzetten */
+.gr-kop { display: flex; align-items: center; gap: 8px; }
+.gr-kop .ov-label { flex: 1; min-width: 0; }
+#top#top#top#top#top#top#top#top#top .gr .gr-wijzig { margin-top: 14px; }
+#top#top#top#top#top#top#top#top#top .gr .gr-weg { margin-left: 16px; }
+.gr-melding:empty { display: none; }
+.gr-melding { position: fixed; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 420px; margin: 0 auto; padding: 8px 8px 8px 16px; border-radius: 12px; background: #2c180f; color: #f4e6c8; font-family: var(--font-lees); font-size: 16px; box-shadow: 0 6px 20px rgba(30, 15, 5, .35); }
+.gr-melding button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: #e8b54f; font: inherit; font-weight: 600; }
+.gbm-lees .am-lees-onder a { text-decoration: underline; text-underline-offset: 3px; } /* "Weinig tijd? Bid de korte regel" */
