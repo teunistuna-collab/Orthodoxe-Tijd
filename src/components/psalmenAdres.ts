@@ -30,6 +30,9 @@ export const leesPlek = () => {
 export const kathismaPad = (k: Kathisma | null, s?: KathismaStap, datum?: string | null) =>
   `#psalmen/kathisma${k ? `/${k.nr}` : ''}${k && s ? `/${s.deel}/${s.psalm}` : ''}${datum ? `?datum=${datum}` : ''}`;
 
+/** De pagina na een stase (#psalmen/kathisma/3/na/1): wat na de psalmen van die stase gezegd wordt */
+export const naStasePad = (k: Kathisma, deel: number, datum?: string | null) => `#psalmen/kathisma/${k.nr}/na/${deel}${datum ? `?datum=${datum}` : ''}`;
+
 /** "Psalm 18" of "Psalm 118, verzen 73–131" */
 export const stukNaam = (s: KathismaStuk) => `Psalm ${s.psalm}${s.vanVers ? `, verzen ${s.vanVers}–${s.totVers}` : ''}`;
 export const NIET_BESCHIKBAAR = 'Tekst nog niet beschikbaar';

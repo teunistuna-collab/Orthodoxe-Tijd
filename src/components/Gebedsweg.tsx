@@ -6,7 +6,7 @@ import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { AANBIDDING, SLOTGEBED, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot } from '../lib/gebedsweg';
+import { AANBIDDING, SLOTGEBED, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
@@ -17,8 +17,10 @@ import { useSchermAan } from '../lib/schermAan';
 import { Gebedsregels } from './AdemMobiel';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { PsalmMiniatuur, Verzen } from './PsalterMobiel';
-import { useHexaPsalm, type HexaStrofe } from '../lib/hexapsalm';
+import { useHexaPsalm } from '../lib/hexapsalm';
+import HexaStrofen from './HexaStrofen';
 import { heeftOpname, speel } from '../lib/speler';
+import { NA_STASE, SLOT_PSALMEN, alsGebed } from '../lib/psalmSlot';
 import { LuisterKnop } from './Speler';
 import { SIERKRUIS } from './symbolen';
 import './gebedsweg.css';
@@ -73,7 +75,11 @@ export default function Gebedsweg({ d, pad, terug, slim, extra }: { d: ServiceMa
   if (weg === 'einde') return <Afsluiting d={d} nacht={nacht} terug={terug} />;
   if (weg === 'kort' || weg === 'heel') {
     if (!delen) return null; // het uurbestand laadt nog (kort)
-    const stappen: Array<Onderdeel | KortStap> = weg === 'kort' ? kortVan(d, delen) : delen.filter((o) => o.beschikbaar);
+    const beschikbaar: Array<Onderdeel | KortStap | PsalmSlotStap> = delen.filter((o) => o.beschikbaar);
+    // Kleine uren: na de derde psalm een eigen pagina met het slot van de psalmen (lib/psalmSlot.ts)
+    const slotNa = metPsalmenSlot(d) ? psalmSlotStap(delen) : -1;
+    if (slotNa >= 0) beschikbaar.splice(slotNa + 1, 0, { soort: 'psalmslot' });
+    const stappen: Array<Onderdeel | KortStap | PsalmSlotStap> = weg === 'kort' ? kortVan(d, delen) : beschikbaar;
     const i = stapIndex(n, stappen.length);
     if (i === null) return <Doorsturen adres={bidPad(slug)} />;
     // Kort sluit met Amen direct af (terug naar waar je vandaan kwam); het hele uur eindigt met de afsluiting
@@ -199,7 +205,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
 }
 
 // 2. Bidden: één onderdeel, niets anders
-function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg: 'kort' | 'heel'; stap: Onderdeel | KortStap; i: number; aantal: number; nacht: boolean; amen: string }) {
+function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg: 'kort' | 'heel'; stap: Onderdeel | KortStap | PsalmSlotStap; i: number; aantal: number; nacht: boolean; amen: string }) {
   useSchermAan(true);
   const lees = useLeesvoorkeur();
   const slug = slugVan(d);
@@ -255,12 +261,16 @@ export function Aanbidding() {
   );
 }
 
-export function Slotgebed() {
+/** Bid kort van een gebedsuur (15-12-2026): eerst wat na de psalmen gezegd wordt (lib/psalmSlot.ts, zoals na stase 1 en 2),
+ *  dan de slotbede van het slotgebed */
+const SLOT_KORT = [...alsGebed(NA_STASE), SLOTGEBED[SLOTGEBED.length - 1]];
+
+export function Slotgebed({ delen = SLOTGEBED }: { delen?: { regels: string[]; herhaal?: string }[] }) {
   return (
     <>
       <h1 className="sr-only" tabIndex={-1}>Slotgebed</h1>
-      {SLOTGEBED.map((a) => (
-        <p key={a.regels[0]} className="gw-gebed gw-slot">
+      {delen.map((a, k) => (
+        <p key={k} className="gw-gebed gw-slot">
           {a.regels.map((r, i) => (
             <span key={r}>
               {r}
@@ -273,7 +283,18 @@ export function Slotgebed() {
   );
 }
 
-function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap; d: ServiceMapping }) {
+/** Eigen pagina na de drie psalmen van een klein uur */
+type PsalmSlotStap = { soort: 'psalmslot' };
+
+function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap | PsalmSlotStap; d: ServiceMapping }) {
+  if (stap.soort === 'psalmslot')
+    return (
+      <>
+        <h1 className="gw-titel" tabIndex={-1}>Na de psalmen</h1>
+        <Sierlijn />
+        <HexaStrofen strofen={SLOT_PSALMEN} />
+      </>
+    );
   if (stap.soort === 'kernvers')
     return (
       <>
@@ -281,7 +302,7 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap; d: ServiceMapping
         <Kernvers kernvers={stap.kernvers} />
       </>
     );
-  if (stap.soort === 'slotgebed') return <Slotgebed />;
+  if (stap.soort === 'slotgebed') return <Slotgebed delen={SLOT_KORT} />;
   if (stap.soort === 'aanbidding') return <Aanbidding />;
   if (stap.soort === 'psalm') return <PsalmStap nr={stap.nr} titel={stap.titel} d={d} />;
   if (stap.soort === 'hexapsalm') return <HexapsalmStap nr={stap.nr} d={d} />;
@@ -303,30 +324,6 @@ export function Jezusgebed() {
       <p className="gw-groot"><Gebedsregels tekst={vorm.tekst} /></p>
       <p className="gw-noot">Bid het in stilte</p>
     </>
-  );
-}
-
-/** Strofen van de Hexapsalm: de tekst in de gewone psalmopmaak, liturgische aanwijzingen ("(3x)", "en nogmaals:",
- *  "Eer … Nu en …") kleiner en in rood, zodat ze niet hardop worden gelezen. */
-function HexaStrofen({ strofen }: { strofen: HexaStrofe[] }) {
-  return (
-    <div className="pm-verzen lees-tekst gw-hexa">
-      {strofen.map((s, i) => (
-        // De rode beginletter alleen bij een strofe die met tekst begint, niet bij een aanwijzing
-        <div key={i} className={`pm-vers${s.regels[0]?.rubriek ? '' : ' met-initiaal'}`}>
-          <p>
-            {s.regels.map((r, j) => (
-              <span key={j} className={r.inspring ? 'is-in' : undefined}>
-                {r.rubriek && <span className="gw-rubriek">{r.rubriek}</span>}
-                {r.rubriek && r.tekst && ' '}
-                {r.tekst}
-                {r.na && <span className="gw-rubriek"> {r.na}</span>}
-              </span>
-            ))}
-          </p>
-        </div>
-      ))}
-    </div>
   );
 }
 

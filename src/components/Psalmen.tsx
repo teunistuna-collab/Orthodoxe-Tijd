@@ -21,7 +21,7 @@ import './Vandaag.css';
 import './ontwerp.css';
 import './psalmen-knoppen.css';
 import { useMobiel } from '../lib/desktop';
-import { PsalmMiniatuur, PsalterBanner, PsalterGeheel, PsalterKathisma, PsalterLezer, PsalterOverzicht, PsalterRooster, PsalterVandaag, VerderLezen } from './PsalterMobiel';
+import { PsalmMiniatuur, PsalterBanner, PsalterGeheel, PsalterKathisma, PsalterLezer, PsalterNaStase, PsalterOverzicht, PsalterRooster, PsalterVandaag, VerderLezen } from './PsalterMobiel';
 import { LuisterLijstKnop } from './Speler';
 import { KATHISMA_UITLEG } from './psalmenAdres';
 import { LAATST, LEESPLEK, NIET_BESCHIKBAAR, kathismaPad, leesLaatst, leesPlek, stukNaam } from './psalmenAdres';
@@ -68,13 +68,14 @@ const psalmUitHash = () => {
 // Een onbekend kathisma geeft het overzicht; een psalm die niet bij dat deel hoort het kathisma zelf.
 // Met ?datum=2026-10-17 (vanaf Vandaag en het etmaal) toont "Per kathisma" de psalterlezing van die datum; zonder: vandaag.
 const kathismaUitHash = () => {
-  const m = /^#psalmen\/kathisma(?:\/(\d+)(?:\/(\d)\/(\d+)|\/(geheel))?)?(?:\?datum=(\d{4}-\d{2}-\d{2}))?$/.exec(window.location.hash);
+  const m = /^#psalmen\/kathisma(?:\/(\d+)(?:\/(\d)\/(\d+)|\/(geheel)|\/na\/([123]))?)?(?:\?datum=(\d{4}-\d{2}-\d{2}))?$/.exec(window.location.hash);
   if (!m) return null;
   const k = KATHISMATA[Number(m[1]) - 1] ?? null;
   const i = k ? kathismaStappen(k).findIndex((s) => s.deel === Number(m[2]) && s.psalm === Number(m[3])) : -1;
-  const datum = m[5] && ymd(parseYmd(m[5])) === m[5] ? m[5] : null;
+  const datum = m[6] && ymd(parseYmd(m[6])) === m[6] ? m[6] : null;
   // #psalmen/kathisma/3/geheel: het hele kathisma doorlopend (alleen op mobiel; op het web de delen)
-  return { k, i: i >= 0 ? i : null, datum, geheel: !!k && !!m[4] };
+  // #psalmen/kathisma/3/na/1: de pagina na stase 1 (lib/psalmSlot.ts)
+  return { k, i: i >= 0 ? i : null, datum, geheel: !!k && !!m[4], na: k && m[5] ? Number(m[5]) : null };
 };
 const bevat = (l: Lezing, nr: number): boolean => (l.soort === 'keuze' ? l.opties.some((o) => bevat(o, nr)) : l.soort !== 'polyeleos' && l.nr === nr);
 const datumTekst = (d: string) => `${WEEKDAGEN[parseYmd(d).getUTCDay()]} ${formatDag(parseYmd(d))} ${parseYmd(d).getUTCFullYear()}`;
@@ -83,7 +84,7 @@ const datumTekst = (d: string) => `${WEEKDAGEN[parseYmd(d).getUTCDay()]} ${forma
 // zet de onthouden scrollpositie terug; dieper (een kathisma openen) brengt de tabbladen in beeld.
 const diepte = (adres: string) => {
   const h = adres.split('?')[0];
-  return /^#psalmen\/(\d+|kathisma\/\d+\/\d\/\d+)(\/|$)/.test(h) ? 2 : /^#psalmen\/kathisma\/\d+$/.test(h) ? 1 : 0;
+  return /^#psalmen\/(\d+|kathisma\/\d+\/\d\/\d+|kathisma\/\d+\/na\/\d)(\/|$)/.test(h) ? 2 : /^#psalmen\/kathisma\/\d+$/.test(h) ? 1 : 0;
 };
 
 export default function Psalmen({ actief }: { actief: boolean }) {
@@ -225,6 +226,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
       const psalm = kathismaStappen(kat.k)[kat.i].psalm;
       return <PsalterLezer key={`k${kat.k.nr}-${kat.i}`} nr={psalm} vers={null} tekst={teksten?.[psalm]} laadFout={laadFout} kathisma={{ k: kat.k, i: kat.i, datum: kat.datum }} />;
     }
+    if (kat?.k && kat.na) return <PsalterNaStase k={kat.k} deel={kat.na} datum={kat.datum} />;
     if (kat?.k && kat.geheel) return <PsalterGeheel k={kat.k} teksten={teksten} laadFout={laadFout} datum={kat.datum} />;
     if (kat?.k) return <PsalterKathisma k={kat.k} datum={kat.datum} />;
     if (kat) return <PsalterOverzicht teksten={teksten} />;

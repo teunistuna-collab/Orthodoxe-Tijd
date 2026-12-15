@@ -10,10 +10,13 @@ import { kathismaLijst } from '../lib/speler';
 import { vorigeAdres } from '../lib/vorigAdres';
 import { rustig } from '../lib/sluiten';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
-import { KATHISMA_UITLEG, LEESPLEK, NIET_BESCHIKBAAR, UIT_EIGEN_PSALTER, kathismaPad, leesPlek, stukNaam } from './psalmenAdres';
+import { KATHISMA_UITLEG, LEESPLEK, NIET_BESCHIKBAAR, UIT_EIGEN_PSALTER, kathismaPad, naStasePad, leesPlek, stukNaam } from './psalmenAdres';
 import { useApp } from '../lib/context';
 import Psalterlezing from './Psalterlezing';
 import { SIERKRUIS } from './symbolen';
+import HexaStrofen from './HexaStrofen';
+import { NA_STASE, SLOT_PSALMEN } from '../lib/psalmSlot';
+import './gebedsweg.css';
 import './psalter-mobiel.css';
 
 // Het Psalter op mobiel (< 768 px), volgens de goedgekeurde mock-up (07-psalter), met de bestaande adressen:
@@ -423,8 +426,10 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
   // Buiten een kathisma bladeren naar de dichtstbijzijnde psalm met tekst (geen lege pagina's)
   const vorigeMetTekst = PSALMEN.slice(0, nr - 1).reverse().find((p) => p.hasText);
   const volgendeMetTekst = PSALMEN.slice(nr).find((p) => p.hasText);
-  const vorige = kathisma ? (i > 0 ? kathismaPad(kathisma.k, stappen[i - 1], kathisma.datum) : kathismaPad(kathisma.k, undefined, kathisma.datum)) : vorigeMetTekst ? `#psalmen/${vorigeMetTekst.septuagintNumber}` : null;
-  const volgende = kathisma ? (i < stappen.length - 1 ? kathismaPad(kathisma.k, stappen[i + 1], kathisma.datum) : kathismaPad(kathisma.k, undefined, kathisma.datum)) : volgendeMetTekst ? `#psalmen/${volgendeMetTekst.septuagintNumber}` : null;
+  // Binnen een kathisma: na de laatste psalm van een stase eerst de pagina na die stase (PsalterNaStase)
+  const eindeStase = !!stap && (i === stappen.length - 1 || stappen[i + 1].deel !== stap.deel);
+  const vorige = kathisma ? (i > 0 ? (stappen[i - 1].deel !== stap!.deel ? naStasePad(kathisma.k, stappen[i - 1].deel, kathisma.datum) : kathismaPad(kathisma.k, stappen[i - 1], kathisma.datum)) : kathismaPad(kathisma.k, undefined, kathisma.datum)) : vorigeMetTekst ? `#psalmen/${vorigeMetTekst.septuagintNumber}` : null;
+  const volgende = kathisma ? (eindeStase ? naStasePad(kathisma.k, stap!.deel, kathisma.datum) : kathismaPad(kathisma.k, stappen[i + 1], kathisma.datum)) : volgendeMetTekst ? `#psalmen/${volgendeMetTekst.septuagintNumber}` : null;
   // Kwam je vanuit Etmaal (een psalm van een gebedsuur), dan gaat Terug daarheen terug.
   const [herkomst] = useState(() => (vorigeAdres().startsWith('#etmaal') ? vorigeAdres() : null));
   const terug = kathisma ? kathismaPad(kathisma.k, undefined, kathisma.datum) : herkomst ?? '#psalmen';
@@ -463,10 +468,43 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
         )}
         <span className="pm-blader-nr">Psalm {nummer(psalm)}</span>
         {volgende ? (
-          <a href={volgende} className="is-volgende" onClick={bladerKlik('volgende')}>{kathisma && i === stappen.length - 1 ? 'Einde kathisma' : 'Volgende psalm'} <ChevronRight aria-hidden="true" /></a>
+          <a href={volgende} className="is-volgende" onClick={bladerKlik('volgende')}>{eindeStase ? 'Verder' : 'Volgende psalm'} <ChevronRight aria-hidden="true" /></a>
         ) : (
           <span />
         )}
+      </nav>
+    </Laag>
+  );
+}
+
+/** De pagina na een stase binnen een kathisma (#psalmen/kathisma/3/na/1): na stase 1 en 2 "Na de stase", na stase 3 het
+ *  slot (lib/psalmSlot.ts). Bladeren: terug naar de laatste psalm van de stase, verder naar de volgende stase of het einde. */
+export function PsalterNaStase({ k, deel, datum }: { k: Kathisma; deel: number; datum: string | null }) {
+  const stappen = kathismaStappen(k);
+  const laatste = deel === k.delen.length;
+  const vorige = kathismaPad(k, stappen.filter((s) => s.deel === deel).pop(), datum);
+  const volgende = laatste ? kathismaPad(k, undefined, datum) : kathismaPad(k, stappen.find((s) => s.deel === deel + 1), datum);
+  const vlakRef = useRef<HTMLElement | null>(null);
+  const richting = useBladerIn(vlakRef);
+  const veeg = useVeegBlader(vlakRef, vorige, volgende);
+  useLayoutEffect(() => {
+    vlakRef.current?.closest('.am-laag')?.scrollTo({ top: 0, behavior: 'instant' });
+  }, [deel]);
+  return (
+    <Laag className={`am-lees pm-lees${richting ? ' is-blader' : ''}`} label={`Kathisma ${k.nr}, na stase ${deel}`}>
+      <LeesKop terug={kathismaPad(k, undefined, datum)} titel={`Kathisma ${k.nr}`} deelPad={`psalmen/kathisma/${k.nr}/na/${deel}`} />
+      <article ref={vlakRef} className="pm-lees-vlak lees-vlak" {...veeg}>
+        <header className="pm-lees-kop">
+          <p className="pm-context">Kathisma {k.nr} · Stasis {deel}</p>
+          <h1 className="pm-nummer pm-nummer-tekst" tabIndex={-1}>{laatste ? 'Slot' : 'Na de stase'}</h1>
+          <Sierlijn />
+        </header>
+        <HexaStrofen strofen={laatste ? SLOT_PSALMEN : NA_STASE} />
+      </article>
+      <nav className="pm-blader" aria-label="Bladeren door het kathisma">
+        <a href={vorige} onClick={bladerKlik('vorige')}><ChevronLeft aria-hidden="true" /> Vorige psalm</a>
+        <span className="pm-blader-nr">Stasis {deel}</span>
+        <a href={volgende} className="is-volgende" onClick={bladerKlik('volgende')}>{laatste ? 'Einde kathisma' : `Stasis ${deel + 1}`} <ChevronRight aria-hidden="true" /></a>
       </nav>
     </Laag>
   );
@@ -499,6 +537,8 @@ export function PsalterGeheel({ k, teksten, laadFout, datum }: { k: Kathisma; te
               </h2>
               {deel ? <Verzen verzen={deel} idVoorvoegsel={`pm-geheel-${j}`} /> : <p className="pm-melding">{!psalm.hasText || (tekst && deel === null) ? UIT_EIGEN_PSALTER : laadFout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>}
               {deel && <PsalmMiniatuur plek="onder" />}
+              {/* Na de laatste psalm van een stase: na stase 1 en 2 "Na de stase", na stase 3 het slot (lib/psalmSlot.ts) */}
+              {(j === stappen.length - 1 || stappen[j + 1].deel !== s.deel) && <HexaStrofen strofen={j === stappen.length - 1 ? SLOT_PSALMEN : NA_STASE} />}
             </section>
           );
         })}

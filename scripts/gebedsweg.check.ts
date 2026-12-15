@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { serviceConfig, slugVan } from '../src/lib/etmaal';
 import { heeftOpname } from '../src/lib/speler';
-import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, opnamesVan, metPsalmenSlot, stapIndex } from '../src/lib/gebedsweg';
+import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, opnamesVan, metPsalmenSlot, psalmSlotStap, stapIndex } from '../src/lib/gebedsweg';
 
 const uur = (titel: string) => serviceConfig.find((d) => d.title === titel)!;
 const alles = () => true;
@@ -163,5 +163,16 @@ assert.deepEqual(luisterLijst(uurMet('Zesde Uur', 'zesde-uur'), () => false, tru
 assert.equal(opnamesVan(uurMet('Zesde Uur', 'zesde-uur'), heeftOpname, true).opnames, 3);
 assert.ok(['Eerste Uur', 'Derde Uur', 'Zesde Uur', 'Negende Uur'].every((t) => metPsalmenSlot(uur(t))));
 assert.ok(!metPsalmenSlot(uur('Vespers')) && !metPsalmenSlot(uur('Metten')));
+// Bij het lezen: het slot na de derde psalm (index in de beschikbare onderdelen), of na de laatste beschikbare daarvoor
+{
+  const zesde = uurMet('Zesde Uur', 'zesde-uur');
+  const beschikbaar = zesde.filter((o) => o.beschikbaar);
+  const derde = zesde.filter((o) => o.soort === 'psalm')[2];
+  if (derde.beschikbaar) assert.equal(psalmSlotStap(zesde), beschikbaar.indexOf(derde));
+  const zonder90 = zesde.map((o) => (o.soort === 'psalm' && o.nr === 90 ? { ...o, beschikbaar: false } : o));
+  const tweede = zonder90.filter((o) => o.soort === 'psalm')[1];
+  assert.equal(psalmSlotStap(zonder90), zonder90.filter((o) => o.beschikbaar).indexOf(tweede));
+  assert.equal(psalmSlotStap(zesde.map((o) => ({ ...o, beschikbaar: false }))), -1);
+}
 
 console.log('gebedsweg: alle controles geslaagd');

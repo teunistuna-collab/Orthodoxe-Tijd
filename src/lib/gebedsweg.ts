@@ -155,6 +155,19 @@ export function luisterLijst(onderdelen: Onderdeel[], heeftOpname: (nr: number) 
   }
   return lijst;
 }
+/** Bij het lezen van een klein uur: de stap (index in de beschikbare onderdelen) waarna het slot van de psalmen staat.
+ *  Dat is de derde psalm van de vaste reeks, of de laatste beschikbare psalm daarvoor; -1 als die er niet is. */
+export function psalmSlotStap(delen: Onderdeel[]): number {
+  const beschikbaar = delen.filter((o) => o.beschikbaar);
+  let psalmen = 0;
+  let slot = -1;
+  for (const o of delen) {
+    if (o.soort !== 'psalm') continue;
+    if (o.beschikbaar) slot = beschikbaar.indexOf(o);
+    if (++psalmen === 3) return slot;
+  }
+  return -1;
+}
 /** Eerste, Derde, Zesde en Negende uur: na de drie psalmen klinkt het slotfragment. */
 export const metPsalmenSlot = (d: ServiceMapping) => ['Eerste Uur', 'Derde Uur', 'Zesde Uur', 'Negende Uur'].includes(d.title);
 
