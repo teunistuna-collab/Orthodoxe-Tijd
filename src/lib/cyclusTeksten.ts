@@ -687,7 +687,7 @@ export const VASTEN_POPUPS: Record<'wat' | 'hoe' | 'periodes' | 'betekenis', Pop
     "paragraphs": [
       "Een vastendag, in de gebruikelijke zin van het woord, is een dag waarop geen voedsel van dierlijke oorsprong wordt gebruikt: dus geen vlees, zuivel, eieren of vis, en daarnaast ook geen wijn (alcoholische dranken) en olie (plantaardige oliën en vetten). Dus wel: meelspijzen, groente, vruchten, noten en dergelijke.",
       "De algemene regel voor de Grote Vasten en voor de vasten van de Ontslaping van de Moeder Gods: op alle dagen wordt volledig gevast, behalve zaterdag en zondag, waarop wijn en olie zijn toegestaan. Het laatste geldt ook voor een aantal feestdagen van heiligen; raadpleeg hiervoor een kerkelijke kalender. In de Grote Vasten is op de feesten van de Annunciatie (Aankondiging van de Geboorte) en Palmzondag (de Intocht van de Heer in Jeruzalem) vis toegestaan.",
-      "De algemene regel voor de Apostel- en Kerstvasten: op dinsdag en donderdag zijn wijn en olie toegestaan; op maandag, woensdag en vrijdag niet; van 20 tot en met 24 december wordt volledig gevast."
+      "De algemene regel voor de Apostel- en Geboortevasten: op dinsdag en donderdag zijn wijn en olie toegestaan; op maandag, woensdag en vrijdag niet; van 20 tot en met 24 december wordt volledig gevast."
     ],
     "sections": [
       {
@@ -721,7 +721,7 @@ export const VASTEN_POPUPS: Record<'wat' | 'hoe' | 'periodes' | 'betekenis', Pop
           "Voorbereiding op Pasen (de heilige Veertigdagentijd, Grote Vasten) — begint op de maandag na de zevende zondag vóór Pasen, voorafgegaan door de week van de Melkspijzen (Boterweek, Maslenitsa) en gevolgd door de Lijdensweek. Goede Vrijdag is de dag van totale onthouding van spijzen, tot de avond.",
           "Voorbereiding op het feest van de apostelen Petrus en Paulus (Apostelvasten) — van maandag na Allerheiligen (de eerste zondag na Pinksteren) tot en met 28 juni.",
           "Voorbereiding op het feest van de Ontslaping van de Moeder Gods (Ontslapenisvasten) — 1 tot en met 14 augustus.",
-          "Voorbereiding op het feest van de Geboorte des Heren (Kerstvasten) — 15 november tot en met 24 december."
+          "Voorbereiding op het feest van de Geboorte des Heren (Geboortevasten) — 15 november tot en met 24 december."
         ]
       }
     ]

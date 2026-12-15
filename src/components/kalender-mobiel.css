@@ -170,3 +170,8 @@
 html.donker #top#top#top#top#top#top#top#top#top .km-vandaag-regel { color: #c9b896; }
 .km-cel:not(.is-gekozen):active::before { background: rgba(138, 90, 43, .16); }
 html.donker .km-cel:not(.is-gekozen):active::before { background: rgba(232, 181, 79, .16); }
+
+/* Dagpaneel: één kleur voor secundaire tekst en een kop op 22 px (15-12-2026). Alleen licht; donker heeft al één kleur. */
+html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top .km-dag :is(.km-seizoen, .km-kerkdatum, small) { color: #5d4a38; }
+html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top .km-dag .km-dagtitel { font-size: 22px; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top .km-dag .km-dagtitel { font-size: 22px; }

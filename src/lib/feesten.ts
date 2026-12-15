@@ -89,7 +89,7 @@ export const GROTE_FEESTEN: Feest[] = [
     groot: true,
     rang: 6,
     toelichting:
-      'God wordt mens in de grot van Bethlehem. Voorafgegaan door veertig dagen Kerstvasten (Filippusvasten) en de strenge vooravond. Op de gregoriaanse kalender op 25 december; op de juliaanse kalender valt de kerkelijke 25 december op 7 januari.',
+      'God wordt mens in de grot van Bethlehem. Voorafgegaan door veertig dagen Geboortevasten (Filippusvasten) en de strenge vooravond. Op de gregoriaanse kalender op 25 december; op de juliaanse kalender valt de kerkelijke 25 december op 7 januari.',
     traditie:
       'Kerstliederen (kolyadki, kalanda), kutia of sochivo (tarwe met honing) op kerstavond, de ster-optocht van kinderen; twaalf vastenvrije dagen tot Theofanie.',
     troparion:
@@ -250,11 +250,11 @@ export const OVERIGE_VASTE: Feest[] = [
   { id: 'michael', naam: 'Synaxis van de Aartsengel Michaël en alle Lichaamloze Machten', soort: 'feest', md: '11-8', rang: 5 },
   { id: 'nektarios', naam: 'H. Nektarios van Aegina', soort: 'gedachtenis', md: '11-9', rang: 3 },
   { id: 'chrysostomus', naam: 'H. Johannes Chrysostomus', soort: 'feest', md: '11-13', rang: 4 },
-  { id: 'filippus', naam: 'H. Apostel Filippus — vooravond Kerstvasten', soort: 'gedachtenis', md: '11-14', rang: 3, toelichting: 'De laatste dag vóór de Kerstvasten (daarom „Filippusvasten”).' },
+  { id: 'filippus', naam: 'H. Apostel Filippus — vooravond Geboortevasten', soort: 'gedachtenis', md: '11-14', rang: 3, toelichting: 'De laatste dag vóór de Geboortevasten (daarom „Filippusvasten”).' },
   { id: 'catharina', naam: 'H. Catharina van Alexandrië', soort: 'gedachtenis', md: '11-24', rang: 4 },
   { id: 'andreas', naam: 'H. Apostel Andreas, de eerstgeroepene', soort: 'feest', md: '11-30', rang: 4 },
   { id: 'barbara', naam: 'H. Barbara · H. Johannes Damascenus', soort: 'gedachtenis', md: '12-4', rang: 4 },
-  { id: 'nicolaas', naam: 'H. Nicolaas van Myra, wonderdoener', soort: 'feest', md: '12-6', rang: 5, toelichting: 'Sinterklaas: patroon van Amsterdam, zeelieden, kinderen en reizigers. Binnen de Kerstvasten is vis toegestaan.' },
+  { id: 'nicolaas', naam: 'H. Nicolaas van Myra, wonderdoener', soort: 'feest', md: '12-6', rang: 5, toelichting: 'Sinterklaas: patroon van Amsterdam, zeelieden, kinderen en reizigers. Binnen de Geboortevasten is vis toegestaan.' },
   { id: 'anna-ontvangenis', naam: 'Ontvangenis van de Moeder Gods door H. Anna', soort: 'gedachtenis', md: '12-9', rang: 4 },
   { id: 'spyridon', naam: 'H. Spyridon van Trimythous', soort: 'gedachtenis', md: '12-12', rang: 4 },
   { id: 'herman-alaska', naam: 'H. Herman van Alaska', soort: 'gedachtenis', md: '12-13', rang: 3 },

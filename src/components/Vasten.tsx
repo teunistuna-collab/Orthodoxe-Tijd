@@ -89,7 +89,7 @@ const PERIODE_INFO: Record<string, { label: string; href: string; linkLabel: str
   'grote-vasten': { label: 'Grote Vasten', href: '#pascha', linkLabel: 'Bekijk de Paschacyclus', beweeglijk: true },
   apostelvasten: { label: 'Apostelvasten', href: '#pascha', linkLabel: 'Bekijk de Paschacyclus', beweeglijk: true },
   dormitionvasten: { label: 'Ontslapenisvasten', href: '#jaar', linkLabel: 'Bekijk de jaarcyclus', beweeglijk: false },
-  kerstvasten: { label: 'Kerstvasten', href: '#jaar', linkLabel: 'Bekijk de jaarcyclus', beweeglijk: false },
+  kerstvasten: { label: 'Geboortevasten', href: '#jaar', linkLabel: 'Bekijk de jaarcyclus', beweeglijk: false },
 };
 
 // Medaillon per weekdag: kruis op een vastendag, opkomende zon op een vrije dag.

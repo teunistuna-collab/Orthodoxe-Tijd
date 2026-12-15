@@ -4,7 +4,7 @@
   /* Gedeelde kleuren van de hele site, ook voor vensters en het zoekvenster (die staan buiten .vg). Eén inkt voor titels
      en tekst, één gedempte kleur voor secundaire tekst, twee lijnsterktes en de kaartrand. */
   --nachtblauw: #2b1a0e;
-  --nacht-vlak: #17110d; /* venster en psalmlezer in de avondweergave */
+  --nacht-vlak: #17110d var(--nacht-beeld) center top / 100% auto repeat-y; /* venster en psalmlezer in de avondweergave: donker papyrus (15-12-2026) */
   --inkt: var(--nachtblauw);
   --papyrus: #f5e6c8;
   --ivoor: #fff2d6;

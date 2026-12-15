@@ -3,15 +3,14 @@ import type { KeyboardEvent } from 'react';
 // De gebedshoek achter het pijlgebed (#vandaag/pijlgebed) met kaarsen die je zelf aansteekt. Twee foto's van dezelfde
 // hoek: gedoofd (basis) en brandend (pijlgebed-hoek.webp). Eerst gaan de vlammen één voor één aan, van het midden naar
 // buiten (alleen het stukje brandende foto rond elke vlam, zacht uitlopend), daarna vloeit het warme licht van de hele
-// brandende foto over de hoek. Bij elk bezoek opnieuw uit. Eén SVG met de maten van de gedoofde foto (941 × 1672).
+// brandende foto over de hoek. Bij elk bezoek opnieuw uit. Eén SVG met de maten van de gedoofde foto (941 × 1536; nieuwe foto's 15-12-2026).
 
 const B = 941;
-const H = 1672;
-// Vlammen in de brandende foto (op 941 × 1672): midden x, boven- en onderkant; gemeten op de helderste pixels
+const H = 1536;
+// Vlammen in de brandende foto (op 941 × 1536): midden x, boven- en onderkant; gemeten op de helderste pixels
 const VLAMMEN: [number, number, number][] = [
-  [19, 811, 845], [47, 636, 679], [74, 863, 899], [97, 825, 857], [117, 1058, 1092], [129, 865, 902], [169, 952, 990],
-  [208, 1023, 1057], [250, 1076, 1110], [283, 1116, 1150], [722, 1108, 1139], [758, 1079, 1110], [795, 1008, 1041],
-  [828, 1133, 1164], [843, 976, 1008], [863, 1108, 1146], [894, 853, 887], [922, 702, 742],
+  [471, 92, 120], [180, 892, 929], [733, 888, 925], [257, 965, 999], [652, 967, 1002], [765, 1009, 1042],
+  [290, 1028, 1059], [219, 1049, 1088], [694, 1062, 1098], [472, 1147, 1183],
 ];
 // Volgorde van aansteken: vanaf het midden naar buiten
 const VOLGORDE = VLAMMEN.map((v, i) => ({ i, d: Math.abs(v[0] - B / 2) }))
@@ -48,8 +47,8 @@ export default function PijlgebedHoek({ aan, steekAan }: { aan: boolean; steekAa
       ))}
       <use className="pk-licht" href="#pk-brandend" />
       {/* Tikvlakken over de twee groepen kaarsen */}
-      <rect x="0" y="610" width="310" height="580" {...tik} />
-      <rect x="690" y="680" width="251" height="510" {...tik} aria-hidden="true" tabIndex={-1} />
+      <rect x="120" y="860" width="240" height="380" {...tik} />
+      <rect x="600" y="860" width="220" height="380" {...tik} aria-hidden="true" tabIndex={-1} />
     </svg>
   );
 }

@@ -466,7 +466,7 @@ function HerinneringScherm() {
       <h2 className="ism-label">Vastendagen</h2>
       <ul className="ism-lijst">
         <Schakel titel="Herinner mij aan vastendagen" onder="Volgens de vastenkalender van de app" aan={h.vasten} uit={uit} onWissel={() => void zet({ vasten: !h.vasten }, !h.vasten)} />
-        {h.vasten && <Schakel titel="Alleen de grote vastenperioden" onder="Grote Vasten, Apostelvasten, Ontslapenisvasten en Kerstvasten" aan={h.alleenGroteVasten} uit={uit} onWissel={() => void zet({ alleenGroteVasten: !h.alleenGroteVasten })} />}
+        {h.vasten && <Schakel titel="Alleen de grote vastenperioden" onder="Grote Vasten, Apostelvasten, Ontslapenisvasten en Geboortevasten" aan={h.alleenGroteVasten} uit={uit} onWissel={() => void zet({ alleenGroteVasten: !h.alleenGroteVasten })} />}
       </ul>
       {h.vasten && (
         <>

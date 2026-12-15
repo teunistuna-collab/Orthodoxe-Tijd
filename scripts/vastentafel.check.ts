@@ -37,7 +37,7 @@ assert.match(bet(2026, 10, 22), /geen vasten voor/); // gewone donderdag
 assert.equal(ymd(addDays(utc(2026, 12, 31), 1)), '2027-01-01');
 assert.equal(ymd(addDays(utc(2026, 10, 31), 1)), '2026-11-01');
 assert.equal(ymd(addDays(utc(2028, 2, 28), 1)), '2028-02-29');
-assert.equal(dagInfo(addDays(utc(2026, 11, 27), 1), 'oud').vasten.periode, 'Kerstvasten'); // morgen = eerste dag van de Geboortevasten
+assert.equal(dagInfo(addDays(utc(2026, 11, 27), 1), 'oud').vasten.periode, 'Geboortevasten'); // morgen = eerste dag van de Geboortevasten
 
 // Meegaan door de periode: dag X van Y en nog Z dagen tot het feest (Grote Vasten 2027: 15-3 t/m 1-5, Pascha 2-5)
 const gv = vastenPeriodes(2027, 'oud').find((p) => p.id === 'grote-vasten')!;
@@ -48,7 +48,7 @@ assert.equal(periodeVoortgang(gv, utc(2027, 3, 14)), null);
 assert.equal(periodeVoortgang(gv, utc(2027, 5, 2)), null);
 const feest = (id: string) => periodeVoortgang(vastenPeriodes(2027, 'oud').find((p) => p.id === id)!, vastenPeriodes(2027, 'oud').find((p) => p.id === id)!.start)?.feest;
 assert.deepEqual(['kaasweek', 'apostelvasten', 'dormitionvasten', 'kerstvasten'].map(feest), ['de Grote Vasten', 'Petrus en Paulus', 'de Ontslapenis', 'de Geboorte van Christus']);
-// Kerstvasten over de jaargrens: 28-11-2027 t/m 6-1-2028
+// Geboortevasten over de jaargrens: 28-11-2027 t/m 6-1-2028
 const kv = vastenPeriodes(2027, 'oud').find((p) => p.id === 'kerstvasten')!;
 assert.deepEqual(periodeVoortgang(kv, utc(2028, 1, 6)), { dag: 40, van: 40, nog: 1, feest: 'de Geboorte van Christus' });
 

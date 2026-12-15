@@ -95,7 +95,7 @@ for (const mode of ['oud', 'nieuw'] as Mode[]) {
   for (let t = utc(2026, 1, 1); t < utc(2029, 1, 1); t = addDays(t, 1)) {
     const d = dagInfo(t, mode);
     const o = leefVoor(d).overweeg;
-    if (['Grote Vasten', 'Kerstvasten', 'Apostelvasten', 'Dormitionvasten'].includes(d.vasten.periode ?? '')) assert.notEqual(o, vorige, `${ymd(t)} ${mode}: zelfde tekst als gisteren`);
+    if (['Grote Vasten', 'Geboortevasten', 'Apostelvasten', 'Dormitionvasten'].includes(d.vasten.periode ?? '')) assert.notEqual(o, vorige, `${ymd(t)} ${mode}: zelfde tekst als gisteren`);
     vorige = o;
   }
 }

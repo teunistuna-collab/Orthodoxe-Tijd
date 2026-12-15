@@ -120,7 +120,7 @@ export function vastenPeriodes(jaar: number, mode: Mode): Periode[] {
   out.push(
     mk(
       'kerstvasten',
-      'Kerstvasten (Filippusvasten)',
+      'Geboortevasten (Filippusvasten)',
       'vasten',
       kd('11-15'),
       kd('12-24'),

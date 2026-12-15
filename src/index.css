@@ -2585,4 +2585,5 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-balk { 
    weg en blijft alleen de egale perkamentkleur van elk vlak over. */
 :root { --perkament-beeld: url('/images/ui/perkament-licht.webp'); }
 html.donker { --perkament-beeld: url('/images/ui/perkament-donker.webp'); }
-@media (prefers-contrast: more) { :root, html.donker { --perkament-beeld: none; } }
+:root { --nacht-beeld: url('/images/ui/perkament-donker.webp'); } /* avondweergave (lees-nacht), ook in licht: altijd donker papyrus */
+@media (prefers-contrast: more) { :root, html.donker { --perkament-beeld: none; --nacht-beeld: none; } }

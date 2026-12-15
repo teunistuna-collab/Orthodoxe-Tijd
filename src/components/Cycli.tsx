@@ -29,9 +29,9 @@ const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: st
   {
     titel: 'Feesten en heiligen',
     regels: [
-      { href: '#feesten', titel: 'Feesten', onder: 'De feesten van het kerkelijk jaar', beeld: '/images/feesten/laatste-avondmaal-banner.webp', positie: '50% 30%' },
-      { href: '#heiligen', titel: 'Heiligen', onder: 'Heiligen van elke dag en hun leven', beeld: '/images/meer/heiligen-wijnstok.webp', positie: '50% 28%' },
-      { href: '#vasten', titel: 'Vasten', onder: 'Vastenregel en vastenperioden', beeld: '/images/ontwerp/vasten-banner-800.webp', positie: '50% 60%' },
+      { href: '#feesten', titel: 'Feesten', onder: 'Wat de Kerk viert, door het jaar heen', beeld: '/images/feesten/laatste-avondmaal-banner.webp', positie: '50% 30%' },
+      { href: '#heiligen', titel: 'Heiligen', onder: 'Wie de Kerk vandaag gedenkt', beeld: '/images/meer/heiligen-wijnstok.webp', positie: '50% 28%' },
+      { href: '#vasten', titel: 'Vasten', onder: 'Wat je vandaag eet en waarom', beeld: '/images/ontwerp/vasten-banner-800.webp', positie: '50% 60%' },
     ],
   },
   {

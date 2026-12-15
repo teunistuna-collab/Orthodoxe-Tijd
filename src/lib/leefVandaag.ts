@@ -195,7 +195,7 @@ const VASTENPERIODEN: Record<string, { link?: LeefTekst['link']; schrift: Schrif
       { overweeg: 'Op de zaterdagen van de Vasten gedenkt de Kerk vaak de overledenen. Het vasten verbindt ons met allen die ons zijn voorgegaan.', bid: 'Bid vandaag bij naam voor uw overleden familieleden en vrienden.', praktijk: 'Bezoek vandaag een graf, of steek thuis een kaars aan bij het gebed voor de overledenen.' },
     ],
   },
-  Kerstvasten: {
+  Geboortevasten: {
     link: GEBOORTECYCLUS,
     schrift: nbv('Jesaja 9:1'),
     dagen: [

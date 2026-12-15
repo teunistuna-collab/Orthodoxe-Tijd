@@ -38,7 +38,7 @@ export const OCHTEND = 7;
 /** Een herinnering die meer dan tien minuten te laat is, wordt niet meer getoond of verstuurd. */
 export const MARGE = 10 * 60_000;
 /** De grote vastenperioden zoals lib/vasten.ts ze noemt (de Heilige Week hoort bij de Grote Vasten). */
-const GROTE_VASTEN = ['Grote Vasten', 'Heilige Week', 'Apostelvasten', 'Dormitionvasten', 'Kerstvasten'];
+const GROTE_VASTEN = ['Grote Vasten', 'Heilige Week', 'Apostelvasten', 'Dormitionvasten', 'Geboortevasten'];
 const GROTE_FEESTEN = new Set(DERTIEN.map((f) => f.id));
 const UREN = new Set(serviceConfig.map((s) => s.title));
 

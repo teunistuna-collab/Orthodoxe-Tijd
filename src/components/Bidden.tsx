@@ -29,7 +29,7 @@ const REGELS: Regel[] = [
   // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
   ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
   // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
-  ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Voor verschillende momenten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
+  ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Morgen, avond, maaltijd en akathisten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
 ];
 
 const Rond = ({ src, positie }: { src: string; positie?: string }) => (
@@ -83,6 +83,7 @@ export default function Bidden() {
             Kies een ander gebedsuur <ChevronRight aria-hidden="true" />
           </a>
         </section>
+        <h2 className="ov-label bd-kopje">Gebed</h2>
         <ul className="ov-lijst bd-vormen">
           {REGELS.map(({ href, titel, onder, beeld, positie }) => (
             <li key={href}>

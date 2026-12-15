@@ -223,17 +223,17 @@ export function berekenVasten({ kerk, offset, weekdag, feesten }: Ctx): VastenRe
 
   if (md >= 1115 && md <= 1224) {
     if (md === 1224)
-      return regel(weekend ? 'wijn-olie' : 'streng', 'Kerstavond — strenge vasten tot de eerste ster', 'Vooravond van Kerstmis: traditioneel wordt pas na de Vespers (de eerste ster) sochivo of kutia gegeten.', 'Kerstvasten');
+      return regel(weekend ? 'wijn-olie' : 'streng', 'Kerstavond — strenge vasten tot de eerste ster', 'Vooravond van Kerstmis: traditioneel wordt pas na de Vespers (de eerste ster) sochivo of kutia gegeten.', 'Geboortevasten');
     if (md >= 1220) {
-      if (weekend) return regel('wijn-olie', 'Kerstvasten (voorfeest) — wijn & olie', 'In de laatste dagen vóór Kerstmis is geen vis meer toegestaan; in het weekend wel wijn en olie.', 'Kerstvasten');
-      return regel('streng', 'Kerstvasten (voorfeest) — strikt', 'Van 20 t/m 24 december wordt het vasten aangescherpt: geen vis, op weekdagen droog voedsel.', 'Kerstvasten');
+      if (weekend) return regel('wijn-olie', 'Geboortevasten (voorfeest) — wijn & olie', 'In de laatste dagen vóór Kerstmis is geen vis meer toegestaan; in het weekend wel wijn en olie.', 'Geboortevasten');
+      return regel('streng', 'Geboortevasten (voorfeest) — strikt', 'Van 20 t/m 24 december wordt het vasten aangescherpt: geen vis, op weekdagen droog voedsel.', 'Geboortevasten');
     }
     if (md === 1121 || md === 1206 || md === 1209 || md === 1130)
-      return regel('vis', 'Kerstvasten — vis toegestaan (feest)', 'Feestdag binnen de Kerstvasten: vis, wijn en olie toegestaan.', 'Kerstvasten');
-    if (weekend) return regel('vis', 'Kerstvasten — vis toegestaan (weekend)', 'Zaterdag en zondag van de Kerstvasten: vis, wijn en olie.', 'Kerstvasten');
-    if (polyeleos) return regel('vis', 'Kerstvasten — vis toegestaan (feest)', 'Bij een polyeleosfeest in de Kerstvasten is vis toegestaan.', 'Kerstvasten');
-    if (diDo) return regel('wijn-olie', 'Kerstvasten — wijn & olie', 'Dinsdag en donderdag: plantaardig voedsel met wijn en olie.', 'Kerstvasten');
-    return regel('wijn-olie', 'Kerstvasten — plantaardig met olie (ma/wo/vr)', 'De mildste van de vier grote vasten: op maandag, woensdag en vrijdag plantaardig voedsel; volgens het strikte Typikon zonder olie.', 'Kerstvasten');
+      return regel('vis', 'Geboortevasten — vis toegestaan (feest)', 'Feestdag binnen de Geboortevasten: vis, wijn en olie toegestaan.', 'Geboortevasten');
+    if (weekend) return regel('vis', 'Geboortevasten — vis toegestaan (weekend)', 'Zaterdag en zondag van de Geboortevasten: vis, wijn en olie.', 'Geboortevasten');
+    if (polyeleos) return regel('vis', 'Geboortevasten — vis toegestaan (feest)', 'Bij een polyeleosfeest in de Geboortevasten is vis toegestaan.', 'Geboortevasten');
+    if (diDo) return regel('wijn-olie', 'Geboortevasten — wijn & olie', 'Dinsdag en donderdag: plantaardig voedsel met wijn en olie.', 'Geboortevasten');
+    return regel('wijn-olie', 'Geboortevasten — plantaardig met olie (ma/wo/vr)', 'De mildste van de vier grote vasten: op maandag, woensdag en vrijdag plantaardig voedsel; volgens het strikte Typikon zonder olie.', 'Geboortevasten');
   }
 
   /* --- Woensdag & vrijdag --- */

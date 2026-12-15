@@ -18,7 +18,7 @@ assert.equal(uur(nacht.tijd), '23:30');
 assert.equal(nacht.tijd.getDate(), 28);
 assert.equal(nacht.url, '#etmaal/middernacht/bid');
 
-// Vasten: woensdag 4-11-2026 (gewone vastendag) wel, alleen grote vasten niet; 1-12-2026 (Kerstvasten) wel.
+// Vasten: woensdag 4-11-2026 (gewone vastendag) wel, alleen grote vasten niet; 1-12-2026 (Geboortevasten) wel.
 const wo = meldingenRond(utc(2026, 11, 4), { ...STANDAARD, vasten: true, vastenMoment: 'beide' }, 'oud').filter((m) => m.id.endsWith('2026-11-04'));
 assert.deepEqual(wo.map((m) => uur(m.tijd)), ['20:00', '07:00']);
 assert.equal(wo[0].tijd.getDate(), 3);

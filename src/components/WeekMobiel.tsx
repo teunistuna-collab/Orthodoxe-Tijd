@@ -63,7 +63,7 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
       <div className="em-papier">
         {/* Vandaag staat in de tijdlijn zelf (goud, "vandaag" en de toon), zoals Jaar; geen aparte kaart (11-12-2026) */}
         <h2 className="am-label em-kop">De zeven dagen</h2>
-        {/* Is elke dag een vastendag (bijv. in de Kerstvasten), dan één keer boven de lijst in plaats van zeven keer */}
+        {/* Is elke dag een vastendag (bijv. in de Geboortevasten), dan één keer boven de lijst in plaats van zeven keer */}
         {alleVast && <p className="wm-inleiding wm-allevast">Deze week is elke dag een vastendag.</p>}
         <ol className="em-lijst cy-lijst">
           {DAGEN.map((d) => (
