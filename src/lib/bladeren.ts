@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent, type RefObject, type TouchEvent } from 'react';
 import { rustig } from './sluiten';
+import { vervangAdres } from './vorigAdres';
 
 // Bladeren tussen pagina's van dezelfde reeks (de dagen van de week, de perioden van Pascha): vegen over de inhoud of de
 // knoppen onderaan. De oude pagina glijdt met de vaart van de vinger weg, de nieuwe schuift van dezelfde kant in; de laag
@@ -19,12 +20,29 @@ export const markeerBlader = (r: Richting, vanuit?: Element | null) => {
   blad = { r, t: Date.now(), kleur: laag ? getComputedStyle(laag).backgroundColor : undefined };
 };
 
+/** Bladeren met een knop (15-12-2026, gelijkgetrokken met vegen): de inhoud ([data-blader], zie useVeegBlader) wijkt kort
+ *  24px in de bladerrichting en vervaagt (120ms), daarna schuift de nieuwe pagina van de andere kant in (useBladerIn).
+ *  Zonder geschiedenisstap, zodat Terug naar het overzicht of de ingang gaat. */
+export function bladerNaar(r: Richting, href: string, vanuit: Element) {
+  const vlak = vanuit.closest('.am-laag')?.querySelector<HTMLElement>('[data-blader]') ?? null;
+  markeerBlader(r, vlak ?? vanuit);
+  if (!vlak || rustig()) return vervangAdres(href);
+  const uit = vlak.animate([{}, { opacity: 0, transform: `translateX(${r === 'volgende' ? -24 : 24}px)` }], { duration: 120, easing: 'ease-in', fill: 'forwards' });
+  uit.finished.then(() => {
+    vervangAdres(href);
+    // Blijft dezelfde inhoud staan (geen nieuwe pagina), dan staat hij er gewoon weer
+    requestAnimationFrame(() => requestAnimationFrame(() => uit.cancel()));
+  }, () => {});
+}
+
+/** Of er net gebladerd is: dan speelt een laag niet de beweging van dieper gaan of Terug (MobielLaag.tsx, Laag). */
+export const netGebladerd = () => !!blad && Date.now() - blad.t < 1000;
+
 /** onClick voor een link naar de vorige of volgende pagina: zelfde beweging en geschiedenis als vegen. */
 export const bladerKlik = (r: Richting) => (e: MouseEvent<HTMLAnchorElement>) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
   e.preventDefault();
-  markeerBlader(r, e.currentTarget);
-  window.location.replace(e.currentTarget.href);
+  bladerNaar(r, e.currentTarget.href, e.currentTarget);
 };
 
 /** Richting waarmee deze pagina werd geopend (of null), plus het inschuiven van `ref` vanaf die kant. */
@@ -61,7 +79,7 @@ export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: strin
     if (doel && Math.abs(punt) > el.offsetWidth / 3) {
       const r: Richting = punt < 0 ? 'volgende' : 'vorige';
       const ga = () => {
-        if (typeof doel === 'string') return window.location.replace(doel);
+        if (typeof doel === 'string') return vervangAdres(doel);
         doel();
         // Wisselt de inhoud ter plekke zonder nieuw element, dan staat hij er gewoon weer
         el.style.transition = 'none';
@@ -84,6 +102,8 @@ export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: strin
     el.style.opacity = '';
   };
   return {
+    // Het vlak dat bij bladeren met een knop kort wegwijkt (bladerNaar)
+    'data-blader': '',
     onTouchStart: (e: TouchEvent) => {
       const t = e.touches[0];
       veeg.current = e.touches.length > 1 || t.clientX < 24 || t.clientX > window.innerWidth - 24 ? null : { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, v: 0, as: null };

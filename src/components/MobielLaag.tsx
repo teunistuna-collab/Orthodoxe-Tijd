@@ -6,7 +6,7 @@ import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
 import { huidigAdres, vervangAdres, vorigeAdres } from '../lib/vorigAdres';
 import { markeerTerug } from '../lib/navigatie';
-import { useVeegBlader } from '../lib/bladeren';
+import { bladerNaar, netGebladerd, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import Leesbediening from './Leesbediening';
 import { useBegrippen } from './Begrippen';
 import './adem-mobiel.css';
@@ -140,12 +140,14 @@ export function Laag({ className, label, children }: { className: string; label:
   useLayoutEffect(() => {
     const el = ref.current;
     const geboren = performance.now();
-    if (el && !rustig() && !el.matches('.gw') && geboren - terugOp < 400) el.classList.add('is-terugkomst');
+    // Bladeren (vorige/volgende) is geen Terug: de browser meldt elke adreswissel als popstate (15-12-2026)
+    const gebladerd = netGebladerd();
+    if (el && !rustig() && !gebladerd && !el.matches('.gw') && geboren - terugOp < 400) el.classList.add('is-terugkomst');
     return () => {
       const nu = performance.now();
       const heen = nu - volgendeOp < 400;
       // Niet bij het meteen weer opruimen van een net geplaatste laag (StrictMode in ontwikkeling)
-      if (!el?.parentElement || nu - geboren < 50 || rustig() || (!heen && nu - terugOp > 400) || el.matches('.gw, .is-sluitend, .is-weg')) return;
+      if (!el?.parentElement || nu - geboren < 50 || rustig() || netGebladerd() || (!heen && nu - terugOp > 400) || el.matches('.gw, .is-sluitend, .is-weg')) return;
       const spook = el.cloneNode(true) as HTMLElement;
       spook.inert = true;
       spook.removeAttribute('role');
@@ -314,21 +316,21 @@ type Volgende = { href: string; titel: string; label?: string };
 
 export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, vorige, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: Volgende | Volgende[]; vorige?: Volgende; children: ReactNode }) {
   const [bediening, setBediening] = useState(false);
-  // Vegen over de tekst naar het vorige of volgende hoofdstuk (lib/bladeren.ts), op dezelfde manier als de knoppen
-  // onderaan: binnen de pagina zonder geschiedenisstap. Een eigen `vlak` (met eigen vegen) gaat voor.
+  // Vorige en volgende hoofdstuk (15-12-2026, gelijkgetrokken): bladeren zoals bij Week en het Psalter (lib/bladeren.ts),
+  // met vegen of de knoppen; de laag-over-laag-beweging blijft voor dieper gaan en Terug. Alleen binnen dezelfde pagina;
+  // een eigen `vlak` (met eigen vegen) gaat voor.
   const vlakRef = useRef<HTMLElement>(null);
-  const naar = (v: Volgende | undefined, vooruit: boolean) =>
-    v &&
-    (() => {
-      if (v.href.split('/')[0] !== huidigAdres().split('/')[0]) return void (window.location.hash = v.href);
-      if (vooruit) volgendeOp = performance.now();
-      else terugOp = performance.now();
-      vervangAdres(v.href);
-    });
-  const veeg = useVeegBlader(vlakRef, naar(vorige, false), naar([volgende ?? []].flat()[0], true));
+  const richting = useBladerIn(vlakRef);
+  const binnen = (v?: Volgende) => (v && v.href.split('/')[0] === huidigAdres().split('/')[0] ? v.href : undefined);
+  const veeg = useVeegBlader(vlakRef, binnen(vorige), binnen([volgende ?? []].flat()[0]));
   const vlakProps = vlak ?? (volgende || vorige ? { ref: vlakRef, ...veeg } : {});
+  const blader = (r: 'vorige' | 'volgende', v: Volgende) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!binnen(v) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    bladerNaar(r, v.href, e.currentTarget);
+  };
   return (
-    <Laag className={`am-lees ${className}`} label={titel}>
+    <Laag className={`am-lees ${className}${richting ? ' is-blader' : ''}`} label={titel}>
       <Kop
         terug={terug}
         licht
@@ -354,25 +356,14 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         <Sierlijn />
         {/* Doorlezen naar het volgende hoofdstuk van de verdieping, zonder eerst terug te gaan (11-12-2026) */}
         {volgende && [volgende].flat().map((v) => (
-          <a key={v.href} className="am-volgende" href={v.href} onClick={(e) => {
-            // Binnen dezelfde pagina zonder nieuwe stap in de geschiedenis: Terug gaat dan meteen naar het overzicht
-            if (v.href.split('/')[0] !== huidigAdres().split('/')[0]) return;
-            e.preventDefault();
-            volgendeOp = performance.now();
-            vervangAdres(v.href);
-          }}>
+          <a key={v.href} className="am-volgende" href={v.href} onClick={blader('volgende', v)}>
             <span><small>{v.label ?? 'Volgende'}</small>{v.titel}</span>
             <ChevronRight aria-hidden="true" />
           </a>
         ))}
         {/* Terug naar het vorige hoofdstuk (12-12-2026): ook zonder geschiedenisstap, met de beweging van Terug */}
         {vorige && (
-          <a className="am-volgende am-vorige" href={vorige.href} onClick={(e) => {
-            if (vorige.href.split('/')[0] !== huidigAdres().split('/')[0]) return;
-            e.preventDefault();
-            terugOp = performance.now();
-            vervangAdres(vorige.href);
-          }}>
+          <a className="am-volgende am-vorige" href={vorige.href} onClick={blader('vorige', vorige)}>
             <ChevronLeft aria-hidden="true" />
             <span><small>{vorige.label ?? 'Vorige'}</small>{vorige.titel}</span>
           </a>

@@ -234,6 +234,11 @@ export default function Gebedsregel() {
           // Tot de gebeden zijn vrijgegeven (SAMENSTELLEN): alleen de korte regel van de H. Serafim, zonder keuzes
           <>
             <p className="gr-zin">Een korte regel voor elke dag, van de H. Serafim van Sarov. Lukt het een dag niet, begin dan gewoon opnieuw.</p>
+            <p className="gr-zin">
+              Volgens Serafim gaat het bij gebed niet om het afvinken van lange teksten, maar om het voortdurend richten van het
+              hart op God en het verwerven van de Heilige Geest. Een korte, oprechte gebedsregel die je trouw volhoudt, is
+              waardevoller dan een lange regel die je uit overbelasting steeds overslaat.
+            </p>
             <div className="gr-moment">
               <h2 className="ov-label">Korte regel van de H. Serafim</h2>
               <a className="oh-knop gd-bidknop" href="#gebedsregel/kort">

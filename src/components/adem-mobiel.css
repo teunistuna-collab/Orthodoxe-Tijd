@@ -232,3 +232,6 @@ html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background
 .am-volgende:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 html:is(.donker, .lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .am-volgende { border-color: rgba(232, 181, 79, .45); color: #efe4cc !important; }
 html:is(.donker, .lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .am-volgende :is(small, svg) { color: #e8b54f !important; }
+
+/* Bladeren (lib/bladeren.ts): de laag blijft staan, alleen de inhoud wisselt; geen opkomst van de laag zelf */
+.am-laag.is-blader:not(.is-sluitend) { animation: none; }

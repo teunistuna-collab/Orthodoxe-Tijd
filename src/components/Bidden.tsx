@@ -22,17 +22,22 @@ import DonkerKnop from './DonkerKnop';
 type Regel = { href: string; titel: string; onder: string; beeld: string; positie?: string };
 // Alleen in de ontwikkelversie (npm run dev), nooit in de live build: rijen die nog in opbouw zijn
 const OPBOUW = import.meta.env.DEV;
-const REGELS: Regel[] = [
-  { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
-  // Bidden opent het gebed zelf; de uitleg over het Jezusgebed staat onder Ontdek (Adem)
-  { href: '#adem/bidden', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
-  { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/bidden/banner-800.webp', positie: '50% 40%' },
-  // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
-  ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
-  // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
-  // Tot de gebeden zijn vrijgegeven alleen de korte regel van de H. Serafim (lib/gebedsregel.ts, SAMENSTELLEN)
-  { href: '#gebedsregel', titel: 'Mijn gebedsregel', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/bidden/kort-aan.webp', positie: '50% 40%' },
-  ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Morgen, avond, maaltijd en akathisten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
+// Twee groepen (15-12-2026), zoals Ontdek en Meer: wat je elke dag bidt, en gebed bij bijzondere momenten
+const GROEPEN: { titel: string; regels: Regel[] }[] = [
+  { titel: 'Elke dag', regels: [
+    // Tot de gebeden zijn vrijgegeven alleen de korte regel van de H. Serafim (lib/gebedsregel.ts, SAMENSTELLEN)
+    { href: '#gebedsregel', titel: 'Mijn gebedsregel', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/bidden/kort-aan.webp', positie: '50% 40%' },
+    { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
+    // Bidden opent het gebed zelf; de uitleg over het Jezusgebed staat onder Ontdek (Adem)
+    { href: '#adem/bidden', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
+  ] },
+  { titel: 'Bij bijzondere momenten', regels: [
+    { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/bidden/banner-800.webp', positie: '50% 40%' },
+    // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
+    ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
+    // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
+    ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Morgen, avond, maaltijd en akathisten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
+  ] },
 ];
 
 const Rond = ({ src, positie }: { src: string; positie?: string }) => (
@@ -86,21 +91,25 @@ export default function Bidden() {
             Kies een ander gebedsuur <ChevronRight aria-hidden="true" />
           </a>
         </section>
-        <h2 className="ov-label bd-kopje">Gebed</h2>
-        <ul className="ov-lijst bd-vormen">
-          {REGELS.map(({ href, titel, onder, beeld, positie }) => (
-            <li key={href}>
-              <a className="ov-rij is-rond" href={href}>
-                <Rond src={beeld} positie={positie} />
-                <span className="ov-tekst">
-                  <b>{titel}</b>
-                  <span>{onder}</span>
-                </span>
-                <ChevronRight className="ov-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        {GROEPEN.map((g, i) => (
+          <section key={g.titel} aria-labelledby={`bd-groep-${i}`}>
+            <h2 className="ov-label bd-kopje" id={`bd-groep-${i}`}>{g.titel}</h2>
+            <ul className="ov-lijst bd-vormen">
+              {g.regels.map(({ href, titel, onder, beeld, positie }) => (
+                <li key={href}>
+                  <a className="ov-rij is-rond" href={href}>
+                    <Rond src={beeld} positie={positie} />
+                    <span className="ov-tekst">
+                      <b>{titel}</b>
+                      <span>{onder}</span>
+                    </span>
+                    <ChevronRight className="ov-pijl" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </nav>
     </section>
   );
