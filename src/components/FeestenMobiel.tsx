@@ -126,7 +126,7 @@ function Banner() {
       {feest ? (
         <img src={icoonVan(feest.id)!} alt={`Ikoon: ${titels(feest).titel}`} decoding="async" />
       ) : (
-        <img src="/images/feesten/laatste-avondmaal-banner.webp" alt="" width={500} height={231} decoding="async" />
+        <img src="/images/banners/feesten.webp" alt="" width={1170} height={657} decoding="async" />
       )}
       <Kop terug="#cycli" merk slim />
       <div className="em-banner-tekst">

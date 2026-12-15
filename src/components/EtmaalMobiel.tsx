@@ -56,7 +56,8 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
   return (
     <section id="etmaal" className="am em">
       <div className="em-banner">
-        <img src={`${BEELD}/kapel-lamp.webp`} alt="" width={900} height={572} decoding="async" />
+        {/* Eigen kop voor Etmaal (15-12-2026): raam met avondlicht en een olielamp; de kapel met lamp blijft bij Pascha */}
+        <img src={`${BEELD}/etmaal-kop.webp`} alt="" width={1248} height={1024} decoding="async" />
         <Kop terug={terug} merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Etmaal</h1>

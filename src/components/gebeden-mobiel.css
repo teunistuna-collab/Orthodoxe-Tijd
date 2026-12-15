@@ -4,7 +4,7 @@
 
 /* Banner: het aangeleverde beeld (staand); de icoon van de Moeder Gods rechts in beeld, titel onderaan */
 .gbm-banner { text-align: center; }
-.gbm-banner img { object-position: 62% 30%; }
+.gbm-banner img { object-position: 50% 45%; }
 .gbm-banner:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .05) 30%, rgba(10, 5, 2, .2) 55%, rgba(10, 5, 2, .85)); }
 .gbm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
 .gbm-banner .am-merk { font-size: 12px; }

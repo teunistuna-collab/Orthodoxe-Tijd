@@ -50,7 +50,7 @@ const THEOFANIE = { src: '/images/vandaag/theofanie-800.webp', srcSet: '/images/
 const isTheofanie = (k: GeboorteKey | null) => k === 'voorfeest-theofanie' || k === 'vooravond-theofanie' || k === 'theofanie' || k === 'nafeest-theofanie';
 
 function Banner({ naam, children, feest, kerst, theofanie }: { naam: string; children: ReactNode; feest?: boolean; kerst?: boolean; theofanie?: boolean }) {
-  const b = theofanie ? THEOFANIE : kerst ? KERST : beeld(naam);
+  const b = theofanie ? THEOFANIE : kerst ? KERST : naam === 'overzicht' ? { src: '/images/banners/geboorte.webp', srcSet: undefined } : beeld(naam);
   return (
     <div className={`gm-banner${feest && !kerst && !theofanie ? ' is-feest' : ''}${kerst ? ' is-kerst' : ''}${theofanie ? ' is-theofanie' : ''}`}>
       <img src={b.src} srcSet={b.srcSet} sizes="100vw" alt="" width={1672} height={941} decoding="async" />
@@ -78,7 +78,7 @@ function Hoofd({ stappen, huidige, dagenTot, groet }: { stappen: GeboorteStap[];
   );
   return (
     <section id="geboorte" className={`am gm${stap ? ` gb-${geboorteToon(stap.key)}` : ''}`}>
-      <Banner naam="geboorte-icoon" feest kerst={huidige === 'geboorte' || huidige === 'nafeest'} theofanie={huidige === 'theofanie' || huidige === 'nafeest-theofanie'}>
+      <Banner naam="overzicht" kerst={huidige === 'geboorte' || huidige === 'nafeest'} theofanie={huidige === 'theofanie' || huidige === 'nafeest-theofanie'}>
         <Kop terug="#cycli" merk />
         <div className="gm-titels">
           <h1 className="em-titel">Geboorte</h1>

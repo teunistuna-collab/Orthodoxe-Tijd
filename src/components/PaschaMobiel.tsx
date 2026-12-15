@@ -101,7 +101,7 @@ function Hoofd({ cyclus }: { cyclus: Paascyclus }) {
   );
   return (
     <section id="pascha" className={`am gm pm2 ${sfeer}`}>
-      <Banner beeld={VERRIJZENIS} className="is-hoofd">
+      <Banner beeld={{ src: '/images/banners/pascha.webp', srcSet: undefined, icoon: false }} className="is-hoofd">
         <Kop terug="#cycli" merk />
         <div className="gm-titels">
           <h1 className="em-titel">Pascha</h1>

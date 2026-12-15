@@ -536,7 +536,7 @@ function Overzicht() {
   return (
     <section id="instellingen" className="am ism">
       <div className="em-banner ism-banner">
-        <img src={BANNER} alt="" width={1024} height={420} decoding="async" />
+        <img src="/images/banners/instellingen.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug="#meer" merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Instellingen</h1>

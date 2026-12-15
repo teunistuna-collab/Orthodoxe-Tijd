@@ -5,12 +5,25 @@ import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import Speler from './components/Speler';
 import { KopBalk } from './components/NisKop';
-import { Kop } from './components/MobielLaag';
+import { Kop, Sierlijn } from './components/MobielLaag';
 import { useMobiel } from './lib/desktop';
 
 // Bronnen: op mobiel dezelfde kopbalk als de andere pagina's (Terug, merk), op desktop de bestaande balk.
 function BronnenBalk() {
-  return useMobiel() ? <Kop terug="#meer" merk slim /> : <KopBalk terug="#meer" />;
+  // Mobiel (16-12-2026): een banner zoals Meer en Communie, met de rollen en het evangeliarium; de titel staat erin
+  return useMobiel() ? (
+    <header className="em-banner vg-ontdek-banner br-banner">
+      <img src="/images/banners/bronnen.webp" alt="" width={1170} height={558} decoding="async" />
+      <Kop terug="#meer" merk slim />
+      <div className="em-banner-tekst">
+        <h1 className="em-titel">Bronnen</h1>
+        <Sierlijn />
+        <p className="am-onder">Bronnen en verwijzingen</p>
+      </div>
+    </header>
+  ) : (
+    <KopBalk terug="#meer" />
+  );
 }
 import './components/Vandaag.css';
 import './components/ontwerp.css';

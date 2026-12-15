@@ -220,12 +220,10 @@ export default function Kalender() {
       <section id="kalender" className="am km">
         <div className="km-banner">
           <img
-            src="/images/kalender/banner-900.webp"
-            srcSet="/images/kalender/banner-900.webp 900w, /images/kalender/banner-1600.webp 1600w"
-            sizes="100vw"
+            src="/images/banners/kalender.webp"
             alt=""
-            width={1600}
-            height={533}
+            width={1170}
+            height={456}
             decoding="async"
             loading={open ? 'eager' : 'lazy'}
           />

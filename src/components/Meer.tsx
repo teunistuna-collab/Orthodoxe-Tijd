@@ -11,19 +11,19 @@ import DonkerKnop from './DonkerKnop';
 export default function Meer() {
   const groepen = [
     { titel: 'Lezen', regels: [
-      { id: 'boeken', titel: 'Boeken', onder: 'Een kleine Orthodoxe bibliotheek', beeld: '/images/boeken/boeken-banner.webp', positie: '22% 55%' },
+      { id: 'boeken', titel: 'Boeken', onder: 'Een kleine Orthodoxe bibliotheek', beeld: '/images/banners/rond/boeken.webp' },
       { id: 'woordenlijst', titel: 'Woordenlijst', onder: 'Begrippen uit de Orthodoxe Kerk', beeld: '/images/woordenlijst/banner.webp', positie: '16% 78%' },
     ] },
     { titel: 'App', regels: [
-      { id: 'instellingen', titel: 'Instellingen', onder: 'Kalender, pijlgebed en weergave', beeld: '/images/woordenlijst/banner.webp', positie: '86% 78%', licht: true },
-      { id: 'bronnen', titel: 'Over de app en bronnen', onder: 'Herkomst van teksten en lezingen', beeld: '/images/boeken/boeken-banner.webp', positie: '82% 52%' },
+      { id: 'instellingen', titel: 'Instellingen', onder: 'Kalender, pijlgebed en weergave', beeld: '/images/banners/rond/instellingen.webp' },
+      { id: 'bronnen', titel: 'Over de app en bronnen', onder: 'Herkomst van teksten en lezingen', beeld: '/images/banners/rond/bronnen.webp' },
     ] },
   ];
   return (
     <section id="meer" className="am mm">
       {/* Banner zoals Ontdek (zelfde hoogte en opbouw): het aangeleverde beeld van de bibliotheek met kaars */}
       <header className="em-banner vg-ontdek-banner mm-bibliotheek">
-        <img src="/images/meer/banner.webp" alt="" width={1400} height={583} decoding="async" />
+        <img src="/images/banners/meer.webp" alt="" width={1170} height={657} decoding="async" />
         <p className="am-merk vg-ontdek-merk">Orthodoxe Tijd</p>
         <DonkerKnop className="is-hoek" />
         <div className="em-banner-tekst">

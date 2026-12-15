@@ -21,7 +21,7 @@ export type JaarTekst = { title: string; subtitle?: string; paragraphs: string[]
 export type JaarNoot = { tekst: string; kop: string; toon?: string };
 type Komend = { id: string; naam: string; onder: string };
 
-const BANNER = { src: '/images/jaar/banner-900.webp', srcSet: '/images/jaar/banner-900.webp 900w, /images/jaar/banner-1672.webp 1672w' };
+const BANNER = { src: '/images/banners/jaar.webp', srcSet: undefined }; // aangeleverd 15-12-2026, 1170 × 960
 const VERDIEPING = (Object.keys(JAAR_INFO) as Array<keyof typeof JAAR_INFO>).map((key) => ({ key, titel: JAAR_INFO[key].title }));
 
 // Bestaande pagina's die bij een seizoen horen.
@@ -46,7 +46,7 @@ function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; kom
   return (
     <section id="jaar" className="am em wm">
       <div className="em-banner wm-banner">
-        <img src={BANNER.src} srcSet={BANNER.srcSet} sizes="100vw" alt="" width={1672} height={941} decoding="async" />
+        <img src={BANNER.src} srcSet={BANNER.srcSet} alt="" width={1170} height={960} decoding="async" />
         <Kop terug="#cycli" merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Jaar</h1>
@@ -136,7 +136,7 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
       {/* Vegen of de knoppen onderaan: naar de vorige of volgende tijd (lib/bladeren.ts, zoals Week) */}
       <div ref={vlakRef} className="wm-veeg" {...veeg}>
       <div className="em-dienst-beeld wm-dag-beeld">
-        <img src={BANNER.src} srcSet={BANNER.srcSet} sizes="100vw" alt="" width={1672} height={941} decoding="async" />
+        <img src={BANNER.src} srcSet={BANNER.srcSet} alt="" width={1170} height={960} decoding="async" />
         <div className="em-dienst-tekst">
           <h1 className="em-titel" tabIndex={-1}>{tijd.label}</h1>
           {grens && (

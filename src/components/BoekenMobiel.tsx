@@ -141,7 +141,7 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
   return (
     <section id="boeken" className="am hm bkm">
       <div className="em-banner vg-ontdek-banner bkm-banner">
-        <img src="/images/boeken/boeken-banner.webp" alt="" width={1280} height={720} decoding="async" />
+        <img src="/images/banners/boeken.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug="#meer" merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Boeken</h1>

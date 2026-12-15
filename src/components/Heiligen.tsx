@@ -215,7 +215,7 @@ export default function Heiligen() {
       {mobiel ? (
         // Mobiel: het icoon van het Eerste Concilie van Nicea in kaarslicht (aangeleverd 26-10-2026, alleen verkleind), titel als tekst
         <div className="em-banner hm-banner">
-          <img src="/images/ontwerp/heiligen-nicea-800.webp" srcSet="/images/ontwerp/heiligen-nicea-800.webp 800w, /images/ontwerp/heiligen-nicea-1086.webp 1086w" sizes="100vw" alt="" width={1086} height={1448} loading={open ? 'eager' : 'lazy'} decoding="async" />
+          <img src="/images/banners/heiligen.webp" alt="" width={1170} height={657} loading={open ? 'eager' : 'lazy'} decoding="async" />
           <Kop terug="#cycli" merk />
           <div className="em-banner-tekst">
             <h1 className="em-titel">Heiligen</h1>

@@ -134,7 +134,7 @@ export default function Communie() {
   return (
     <section id="communie" className="am mm cm">
       <header className="em-banner vg-ontdek-banner">
-        <img src="/images/communie/banner-800.webp" alt="" width={800} height={1307} decoding="async" />
+        <img src="/images/banners/communie.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug={terug} merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">{communieTitel()}</h1>

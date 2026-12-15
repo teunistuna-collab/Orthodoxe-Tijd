@@ -307,7 +307,7 @@ export default function Vasten() {
         <section id="vasten" className="vg ot-redesign ot-vasten vsm">
           {/* Banner zoals op de andere mobiele pagina's: Terug en het merk bovenin, de titel onderaan */}
           <div className="em-banner vsm-banner">
-            <img src="/images/ontwerp/vasten-banner-800.webp" srcSet="/images/ontwerp/vasten-banner-800.webp 800w, /images/ontwerp/vasten-banner-1536.webp 1536w" sizes="100vw" alt="" width={1536} height={1024} fetchPriority={open ? 'high' : 'auto'} decoding="async" />
+            <img src="/images/banners/vasten.webp" alt="" width={1170} height={657} fetchPriority={open ? 'high' : 'auto'} decoding="async" />
             <Kop terug="#cycli" merk slim />
             <div className="em-banner-tekst">
               <h1 className="em-titel">Vasten</h1>

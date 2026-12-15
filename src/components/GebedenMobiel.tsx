@@ -92,7 +92,7 @@ function Overzicht({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => vo
   return (
     <section id="gebeden" className="am hm gbm">
       <div className="em-banner gbm-banner">
-        <img src="/images/ontwerp/gebeden-banner-700.webp" srcSet="/images/ontwerp/gebeden-banner-700.webp 700w, /images/ontwerp/gebeden-banner-941.webp 941w" sizes="100vw" alt="" width={941} height={1671} decoding="async" />
+        <img src="/images/banners/gebeden.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug="#bidden" merk />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Gebeden</h1>

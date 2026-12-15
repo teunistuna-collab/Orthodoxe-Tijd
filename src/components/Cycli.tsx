@@ -14,24 +14,24 @@ const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: st
     titel: 'Gebed en dagelijks leven',
     regels: [
       { href: '#adem', titel: 'Adem', onder: 'Het Jezusgebed en de adem', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
-      { href: '#etmaal', titel: 'Gebedsuren', onder: 'De acht diensten van dag en nacht', beeld: '/images/ontdek/etmaal-kaart.webp', positie: '12% 50%' },
-      { href: '#week', titel: 'De week', onder: 'Elke dag een eigen gedachtenis', beeld: '/images/ontdek/week.webp', positie: '50% 42%' },
+      { href: '#etmaal', titel: 'Gebedsuren', onder: 'De acht diensten van dag en nacht', beeld: '/images/banners/rond/etmaal.webp' },
+      { href: '#week', titel: 'De week', onder: 'Elke dag een eigen gedachtenis', beeld: '/images/banners/rond/week.webp' },
     ],
   },
   {
     titel: 'Het kerkelijk jaar',
     regels: [
-      { href: '#jaar', titel: 'Kerkelijk jaar', onder: 'De perioden, feesten en vastentijden', beeld: '/images/ontdek/jaar.webp' },
-      { href: '#pascha', titel: 'Pascha', onder: 'Van de Grote Vasten tot Pinksteren', beeld: '/images/ontdek/pascha.webp', positie: '50% 22%' },
-      { href: '#geboorte', titel: 'Geboorte', onder: 'Van de Geboortevasten tot Theofanie', beeld: '/images/ontdek/geboorte.webp', positie: '50% 58%' },
+      { href: '#jaar', titel: 'Kerkelijk jaar', onder: 'De perioden, feesten en vastentijden', beeld: '/images/banners/rond/jaar.webp' },
+      { href: '#pascha', titel: 'Pascha', onder: 'Van de Grote Vasten tot Pinksteren', beeld: '/images/banners/rond/pascha.webp' },
+      { href: '#geboorte', titel: 'Geboorte', onder: 'Van de Geboortevasten tot Theofanie', beeld: '/images/banners/rond/geboorte.webp' },
     ],
   },
   {
     titel: 'Feesten en heiligen',
     regels: [
-      { href: '#feesten', titel: 'Feesten', onder: 'Wat de Kerk viert, door het jaar heen', beeld: '/images/feesten/laatste-avondmaal-banner.webp', positie: '50% 30%' },
-      { href: '#heiligen', titel: 'Heiligen', onder: 'Wie de Kerk vandaag gedenkt', beeld: '/images/meer/heiligen-wijnstok.webp', positie: '50% 28%' },
-      { href: '#vasten', titel: 'Vasten', onder: 'Wat je vandaag eet en waarom', beeld: '/images/ontwerp/vasten-banner-800.webp', positie: '50% 60%' },
+      { href: '#feesten', titel: 'Feesten', onder: 'Wat de Kerk viert, door het jaar heen', beeld: '/images/banners/rond/feesten.webp' },
+      { href: '#heiligen', titel: 'Heiligen', onder: 'Wie de Kerk vandaag gedenkt', beeld: '/images/banners/rond/heiligen.webp' },
+      { href: '#vasten', titel: 'Vasten', onder: 'Wat je vandaag eet en waarom', beeld: '/images/banners/rond/vasten.webp' },
     ],
   },
   {
@@ -48,7 +48,7 @@ export default function Cycli() {
     <section id="cycli" className="vg vg-cycli">
       {/* Banner zoals Etmaal: het aangeleverde beeld van de kapel met het wierookvat, titel en sierlijn als tekst */}
       <div className="em-banner vg-ontdek-banner">
-        <img src="/images/ontdek/banner.webp" alt="" width={1200} height={800} loading={open ? 'eager' : 'lazy'} decoding="async" />
+        <img src="/images/banners/ontdek.webp" alt="" width={1170} height={657} loading={open ? 'eager' : 'lazy'} decoding="async" />
         <p className="am-merk vg-ontdek-merk">Orthodoxe Tijd</p>
         <DonkerKnop className="is-hoek" />
         <div className="em-banner-tekst">

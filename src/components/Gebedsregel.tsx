@@ -213,7 +213,7 @@ export default function Gebedsregel() {
   return (
     <section id="gebedsregel" className="am mm gd gr">
       <header className="em-banner vg-ontdek-banner">
-        <img src="/images/bidden/kort-aan.webp" alt="" width={982} height={1603} decoding="async" style={{ objectPosition: '50% 40%' }} />
+        <img src="/images/banners/mijn-gebedsregel.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug="#bidden" merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Mijn gebedsregel</h1>

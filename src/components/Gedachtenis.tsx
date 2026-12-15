@@ -239,7 +239,7 @@ export default function Gedachtenis() {
   return (
     <section id="gedachtenis" className="am mm gd">
       <header className="em-banner vg-ontdek-banner">
-        <img src="/images/bidden/banner-800.webp" alt="" width={800} height={737} decoding="async" />
+        <img src="/images/banners/gedachtenis.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug="#bidden" merk slim />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Gedachtenis</h1>

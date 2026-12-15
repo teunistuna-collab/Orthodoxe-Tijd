@@ -26,17 +26,17 @@ const OPBOUW = import.meta.env.DEV;
 const GROEPEN: { titel: string; regels: Regel[] }[] = [
   { titel: 'Elke dag', regels: [
     // Tot de gebeden zijn vrijgegeven alleen de korte regel van de H. Serafim (lib/gebedsregel.ts, SAMENSTELLEN)
-    { href: '#gebedsregel', titel: 'Mijn gebedsregel', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/bidden/kort-aan.webp', positie: '50% 40%' },
+    { href: '#gebedsregel', titel: 'Mijn gebedsregel', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/banners/rond/mijn-gebedsregel.webp' },
     { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
-    // Bidden opent het gebed zelf; de uitleg over het Jezusgebed staat onder Ontdek (Adem)
-    { href: '#adem/bidden', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
+    // Opent de pagina over het Jezusgebed (Adem), met daar de ingang om te bidden (15-12-2026)
+    { href: '#adem', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
   ] },
   { titel: 'Bij bijzondere momenten', regels: [
-    { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/bidden/banner-800.webp', positie: '50% 40%' },
+    { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/banners/rond/gedachtenis.webp' },
     // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
-    ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/communie/banner-800.webp', positie: '60% 14%' }] : []),
+    ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/banners/rond/communie.webp' }] : []),
     // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
-    ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Morgen, avond, maaltijd en akathisten', beeld: '/images/bidden/gebeden-kaart.webp', positie: '12% 50%' }] : []),
+    ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Morgen, avond, maaltijd en akathisten', beeld: '/images/banners/rond/gebeden.webp' }] : []),
   ] },
 ];
 
@@ -56,12 +56,10 @@ export default function Bidden() {
     <section id="bidden" className="am bd">
       <div className="bd-banner">
         <img
-          src="/images/bidden/banner-800.webp"
-          srcSet="/images/bidden/banner-800.webp 800w, /images/bidden/banner-1086.webp 1086w"
-          sizes="100vw"
+          src="/images/banners/bidden.webp"
           alt=""
-          width={1086}
-          height={1000}
+          width={1170}
+          height={657}
           decoding="async"
           loading={open ? 'eager' : 'lazy'}
         />
