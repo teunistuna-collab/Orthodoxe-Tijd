@@ -190,7 +190,7 @@ html.donker .em-verdieping { --em-lijn: rgba(232, 181, 79, .3); }
 #top#top#top#top#top#top #liturgie section > .em-kop { margin-top: 32px !important; }
 /* Liturgie (11-12-2026, "slecht zichtbaar op mobiel"): het beeld vult de banner zoals op Week en Etmaal; het volledige
    brede beeld werd op een telefoon te klein. In beeld: het gordijn, Christus, het Lam en de kelk */
-#top#top#top#top#top#top #liturgie > .lm-banner img { object-position: 90% 50%; }
+#top#top#top#top#top#top #liturgie > .lm-banner img { object-position: 50% 0; }
 /* Liturgie-leeslaag (11-12-2026): een beeld bovenaan de stap (in een gouden lijst, in plaats van het sierkruis) en de
    gezongen woorden in goud (Begrippen.tsx gezongen) */
 #top#top#top#top#top#top .lm-lees .lm-stap-beeld { display: block; width: 100%; height: auto; aspect-ratio: 960 / 400; object-fit: cover; margin: 8px auto 16px; border: 1px solid rgba(184, 145, 63, .7); border-radius: 4px; box-shadow: 0 8px 24px rgba(43, 26, 14, .22); }

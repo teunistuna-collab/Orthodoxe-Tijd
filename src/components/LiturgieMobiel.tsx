@@ -15,7 +15,7 @@ import './etmaal-mobiel.css';
 // Banner bovenaan elk hoofdstuk (aangeleverd 11-12-2026, public/images/liturgie/stappen/<id>.webp); stap 1 het Laatste
 // Avondmaal
 const stapBeeld = (id: string) => (id === 'oorsprong' ? '/images/feesten/laatste-avondmaal-banner.webp' : `/images/liturgie/stappen/${id}.webp`);
-const BANNER = { src: '/images/liturgie/banner-800.webp', srcSet: '/images/liturgie/banner-800.webp 800w, /images/liturgie/banner-1672.webp 1672w' };
+const BANNER = { src: '/images/banners/liturgie.webp', srcSet: undefined }; // aangeleverd 16-12-2026, 1170 × 960
 // Huisstijl (zoals Week, Etmaal, Jaar): op het overzicht alleen rijen; de inleiding en de indeling van de dienst lees je
 // in een eigen laag
 const INLEIDING: PopupInhoud = { title: 'Inleiding', paragraphs: [...LITURGIE_INLEIDING, LITURGIE_DIENST_INDELING] };
@@ -44,7 +44,7 @@ export default function LiturgieMobiel() {
     <>
       <section id="liturgie" className="am em lm">
         <div className="em-banner lm-banner">
-          <img src={BANNER.src} srcSet={BANNER.srcSet} sizes="100vw" alt="" width={1672} height={941} decoding="async" />
+          <img src={BANNER.src} srcSet={BANNER.srcSet} alt="" width={1170} height={960} decoding="async" />
           <Kop terug="#cycli" merk slim />
           <div className="em-banner-tekst">
             <h1 className="em-titel">Goddelijke Liturgie</h1>

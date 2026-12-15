@@ -37,7 +37,7 @@ const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: st
   {
     titel: 'De Kerk',
     regels: [
-      { href: '#liturgie', titel: 'Goddelijke Liturgie', onder: 'Wat er gebeurt en wat het betekent', beeld: '/images/liturgie/rond-160.webp' },
+      { href: '#liturgie', titel: 'Goddelijke Liturgie', onder: 'Wat er gebeurt en wat het betekent', beeld: '/images/banners/rond/liturgie.webp' },
     ],
   },
 ];
