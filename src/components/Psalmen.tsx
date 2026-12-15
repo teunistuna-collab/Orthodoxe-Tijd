@@ -200,9 +200,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
           {mobiel && !p.hasText && <span className="psr-onder psr-nog">Tekst volgt nog</span>}
         </span>
         {(p.hasText || !mobiel) && (
-          <span className="psr-pijl" aria-hidden="true">
-            ›
-          </span>
+          <ChevronRight className="psr-pijl" aria-hidden="true" />
         )}
       </>
     );

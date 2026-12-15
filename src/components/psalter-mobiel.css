@@ -225,3 +225,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .pm-verder { bo
 .pm-miniatuur.is-boven { width: min(56vw, 224px); margin-bottom: 8px; }
 .pm-miniatuur.is-onder { width: min(48vw, 184px); margin-top: 24px; margin-bottom: 16px; }
 html:is(.donker, .lees-nacht) .pm-miniatuur { mix-blend-mode: normal; border-radius: 8px; opacity: .92; }
+
+/* Psalter-polijst (15-12-2026): inleiding en notities rechtop, pijltjes gelijk aan de andere lijsten */
+#top#top#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .pm-intro { font-style: normal; text-align: left; }
+#top#top#top#top#top#top#top#top#top#top#top #psalmen .psl-noot { font-style: normal; }
+html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top #psalmen .psl-noot { color: #5d4a38; }
+#top#top#top#top#top#top#top#top#top#top#top #psalmen .psr-pijl { flex: none; width: 20px; max-width: none; height: 20px; color: #6b4512; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top #psalmen .psr-pijl { color: #e8b54f; }
