@@ -31,9 +31,8 @@ const BEELD = '/images/etmaal/mobiel';
 const DIENSTEN_TABEL = ETMAAL_INFO.diensten.sections?.[0];
 const ORIENTATIE = DIENSTEN_TABEL?.paragraphs?.[0]?.split(/(?<=\.)\s+/).pop() ?? '';
 const momentVan = (d: ServiceMapping) => DIENSTEN_TABEL?.table?.rows.find((r) => r[0] === d.title)?.[1];
-// Beeld naar het uur: de kapel met de lamp in de avond en de nacht, de zonnige kapel overdag (eigen beelden).
-const NACHT = ['Completen', 'Middernachtdienst', 'Metten'];
-const beeldVan = (d: ServiceMapping) => (NACHT.includes(d.title) ? { src: `${BEELD}/kapel-lamp.webp`, b: 900, h: 572 } : { src: `${BEELD}/kapel-zon.webp`, b: 786, h: 1120 });
+// Eigen beeld per uur (officiebeelden, aangeleverd 15-12-2026): staand 864 × 1024, zonder tekst; de titel staat erover.
+const beeldVan = (d: ServiceMapping) => ({ src: `/images/etmaal/uur/${slugVan(d)}.webp`, b: 864, h: 1024 });
 
 type InfoKey = keyof typeof ETMAAL_INFO;
 const VERDIEPING: { key: InfoKey; titel: string }[] = [

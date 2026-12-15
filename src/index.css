@@ -2452,7 +2452,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
    Ontdek blijft zoals het is. Donker heeft geen perkament en blijft ongemoeid. */
 html:not(.donker) .km-maand { background-image: radial-gradient(ellipse 72% 68% at 50% 52%, rgba(243, 228, 198, .9) 55%, rgba(243, 228, 198, 0) 100%), var(--perkament-beeld); }
 html:not(.donker) #top#top#top#top#top#top#top#top#top #bidden .bd-nu { background-image: radial-gradient(ellipse 130% 120% at 45% 50%, rgba(245, 230, 200, .72) 30%, rgba(245, 230, 200, 0) 100%), var(--perkament-beeld); }
-html:not(.donker) :is(.mm-papier, .ism-papier) { background-image: linear-gradient(rgba(245, 230, 200, .5), rgba(245, 230, 200, .5)), var(--perkament-beeld); }
+/* Meer, Instellingen, Gedachtenis en Mijn gebedsregel: sinds 15-12-2026 zonder zachtere laag, hetzelfde papyrus als de rest */
 html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-image: linear-gradient(90deg, rgba(245, 230, 200, 0), rgba(245, 230, 200, .7) 12%, rgba(245, 230, 200, .7) 88%, rgba(245, 230, 200, 0)), var(--perkament-beeld); }
 /* Gelijktrekken (9-12-2026), mobiel:
    - inkt: in licht viel elke pagina zonder eigen inktkleur terug op nachtblauw (var(--inkt, #2b1a0e)); nu overal de warme
