@@ -38,12 +38,12 @@ export default function Meer() {
           <section key={g.titel} className="ov-groep" aria-labelledby={`mm-groep-${i}`}>
             <h2 className="ov-label" id={`mm-groep-${i}`}>{g.titel}</h2>
             <ul className="ov-lijst">
-              {g.regels.map(({ id, titel, onder, beeld, positie, licht }) => (
+              {g.regels.map(({ id, titel, onder, beeld, positie }) => (
                 <li key={id}>
                   {/* Met rond beeld zoals Ontdek en Bidden (11-12-2026), uit de eigen beelden van Boeken en Woordenlijst */}
                   <a className="ov-rij" href={`#${id}`}>
                     <span className="ov-beeld is-rond" aria-hidden="true">
-                      <img src={beeld} alt="" loading="lazy" decoding="async" style={{ objectPosition: positie, filter: licht ? 'brightness(1.6) saturate(1.1)' : undefined }} />
+                      <img src={beeld} alt="" loading="lazy" decoding="async" style={{ objectPosition: positie }} />
                     </span>
                     <span className="ov-tekst">
                       <b>{titel}</b>
