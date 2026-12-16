@@ -12,19 +12,20 @@ const alles = () => true;
 // Standaardvolgorde: de opening, dan de psalmen van het uur
 const vespers = onderdelenVan(uur('Vespers'), null, alles, true);
 assert.deepEqual(vespers.map((o) => o.titel), ['Inleidende gebeden', 'Psalm 103', 'Psalm 140']);
-assert.ok(vespers.every((o) => o.beschikbaar));
+// De inleidende gebeden worden nog aangeleverd (16-12-2026 uit gebeden.ts): naam wel, tekst nog niet
+assert.deepEqual(vespers.map((o) => o.beschikbaar), [false, true, true]);
 assert.equal(vespers[1].soort === 'psalm' && vespers[1].pdf, '/data/pdfs/Psalm 103.pdf');
 
 // GEBEDEN_ZICHTBAAR uit: de opening volgt nog, de psalmen niet
 assert.deepEqual(onderdelenVan(uur('Vespers'), null, alles, false).map((o) => o.beschikbaar), [false, true, true]);
 
 // Psalm zonder losse tekst
-assert.deepEqual(onderdelenVan(uur('Vespers'), null, (nr) => nr !== 140, true).map((o) => o.beschikbaar), [true, true, false]);
+assert.deepEqual(onderdelenVan(uur('Vespers'), null, (nr) => nr !== 140, true).map((o) => o.beschikbaar), [false, true, false]);
 
 // Aangeleverd bestand vervangt de volgorde; tekst null en een onbekend gebed volgen nog
 const bestand = leesUurBestand({
   onderdelen: [
-    { gebed: 'inleidende-gebeden-pdf' },
+    { gebed: 'onze-vader' },
     { titel: 'Lichtgebeden', tekst: null },
     { psalm: 140 },
     { titel: 'Avondlied', tekst: 'Vreugdevol licht' },
@@ -34,7 +35,7 @@ const bestand = leesUurBestand({
 assert.ok(bestand);
 assert.deepEqual(
   onderdelenVan(uur('Vespers'), bestand, alles, true).map((o) => [o.titel, o.beschikbaar]),
-  [['Inleidende gebeden', true], ['Lichtgebeden', false], ['Psalm 140', true], ['Avondlied', true], ['bestaat-niet', false]],
+  [['Onze Vader', true], ['Lichtgebeden', false], ['Psalm 140', true], ['Avondlied', true], ['bestaat-niet', false]],
 );
 // Een tekst van alleen spaties telt als ontbrekend
 assert.equal(onderdelenVan(uur('Vespers'), leesUurBestand({ onderdelen: [{ titel: 'Leeg', tekst: '  ' }] }), alles, true)[0].beschikbaar, false);

@@ -42,3 +42,12 @@ html.lees-nacht #top#top#top#top#top#top#top#top .gbm-lees .gbm-terug { border-c
 /* Lege gebedspagina: wat je intussen al kunt bidden */
 .gbm-intussen { margin: 16px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--gedempt, #5d5040); }
 #top#top#top#top#top#top#top#top .gbm-intussen ~ .gbm-terug { margin: 8px 4px 0; }
+
+
+/* Symbool zonder kader (16-12-2026): alleen het goudkleurige teken, even breed als voorheen zodat de titels gelijk blijven */
+#top#top#top#top#top#top#top#top .gbm-symbool { border: 0; border-radius: 0; background: none; box-shadow: none; }
+#top#top#top#top#top#top#top#top .gbm-symbool svg { width: 34px; height: 34px; stroke-width: 1.5; }
+html.donker #top#top#top#top#top#top#top#top .gbm-symbool { color: #e8b54f; }
+/* Gouden kruis groter (16-12-2026); in donker iets lichter zodat het niet wegvalt */
+#top#top#top#top#top#top#top#top .gbm-symbool svg { width: 40px; height: 40px; }
+html.donker #top#top#top#top#top#top#top#top .gbm-symbool svg { filter: brightness(1.35); }

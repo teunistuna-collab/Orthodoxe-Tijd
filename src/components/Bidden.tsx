@@ -35,8 +35,8 @@ const GROEPEN: { titel: string; regels: Regel[] }[] = [
     { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/banners/rond/gedachtenis.webp' },
     // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
     ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/banners/rond/communie.webp' }] : []),
-    // Gebeden pas zodra die beschikbaar zijn; lokaal al wel
-    ...(GEBEDEN_ZICHTBAAR || OPBOUW ? [{ href: '#gebeden', titel: 'Gebeden', onder: 'Morgen, avond, maaltijd en akathisten', beeld: '/images/banners/rond/gebeden.webp' }] : []),
+    // Gebeden online sinds 16-12-2026: de vrijgegeven gebeden (Begingebeden, Onze Vader, Wees gegroet, Geloofsbelijdenis)
+    { href: '#gebeden', titel: 'Gebeden', onder: GEBEDEN_ZICHTBAAR ? 'Morgen, avond, maaltijd en akathisten' : 'Onze Vader, Wees gegroet en meer', beeld: '/images/banners/rond/gebeden.webp' },
   ] },
 ];
 

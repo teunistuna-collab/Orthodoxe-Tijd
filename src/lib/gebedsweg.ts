@@ -58,6 +58,8 @@ export function kortVan(d: ServiceMapping, onderdelen: Onderdeel[]): KortStap[] 
 }
 
 const OPENING = 'inleidende-gebeden-pdf';
+/** Gebeden die de uren noemen maar die nog worden aangeleverd (16-12-2026 uit gebeden.ts gehaald): wel een leesbare naam */
+const NOG_AAN_TE_LEVEREN: Record<string, string> = { [OPENING]: 'Inleidende gebeden' };
 const psalmNr = (title: string) => Number(title.replace('Psalm ', ''));
 
 function geldigOnderdeel(o: unknown): o is BronOnderdeel {
@@ -90,7 +92,7 @@ export function onderdelenVan(d: ServiceMapping, aangeleverd: UurBestand | null,
     if ('hexapsalm' in o) return { soort: 'hexapsalm', titel: `Hexapsalm: Psalm ${o.hexapsalm}`, nr: o.hexapsalm, beschikbaar: true };
     if ('gebed' in o) {
       const g = GEBEDEN.find((x) => x.id === o.gebed);
-      return { soort: 'gebed', titel: g?.titel ?? o.gebed, id: o.gebed, beschikbaar: gebedenZichtbaar && !!g };
+      return { soort: 'gebed', titel: g?.titel ?? NOG_AAN_TE_LEVEREN[o.gebed] ?? o.gebed, id: o.gebed, beschikbaar: gebedenZichtbaar && !!g };
     }
     return { soort: 'tekst', titel: o.titel, tekst: o.tekst, beschikbaar: !!o.tekst?.trim() };
   });

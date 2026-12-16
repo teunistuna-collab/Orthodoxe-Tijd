@@ -3,7 +3,7 @@ import { ChevronRight, Search, X } from 'lucide-react';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR, type Gebed } from '../lib/gebeden';
 import { normaliseer } from '../lib/heiligenPopup';
 import { Kop, Laag, LeesWeergave, Sierlijn } from './MobielLaag';
-import { BLAD, HANDEN, KERK, KRUIS, SIERKRUIS } from './symbolen';
+import { BLAD, HANDEN, KERK, GEBED_KRUIS, SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './gebeden-mobiel.css';
@@ -34,7 +34,7 @@ const MAAN = (
 const CATEGORIEEN: Array<{ key: CatKey; titel: string; onder: string; symbool: ReactNode; bron: Gebed['categorie'][] }> = [
   { key: 'ochtend', titel: 'Ochtendgebeden', onder: 'Begin de dag in gebed', symbool: ZON, bron: ['ochtend'] },
   { key: 'avond', titel: 'Avondgebeden', onder: 'Sluit de dag in stilte af', symbool: MAAN, bron: ['avond'] },
-  { key: 'dagelijks', titel: 'Dagelijkse gebeden', onder: 'Voor verschillende momenten', symbool: KRUIS, bron: ['dagelijks'] },
+  { key: 'dagelijks', titel: 'Dagelijkse gebeden', onder: 'Voor verschillende momenten', symbool: GEBED_KRUIS, bron: ['dagelijks'] },
   { key: 'dank', titel: 'Dankgebeden', onder: 'Dankzegging aan God', symbool: HANDEN, bron: [] },
   { key: 'bijzonder', titel: 'Gebeden in bijzondere tijden', onder: 'Bij ziekte, rouw en andere noden', symbool: BLAD, bron: ['vasten', 'pascha'] },
   { key: 'liturgisch', titel: 'Liturgische gebeden', onder: 'Uit de goddelijke diensten', symbool: KERK, bron: ['liturgisch', 'akathisten'] },
@@ -64,22 +64,31 @@ function Regel({ href, symbool, titel, onder }: { href: string; symbool: ReactNo
 }
 
 // Al vrijgegeven (15-12-2026): deze gebeden zijn te lezen terwijl de rest nog uit staat (GEBEDEN_ZICHTBAAR)
-const VRIJ = ['onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf'];
+const VRIJ = ['begingebeden', 'onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf'];
+
+/** Zolang de rest nog uit staat (16-12-2026): de vrijgegeven gebeden als gewone rijen */
+function Vrijgegeven() {
+  return (
+    <section aria-labelledby="gbm-vrij-kop">
+      <div className="hm-kop">
+        <h2 id="gbm-vrij-kop" className="hm-label">Bij elk gebed</h2>
+      </div>
+      <ul className="hm-lijst">
+        {VRIJ.map((id) => {
+          const g = GEBEDEN.find((x) => x.id === id);
+          return g && <Regel key={id} href={`#gebeden/dagelijks/${id}`} symbool={GEBED_KRUIS} titel={g.titel} onder={g.wanneer} />;
+        })}
+      </ul>
+    </section>
+  );
+}
 
 function Melding({ terug, titel = 'Dit gebed wordt binnenkort toegevoegd' }: { terug?: string; titel?: string }) {
   return (
     <div className="gbm-melding">
       <span className="gbm-melding-kruis" aria-hidden="true">{SIERKRUIS}</span>
       <p className="gbm-melding-titel">{titel}</p>
-      <p>We werken aan een zorgvuldige verzameling Orthodoxe gebeden.</p>
       {terug && <a className="gm-knop gbm-terug" href={terug}>Terug naar gebeden</a>}
-      {/* Intussen: wat je nu al kunt bidden */}
-      <p className="gbm-intussen">Intussen kun je bidden met</p>
-      <a className="gm-knop gbm-terug" href="#adem/bidden">Het Jezusgebed</a>
-      <a className="gm-knop gbm-terug" href="#psalmen">De Psalter</a>
-      <a className="gm-knop gbm-terug" href="#gebeden/dagelijks/onze-vader">Onze Vader</a>
-      <a className="gm-knop gbm-terug" href="#gebeden/dagelijks/moeder-gods-en-maagd">Wees gegroet, Moeder Gods</a>
-      <a className="gm-knop gbm-terug" href="#gebeden/dagelijks/geloofsbelijdenis-pdf">Geloofsbelijdenis</a>
     </div>
   );
 }
@@ -101,9 +110,9 @@ function Overzicht({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => vo
         </div>
       </div>
       <div className="vg-papier hm-papier">
-        {/* Zolang de gebeden niet zijn vrijgegeven: één eerlijke melding met wat je nu al kunt bidden, geen zoekveld of lege categorieën */}
+        {/* Zolang de gebeden niet zijn vrijgegeven: alleen wat je nu kunt bidden, geen zoekveld of lege categorieën */}
         {!GEBEDEN_ZICHTBAAR ? (
-          <Melding titel="De gebeden worden binnenkort toegevoegd" />
+          <Vrijgegeven />
         ) : (
         <>
         <label className="vg-hl-zoek fm-zoek">

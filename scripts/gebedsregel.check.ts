@@ -7,17 +7,17 @@ import { LEEG, MAX_ONDERDELEN, momentVan, regelOnder, schoonRegel } from '../src
 assert.deepEqual(schoonRegel(null), LEEG);
 assert.deepEqual(schoonRegel('rommel'), LEEG);
 assert.deepEqual(schoonRegel({ ochtend: 'x', avond: 5 }), LEEG);
-assert.deepEqual(schoonRegel({ ochtend: [{ gebed: 'bestaat-niet' }, { gebed: 'psalm-50-pdf' }] }).ochtend, [{ gebed: 'psalm-50-pdf' }]);
-assert.deepEqual(schoonRegel({ avond: [{ gebed: 'psalm-50-pdf' }, { gebed: 'psalm-50-pdf' }] }).avond, [{ gebed: 'psalm-50-pdf' }]); // dubbel weg
+assert.deepEqual(schoonRegel({ ochtend: [{ gebed: 'bestaat-niet' }, { gebed: 'onze-vader' }] }).ochtend, [{ gebed: 'onze-vader' }]);
+assert.deepEqual(schoonRegel({ avond: [{ gebed: 'onze-vader' }, { gebed: 'onze-vader' }] }).avond, [{ gebed: 'onze-vader' }]); // dubbel weg
 assert.deepEqual(schoonRegel({ ochtend: [{ gebed: 'jezusgebed', aantal: 50 }] }).ochtend, [{ gebed: 'jezusgebed', aantal: 50 }]);
 assert.deepEqual(schoonRegel({ ochtend: [{ gebed: 'jezusgebed', aantal: 70 }] }).ochtend, [{ gebed: 'jezusgebed', aantal: 33 }]);
 assert.deepEqual(schoonRegel({ ochtend: [{ gebed: 'jezusgebed' }] }).ochtend, [{ gebed: 'jezusgebed', aantal: 33 }]);
-assert.deepEqual(schoonRegel({ ochtend: [{ gebed: 'psalm-50-pdf', aantal: 50 }] }).ochtend, [{ gebed: 'psalm-50-pdf' }]); // aantal alleen bij Jezusgebed
+assert.deepEqual(schoonRegel({ ochtend: [{ gebed: 'onze-vader', aantal: 50 }] }).ochtend, [{ gebed: 'onze-vader' }]); // aantal alleen bij Jezusgebed
 // Zelfde gebed mag in ochtend én avond
-assert.equal(schoonRegel({ ochtend: [{ gebed: 'psalm-50-pdf' }], avond: [{ gebed: 'psalm-50-pdf' }] }).avond.length, 1);
-// Hoogstens MAX_ONDERDELEN per moment (18 verschillende gebeden aangeboden)
-const ids = ['inleidende-gebeden-pdf', 'morgengebeden-pdf', 'psalm-50-pdf', 'geloofsbelijdenis-pdf', 'avondgebeden-pdf', 'gebeden-voor-het-slapengaan-pdf', 'gebed-voor-het-gezin', 'gebed-in-nood', 'kanon-beschermengel', 'jezusgebed', 'akathist-moeder-gods', 'akathist-ontslapenen', 'gebed-voor-het-werk', 'gebed-voor-het-eten'];
-assert.equal(schoonRegel({ ochtend: ids.map((gebed) => ({ gebed })) }).ochtend.length, MAX_ONDERDELEN);
+assert.equal(schoonRegel({ ochtend: [{ gebed: 'onze-vader' }], avond: [{ gebed: 'onze-vader' }] }).avond.length, 1);
+// Hoogstens MAX_ONDERDELEN per moment, alleen bestaande gebeden
+const ids = ['onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf', 'jezusgebed', 'bestaat-niet'];
+assert.equal(schoonRegel({ ochtend: ids.map((gebed) => ({ gebed })) }).ochtend.length, Math.min(MAX_ONDERDELEN, 4));
 
 // Ochtend 4:00 t/m 11:59, anders avond
 assert.equal(momentVan(3), 'avond');
@@ -29,6 +29,6 @@ assert.equal(momentVan(0), 'avond');
 
 // Onderregel
 assert.equal(regelOnder([]), '');
-assert.equal(regelOnder([{ gebed: 'morgengebeden-pdf' }, { gebed: 'psalm-50-pdf' }, { gebed: 'jezusgebed', aantal: 50 }]), 'Morgengebeden · Psalm 50 · Jezusgebed (50)');
+assert.equal(regelOnder([{ gebed: 'geloofsbelijdenis-pdf' }, { gebed: 'onze-vader' }, { gebed: 'jezusgebed', aantal: 50 }]), 'Geloofsbelijdenis · Onze Vader · Jezusgebed (50)');
 
 console.log('check:gebedsregel in orde');
