@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
-import { BookOpenText, ChevronDown, ExternalLink } from 'lucide-react';
+import { BookOpenText, ExternalLink } from 'lucide-react';
 import type { LezingKeuze } from '../lib/context';
-import { laadLezingen, nbv21Url, vertaalRef, vertaalTag, type HtcLezing } from '../lib/htc';
-import { datumMetKerk, kerkDatum } from '../lib/kalender';
+import { nbv21Url, vertaalRef, vertaalTag } from '../lib/htc';
+import { datumMetKerk } from '../lib/kalender';
 import Modal from './Modal';
 import { useApp } from '../lib/context';
 import { useMobiel } from '../lib/desktop';
@@ -13,34 +12,9 @@ interface Props {
 }
 
 export default function LezingModal({ keuze, onClose }: Props) {
-  // Resultaat en "Engels tonen" horen bij één keuze; bij een andere keuze vallen ze vanzelf terug (laden, dicht).
-  const [geladen, setGeladen] = useState<{ keuze: LezingKeuze; lezing: HtcLezing | null } | null>(null);
-  const [engelsVoor, setEngelsVoor] = useState<LezingKeuze | null>(null);
-  const klaar = geladen && geladen.keuze === keuze ? geladen : null;
-  const lezing = klaar?.lezing ?? null;
-  const status = !klaar ? 'laden' : lezing ? 'ok' : 'fout';
-  const toonEngels = engelsVoor !== null && engelsVoor === keuze;
   // Mobiel: alleen de kerkelijke datum, en een rustige link die duidelijk zegt dat hij de app verlaat.
   const mobiel = useMobiel();
   const { mode } = useApp();
-
-  useEffect(() => {
-    if (!keuze) return;
-    const julMaand = Number(keuze.julianKey.split('-')[0]);
-    const julJaar = kerkDatum(keuze.civil, 'oud').getUTCFullYear();
-    let actief = true;
-    laadLezingen(julMaand, julJaar)
-      .then((data) => {
-        if (!actief) return;
-        const lijst = data[keuze.julianKey] ?? [];
-        const gevonden = lijst.find((l) => l.ref === keuze.ref && l.tag === keuze.tag) ?? lijst.find((l) => l.ref === keuze.ref) ?? null;
-        setGeladen({ keuze, lezing: gevonden });
-      })
-      .catch(() => actief && setGeladen({ keuze, lezing: null }));
-    return () => {
-      actief = false;
-    };
-  }, [keuze]);
 
   const refNl = keuze ? vertaalRef(keuze.ref) : '';
   const nbv = keuze ? nbv21Url(keuze.ref) : null;
@@ -72,39 +46,6 @@ export default function LezingModal({ keuze, onClose }: Props) {
                   <p className="mt-3 text-sm text-ink-mute">Voor dit bijbelboek is geen NBV21-verwijzing beschikbaar.</p>
                 )}
               </div>
-
-              {/* Engelse tekst als reserve */}
-              <button
-                type="button"
-                onClick={() => setEngelsVoor((v) => (v === keuze ? null : keuze))}
-                className="lz-engels mt-3 inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-ink-mute underline-offset-2 hover:text-gold-deep hover:underline"
-              >
-                {toonEngels ? 'Engelse tekst verbergen' : 'Engelse tekst tonen (NKJV)'} <ChevronDown className={`h-3.5 w-3.5 transition ${toonEngels ? 'rotate-180' : ''}`} />
-              </button>
-              {toonEngels && (
-                <div className="mt-3">
-                  {status === 'laden' && <p className="text-sm text-ink-mute">Lezing wordt geladen…</p>}
-                  {status === 'fout' && <p className="text-sm text-ink-mute">De tekst van deze lezing kon niet worden geladen.</p>}
-                  {lezing && (
-                    <>
-                      <div className="lees-tekst font-display text-[17px] leading-[1.7] text-ink">
-                        {lezing.verses.map((v, i) => (
-                          <span key={i}>
-                            <sup className="mr-1 text-[11px] font-bold text-gold-deep">{v.num}</sup>
-                            {v.text}{' '}
-                          </span>
-                        ))}
-                      </div>
-                      <p className="mt-3 text-[11px] leading-relaxed text-ink-mute">Engelse tekst (NKJV) naar het leesrooster van holytrinityorthodox.com, Juliaanse kalender.</p>
-                      {lezing.url && (
-                        <a href={lezing.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-gold-deep hover:underline">
-                          Bron openen <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                    </>
-                  )}
-                </div>
-              )}
             </div>
     </Modal>
   );
