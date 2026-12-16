@@ -1,7 +1,7 @@
 import { BookOpenText, ExternalLink } from 'lucide-react';
 import type { LezingKeuze } from '../lib/context';
 import { nbv21Url, vertaalRef, vertaalTag } from '../lib/htc';
-import { datumMetKerk } from '../lib/kalender';
+import { formatDag, kerkDatum } from '../lib/kalender';
 import Modal from './Modal';
 import { useApp } from '../lib/context';
 import { useMobiel } from '../lib/desktop';
@@ -20,15 +20,16 @@ export default function LezingModal({ keuze, onClose }: Props) {
   const nbv = keuze ? nbv21Url(keuze.ref) : null;
 
   return (
-    <Modal lezen open={Boolean(keuze)} onClose={onClose} kopDatum="Schriftlezing" eyebrow={`${keuze ? vertaalTag(keuze.tag, refNl) : ''} · ${keuze ? datumMetKerk(keuze.civil, mode) : ''}`} title={refNl} centerTitle maxWidth="max-w-2xl">
+    // Zelfde opbouw als "Schriftlezingen" (DagLezingen): de datum in de bovenbalk, eronder kort de soort lezing. Geen
+    // leesbediening: de tekst zelf staat op debijbel.nl (16-12-2026).
+    <Modal open={Boolean(keuze)} onClose={onClose} kopDatum={keuze ? formatDag(keuze.civil) : ''} eyebrow={keuze ? `${vertaalTag(keuze.tag, refNl)}${mode === 'oud' ? ` · kerkelijk\u00a0${formatDag(kerkDatum(keuze.civil, mode)).replace(' ', '\u00a0')}` : ''}` : ''} title={refNl} centerTitle maxWidth="max-w-2xl">
             <div>
               {/* NBV21 */}
               <div className="lz-nbv rounded-xl border border-gold/40 bg-gold-pale/60 p-5">
                 <div className="ot-label flex items-center gap-2">
                   <BookOpenText className="h-4 w-4" /> Lezen in de NBV21
                 </div>
-                <p className="font-display mt-2 text-2xl font-semibold text-ink">{refNl}</p>
-                <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   De Nederlandse tekst wordt geopend in de Nieuwe Bijbelvertaling 2021 op debijbel.nl (Nederlands-Vlaams Bijbelgenootschap).
                 </p>
                 {nbv ? (

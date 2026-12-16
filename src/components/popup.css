@@ -164,6 +164,8 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
   #top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) .pk-kop { padding-top: 8px; touch-action: none; }
   #top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:not(:has(.keuze-menu)) .pk-kop::before { content: ""; position: absolute; top: 4px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(246, 231, 201, .4); }
   #top#top#top#top#top#top#top#top#top#top#top#top .pk:not(:has(.keuze-menu)) .exact-modal-paper { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important; }
+  /* Schriftlezing (alleen een link naar debijbel.nl): halve sheet, zo hoog als de inhoud (16-12-2026) */
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:has(.lz-nbv) { align-self: flex-end; height: auto; }
   /* Knoppen in de bovenbalk: meteen zichtbaar bij indrukken */
   #top#top#top#top#top#top#top#top#top#top .pk-kop button:active { opacity: .55; }
 }

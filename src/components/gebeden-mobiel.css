@@ -28,6 +28,7 @@
 .gbm-melding .gbm-melding-titel { margin-top: 8px; font-size: 22px; line-height: 1.25; color: var(--inkt); }
 #top#top#top#top#top#top#top#top .gbm-terug { display: inline-flex; margin-top: 16px; }
 .gbm-gebedstekst { white-space: pre-line; }
+.gbm-vers { display: block; padding-left: 1em; text-indent: -1em; }
 
 /* Donkere leesweergave (avondweergave in de leesinstellingen): diep chocoladebruin, ivoor en gedempt goud, een zachte
    kaarsgloed onderaan */
@@ -51,3 +52,6 @@ html.donker #top#top#top#top#top#top#top#top .gbm-symbool { color: #e8b54f; }
 /* Gouden kruis groter (16-12-2026); in donker iets lichter zodat het niet wegvalt */
 #top#top#top#top#top#top#top#top .gbm-symbool svg { width: 40px; height: 40px; }
 html.donker #top#top#top#top#top#top#top#top .gbm-symbool svg { filter: brightness(1.35); }
+
+/* Overzicht als lijst zoals Bidden (16-12-2026): dezelfde zijmarge, 12 px papier + 4 px in de rij */
+#top#top#top#top#top#top#top#top#top .gbm .hm-papier { padding-left: 12px; padding-right: 12px; }

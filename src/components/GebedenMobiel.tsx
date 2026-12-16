@@ -66,17 +66,28 @@ function Regel({ href, symbool, titel, onder }: { href: string; symbool: ReactNo
 // Al vrijgegeven (15-12-2026): deze gebeden zijn te lezen terwijl de rest nog uit staat (GEBEDEN_ZICHTBAAR)
 const VRIJ = ['begingebeden', 'onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf'];
 
-/** Zolang de rest nog uit staat (16-12-2026): de vrijgegeven gebeden als gewone rijen */
+/** Zolang de rest nog uit staat (16-12-2026): de vrijgegeven gebeden als lijst, in dezelfde rijen als Bidden (ov-rij,
+ *  ontwerp.css), zonder symbool: vier keer hetzelfde kruis zei niets over het gebed */
 function Vrijgegeven() {
   return (
     <section aria-labelledby="gbm-vrij-kop">
-      <div className="hm-kop">
-        <h2 id="gbm-vrij-kop" className="hm-label">Bij elk gebed</h2>
-      </div>
-      <ul className="hm-lijst">
+      <h2 id="gbm-vrij-kop" className="ov-label">Bij elk gebed</h2>
+      <ul className="ov-lijst">
         {VRIJ.map((id) => {
           const g = GEBEDEN.find((x) => x.id === id);
-          return g && <Regel key={id} href={`#gebeden/dagelijks/${id}`} symbool={GEBED_KRUIS} titel={g.titel} onder={g.wanneer} />;
+          return (
+            g && (
+              <li key={id}>
+                <a className="ov-rij is-zonder-beeld" href={`#gebeden/dagelijks/${id}`}>
+                  <span className="ov-tekst">
+                    <b>{g.titel}</b>
+                    <span>{g.wanneer}</span>
+                  </span>
+                  <ChevronRight className="ov-pijl" aria-hidden="true" />
+                </a>
+              </li>
+            )
+          );
         })}
       </ul>
     </section>
@@ -187,7 +198,12 @@ export default function GebedenMobiel() {
       {(GEBEDEN_ZICHTBAAR || VRIJ.includes(gebed?.id ?? '')) && cat && gebed && (
         // 3. en 4. De leesweergave: licht, of donker via de avondweergave (Aa).
         <LeesWeergave className="em-laag em-lees gbm-lees" titel={gebed.titel} ondertitel="Orthodoxe gebeden" terug={`#gebeden/${cat.key}`} deelPad={`gebeden/${cat.key}/${gebed.id}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
-          {gebed.tekst.split(/\n\s*\n/).map((alinea, i) => <p key={i} className="gbm-gebedstekst">{alinea}</p>)}
+          {/* Versregels elk als eigen regel: wat op een smal scherm doorloopt, springt in (zoals in een gebedenboek) */}
+          {gebed.tekst.split(/\n\s*\n/).map((alinea, i) => (
+            <p key={i} className="gbm-gebedstekst">
+              {alinea.includes('\n') ? alinea.split('\n').map((regel, j) => <span key={j} className="gbm-vers">{regel}</span>) : alinea}
+            </p>
+          ))}
         </LeesWeergave>
       )}
     </>
