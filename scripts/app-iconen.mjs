@@ -2,8 +2,8 @@
 // ingebakken grijs-wit schaakbord) — draaien met: node scripts/app-iconen.mjs
 // - public/images/ui/kruis.webp       het kruis in de site (Cross.tsx, kopbalk, Heiligen) en als masker voor gekleurde kruistekens
 // - public/favicon.png                tabblad-icoon: kruis op een donkere, afgeronde tegel
-// - public/icons/icon-192/512.png, public/apple-touch-icon.png   beginscherm: het kruis uit scripts/app-icoon-bron.webp op een
-//   donkere tegel (iOS en Android ronden zelf af)
+// - public/icons/icon-192/512.png, public/apple-touch-icon.png   beginscherm: het houten kruis zonder standaard
+//   (scripts/app-icoon-hout.webp, uitgesneden 16-12-2026) op leem (public/images/ui/intro-leem.webp), zoals het opstartscherm
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 
@@ -27,7 +27,7 @@ async function uitsnijden(bron) {
   return sharp(vol).trim({ threshold: 1 }).png().toBuffer();
 }
 const kruis = await uitsnijden('scripts/kruis-bron.png');
-const icoonKruis = await uitsnijden('scripts/app-icoon-bron.webp');
+const icoonKruis = await sharp('scripts/app-icoon-hout.webp').trim({ threshold: 1 }).png().toBuffer();
 const { width: kw, height: kh } = await sharp(kruis).metadata();
 
 mkdirSync('public/images/ui', { recursive: true });
@@ -46,8 +46,24 @@ const tegel = async (px, deel, afgerond, bron = kruis) => {
   return sharp(achtergrond).composite([{ input: k, left: Math.round((px - w) / 2), top: Math.round((px - h) / 2) }]).png();
 };
 
+// Leemtegel met zacht licht in het midden en donkerder randen, zoals het opstartscherm (index.html, #intro).
+const leemTegel = async (px, deel) => {
+  const leem = await sharp('public/images/ui/intro-leem.webp').resize(px, px, { fit: 'cover' }).png().toBuffer();
+  const licht = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}"><defs>
+    <radialGradient id="l" cx="50%" cy="44%" r="55%"><stop offset="0" stop-color="#ffe2aa" stop-opacity=".2"/><stop offset="1" stop-color="#ffe2aa" stop-opacity="0"/></radialGradient>
+    <radialGradient id="v" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#281408" stop-opacity="0"/><stop offset="1" stop-color="#281408" stop-opacity=".5"/></radialGradient></defs>
+    <rect width="${px}" height="${px}" fill="url(#l)"/><rect width="${px}" height="${px}" fill="url(#v)"/></svg>`);
+  const h = Math.round(px * deel);
+  const k = await sharp(icoonKruis).resize({ height: h }).png().toBuffer();
+  const w = (await sharp(k).metadata()).width;
+  const schaduw = await sharp(k).ensureAlpha().extractChannel(3).toColourspace('b-w').linear(0.5, 0).blur(px / 60).png().toBuffer();
+  const donker = await sharp({ create: { width: w, height: h, channels: 3, background: '#1e0e04' } }).joinChannel(schaduw).png().toBuffer();
+  const links = Math.round((px - w) / 2), boven = Math.round((px - h) / 2);
+  return sharp(leem).composite([{ input: licht }, { input: donker, left: links, top: Math.min(px - h, boven + Math.round(px / 64)) }, { input: k, left: links, top: boven }]).png();
+};
+
 for (const [bestand, px] of [['public/icons/icon-512.png', 512], ['public/icons/icon-192.png', 192], ['public/apple-touch-icon.png', 180]]) {
-  await (await tegel(px, 0.62, false, icoonKruis)).toFile(bestand);
+  await (await leemTegel(px, 0.66)).toFile(bestand);
   console.log(bestand, `${px}×${px}`);
 }
 await (await tegel(64, 0.82, true)).toFile('public/favicon.png');
