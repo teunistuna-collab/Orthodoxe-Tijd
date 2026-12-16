@@ -26,7 +26,7 @@ const OPBOUW = import.meta.env.DEV;
 const GROEPEN: { titel: string; regels: Regel[] }[] = [
   { titel: 'Elke dag', regels: [
     // Tot de gebeden zijn vrijgegeven alleen de korte regel van de H. Serafim (lib/gebedsregel.ts, SAMENSTELLEN)
-    { href: '#gebedsregel', titel: 'Mijn gebedsregel', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/banners/rond/mijn-gebedsregel.webp' },
+    { href: '#gebedsregel', titel: 'Mijn gebedsritme', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/banners/rond/mijn-gebedsregel.webp' },
     { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
     // Opent de pagina over het Jezusgebed (Adem), met daar de ingang om te bidden (15-12-2026)
     { href: '#adem', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },

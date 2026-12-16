@@ -35,7 +35,7 @@ export const AANBIDDING = [
 export const SLOTGEBED: { regels: string[]; herhaal?: string }[] = [
   { regels: ['Eer aan de Vader en de Zoon en de Heilige Geest,', 'nu en altijd en in de eeuwen der eeuwen. Amen.'] },
   { regels: ['Heer, ontferm U.'], herhaal: '(3x)' },
-  { regels: ['Door de gebeden van onze heilige vaders, Heer Jezus Christus onze God, ontferm U over ons. Amen.'] },
+  { regels: ['Door de gebeden van onze heilige vaders en moeders, Heer Jezus Christus onze God, ontferm U over ons. Amen.'] },
 ];
 export type BronOnderdeel = { psalm: number; alleen?: 'zon-en-feestdag' } | { hexapsalm: number } | { gebed: string } | { titel: string; tekst: string | null };
 export interface UurBestand {

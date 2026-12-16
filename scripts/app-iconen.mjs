@@ -66,5 +66,7 @@ for (const [bestand, px] of [['public/icons/icon-512.png', 512], ['public/icons/
   await (await leemTegel(px, 0.66)).toFile(bestand);
   console.log(bestand, `${px}×${px}`);
 }
-await (await tegel(64, 0.82, true)).toFile('public/favicon.png');
+// Tabblad-icoon: het houten kruis op een afgeronde leemtegel (16-12-2026)
+const hoek = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="12" fill="#fff"/></svg>');
+await sharp(await (await leemTegel(64, 0.84)).toBuffer()).composite([{ input: hoek, blend: 'dest-in' }]).png().toFile('public/favicon.png');
 console.log('public/favicon.png 64×64');

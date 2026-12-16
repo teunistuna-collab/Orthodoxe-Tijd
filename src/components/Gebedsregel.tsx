@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, ChevronUp, X } from 'lucide-react';
 import { GEBEDEN, type Gebed } from '../lib/gebeden';
 import { AANTALLEN, JEZUSGEBED, KORT, SAMENSTELLEN, type Stap, MAX_ONDERDELEN, MOMENTEN, gebedVan, korteTitel, type Moment, type Onderdeel } from '../lib/gebedsregel';
 import { bewaarRegel, useGebedsregel } from '../lib/gebedsregelOpslag';
@@ -23,6 +23,9 @@ type Weg = { moment: Moment; i: number; onderdeel: Onderdeel; titel: string };
 
 
 type Bid = { moment: Moment | 'kort'; stap: number };
+/** Hoe vaak, zoals in de tekst van de H. Serafim: driemaal, eenmaal */
+const KEER: Record<number, string> = { 1: 'Eenmaal', 3: 'Driemaal' };
+
 const leesBid = (): Bid | null => {
   const m = window.location.hash.match(/^#gebedsregel\/(ochtend|avond|kort)(?:\/(\d+))?$/);
   return m ? { moment: m[1] as Bid['moment'], stap: Math.max(1, Number(m[2] ?? 1)) } : null;
@@ -63,7 +66,7 @@ function Bidscherm({ moment, stap, onderdelen }: Bid & { onderdelen: Stap[] }) {
               {alinea}
             </p>
           ))}
-          {o.keer && o.keer > 1 && <p className="gbm-gebedstekst gr-aantal">{o.keer} keer</p>}
+          {o.keer && o.keer > 1 && <p className="gbm-gebedstekst gr-aantal">{KEER[o.keer] ?? `${o.keer} keer`}</p>}
           {o.aantal && (
             <p className="gbm-gebedstekst gr-aantal">
               {o.aantal} keer · <a href="#adem/bidden">Tellen met het gebedssnoer</a>
@@ -216,9 +219,9 @@ export default function Gebedsregel() {
         <img src="/images/banners/mijn-gebedsregel.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug="#bidden" merk slim />
         <div className="em-banner-tekst">
-          <h1 className="em-titel">Mijn gebedsregel</h1>
+          <h1 className="em-titel">Mijn gebedsritme</h1>
           <Sierlijn />
-          <p className="am-onder">Ochtend en avond</p>
+          <p className="am-onder">{SAMENSTELLEN ? 'Ochtend en avond' : 'Een korte regel voor elke dag'}</p>
         </div>
       </header>
       <div className="mm-papier gd-papier">
@@ -233,29 +236,30 @@ export default function Gebedsregel() {
         ) : (
           // Tot de gebeden zijn vrijgegeven (SAMENSTELLEN): alleen de korte regel van de H. Serafim, zonder keuzes
           <>
-            <p className="gr-zin">Een korte regel voor elke dag, van de H. Serafim van Sarov. Lukt het een dag niet, begin dan gewoon opnieuw.</p>
-            <p className="gr-zin">
-              Volgens Serafim gaat het bij gebed niet om het afvinken van lange teksten, maar om het voortdurend richten van het
-              hart op God en het verwerven van de Heilige Geest. Een korte, oprechte gebedsregel die je trouw volhoudt, is
-              waardevoller dan een lange regel die je uit overbelasting steeds overslaat.
-            </p>
+            <p className="gr-zin">Lukt het een dag niet, begin dan gewoon opnieuw.</p>
             <div className="gr-moment">
               <h2 className="ov-label">Korte regel van de H. Serafim</h2>
               <a className="oh-knop gd-bidknop" href="#gebedsregel/kort">
                 <b>Bid de korte regel</b>
-                <span>Ochtend en avond</span>
               </a>
               <ul className="oh-lijst">
-                {KORT.map((o) => (
+                {KORT.map((o, i) => (
                   <li key={o.gebed} className="oh-rij gr-rij">
-                    <span className="gd-naam">
+                    {/* Een tik opent het gebed op zijn eigen stap in de korte regel */}
+                    <a className="gd-naam gr-stap" href={`#gebedsregel/kort/${i + 1}`}>
                       <b>{korteTitel(gebedVan(o.gebed)!)}</b>
-                      <span>{o.keer && o.keer > 1 ? `${o.keer} keer` : 'Eenmaal'}</span>
-                    </span>
+                      <span>{KEER[o.keer ?? 1] ?? `${o.keer} keer`}</span>
+                    </a>
+                    <ChevronRight className="gr-pijl" size={20} strokeWidth={1.5} aria-hidden />
                   </li>
                 ))}
               </ul>
             </div>
+            <p className="gr-zin gr-toelichting">
+              Volgens Serafim gaat het bij gebed niet om het afvinken van lange teksten, maar om het voortdurend richten van het
+              hart op God en het verwerven van de Heilige Geest. Een korte, oprechte gebedsregel die je trouw volhoudt, is
+              waardevoller dan een lange regel die je uit overbelasting steeds overslaat.
+            </p>
           </>
         )}
       </div>

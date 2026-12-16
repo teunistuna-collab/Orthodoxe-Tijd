@@ -62,10 +62,13 @@ En leid ons niet in verzoeking, maar verlos ons van den boze.`,
     tekst: `Onze Vader, Die in de hemelen zijt,
 Uw Naam worde geheiligd,
 Uw Koninkrijk kome,
-Uw wil geschiede, zoals in de hemel, zo ook op aarde.
+Uw wil geschiede, zoals in de hemel,
+zo ook op aarde.
 Geef ons heden ons dagelijks brood,
-en vergeef ons onze schulden, zoals ook wij onze schuldenaren vergeven.
-En leid ons niet in verzoeking, maar verlos ons van den boze.`,
+en vergeef ons onze schulden,
+zoals ook wij onze schuldenaren vergeven.
+En leid ons niet in verzoeking,
+maar verlos ons van den boze.`,
   },
   {
     // Aangeleverd door de gebruiker (15-12-2026), letterlijk
@@ -150,21 +153,41 @@ dan zal men kalveren op Uw altaar offeren.`,
     wanneer: 'In de gebedsregel en in de Liturgie',
     bron: BRON,
     categorie: 'dagelijks',
-    tekst: `Ik geloof in één God: de almachtige Vader, Schepper van hemel en aarde, van al het zichtbare en onzichtbare.
+    tekst: `Ik geloof in één God, de almachtige Vader, Schepper van hemel en aarde, van al het zichtbare en onzichtbare.
 
-En in één Heer, Jezus Christus, de eniggeboren Zoon van God, geboren uit de Vader, vóór alle eeuwen.
+En in één Heer, Jezus Christus, de eniggeboren Zoon van God, geboren uit de Vader vóór alle eeuwen.
 
-Licht uit Licht, ware God uit de ware God. Geboren, niet geschapen, één in wezen met de Vader en door Wie alles geworden is;
-Die om ons mensen en om onze verlossing uit de hemel is nedergedaald en vlees heeft aangenomen door de Heilige Geest uit de Maagd Maria en mens geworden is;
-Die voor ons onder Pontius Pilatus gekruisigd is, geleden heeft en begraven is; Die opgestaan is op de derde dag volgens de Schriften;
-Die opgevaren is ten hemel en zetelt aan de rechterhand van de Vader;
-Die zal wederkomen in heerlijkheid om levenden en doden te oordelen en aan Wiens Rijk geen einde zal zijn.
+Licht uit Licht, ware God uit de ware God,
+geboren, niet geschapen, één in wezen met de Vader,
+en door Wie alles geworden is;
 
-En in de Heilige Geest, Heer en Levendmaker, Die uitgaat van de Vader, Die aanbeden en verheerlijkt wordt tezamen met de Vader en de Zoon; Die door de profeten gesproken heeft.
+Die om ons mensen, en om onze verlossing uit de hemel is nedergedaald, en vlees heeft aangenomen door de Heilige Geest uit de Maagd Maria, en Mens geworden is;
+
+Die voor ons onder Pontius Pilatus gekruisigd is,
+geleden heeft en begraven is;
+
+Die opgestaan is op de derde dag volgens de Schriften;
+
+Die opgevaren is ten hemel,
+en zetelt aan de rechterhand van de Vader;
+
+Die zal wederkomen in heerlijkheid,
+om levenden en doden te oordelen,
+en aan Wiens Rijk geen einde zal zijn.
+
+En in de Heilige Geest, Heer en Levendmaker,
+Die uitgaat van de Vader;
+Die aanbeden en verheerlijkt wordt tezamen
+met de Vader en de Zoon;
+Die door de profeten gesproken heeft.
 
 In één heilige, katholieke en apostolische Kerk.
-Ik belijd één doop tot vergeving van zonden.
-Ik verwacht de opstanding van de doden, en het leven van de komende eeuwigheid. Amen!`,
+
+Ik belijd één Doop tot vergeving van zonden.
+
+Ik verwacht de opstanding van de doden,
+en het leven van de komende eeuwigheid.
+Amen.`,
   },
   {
     id: 'avondgebeden-pdf',
@@ -429,7 +452,7 @@ Eer aan de Vader, de Zoon en de Heilige Geest, nu en altijd, en in de eeuwen der
 
 Heer, ontferm U. (3x)
 
-Door de gebeden van onze heilige vaders, Heer Jezus Christus, onze God, ontferm U over ons. Amen.
+Door de gebeden van onze heilige vaders en moeders, Heer Jezus Christus, onze God, ontferm U over ons. Amen.
 
 GEBEDEN NA HET ETEN
 
@@ -439,7 +462,7 @@ Eer aan de Vader, de Zoon en de Heilige Geest, nu en altijd, en in de eeuwen der
 
 Heer, ontferm U. (3x)
 
-Door de gebeden van onze heilige vaders, Heer Jezus Christus, onze God, ontferm U over ons. Amen.`,
+Door de gebeden van onze heilige vaders en moeders, Heer Jezus Christus, onze God, ontferm U over ons. Amen.`,
   },
   {
     id: 'gebed-voor-het-slapen',

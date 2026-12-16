@@ -26,7 +26,8 @@ const DAGEN: WeekDag[] = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag
 const BANNER = { src: '/images/week/banner-800.webp', srcSet: '/images/week/banner-800.webp 800w, /images/week/banner-1086.webp 1086w' };
 // Per dag een eigen banner (aangeleverd 26-10-2026): zondag de Verrijzenis, maandag de engelen, dinsdag Johannes de
 // Voorloper, woensdag het verraad, donderdag de heilige Nicolaas, vrijdag de Kruisiging, zaterdag alle heiligen.
-const dagBanner = (dag: WeekDag) => ({ src: `/images/week/${dag}-800.webp`, srcSet: `/images/week/${dag}-800.webp 800w, /images/week/${dag}-1086.webp 1086w` });
+// Eigen beeld per dag (aangeleverd 16-12-2026, 1170 × 1170)
+const dagBanner = (dag: WeekDag) => `/images/banners/dag/${dag}.webp`;
 // Zonder "De dagen van de week": dat herhaalt de zeven dagpagina's (de pagina blijft bereikbaar via #week/lees/dagen).
 const VERDIEPING = (Object.keys(WEEK_INFO) as Array<keyof typeof WEEK_INFO>).filter((key) => key !== 'dagen').map((key) => ({ key, titel: WEEK_INFO[key].title }));
 // De datum van een dag in de huidige week (zondag tot en met zaterdag)
@@ -129,7 +130,7 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
       )}
       <div ref={vlakRef} className="wm-veeg" {...veegDag}>
       <div className="em-dienst-beeld wm-dag-beeld">
-        <img src={dagBanner(dag).src} srcSet={dagBanner(dag).srcSet} sizes="100vw" alt="" width={1086} height={1448} decoding="async" />
+        <img src={dagBanner(dag)} alt="" width={1170} height={1170} decoding="async" />
         <div className="em-dienst-tekst">
           <h1 className="em-titel" tabIndex={-1}>{tekst.title}</h1>
           <p className="em-dienst-onder">{tekst.subtitle}</p>
