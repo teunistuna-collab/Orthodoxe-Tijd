@@ -55,3 +55,6 @@ html.donker #top#top#top#top#top#top#top#top .gbm-symbool svg { filter: brightne
 
 /* Overzicht als lijst zoals Bidden (16-12-2026): dezelfde zijmarge, 12 px papier + 4 px in de rij */
 #top#top#top#top#top#top#top#top#top .gbm .hm-papier { padding-left: 12px; padding-right: 12px; }
+
+/* Grote titel iets krapper gespatieerd, zoals Apple bij grote koppen aanraadt (17-12-2026) */
+#top#top#top#top#top#top#top#top#top#top#top .gbm-banner .em-titel { letter-spacing: -0.01em !important; }

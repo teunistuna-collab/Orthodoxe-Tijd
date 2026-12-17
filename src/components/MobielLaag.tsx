@@ -55,7 +55,6 @@ window.addEventListener('popstate', () => {
 });
 // Wanneer "Volgende" in een leeslaag het laatst ging: het oude hoofdstuk wijkt dan onder het nieuwe weg (zie Laag).
 let volgendeOp = -1e9;
-const ZACHT = 'cubic-bezier(.22, 1, .36, 1)';
 
 /** Terugvegen vanaf de linkerrand (10-12-2026): als zelfstandige app heeft de iPhone geen terugveeg, en Terug zit bovenin.
  *  Voor een laag en (sinds 10-12-2026) ook voor een pagina met Terug (Kop). Het vlak volgt de vinger (alleen naar rechts);
@@ -63,9 +62,40 @@ const ZACHT = 'cubic-bezier(.22, 1, .36, 1)';
  *  het terug. `vind` geeft de Terug-link op het moment van vegen (geen link: niet vegen). Geeft de opruimfunctie terug. */
 function randVeeg(el: HTMLElement, vind: (el: HTMLElement) => HTMLAnchorElement | null | undefined, negeer?: (doel: Element) => boolean) {
   let s: { x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null } | null = null;
+  // Terugveren als kritisch gedempte veer (17-12-2026): begint met de vaart van de vinger, zonder doorschieten
+  // (respons 0,3 s). Tijdens het veren is het vlak weer te grijpen, vanaf waar het nu staat.
+  let veer = 0;
+  let stand = 0;
+  const veerTerug = (x0: number, v0: number) => {
+    el.style.transition = 'none';
+    if (rustig()) {
+      el.style.transform = '';
+      return;
+    }
+    const w = (2 * Math.PI) / 0.3;
+    const t0 = performance.now();
+    const stap = (nu: number) => {
+      const t = (nu - t0) / 1000;
+      const x = (x0 + (v0 + w * x0) * t) * Math.exp(-w * t);
+      if (t > 0.05 && Math.abs(x) < 0.5) {
+        stand = 0;
+        el.style.transform = '';
+        return;
+      }
+      stand = Math.max(0, x);
+      el.style.transform = `translateX(${stand}px)`;
+      veer = requestAnimationFrame(stap);
+    };
+    veer = requestAnimationFrame(stap);
+  };
   const begin = (e: TouchEvent) => {
     const t = e.touches[0];
-    s = e.touches.length === 1 && t.clientX < 24 && !(e.target instanceof Element && negeer?.(e.target)) && vind(el) ? { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, v: 0, as: null } : null;
+    const van = stand;
+    s = e.touches.length === 1 && t.clientX < 24 + van && !(e.target instanceof Element && negeer?.(e.target)) && vind(el) ? { x: t.clientX - van, y: t.clientY, t: e.timeStamp, dx: van, v: 0, as: null } : null;
+    if (s && van) {
+      cancelAnimationFrame(veer);
+      stand = 0;
+    }
   };
   const beweeg = (e: TouchEvent) => {
     if (!s) return;
@@ -109,8 +139,7 @@ function randVeeg(el: HTMLElement, vind: (el: HTMLElement) => HTMLAnchorElement 
       window.setTimeout(terug, duur);
       return;
     }
-    el.style.transition = rustig() ? 'none' : `transform .3s ${ZACHT}`;
-    el.style.transform = '';
+    veerTerug(g.dx, g.v);
   };
   el.addEventListener('touchstart', begin, { passive: true });
   el.addEventListener('touchmove', beweeg, { passive: true });
@@ -121,6 +150,7 @@ function randVeeg(el: HTMLElement, vind: (el: HTMLElement) => HTMLAnchorElement 
     el.removeEventListener('touchmove', beweeg);
     el.removeEventListener('touchend', eind);
     el.removeEventListener('touchcancel', eind);
+    cancelAnimationFrame(veer);
   };
 }
 
@@ -261,6 +291,14 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
       e.preventDefault();
       if (laag.classList.contains('is-sluitend')) return;
       losLaten(laag);
+      // Tik je Terug terwijl de laag nog binnenkomt: de uitgang begint waar de laag nu staat, niet op zijn eindplek
+      // (geen sprong; de uitgang heeft alleen een eindframe, dus de inline stand is zijn begin) (17-12-2026)
+      const binnenkomend = laag.getAnimations().some((a) => a.playState === 'running');
+      if (binnenkomend) {
+        const nu = getComputedStyle(laag);
+        laag.style.transform = nu.transform;
+        laag.style.opacity = nu.opacity;
+      }
       laag.classList.add('is-sluitend');
       const grijp = () => {
         window.clearTimeout(klok);
@@ -272,7 +310,11 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
         laag.removeEventListener('pointerdown', grijp);
         gaTerug();
         // Blijft de laag toch staan (zelfde adres), dan weer zichtbaar
-        setTimeout(() => laag.classList.remove('is-sluitend'), 200);
+        setTimeout(() => {
+          laag.classList.remove('is-sluitend');
+          laag.style.removeProperty('transform');
+          laag.style.removeProperty('opacity');
+        }, 200);
       }, SLUITDUUR);
       return;
     }
