@@ -3,6 +3,8 @@ import { BookOpen, Bookmark, ChevronRight, ExternalLink, Search, X } from 'lucid
 import { AANBEVOLEN, FILTERS, OMSLAGEN_AAN, laadBoeken, onderwerpen, tijdelijkeOmslag, veiligeLink, zoekBoeken, type Boek } from '../lib/boeken';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
+import Modal from './Modal';
+import { vervangAdres, vorigeAdres } from '../lib/vorigAdres';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './feesten-mobiel.css';
@@ -30,7 +32,8 @@ function Omslag({ boek, groot, direct }: { boek: Boek; groot?: boolean; direct?:
   const src = echt ? boek.omslag : tijdelijkeOmslag(boek);
   return (
     <span className={`bkm-omslag${groot ? ' is-groot' : ''}${src && !echt ? ' is-tijdelijk' : ''}`} aria-hidden="true">
-      {src ? <img src={src} alt="" loading={direct ? undefined : 'lazy'} decoding="async" /> : <BookOpen strokeWidth={1.1} />}
+      {/* Zacht verschijnen zodra de omslag geladen is (boeken-mobiel.css) */}
+      {src ? <img src={src} alt="" loading={direct ? undefined : 'lazy'} decoding="async" onLoad={(e) => e.currentTarget.classList.add('is-geladen')} /> : <BookOpen strokeWidth={1.1} />}
     </span>
   );
 }
@@ -246,29 +249,32 @@ function Lijst({ titel, onder, boeken, leeg, zoeken }: { titel: string; onder: s
   );
 }
 
-// 3. Een boek
+// 3. Een boek: een sheet over de lijst (17-12-2026), zodat zoekopdracht, filter en plek eronder blijven staan.
+// Het adres blijft #boeken/<boek>, dus delen en een gedeelde link werken; sluiten gaat terug naar de lijst.
 function Detail({ boek, terug }: { boek: Boek; terug: string }) {
   const bewaard = useFavorieten().includes(pad(boek));
+  // Alleen na een tik op Bewaar een kleine sprong van het bladwijzertje, niet bij het openen van een bewaard boek
+  const [pop, setPop] = useState(false);
   const link = veiligeLink(boek);
   const cats = onderwerpen(boek);
-  // Titel, auteur en onderwerp, dan meteen de inhoud; daarna bewaren en de winkel
+  // Kwam je van de lijst, dan de stap(pen) terug (ook die van de sheet zelf); anders (gedeelde link) de lijst op dit adres
+  const sluit = () => {
+    if (vorigeAdres() === terug) history.go((history.state as { otPopup?: boolean } | null)?.otPopup ? -2 : -1);
+    else vervangAdres(terug);
+  };
   return (
-    <Laag className="em-laag fm-laag bkm-laag bkm-detail" label={boek.titel}>
-      <Kop terug={terug} merk slim />
-      <div className="bkm-detail-beeld">
-        <Omslag boek={boek} groot direct />
-      </div>
-      <div className="fm-laag-papier">
-        <h1 className="bkm-titel" tabIndex={-1}>{boek.titel}</h1>
-        <p className="bkm-door">{boek.auteur}</p>
+    <Modal open onClose={sluit} kopDatum="Boek" title={boek.titel} ondertitel={boek.auteur} centerTitle maxWidth="max-w-2xl">
+      <div className="bkm-sheet">
+        <Omslag boek={boek} direct />
         {cats.length > 0 && <p className="bkm-labels">{cats.map((c) => <span key={c} className="bkm-label">{c}</span>)}</p>}
-        <Sierlijn />
-        <h2 className="bkm-sectie">Over dit boek</h2>
         <p className="fm-tekst">{boek.samenvatting}</p>
-        <button type="button" className={`bkm-bewaar${bewaard ? ' is-bewaard' : ''}`} aria-pressed={bewaard} aria-label="Bewaar in mijn boekenlijst" onClick={() => wisselFavoriet(pad(boek))}>
+        <button type="button" className={`bkm-bewaar${bewaard ? ' is-bewaard' : ''}${pop && bewaard ? ' is-pop' : ''}`} aria-pressed={bewaard} aria-label="Bewaar in mijn boekenlijst" onClick={() => {
+          setPop(!bewaard);
+          wisselFavoriet(pad(boek));
+        }}>
           <Bookmark aria-hidden="true" /> {bewaard ? 'Bewaard in mijn boekenlijst' : 'Bewaar in mijn boekenlijst'}
         </button>
-        {bewaard && <a className="bkm-naar-lijst" href="#boeken/lijst">Naar mijn boekenlijst <ChevronRight aria-hidden="true" /></a>}
+        {bewaard && terug !== '#boeken/lijst' && <a className="bkm-naar-lijst" href="#boeken/lijst">Naar mijn boekenlijst <ChevronRight aria-hidden="true" /></a>}
         {link && (
           <>
             <a className="ism-opslaan bkm-extern" href={link.url} target="_blank" rel="noopener noreferrer" aria-describedby="bkm-extern-uitleg">
@@ -278,7 +284,7 @@ function Detail({ boek, terug }: { boek: Boek; terug: string }) {
           </>
         )}
       </div>
-    </Laag>
+    </Modal>
   );
 }
 
