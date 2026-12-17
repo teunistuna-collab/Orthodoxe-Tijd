@@ -24,11 +24,11 @@ export type Onderdeel =
 export type KortStap = { soort: 'aanbidding' } | { soort: 'kernvers'; kernvers: ServiceMapping['kernvers'] } | { soort: 'slotgebed' };
 
 /** De eerste pagina van Kort: de aanbidding, drie regels (aangeleverd 15-11-2026; "neerknielen" aaneen en de middelste
- *  regel aangevuld op aanwijzing van de gebruiker, 27-11-2026). */
+ *  regel aangevuld op aanwijzing van de gebruiker, 27-11-2026; nieuwe tekst aangeleverd 17-12-2026). */
 export const AANBIDDING = [
-  'Kom laat ons aanbidden en neerknielen voor onze Koning God,',
-  'kom laat ons aanbidden en neerknielen voor Christus, onze Koning en God,',
-  'kom laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en God.',
+  'Kom, laat ons aanbidden en neerknielen voor God, onze Koning.',
+  'Kom, laat ons aanbidden en neerknielen voor Christus, onze Koning en God.',
+  'Kom, laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en onze God.',
 ];
 /** De laatste pagina van Kort: het slotgebed (aangeleverd 5-12-2026, in plaats van het Jezusgebed). `herhaal` is een aanwijzing,
  *  niet om hardop te lezen. */
@@ -182,3 +182,11 @@ export function opnamesVan(onderdelen: Onderdeel[], heeftOpname: (nr: number) =>
 /** De opnames van een uur, uit het aangeleverde uurbestand (zoals "Beluister dit uur"); voor de keuzelijst in de speler. */
 export const uurOpnames = (d: ServiceMapping, zonOfFeest: boolean, heeftOpname: (nr: number) => boolean) =>
   laadUurBestand(slugVan(d)).then((b) => opnamesVan(onderdelenVan(d, b, () => true, true, zonOfFeest), heeftOpname, metPsalmenSlot(d)));
+
+/** Ochtend- en avonddienst (17-12-2026): drie uren achter elkaar als één gebed (Gebedsweg.tsx, Dienstweg). */
+export const DIENSTEN = {
+  ochtend: { titel: 'Ochtenddienst', uren: ['Metten', 'Eerste Uur', 'Derde Uur'] },
+  avond: { titel: 'Avonddienst', uren: ['Vespers', 'Completen', 'Middernachtdienst'] },
+} as const;
+export type DienstSleutel = keyof typeof DIENSTEN;
+export const urenVan = (sleutel: DienstSleutel) => DIENSTEN[sleutel].uren.map((t) => serviceConfig.find((s) => s.title === t)!);

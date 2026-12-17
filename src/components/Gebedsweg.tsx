@@ -6,7 +6,7 @@ import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { AANBIDDING, SLOTGEBED, bidPad, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
+import { AANBIDDING, DIENSTEN, SLOTGEBED, bidPad, urenVan, type DienstSleutel, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
@@ -206,16 +206,17 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
 }
 
 // 2. Bidden: één onderdeel, niets anders
-function Stap({ d, weg, stap, i, aantal, nacht, amen }: { d: ServiceMapping; weg: 'kort' | 'heel'; stap: Onderdeel | KortStap | PsalmSlotStap; i: number; aantal: number; nacht: boolean; amen: string }) {
+function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel }: { d: ServiceMapping; weg: 'kort' | 'heel'; stap: Onderdeel | KortStap | PsalmSlotStap; i: number; aantal: number; nacht: boolean; amen: string; basis?: string; titel?: string }) {
   useSchermAan(true);
   const lees = useLeesvoorkeur();
-  const slug = slugVan(d);
+  // Bij een dienst (ochtend of avond) lopen de adressen via de dienst, het uur van de stap staat bovenin
+  const slug = basis ?? slugVan(d);
   const laatste = i === aantal - 1;
   // Vegen of Verder bladert door de stappen en vervangt het adres; × en Amen (Kort) vervagen en sluiten (lib/bidstap.ts)
   const begin = bidPad(slug);
   useStartVan(begin, i === 0);
   return (
-    <Laag className={`gw gw-bid${weg === 'kort' ? ` is-kort gw-kort ${i === 0 ? 'is-ontsteek' : 'is-aan'}` : nacht ? ' is-nacht' : ''}`} label={`${gebedTitel(d)}, ${i + 1} van ${aantal}`}>
+    <Laag className={`gw gw-bid${weg === 'kort' ? ` is-kort gw-kort ${i === 0 ? 'is-ontsteek' : 'is-aan'}` : nacht ? ' is-nacht' : ''}`} label={`${titel ?? gebedTitel(d)}, ${i + 1} van ${aantal}`}>
       <div className="am-kop">
         <a className="am-terug" href={begin} onClick={sluitNaar(begin)} aria-label="Stoppen en terug naar het begin van het uur">×</a>
         <span className="gw-context">{naamVan(d)}</span>
@@ -374,17 +375,153 @@ const INGANG: Record<string, string> = { '#vandaag': 'Vandaag', '#bidden': 'Bidd
 const terugTekst = (terug: string) => (INGANG[terug] ? `Terug naar ${INGANG[terug]}` : terug.startsWith('#etmaal/') ? 'Terug naar het gebedsuur' : 'Terug');
 
 // 3. De afsluiting
-function Afsluiting({ d, nacht, terug }: { d: ServiceMapping; nacht: boolean; terug: string }) {
+function Afsluiting({ d, nacht, terug, titel }: { d: ServiceMapping; nacht: boolean; terug: string; titel?: string }) {
   useSchermAan(true);
   const samen = useGebedstijden().derdeZesdeSamen;
+  const naam = titel ?? gebedTitel(d);
   return (
-    <Laag className={`gw gw-einde${nacht ? ' is-nacht' : ''}`} label={`${gebedTitel(d)}: einde`}>
-      <h1 className="sr-only" tabIndex={-1}>Einde van {gebedTitel(d).toLowerCase()}</h1>
+    <Laag className={`gw gw-einde${nacht ? ' is-nacht' : ''}`} label={`${naam}: einde`}>
+      <h1 className="sr-only" tabIndex={-1}>Einde van {naam.toLowerCase()}</h1>
       <span className="gw-kruis">{SIERKRUIS}</span>
       <Kernvers kernvers={d.kernvers} />
       {/* Derde en zesde uur samen (lib/gebedstijden.ts): verder met het Zesde uur */}
       {samen && d.title === 'Derde Uur' && <a className="gw-verder" href={bidPad('zesde-uur', 'heel', 1)}>Verder met het Zesde uur</a>}
       <a className="gw-verder" href={terug}>{terugTekst(terug)}</a>
+    </Laag>
+  );
+}
+
+// 4. Ochtend- en avonddienst (17-12-2026): drie uren achter elkaar als één gebed, onder #etmaal/ochtend/bid en
+// #etmaal/avond/bid, met de keuze Kort | Lang (per dienst bewaard op dit toestel).
+//   Lang: alle onderdelen met tekst van de drie uren; het slot van de psalmen één keer, na de laatste psalm.
+//   Kort: de aanbidding, de kernverzen van de drie uren en één slotgebed aan het eind.
+
+type DienstStap = { d: ServiceMapping; stap: Onderdeel | KortStap | PsalmSlotStap };
+function langeStappen(uren: ServiceMapping[], alle: Onderdeel[][]): DienstStap[] {
+  const stappen: DienstStap[] = uren.flatMap((d, k) => alle[k].filter((o) => o.beschikbaar).map((stap) => ({ d, stap })));
+  const laatstePsalm = stappen.map((s) => s.stap.soort).lastIndexOf('psalm');
+  if (uren.some(metPsalmenSlot) && laatstePsalm >= 0) stappen.splice(laatstePsalm + 1, 0, { d: stappen[laatstePsalm].d, stap: { soort: 'psalmslot' } });
+  return stappen;
+}
+function korteStappen(uren: ServiceMapping[], alle: Onderdeel[][]): DienstStap[] {
+  const verzen = uren.flatMap((d, k) => kortVan(d, alle[k]).filter((s) => s.soort === 'kernvers').map((stap) => ({ d, stap })));
+  return [{ d: uren[0], stap: { soort: 'aanbidding' } }, ...verzen, { d: uren[uren.length - 1], stap: { soort: 'slotgebed' } }];
+}
+
+type Vorm = 'kort' | 'lang';
+function useVorm(sleutel: string): [Vorm, (v: Vorm) => void] {
+  const opslag = `dienstvorm-${sleutel}`;
+  const [vorm, zet] = useState<Vorm>(() => (localStorage.getItem(opslag) === 'kort' ? 'kort' : 'lang'));
+  return [vorm, (v) => {
+    zet(v);
+    localStorage.setItem(opslag, v);
+  }];
+}
+
+export function Dienstweg({ sleutel, pad, terug, slim }: { sleutel: DienstSleutel; pad: string[]; terug: string; slim: boolean }) {
+  const uren = useMemo(() => urenVan(sleutel), [sleutel]);
+  const a = useOnderdelen(uren[0]);
+  const b = useOnderdelen(uren[1]);
+  const c = useOnderdelen(uren[2]);
+  const alle = a && b && c ? [a, b, c] : null;
+  const laatste = uren[uren.length - 1];
+  const nacht = useNacht(laatste);
+  const titel = DIENSTEN[sleutel].titel;
+  const [weg, n] = pad;
+  if (weg === 'einde') return <Afsluiting d={laatste} nacht={nacht} terug={terug} titel={titel} />;
+  if (weg === 'kort' || weg === 'heel') {
+    if (!alle) return null;
+    const stappen = weg === 'kort' ? korteStappen(uren, alle) : langeStappen(uren, alle);
+    const i = stapIndex(n, stappen.length);
+    if (i === null) return <Doorsturen adres={bidPad(sleutel)} />;
+    return <Stap key={weg} d={stappen[i].d} basis={sleutel} titel={titel} weg={weg} stap={stappen[i].stap} i={i} aantal={stappen.length} nacht={nacht} amen={weg === 'kort' ? terug : bidPad(sleutel, 'einde')} />;
+  }
+  if (weg) return <Doorsturen adres={bidPad(sleutel)} />;
+  return <DienstBegin sleutel={sleutel} uren={uren} alle={alle} terug={terug} slim={slim} />;
+}
+
+function DienstBegin({ sleutel, uren, alle, terug, slim }: { sleutel: DienstSleutel; uren: ServiceMapping[]; alle: Onderdeel[][] | null; terug: string; slim: boolean }) {
+  const [vorm, kiesVorm] = useVorm(sleutel);
+  const titel = DIENSTEN[sleutel].titel;
+  const namen = uren.map(naamVan);
+  const lang = alle ? langeStappen(uren, alle) : [];
+  const kernverzen = alle ? korteStappen(uren, alle).length - 2 : 0;
+  // Beluister: de opnames van de drie uren achter elkaar, het slot van de psalmen alleen aan het eind
+  const luister = alle ? alle.flatMap((delen) => opnamesVan(delen, heeftOpname).lijst) : [];
+  if (luister.length && uren.some(metPsalmenSlot)) luister.push('psalmen-slot');
+  const opnames = luister.filter((x) => typeof x === 'number').length;
+  const totaal = alle ? alle.reduce((t, delen) => t + opnamesVan(delen, heeftOpname).totaal, 0) : 0;
+  return (
+    <Laag className="gw gw-begin" label={titel}>
+      <div className="gw-banner">
+        <img src={`/images/etmaal/uur/${slugVan(uren[0])}.webp`} alt="" width={864} height={1024} decoding="async" />
+        <Kop terug={terug} slim={slim} />
+        <div className="gw-banner-tekst">
+          <h1 tabIndex={-1}>{titel}</h1>
+          <p>{namen.join(' · ')}</p>
+        </div>
+      </div>
+      <div className="gw-papier">
+        <div className="gw-vorm" role="radiogroup" aria-label={`Vorm van de ${titel.toLowerCase()}`}>
+          {(['kort', 'lang'] as const).map((v) => (
+            <button key={v} type="button" role="radio" aria-checked={vorm === v} onClick={() => kiesVorm(v)}>
+              {v === 'kort' ? 'Kort' : 'Lang'}
+            </button>
+          ))}
+        </div>
+        <div className="gw-keuzes">
+          {vorm === 'kort' ? (
+            <a className="gw-keuze is-sober" href={bidPad(sleutel, 'kort', 1)}>
+              <b>Bid kort</b>
+              <span className="gw-keuze-onder">{kernverzen > 1 ? `${kernverzen} kernverzen en het slotgebed` : 'Het kernvers en het slotgebed'}</span>
+              <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
+            </a>
+          ) : lang.length ? (
+            <a className="gw-keuze is-sober" href={bidPad(sleutel, 'heel', 1)}>
+              <b>Bid de {titel.toLowerCase()}</b>
+              <span className="gw-keuze-onder">{namen.join(', ')}</span>
+              <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
+            </a>
+          ) : (
+            <p className="gw-keuze is-sober is-uit" aria-disabled="true">
+              <b>Bid de {titel.toLowerCase()}</b>
+              <span className="gw-keuze-onder">{alle ? 'De teksten volgen nog' : 'Wordt geladen…'}</span>
+            </p>
+          )}
+          {luister.length > 0 && (
+            <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, titel)}>
+              <b>Beluister de {titel.toLowerCase()}</b>
+              <span className="gw-keuze-onder">{`${opnames} van ${totaal} psalmen als opname`}</span>
+              <Headphones className="gw-keuze-pijl" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        {vorm === 'lang' && alle && uren.map((d, k) => (
+          <section key={d.title} aria-label={naamVan(d)}>
+            <h2 className="gw-label gw-inhoud-kop">{naamVan(d)}</h2>
+            <ul className="gw-inhoud">
+              {alle[k].map((o, j) => {
+                const stap = lang.findIndex((s) => s.stap === o);
+                return (
+                  <li key={j}>
+                    {stap >= 0 ? (
+                      <a className="gw-inhoud-link" href={bidPad(sleutel, 'heel', stap + 1)}>
+                        <span>{o.titel}</span>
+                        <ChevronRight className="am-pijl" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <>
+                        <span>{o.titel}</span>
+                        <em>Volgt nog</em>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
     </Laag>
   );
 }

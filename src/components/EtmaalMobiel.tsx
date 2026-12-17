@@ -10,8 +10,8 @@ import { herkomstVan, vorigeAdres } from '../lib/vorigAdres';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
 import Psalterlezing from './Psalterlezing';
 import DienstTekst from './DienstTekst';
-import Gebedsweg, { Doorsturen } from './Gebedsweg';
-import { bidPad } from '../lib/gebedsweg';
+import Gebedsweg, { Dienstweg, Doorsturen } from './Gebedsweg';
+import { DIENSTEN, bidPad, urenVan, type DienstSleutel } from '../lib/gebedsweg';
 import { SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
 
@@ -68,6 +68,21 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
       <div className="em-papier">
         {/* Het gebedsuur van nu staat in de tijdlijn zelf (goud, "nu" en de gedachtenis), zoals Jaar; geen aparte kaart
             (11-12-2026). De andere uren alleen met naam en tijd. */}
+        {/* Ochtend- en avonddienst (17-12-2026): drie uren achter elkaar als één gebed, Kort of Lang */}
+        <h2 className="am-label em-kop">Ochtend en avond</h2>
+        <ul className="em-lijst cy-lijst">
+          {(Object.keys(DIENSTEN) as DienstSleutel[]).map((k) => (
+            <li key={k}>
+              <a href={`#etmaal/${k}/bid`}>
+                <span className="cy-tekst">
+                  <b>{DIENSTEN[k].titel}</b>
+                  <span>{urenVan(k).map(naamVan).join(' · ')}</span>
+                </span>
+                <ChevronRight className="am-pijl" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
         <h2 className="am-label em-kop">De liturgische diensten</h2>
         <ol className="em-lijst cy-lijst">
           {serviceConfig.map((d) => (
@@ -173,21 +188,32 @@ function Over({ d }: { d: ServiceMapping }) {
 // 4. De gebedsweg (Gebedsweg.tsx). Terug vanaf het begin gaat naar waar je vandaan kwam (Vandaag, Bidden) of naar de
 // pagina van het uur; per uur onthouden, zodat het ook klopt na het bidden.
 const gebedHerkomst = new Map<string, string>();
-function BidIngang({ d, pad }: { d: ServiceMapping; pad: string[] }) {
-  const { vandaagYmd, mode } = useApp();
-  const slug = slugVan(d);
-  const kathisma = d.title === 'Metten' ? 'metten' : d.title === 'Vespers' ? 'vespers' : null;
+/** Waar Terug heen gaat vanaf het begin van een gebed (een uur of een dienst): de plek buiten Etmaal waarvandaan het werd
+ *  geopend, anders `standaard`; en of dat een echte stap terug in de geschiedenis is (slim). */
+function useBidTerug(slug: string, standaard: string) {
   const [terug] = useState(() => {
     const v = vorigeAdres();
     if (!v.startsWith(`#etmaal/${slug}/bid/`)) {
       if (v && !v.startsWith('#etmaal')) gebedHerkomst.set(slug, v);
       else gebedHerkomst.delete(slug);
     }
-    return gebedHerkomst.get(slug) ?? `#etmaal/${slug}`;
+    return gebedHerkomst.get(slug) ?? standaard;
   });
   // Alleen als je rechtstreeks van `terug` kwam is Terug een echte stap terug in de geschiedenis. Per weergave bepaald:
   // na het bidden (× of Amen) ligt er een stap van het gebed tussen, dan gaat Terug direct naar `terug`.
-  const slim = vorigeAdres() === terug;
+  return { terug, slim: vorigeAdres() === terug };
+}
+
+function DienstIngang({ sleutel, pad }: { sleutel: DienstSleutel; pad: string[] }) {
+  const { terug, slim } = useBidTerug(sleutel, '#etmaal');
+  return <Dienstweg sleutel={sleutel} pad={pad} terug={terug} slim={slim} />;
+}
+
+function BidIngang({ d, pad }: { d: ServiceMapping; pad: string[] }) {
+  const { vandaagYmd, mode } = useApp();
+  const slug = slugVan(d);
+  const kathisma = d.title === 'Metten' ? 'metten' : d.title === 'Vespers' ? 'vespers' : null;
+  const { terug, slim } = useBidTerug(slug, `#etmaal/${slug}`);
   return (
     <Gebedsweg
       d={d}
@@ -245,6 +271,7 @@ export default function EtmaalMobiel() {
   const [eerste, tweede] = delen;
   const dienst = serviceConfig.find((d) => slugVan(d) === eerste);
   const info = eerste === 'lees' && tweede && tweede in ETMAAL_INFO ? (tweede as InfoKey) : null;
+  const dienstdeel = eerste in DIENSTEN ? (eerste as DienstSleutel) : null;
   return (
     <>
       <Overzicht nu={nu} />
@@ -254,6 +281,8 @@ export default function EtmaalMobiel() {
       {dienst && tweede === 'bid' && <BidIngang key={slugVan(dienst)} d={dienst} pad={delen.slice(2)} />}
       {dienst && tweede === 'psalmen' && <Doorsturen adres={bidPad(slugVan(dienst))} />}
       {info && <EtmaalLees key={info} info={info} />}
+      {dienstdeel && tweede === 'bid' && <DienstIngang key={dienstdeel} sleutel={dienstdeel} pad={delen.slice(2)} />}
+      {dienstdeel && tweede !== 'bid' && <Doorsturen adres={bidPad(dienstdeel)} />}
     </>
   );
 }

@@ -163,3 +163,12 @@
 .gw.is-kort .gw-vlak :is(.gw-gebed, .gw-groot, h1, .gw-rubriek) { text-shadow: 0 1px 2px rgba(10, 5, 2, .9), 0 0 14px rgba(10, 5, 2, .75); }
 /* De kop krijgt focus na bladeren (voor schermlezers), maar is geen bedieningselement: geen focuskader */
 .gw-bid .gw-vlak h1[tabindex="-1"]:focus { outline: none; }
+
+/* Kort | Lang bij de ochtend- en avonduren (17-12-2026): twee even brede knoppen in één omlijsting, de gekozen gevuld */
+.gw-vorm { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 4px 0 8px; padding: 4px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 12px; background: rgba(255, 250, 238, .45); }
+#top#top#top#top#top#top#top#top#top .gw-vorm button { display: grid; place-items: center; min-height: 44px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; background: none; font-family: var(--font-lees); font-size: 18px; color: #5d4630; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="true"] { background: #2c180f; color: #f3e2b8; }
+#top#top#top#top#top#top#top#top#top .gw-vorm button:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
+html.donker .gw-vorm { border-color: rgba(214, 163, 64, .45); background: rgba(62, 32, 12, .42); }
+html.donker #top#top#top#top#top#top#top#top#top .gw-vorm button { color: #d8c7a6; }
+html.donker #top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="true"] { background: #e0b95a; color: #1d1009; }
