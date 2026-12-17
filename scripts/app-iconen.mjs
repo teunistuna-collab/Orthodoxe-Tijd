@@ -3,7 +3,8 @@
 // - public/images/ui/kruis.webp       het kruis in de site (Cross.tsx, kopbalk, Heiligen) en als masker voor gekleurde kruistekens
 // - public/favicon.png                tabblad-icoon: kruis op een donkere, afgeronde tegel
 // - public/icons/icon-192/512.png, public/apple-touch-icon.png   beginscherm: het houten kruis zonder standaard
-//   (scripts/app-icoon-hout.webp, uitgesneden 16-12-2026) op leem (public/images/ui/intro-leem.webp), zoals het opstartscherm
+//   (scripts/app-icoon-hout.webp, uitgesneden 16-12-2026) op de lichte leem van Vandaag (public/images/ui/vandaag-leem-licht.webp,
+//   17-12-2026; de grauwe intro-leem maakte het kruis slecht zichtbaar)
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 
@@ -46,12 +47,12 @@ const tegel = async (px, deel, afgerond, bron = kruis) => {
   return sharp(achtergrond).composite([{ input: k, left: Math.round((px - w) / 2), top: Math.round((px - h) / 2) }]).png();
 };
 
-// Leemtegel met zacht licht in het midden en donkerder randen, zoals het opstartscherm (index.html, #intro).
+// Leemtegel met zacht licht in het midden en iets donkerder randen; lichte leem van Vandaag zodat het houten kruis afsteekt.
 const leemTegel = async (px, deel) => {
-  const leem = await sharp('public/images/ui/intro-leem.webp').resize(px, px, { fit: 'cover' }).png().toBuffer();
+  const leem = await sharp('public/images/ui/vandaag-leem-licht.webp').resize(px, px, { fit: 'cover' }).png().toBuffer();
   const licht = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}"><defs>
     <radialGradient id="l" cx="50%" cy="44%" r="55%"><stop offset="0" stop-color="#ffe2aa" stop-opacity=".2"/><stop offset="1" stop-color="#ffe2aa" stop-opacity="0"/></radialGradient>
-    <radialGradient id="v" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#281408" stop-opacity="0"/><stop offset="1" stop-color="#281408" stop-opacity=".5"/></radialGradient></defs>
+    <radialGradient id="v" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#281408" stop-opacity="0"/><stop offset="1" stop-color="#281408" stop-opacity=".22"/></radialGradient></defs>
     <rect width="${px}" height="${px}" fill="url(#l)"/><rect width="${px}" height="${px}" fill="url(#v)"/></svg>`);
   const h = Math.round(px * deel);
   const k = await sharp(icoonKruis).resize({ height: h }).png().toBuffer();
