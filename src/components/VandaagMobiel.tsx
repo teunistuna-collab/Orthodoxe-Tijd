@@ -325,6 +325,9 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
 
       {betekenis && <div className="vm2-betekenis vm2-gloed">{betekenis}</div>}
 
+      {/* Verantwoording (17-12-2026): het openingsscherm verschijnt maar één keer; hier blijft het instituut zichtbaar */}
+      <a className="vm2-verantwoording" href="#bronnen">In samenwerking met het St&nbsp;Irenaeus Orthodox Theologisch&nbsp;Instituut</a>
+
       {bidden && <PijlgebedBidden pijlgebed={pijlgebed} />}
     </div>
   );

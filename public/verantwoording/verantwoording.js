@@ -6,10 +6,17 @@
   const voorbeeld = !!script?.hasAttribute('data-voorbeeld');
   const basis = voorbeeld ? null : new URL('.', script.src);
   const seconden = Math.max(1, Math.min(120, Number(script.dataset.seconden) || 9));
+  // Eenmalig per toestel (17-12-2026): opnieuw alleen als data-versie verandert (nieuwe tekst of versie van de app).
+  // De volledige verantwoording staat altijd bovenaan Meer > Bronnen.
+  const versie = script.dataset.versie || '1';
+  const SLEUTEL = 'verantwoording-gezien';
+  const gezien = () => { try { return localStorage.getItem(SLEUTEL) === versie; } catch { return false; } };
+  const onthoud = () => { try { localStorage.setItem(SLEUTEL, versie); } catch { /* geen opslag */ } };
   const start = () => {
     if (!document.body || !('showModal' in HTMLDialogElement.prototype) ||
         document.querySelector('ot-verantwoording')) return;
     if (!voorbeeld && !['', '#', '#vandaag', '#vandaag/'].includes(location.hash)) return;
+    if (!voorbeeld && gezien()) return;
     const buitenste = () => !voorbeeld && window.self === window.top &&
       [...document.querySelectorAll('iframe')].some(f => {
         try { const u = new URL(f.src); return u.origin === location.origin && u.pathname === location.pathname; }
@@ -72,6 +79,7 @@
     function door(direct=false) {
       if (klaar) return;
       klaar = true;
+      if (!voorbeeld) onthoud();
       luisteren.abort();
       cancelAnimationFrame(beeld);
       if (direct || minder || voorbeeld) { opruimen(); return; }

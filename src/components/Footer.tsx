@@ -29,6 +29,18 @@ export function FooterInhoud() {
           Een Nederlandstalige gids door de Orthodoxe tijd: gebed door de dag, de week en het kerkelijk jaar, heiligen, Schriftlezingen, Pascha, feesten en vasten — voor thuis, onderweg en in de kerk.
         </p>
       </div>
+      {/* Verantwoording (17-12-2026): dezelfde tekst als het scherm bij de eerste opening (public/verantwoording), dat sindsdien
+          maar één keer verschijnt; op de bronnenpagina (mobiel) helemaal bovenaan */}
+      <div id="verantwoording" className="bron-verantwoording order-first md:order-none">
+        <h2 className="text-sm font-bold tracking-widest text-gold-light uppercase">Verantwoording</h2>
+        <p className="mt-3 text-sm leading-relaxed">
+          De inhoud van deze app staat onder verantwoordelijkheid van het St&nbsp;Irenaeus Orthodox Theologisch&nbsp;Instituut.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed">
+          De vertalingen van de Psalmen zijn gemaakt door het instituut en uitgegeven samen met het Nederlands-Vlaams Bijbelgenootschap.
+        </p>
+        <img className="bron-logo mt-4" src="/verantwoording/instituut.png" width={839} height={223} alt="St Irenaeus Orthodox Theologisch Instituut" loading="lazy" decoding="async" />
+      </div>
       {/* Op de bronnenpagina (mobiel) bovenaan, in een kader (17-12-2026) */}
       <div className="woord-vooraf order-first md:order-none">
         <h2 className="text-sm font-bold tracking-widest text-gold-light uppercase">Een woord vooraf</h2>
