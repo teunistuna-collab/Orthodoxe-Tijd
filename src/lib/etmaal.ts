@@ -147,10 +147,11 @@ export const serviceConfig: ServiceMapping[] = [
 ];
 
 // Weergavenamen zoals in de mock-up van Etmaal (mobiel) en het adres #etmaal/<slug>; de dienst zelf blijft die hierboven.
-const NAMEN: Record<string, string> = { Middernachtdienst: 'Middernacht', 'Eerste Uur': 'Eerste uur', 'Derde Uur': 'Derde uur', 'Zesde Uur': 'Zesde uur', 'Negende Uur': 'Negende uur' };
+const NAMEN: Record<string, string> = { Middernachtdienst: 'Middernachtsdienst', 'Eerste Uur': 'Eerste uur', 'Derde Uur': 'Derde uur', 'Zesde Uur': 'Zesde uur', 'Negende Uur': 'Negende uur' };
 export const naamVanTitel = (titel: string) => NAMEN[titel] ?? titel;
 export const naamVan = (d: ServiceMapping) => naamVanTitel(d.title);
-export const slugVan = (d: ServiceMapping) => naamVan(d).toLowerCase().replace(/\s+/g, '-');
+// Het adres van de Middernachtsdienst blijft #etmaal/middernacht (bestaande links, uren/middernacht.json)
+export const slugVan = (d: ServiceMapping) => (d.title === 'Middernachtdienst' ? 'middernacht' : naamVan(d).toLowerCase().replace(/\s+/g, '-'));
 
 /** Versierde initiaal per dienst: de eerste letter van de dienstnaam uit het alfabet (lib/letters.ts). */
 export const INITIALEN: Record<string, string | undefined> = Object.fromEntries(serviceConfig.map((s) => [s.title, letterBeeld(s.title)]));

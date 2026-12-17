@@ -7,7 +7,7 @@ import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etm
 import { OPEN_DIENST_EVENT } from '../lib/events';
 import { gaNaar, terugNaarGroep, volgendeVan, vorigeVan } from '../lib/navigatie';
 import { herkomstVan, vorigeAdres } from '../lib/vorigAdres';
-import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
+import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import Psalterlezing from './Psalterlezing';
 import DienstTekst from './DienstTekst';
 import Gebedsweg, { Dienstweg, Doorsturen } from './Gebedsweg';
@@ -117,7 +117,20 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
             </ol>
           </section>
         ))}
-        <VerdiepingKlap items={VERDIEPING} pad="etmaal" />
+        {/* Verdieping met een eigen kop, zodat het niet bij Bidden overdag lijkt te horen (17-12-2026) */}
+        <section>
+          <h2 className="am-label em-kop">Verdieping</h2>
+          <ul className="em-lijst cy-lijst">
+            {VERDIEPING.map(({ key, titel }) => (
+              <li key={key}>
+                <a href={`#etmaal/lees/${key}`}>
+                  <span className="cy-tekst"><b>{titel}</b></span>
+                  <ChevronRight className="am-pijl" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );

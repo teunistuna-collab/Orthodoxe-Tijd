@@ -17,7 +17,7 @@ import './Vandaag.css';
 const slug = (titel: string) => titel.toLowerCase().replace(/ /g, '-');
 const banner = (s: ServiceMapping, breedte: number | string) => `/images/etmaal/banner/${slug(s.title)}-${breedte}.webp`;
 // Namen zoals op de tijdlijn in het ontwerp: "Middernacht", "Eerste uur".
-const naam = (titel: string) => (titel === 'Middernachtdienst' ? 'Middernacht' : titel.replace(' Uur', ' uur'));
+const naam = (titel: string) => (titel === 'Middernachtdienst' ? 'Middernachtsdienst' : titel.replace(' Uur', ' uur'));
 const N = serviceConfig.length;
 const buren = (i: number) => [i, (i + 1) % N, (i + N - 1) % N];
 
