@@ -453,7 +453,7 @@ function DienstBegin({ sleutel, kort, lang, geladen, terug, slim }: { sleutel: D
         <Kop terug={terug} slim={slim} />
         <div className="gw-banner-tekst">
           <h1 tabIndex={-1}>{dienst.titel}</h1>
-          <p>{dienst.kort} of {dienst.lang.toLowerCase()}</p>
+          <p>{dienst.kort} of {dienst.lang[0].toLowerCase() + dienst.lang.slice(1)}</p>
         </div>
       </div>
       <div className="gw-papier">

@@ -54,8 +54,12 @@ const volgHash = (f: () => void) => {
 const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#etmaal\/(.+)$/)?.[1] ?? '');
 
 // 1. Overzicht
+const kleineBeginletter = (t: string) => t[0].toLowerCase() + t.slice(1);
+
 function Overzicht({ nu }: { nu: ServiceMapping }) {
   const terug = useTerugNaarGroep();
+  // Van de Metten tot en met het Derde uur is het ochtend, vanaf het Zesde uur (± 12.00) avond
+  const dienstNu: DienstSleutel = ['Metten', 'Eerste Uur', 'Derde Uur'].includes(nu.title) ? 'ochtend' : 'avond';
   return (
     <section id="etmaal" className="am em">
       <div className="em-banner">
@@ -77,10 +81,11 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
         <ul className="em-lijst cy-lijst">
           {(Object.keys(DIENSTEN) as DienstSleutel[]).map((k) => (
             <li key={k}>
-              <a href={`#etmaal/${k}/bid`}>
+              {/* Nu: zelfde markering als het huidige uur hieronder */}
+              <a className={k === dienstNu ? 'is-nu' : undefined} href={`#etmaal/${k}/bid`} aria-current={k === dienstNu ? 'time' : undefined}>
                 <span className="cy-tekst">
-                  <b>{DIENSTEN[k].titel}</b>
-                  <span>{DIENSTEN[k].kort} of {DIENSTEN[k].lang.toLowerCase()}</span>
+                  <b>{DIENSTEN[k].titel}{k === dienstNu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
+                  <span>{DIENSTEN[k].kort} of {kleineBeginletter(DIENSTEN[k].lang)}</span>
                 </span>
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>
