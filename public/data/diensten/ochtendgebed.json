@@ -1,0 +1,34 @@
+{
+  "bron": "Opzet Bidden met de Vroege Kerk 20261216 avond en ochtend.docx (C Bidden in de Ochtend). code = verwijzing in de opzet; tekst null = volgt nog.",
+  "kort": {
+    "onderdelen": [
+      {
+        "gebed": "begingebeden"
+      },
+      {
+        "gebed": "kom-laat-ons"
+      },
+      {
+        "psalm": 62
+      },
+      {
+        "titel": "Twee van de twaalf ochtendgebeden",
+        "tekst": null,
+        "code": "XXE6"
+      },
+      {
+        "titel": "Ode 9",
+        "tekst": null,
+        "code": "ODA9"
+      },
+      {
+        "titel": "Tot u, de aanvoerster",
+        "tekst": null,
+        "code": "XXE11"
+      },
+      {
+        "gebed": "door-de-gebeden"
+      }
+    ]
+  }
+}

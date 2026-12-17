@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { bladerKlik } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
 import { sluitNaar, useStartVan } from '../lib/bidstap';
 import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
-import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
+import { GEBEDEN } from '../lib/gebeden';
 import { AANBIDDING, DIENSTEN, SLOTGEBED, bidPad, laadDienst, uurVan, type DienstBestand, type DienstSleutel, type DienstVorm, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
@@ -56,7 +56,7 @@ function useOnderdelen(d: ServiceMapping | null): Onderdeel[] | null {
     };
   }, [slug]);
   return useMemo(
-    () => (d && bestand?.slug === slug ? onderdelenVan(d, bestand.b, (nr) => !!PSALMEN[nr - 1]?.hasText, GEBEDEN_ZICHTBAAR, zonOfFeest) : null),
+    () => (d && bestand?.slug === slug ? onderdelenVan(d, bestand.b, (nr) => !!PSALMEN[nr - 1]?.hasText, true, zonOfFeest) : null),
     [bestand, slug, d, zonOfFeest],
   );
 }
@@ -401,20 +401,8 @@ function Afsluiting({ d, nacht, terug, titel }: { d: ServiceMapping; nacht: bool
   );
 }
 
-// 4. Bidden met de Vroege Kerk (17-12-2026, opzet 20261216), onder #etmaal/<ochtend|overdag|avond|nacht>/bid: een keuze
-// uit vormen (Kort | Lang, of de uren), elk in de volgorde van public/data/diensten/<sleutel>.json; het adres van een
-// stap is #etmaal/<dienst>/bid/<pad van de vorm>/<n>. De keuze blijft per dienst bewaard op dit toestel.
-function useVorm(sleutel: DienstSleutel): [DienstVorm, (v: DienstVorm) => void] {
-  const opslag = `dienstvorm-${sleutel}`;
-  const dienst = DIENSTEN[sleutel];
-  const kies = (k: string | null) => dienst.vormen.find((v) => v.sleutel === k);
-  const [vorm, zet] = useState<DienstVorm>(() => kies(localStorage.getItem(opslag)) ?? kies(dienst.standaard)!);
-  return [vorm, (v) => {
-    zet(v);
-    localStorage.setItem(opslag, v.sleutel);
-  }];
-}
-
+// 4. Bidden met de Vroege Kerk (opzet 20261216), onder #etmaal/<ochtendgebed|avondgebed>/bid: het korte gebed in de
+// volgorde van public/data/diensten/<sleutel>.json; het adres van een stap is #etmaal/<sleutel>/bid/kort/<n>.
 function useDienst(sleutel: DienstSleutel): DienstBestand | null | undefined {
   const [b, zet] = useState<{ k: DienstSleutel; b: DienstBestand | null } | null>(null);
   useEffect(() => {
@@ -450,8 +438,8 @@ export function Dienstweg({ sleutel, pad, terug, slim }: { sleutel: DienstSleute
 }
 
 function DienstBegin({ sleutel, bestand, terug, slim }: { sleutel: DienstSleutel; bestand: DienstBestand | null | undefined; terug: string; slim: boolean }) {
-  const [vorm, kiesVorm] = useVorm(sleutel);
   const dienst = DIENSTEN[sleutel];
+  const vorm = dienst.vormen[0];
   const naam = vorm.naam;
   const delen = delenVan(bestand, vorm);
   const geladen = bestand !== undefined;
@@ -470,13 +458,6 @@ function DienstBegin({ sleutel, bestand, terug, slim }: { sleutel: DienstSleutel
         </div>
       </div>
       <div className="gw-papier">
-        <div className="gw-vorm" role="radiogroup" aria-label={`Keuze bij ${dienst.titel.toLowerCase()}`} style={{ '--n': dienst.vormen.length, '--i': dienst.vormen.indexOf(vorm) } as CSSProperties}>
-          {dienst.vormen.map((v) => (
-            <button key={v.sleutel} type="button" role="radio" aria-checked={vorm === v} onClick={() => kiesVorm(v)}>
-              {v.knop}
-            </button>
-          ))}
-        </div>
         <div className="gw-keuzes">
           {tebidden.length ? (
             <a className="gw-keuze is-sober" href={bidPad(sleutel, weg, 1)}>

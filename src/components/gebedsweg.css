@@ -165,28 +165,10 @@
 .gw-bid .gw-vlak h1[tabindex="-1"]:focus { outline: none; }
 
 /* Kort | Lang bij de ochtend- en avonduren (17-12-2026): twee even brede knoppen in één omlijsting, de gekozen gevuld */
-.gw-vorm { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 4px 0 8px; padding: 4px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 12px; background: rgba(255, 250, 238, .45); }
-#top#top#top#top#top#top#top#top#top .gw-vorm button { display: grid; place-items: center; min-height: 44px; min-width: 0; margin: 0; padding: 0 4px; border: 0; border-radius: 8px; background: none; font-family: var(--font-lees); font-size: 18px; color: #5d4630; -webkit-tap-highlight-color: transparent; }
-#top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="true"] { background: #2c180f; color: #f3e2b8; }
-#top#top#top#top#top#top#top#top#top .gw-vorm button:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
-html.donker .gw-vorm { border-color: rgba(214, 163, 64, .45); background: rgba(62, 32, 12, .42); }
-html.donker #top#top#top#top#top#top#top#top#top .gw-vorm button { color: #d8c7a6; }
-html.donker #top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="true"] { background: #e0b95a; color: #1d1009; }
 /* Vier keuzes (Bidden overdag): kleiner, zodat Negende op een smal scherm past */
-#top#top#top#top#top#top#top#top#top .gw-vorm:has(> :nth-child(4)) button { font-size: 16px; }
 /* Versregels van een gebed elk op een eigen regel, evenwichtig afgebroken (17-12-2026, zoals op Gebeden) */
 .gw-vers { display: block; text-wrap: balance; }
 .gw-vers + .gw-vers { margin-top: .3em; }
 /* Indrukken: meteen een lichte vlek, zonder vertraging (17-12-2026) */
 #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(90, 60, 25, .08); transition: none; }
 html.donker #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(232, 181, 79, .1); }
-#top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="false"]:active { background: rgba(90, 60, 25, .1); }
-html.donker #top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="false"]:active { background: rgba(232, 181, 79, .12); }
-/* De keuze: een vlak dat naar de gekozen knop schuift, zoals een keuzeschakelaar op iOS. --n = aantal knoppen, --i = de
-   gekozen (Gebedsweg.tsx); een CSS-overgang begint vanaf waar het vlak staat, dus snel na elkaar kiezen springt niet. */
-.gw-vorm { position: relative; }
-.gw-vorm::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px - (var(--n) - 1) * 4px) / var(--n)); border-radius: 8px; background: #2c180f; transform: translateX(calc(var(--i) * (100% + 4px))); transition: transform .25s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
-html.donker .gw-vorm::before { background: #e0b95a; }
-#top#top#top#top#top#top#top#top#top .gw-vorm button { position: relative; transition: color .2s; }
-#top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="true"], html.donker #top#top#top#top#top#top#top#top#top .gw-vorm button[aria-checked="true"] { background: none; }
-@media (prefers-reduced-motion: reduce) { .gw-vorm::before { transition: none; } #top#top#top#top#top#top#top#top#top .gw-vorm button { transition: none; } }

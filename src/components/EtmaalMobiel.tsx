@@ -11,7 +11,15 @@ import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from '.
 import Psalterlezing from './Psalterlezing';
 import DienstTekst from './DienstTekst';
 import Gebedsweg, { Dienstweg, Doorsturen } from './Gebedsweg';
-import { DIENSTEN, bidPad, dienstVanUur, type DienstSleutel } from '../lib/gebedsweg';
+import { DIENSTEN, bidPad, type DienstSleutel } from '../lib/gebedsweg';
+
+// De vier blokken van Etmaal: een rij is een korte bidvorm (sleutel uit DIENSTEN) of een uur (titel uit serviceConfig)
+const BLOKKEN = [
+  { titel: 'Bidden in de avond', rijen: ['avondgebed', 'Vespers'] },
+  { titel: 'Bidden in de nacht', rijen: ['Completen', 'Middernachtdienst'] },
+  { titel: 'Bidden in de ochtend', rijen: ['ochtendgebed', 'Metten', 'Eerste Uur'] },
+  { titel: 'Bidden overdag', rijen: ['Derde Uur', 'Zesde Uur', 'Negende Uur'] },
+];
 import { SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
 
@@ -56,9 +64,6 @@ const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURICompone
 // 1. Overzicht
 function Overzicht({ nu }: { nu: ServiceMapping }) {
   const terug = useTerugNaarGroep();
-  // Nu: de dienst waar het huidige uur bij hoort (Metten: ochtend; Eerste tot Negende uur: overdag; Vespers: avond;
-  // Completen en Middernacht: nacht)
-  const dienstNu = dienstVanUur(nu.title);
   return (
     <section id="etmaal" className="am em">
       <div className="em-banner">
@@ -74,39 +79,45 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
       <div className="em-papier">
         {/* Het gebedsuur van nu staat in de tijdlijn zelf (goud, "nu" en de gedachtenis), zoals Jaar; geen aparte kaart
             (11-12-2026). De andere uren alleen met naam en tijd. */}
-        {/* Bidden met de Vroege Kerk (17-12-2026): ochtend, overdag, avond en nacht */}
-        {DIENSTEN_AAN && <>
-        <h2 className="am-label em-kop">Bidden door de dag</h2>
-        <ul className="em-lijst cy-lijst">
-          {(Object.keys(DIENSTEN) as DienstSleutel[]).map((k) => (
-            <li key={k}>
-              {/* Nu: zelfde markering als het huidige uur hieronder */}
-              <a className={k === dienstNu ? 'is-nu' : undefined} href={`#etmaal/${k}/bid`} aria-current={k === dienstNu ? 'time' : undefined}>
-                <span className="cy-tekst">
-                  <b>{DIENSTEN[k].titel}{k === dienstNu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
-                  <span>{DIENSTEN[k].onder}</span>
-                </span>
-                <ChevronRight className="am-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        </>}
-        <h2 className="am-label em-kop">De liturgische diensten</h2>
-        <ol className="em-lijst cy-lijst">
-          {serviceConfig.map((d) => (
-            <li key={d.title}>
-              <a className={d === nu ? 'is-nu' : undefined} href={`#etmaal/${slugVan(d)}`} aria-current={d === nu ? 'time' : undefined}>
-                <span className="cy-tekst">
-                  <b>{naamVan(d)}{d === nu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
-                  {d === nu && <span>{d.hoofdgedachtenis}</span>}
-                </span>
-                {momentVan(d) && <small className="em-tijd">{momentVan(d)}</small>}
-                <ChevronRight className="am-pijl" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ol>
+        {/* De diensten in vier blokken, in de volgorde van de kerkelijke dag (opzet Bidden met de Vroege Kerk, 17-12-2026);
+            het Ochtend- en Avondgebed staan als korter alternatief bij de Metten en de Vespers. */}
+        {BLOKKEN.map((blok) => (
+          <section key={blok.titel}>
+            <h2 className="am-label em-kop">{blok.titel}</h2>
+            <ol className="em-lijst cy-lijst">
+              {blok.rijen.map((r) => {
+                if (r in DIENSTEN) {
+                  if (!DIENSTEN_AAN) return null;
+                  const g = DIENSTEN[r as DienstSleutel];
+                  return (
+                    <li key={r}>
+                      <a href={bidPad(r)}>
+                        <span className="cy-tekst">
+                          <b>{g.titel}</b>
+                          <span>{g.onder}</span>
+                        </span>
+                        <ChevronRight className="am-pijl" aria-hidden="true" />
+                      </a>
+                    </li>
+                  );
+                }
+                const d = serviceConfig.find((x) => x.title === r)!;
+                return (
+                  <li key={r}>
+                    <a className={d === nu ? 'is-nu' : undefined} href={`#etmaal/${slugVan(d)}`} aria-current={d === nu ? 'time' : undefined}>
+                      <span className="cy-tekst">
+                        <b>{naamVan(d)}{d === nu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
+                        {d === nu && <span>{d.hoofdgedachtenis}</span>}
+                      </span>
+                      {momentVan(d) && <small className="em-tijd">{momentVan(d)}</small>}
+                      <ChevronRight className="am-pijl" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        ))}
         <VerdiepingKlap items={VERDIEPING} pad="etmaal" />
       </div>
     </section>

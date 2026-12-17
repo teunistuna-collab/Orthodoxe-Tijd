@@ -1,8 +1,22 @@
 {
   "onderdelen": [
-    { "gebed": "inleidende-gebeden-pdf" },
-    { "psalm": 5 },
-    { "psalm": 89 },
-    { "psalm": 100 }
+    {
+      "gebed": "begingebeden"
+    },
+    {
+      "gebed": "kom-laat-ons"
+    },
+    {
+      "psalm": 5
+    },
+    {
+      "psalm": 89
+    },
+    {
+      "psalm": 100
+    },
+    {
+      "gebed": "door-de-gebeden"
+    }
   ]
 }

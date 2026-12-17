@@ -1,11 +1,56 @@
 {
   "onderdelen": [
-    { "gebed": "inleidende-gebeden-pdf" },
-    { "psalm": 103 },
-    { "psalm": 140 },
-    { "psalm": 141 },
-    { "psalm": 129 },
-    { "psalm": 116 },
-    { "titel": "Lofzang van Simeon (Lucas 2:29–32)", "tekst": null }
+    {
+      "gebed": "begingebeden"
+    },
+    {
+      "gebed": "kom-laat-ons"
+    },
+    {
+      "psalm": 103
+    },
+    {
+      "psalm": 140
+    },
+    {
+      "psalm": 141
+    },
+    {
+      "psalm": 129
+    },
+    {
+      "psalm": 116
+    },
+    {
+      "titel": "Vreugdevol licht",
+      "tekst": null,
+      "code": "XXE4"
+    },
+    {
+      "titel": "Maak ons waardig",
+      "tekst": null
+    },
+    {
+      "titel": "Ode 13: Nu laat U, Heer, uw dienaar gaan",
+      "tekst": null,
+      "code": "ODA13"
+    },
+    {
+      "titel": "Trisagion tot en met het Onze Vader",
+      "tekst": null,
+      "code": "XXE2"
+    },
+    {
+      "titel": "Tropaar en kondak van de weekdag",
+      "tekst": null
+    },
+    {
+      "titel": "Voorbeden",
+      "tekst": null,
+      "code": "XXE8"
+    },
+    {
+      "gebed": "door-de-gebeden"
+    }
   ]
 }

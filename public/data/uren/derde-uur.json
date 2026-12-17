@@ -1,8 +1,42 @@
 {
   "onderdelen": [
-    { "gebed": "inleidende-gebeden-pdf" },
-    { "psalm": 16 },
-    { "psalm": 24 },
-    { "psalm": 50 }
+    {
+      "gebed": "begingebeden"
+    },
+    {
+      "gebed": "kom-laat-ons"
+    },
+    {
+      "psalm": 16
+    },
+    {
+      "psalm": 24
+    },
+    {
+      "psalm": 50
+    },
+    {
+      "titel": "Tropaar van het uur",
+      "tekst": null
+    },
+    {
+      "titel": "Eer aan de Vader, nu en altijd",
+      "tekst": "Eer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen."
+    },
+    {
+      "titel": "Kondak van de dag",
+      "tekst": null
+    },
+    {
+      "titel": "Heer, ontferm U (40x) en U die te allen tijde",
+      "tekst": null
+    },
+    {
+      "titel": "Gebed van het uur",
+      "tekst": null
+    },
+    {
+      "gebed": "door-de-gebeden"
+    }
   ]
 }
