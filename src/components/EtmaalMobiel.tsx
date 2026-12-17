@@ -11,7 +11,7 @@ import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from '.
 import Psalterlezing from './Psalterlezing';
 import DienstTekst from './DienstTekst';
 import Gebedsweg, { Dienstweg, Doorsturen } from './Gebedsweg';
-import { DIENSTEN, bidPad, urenVan, type DienstSleutel } from '../lib/gebedsweg';
+import { DIENSTEN, bidPad, type DienstSleutel } from '../lib/gebedsweg';
 import { SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
 
@@ -42,8 +42,8 @@ const VERDIEPING: { key: InfoKey; titel: string }[] = [
   { key: 'praktisch', titel: 'Praktisch' },
 ];
 
-// Ochtend- en avonddienst nog niet online (17-12-2026): alleen in de ontwikkelversie (npm run dev), niet in de live build
-const DIENSTEN_AAN = import.meta.env.DEV;
+// Bidden in de ochtend en in de avond: online sinds 17-12-2026 (false = alleen in de ontwikkelversie)
+const DIENSTEN_AAN = true;
 
 // Bidden of Ontdek, gelezen na de paginawissel in App (die de groep bijhoudt)
 const useTerugNaarGroep = () => useSyncExternalStore((f) => volgHash(() => queueMicrotask(f)), terugNaarGroep);
@@ -71,7 +71,7 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
       <div className="em-papier">
         {/* Het gebedsuur van nu staat in de tijdlijn zelf (goud, "nu" en de gedachtenis), zoals Jaar; geen aparte kaart
             (11-12-2026). De andere uren alleen met naam en tijd. */}
-        {/* Ochtend- en avonddienst (17-12-2026): drie uren achter elkaar als één gebed, Kort of Lang */}
+        {/* Bidden in de ochtend en in de avond (17-12-2026): elk Kort of Lang */}
         {DIENSTEN_AAN && <>
         <h2 className="am-label em-kop">Ochtend en avond</h2>
         <ul className="em-lijst cy-lijst">
@@ -80,7 +80,7 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
               <a href={`#etmaal/${k}/bid`}>
                 <span className="cy-tekst">
                   <b>{DIENSTEN[k].titel}</b>
-                  <span>{urenVan(k).map(naamVan).join(' · ')}</span>
+                  <span>{DIENSTEN[k].kort} of {DIENSTEN[k].lang.toLowerCase()}</span>
                 </span>
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>

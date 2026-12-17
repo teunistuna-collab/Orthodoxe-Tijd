@@ -1,0 +1,32 @@
+{
+  "bron": "Opzet Bidden met de Vroege Kerk 20261216 avond en ochtend.docx (A Bidden in de Avond). code = verwijzing in de opzet; tekst null = volgt nog.",
+  "kort": {
+    "onderdelen": [
+      { "gebed": "begingebeden" },
+      { "gebed": "kom-laat-ons" },
+      { "psalm": 103 },
+      { "titel": "Zeven lichtgebeden", "tekst": null, "code": "XXE1" },
+      { "titel": "Ode 13: Nu laat U, Heer, uw dienaar gaan", "tekst": null, "code": "ODA13" },
+      { "titel": "Onder uw hoede", "tekst": null, "code": "XXE3" },
+      { "gebed": "door-de-gebeden" }
+    ]
+  },
+  "lang": {
+    "onderdelen": [
+      { "gebed": "begingebeden" },
+      { "gebed": "kom-laat-ons" },
+      { "psalm": 103 },
+      { "psalm": 140 },
+      { "psalm": 141 },
+      { "psalm": 129 },
+      { "psalm": 116 },
+      { "titel": "Vreugdevol licht", "tekst": null, "code": "XXE4" },
+      { "titel": "Maak ons waardig", "tekst": null },
+      { "titel": "Ode 13: Nu laat U, Heer, uw dienaar gaan", "tekst": null, "code": "ODA13" },
+      { "titel": "Trisagion tot en met het Onze Vader", "tekst": null, "code": "XXE2" },
+      { "titel": "Tropaar en kondak van de weekdag", "tekst": null },
+      { "titel": "Voorbeden", "tekst": null, "code": "XXE8" },
+      { "gebed": "door-de-gebeden" }
+    ]
+  }
+}

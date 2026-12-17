@@ -146,6 +146,27 @@ Door de gebeden van onze heilige vaders en moeders,
 Heer Jezus Christus onze God, ontferm u over ons. Amen.`,
   },
   {
+    // De aanbidding (aangeleverd 17-12-2026); ook de eerste stap van Bid kort (lib/gebedsweg.ts, AANBIDDING)
+    id: 'kom-laat-ons',
+    titel: 'Kom, laat ons aanbidden',
+    wanneer: 'Aan het begin van het gebed',
+    bron: 'Aangeleverd (17-12-2026)',
+    categorie: 'dagelijks',
+    tekst: `Kom, laat ons aanbidden en neerknielen voor God, onze Koning.
+Kom, laat ons aanbidden en neerknielen voor Christus, onze Koning en God.
+Kom, laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en onze God.`,
+  },
+  {
+    // Het slot van elk gebed (XXE5 in de opzet Bidden met de Vroege Kerk); ook het laatste deel van Slotgebeden
+    id: 'door-de-gebeden',
+    titel: 'Door de gebeden',
+    wanneer: 'Waarmee elk gebed eindigt',
+    bron: 'Aangeleverd (17-12-2026)',
+    categorie: 'dagelijks',
+    tekst: `Door de gebeden van onze heilige vaders en moeders,
+Heer Jezus Christus onze God, ontferm u over ons. Amen.`,
+  },
+  {
     id: 'jezusgebed',
     titel: 'Het Jezusgebed',
     wanneer: 'Door de dag heen, met het gebedssnoer (komboskini, tsjotki)',

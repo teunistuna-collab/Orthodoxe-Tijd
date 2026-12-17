@@ -25,11 +25,7 @@ export type KortStap = { soort: 'aanbidding' } | { soort: 'kernvers'; kernvers: 
 
 /** De eerste pagina van Kort: de aanbidding, drie regels (aangeleverd 15-11-2026; "neerknielen" aaneen en de middelste
  *  regel aangevuld op aanwijzing van de gebruiker, 27-11-2026; nieuwe tekst aangeleverd 17-12-2026). */
-export const AANBIDDING = [
-  'Kom, laat ons aanbidden en neerknielen voor God, onze Koning.',
-  'Kom, laat ons aanbidden en neerknielen voor Christus, onze Koning en God.',
-  'Kom, laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en onze God.',
-];
+export const AANBIDDING = GEBEDEN.find((g) => g.id === 'kom-laat-ons')!.tekst.split('\n');
 /** De laatste pagina van Kort: het slotgebed (aangeleverd 5-12-2026, in plaats van het Jezusgebed). `herhaal` is een aanwijzing,
  *  niet om hardop te lezen. */
 export const SLOTGEBED: { regels: string[]; herhaal?: string }[] = [
@@ -183,10 +179,33 @@ export function opnamesVan(onderdelen: Onderdeel[], heeftOpname: (nr: number) =>
 export const uurOpnames = (d: ServiceMapping, zonOfFeest: boolean, heeftOpname: (nr: number) => boolean) =>
   laadUurBestand(slugVan(d)).then((b) => opnamesVan(onderdelenVan(d, b, () => true, true, zonOfFeest), heeftOpname, metPsalmenSlot(d)));
 
-/** Ochtend- en avonddienst (17-12-2026): drie uren achter elkaar als één gebed (Gebedsweg.tsx, Dienstweg). */
+/** Bidden in de ochtend en in de avond (17-12-2026, opzet Bidden met de Vroege Kerk): elk met een korte vorm (het
+ *  ochtend- of avondgebed) en een lange (gebeden uit de Metten of de Vespers). De volgorde staat in
+ *  public/data/diensten/<sleutel>.json; `uur` geeft de psalm-PDF's en de nachtkleuren. */
 export const DIENSTEN = {
-  ochtend: { titel: 'Ochtenddienst', uren: ['Metten', 'Eerste Uur', 'Derde Uur'] },
-  avond: { titel: 'Avonddienst', uren: ['Vespers', 'Completen', 'Middernachtdienst'] },
+  ochtend: { titel: 'Bidden in de ochtend', kort: 'Ochtendgebed', lang: 'Gebeden uit de Metten', uur: 'Metten' },
+  avond: { titel: 'Bidden in de avond', kort: 'Avondgebed', lang: 'Gebeden uit de Vespers', uur: 'Vespers' },
 } as const;
 export type DienstSleutel = keyof typeof DIENSTEN;
-export const urenVan = (sleutel: DienstSleutel) => DIENSTEN[sleutel].uren.map((t) => serviceConfig.find((s) => s.title === t)!);
+export type DienstBestand = { kort: UurBestand; lang: UurBestand };
+export const uurVanDienst = (k: DienstSleutel) => serviceConfig.find((s) => s.title === DIENSTEN[k].uur)!;
+
+const dienstBestanden = new Map<DienstSleutel, Promise<DienstBestand | null>>();
+/** Laadt public/data/diensten/<sleutel>.json één keer; null als het ontbreekt of een onbekende vorm heeft. */
+export function laadDienst(k: DienstSleutel): Promise<DienstBestand | null> {
+  let p = dienstBestanden.get(k);
+  if (!p) {
+    p = fetch(`/data/diensten/${k}.json`)
+      .then(async (r) => {
+        if (!r.ok || !r.headers.get('content-type')?.includes('json')) return null;
+        const j = (await r.json().catch(() => undefined)) as { kort?: unknown; lang?: unknown } | undefined;
+        const kort = leesUurBestand(j?.kort);
+        const lang = leesUurBestand(j?.lang);
+        if (!kort || !lang) console.warn(`public/data/diensten/${k}.json heeft een onbekende vorm.`);
+        return kort && lang ? { kort, lang } : null;
+      })
+      .catch(() => null);
+    dienstBestanden.set(k, p);
+  }
+  return p;
+}
