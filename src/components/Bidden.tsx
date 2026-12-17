@@ -4,7 +4,6 @@ import { naamVan, slugVan } from '../lib/etmaal';
 import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
 import { communieTitel, heeftInhoud } from '../lib/communie';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { SAMENSTELLEN } from '../lib/gebedsregel';
 import { Sierlijn } from './MobielLaag';
 import './bidden.css';
 import DonkerKnop from './DonkerKnop';
@@ -25,8 +24,9 @@ const OPBOUW = import.meta.env.DEV;
 // Twee groepen (15-12-2026), zoals Ontdek en Meer: wat je elke dag bidt, en gebed bij bijzondere momenten
 const GROEPEN: { titel: string; regels: Regel[] }[] = [
   { titel: 'Elke dag', regels: [
-    // Tot de gebeden zijn vrijgegeven alleen de korte regel van de H. Serafim (lib/gebedsregel.ts, SAMENSTELLEN)
-    { href: '#gebedsregel', titel: 'Mijn gebedsritme', onder: SAMENSTELLEN ? 'Je eigen ochtend- en avondgebed' : 'Korte regel van de H. Serafim', beeld: '/images/banners/rond/mijn-gebedsregel.webp' },
+    // Gebeden bovenaan bij Elke dag; Mijn gebedsritme staat niet meer in Bidden (17-12-2026)
+    // Gebeden online sinds 16-12-2026: de vrijgegeven gebeden (Begingebeden, Onze Vader, Wees gegroet, Geloofsbelijdenis)
+    { href: '#gebeden', titel: 'Gebeden', onder: GEBEDEN_ZICHTBAAR ? 'Morgen, avond, maaltijd en akathisten' : 'Onze Vader, Wees gegroet en meer', beeld: '/images/banners/rond/gebeden.webp' },
     { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
     // Opent de pagina over het Jezusgebed (Adem), met daar de ingang om te bidden (15-12-2026)
     { href: '#adem', titel: 'Jezusgebed', onder: 'Bid in je eigen tempo', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
@@ -35,8 +35,6 @@ const GROEPEN: { titel: string; regels: Regel[] }[] = [
     { href: '#gedachtenis', titel: 'Gedachtenis', onder: 'Bid voor levenden en ontslapenen', beeld: '/images/banners/rond/gedachtenis.webp' },
     // Communie en biecht pas zodra er een aangeleverde tekst is (lib/communie.ts); lokaal (npm run dev) al wel, om te bouwen
     ...(heeftInhoud() || OPBOUW ? [{ href: '#communie', titel: communieTitel(), onder: 'Voorbereiding en dankgebeden', beeld: '/images/banners/rond/communie.webp' }] : []),
-    // Gebeden online sinds 16-12-2026: de vrijgegeven gebeden (Begingebeden, Onze Vader, Wees gegroet, Geloofsbelijdenis)
-    { href: '#gebeden', titel: 'Gebeden', onder: GEBEDEN_ZICHTBAAR ? 'Morgen, avond, maaltijd en akathisten' : 'Onze Vader, Wees gegroet en meer', beeld: '/images/banners/rond/gebeden.webp' },
   ] },
 ];
 

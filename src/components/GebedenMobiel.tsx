@@ -64,7 +64,7 @@ function Regel({ href, symbool, titel, onder }: { href: string; symbool: ReactNo
 }
 
 // Al vrijgegeven (15-12-2026): deze gebeden zijn te lezen terwijl de rest nog uit staat (GEBEDEN_ZICHTBAAR)
-const VRIJ = ['begingebeden', 'onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf'];
+const VRIJ = ['begingebeden', 'onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf', 'slotgebeden'];
 
 /** Zolang de rest nog uit staat (16-12-2026): de vrijgegeven gebeden als lijst, in dezelfde rijen als Bidden (ov-rij,
  *  ontwerp.css), zonder symbool: vier keer hetzelfde kruis zei niets over het gebed */
@@ -112,7 +112,8 @@ function Overzicht({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => vo
   return (
     <section id="gebeden" className="am hm gbm">
       <div className="em-banner gbm-banner">
-        <img src="/images/banners/gebeden.webp" alt="" width={1170} height={657} decoding="async" />
+        {/* Het beeld van Mijn gebedsritme (17-12-2026) */}
+        <img src="/images/banners/mijn-gebedsregel.webp" alt="" width={1170} height={657} decoding="async" />
         <Kop terug="#bidden" merk />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Gebeden</h1>

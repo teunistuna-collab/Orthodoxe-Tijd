@@ -63,5 +63,6 @@ html.donker #top#top#top#top#top#top#top#top .gbm-symbool svg { filter: brightne
    los woord als "Onsterfelijke,"), springt duidelijker in, en tussen de gebeden zit meer lucht dan tussen de regels */
 #top#top#top#top#top#top#top#top .gbm-gebedstekst { text-wrap: pretty; }
 #top#top#top#top#top#top#top#top .gbm-gebedstekst + .gbm-gebedstekst { margin-top: 1.4em; }
-.gbm-vers { padding-left: 1.5em; text-indent: -1.5em; text-wrap: balance; }
-.gbm-vers + .gbm-vers { margin-top: .15em; }
+/* Strak links uitgelijnd, zonder inspringen (17-12-2026): een nieuwe versregel herken je aan de kleine witruimte erboven */
+#top#top#top#top#top#top#top#top .gbm-vers { padding-left: 0; text-indent: 0; text-wrap: balance; }
+#top#top#top#top#top#top#top#top .gbm-vers + .gbm-vers { margin-top: .45em; }
