@@ -155,13 +155,8 @@ function Dienst({ d }: { d: ServiceMapping }) {
         </div>
       </div>
       <div className="em-kaarten">
-        {/* Eerst bidden: de gebedsruimte van dit uur in een fijne omlijsting (.m-kader), daaronder de achtergrond */}
-        <a className="m-kader em-bid" href={bidPad(slug)}>
-          <b className="m-kader-titel">Psalmen en gebeden van dit uur</b>
-          <span className="m-kader-onder">Bid met de Kerk, met het kernvers en de volledige psalmen van dit moment.</span>
-          <Sierlijn />
-          <span className="m-kader-pil">Begin met bidden</span>
-        </a>
+        {/* Eerst bidden: een gewone knop (17-12-2026, was een kaart in omlijsting), daaronder de achtergrond */}
+        <a className="em-bid" href={bidPad(slug)}>Begin met bidden</a>
         <a className="em-kaart em-over" href={`#etmaal/${slug}/over`}>
           <span className="em-kaart-kruis">{SIERKRUIS}</span>
           <span className="em-kaart-tekst">
