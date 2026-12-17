@@ -51,9 +51,12 @@ export default function DienstTekst({ dienst }: { dienst: ServiceMapping }) {
             laatste.tekst = /[a-zà-ÿ]-$/i.test(laatste.tekst) ? laatste.tekst.slice(0, -1) + tekst : `${laatste.tekst} ${tekst}`;
           }
         });
+        // Een heel lange alinea (meer dan ~700 tekens, op een telefoon 15+ regels) wordt bij een zinseinde in gelijke stukken
+        // van hooguit ~500 tekens verdeeld (17-12-2026, met de gebruiker afgesproken); de tekst zelf verandert niet.
+        const delen = alineas.flatMap((a) => (a.tekst.length > 700 ? splitsAlinea(a.tekst).map((tekst) => ({ ...a, tekst })) : [a]));
         return (
           <div key={`${url}-${pageIndex}`} className="etmaal-pdf-pagina">
-            {alineas.map((a, i) => (
+            {delen.map((a, i) => (
               <p key={i} className={i > 0 ? 'etmaal-pdf-alinea' : undefined} style={a.inspring ? { paddingLeft: `${a.inspring}px` } : undefined}>
                 {/* Alleen de LXX-nummering: "Psalm 103 (104)" wordt "Psalm 103" (ook als het over twee regels liep) */}
                 {a.tekst.replace(/(Psalm(?:en)? \d+) ?\(\d+\)/g, '$1')}
@@ -64,4 +67,23 @@ export default function DienstTekst({ dienst }: { dienst: ServiceMapping }) {
       })}
     </div>
   );
+}
+
+/** Verdeel een lange alinea in ongeveer gelijke stukken, alleen na een zinseinde (een woord van 2+ letters, dan . ! of ?
+ *  en een hoofdletter erna), zodat afkortingen als "Luk." of "o.a." niet breken. */
+function splitsAlinea(tekst: string): string[] {
+  const zinnen = tekst.split(/(?<=[a-zà-ÿ)”’"]{2}[.!?])\s+(?=[A-Z“‘"(])/);
+  const doel = tekst.length / Math.ceil(tekst.length / 500);
+  const stukken: string[] = [];
+  let huidig = '';
+  for (const zin of zinnen) {
+    if (huidig && huidig.length + zin.length / 2 > doel) {
+      stukken.push(huidig);
+      huidig = zin;
+    } else huidig = huidig ? `${huidig} ${zin}` : zin;
+  }
+  // Een te kort slotstuk (één losse zin) hoort bij het vorige stuk
+  if (huidig && stukken.length && huidig.length < doel / 2) stukken[stukken.length - 1] += ` ${huidig}`;
+  else if (huidig) stukken.push(huidig);
+  return stukken;
 }

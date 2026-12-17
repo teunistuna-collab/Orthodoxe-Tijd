@@ -101,7 +101,7 @@ html.donker .gw.gw:not(.is-kort) { --gw-tekst: #efe4cc; --gw-zacht: #cdbd9c; --g
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gw-inhoud :is(li, .gw-inhoud-link) { color: #efe4cc !important; }
 /* Etmaal: het lopende uur in de lijst, de pil "Begin met bidden" */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top a.is-nu { background: rgba(217, 181, 108, .14) !important; color: #efe4cc !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(#etmaal, #week, #jaar, #liturgie) .em-lijst a.is-nu { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(#etmaal, #gebedsuren, #week, #jaar, #liturgie) .em-lijst a.is-nu { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .m-kader-pil { color: #e8b54f !important; border-color: rgba(214, 163, 64, .65) !important; background: none !important; }
 
 /* ---------- Geboorte- en Paschacyclus (.gm, geboorte-mobiel.css) ---------- */

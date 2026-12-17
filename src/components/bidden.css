@@ -28,8 +28,6 @@
   #top#top#top#top#top#top#top#top#top#top #bidden .vm2-uur::after { content: none; }
   #top#top#top#top#top#top#top#top#top#top #bidden .vm2-uur .vm2-tekst { align-items: flex-start; gap: 4px; padding-left: 0; text-align: left; }
   #top#top#top#top#top#top#top#top#top#top#top #bidden .vm2 .vm2-uur h2.vm2-label { margin-bottom: 4px; letter-spacing: .1em; }
-  #top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .bd-ander { justify-content: space-between; min-height: 48px; margin: 0; padding: 0 12px 0 16px; border-top: 1px solid rgba(172, 121, 47, .3); text-decoration: none; }
-  #top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .bd-ander svg { width: 20px; height: 20px; }
 }
 
 /* Gouden lijst om het huidige gebedsuur, gelijk aan het gebedspaneel op Vandaag (15-12-2026) */

@@ -61,26 +61,11 @@ const volgHash = (f: () => void) => {
 };
 const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#etmaal\/(.+)$/)?.[1] ?? '');
 
-// 1. Overzicht
-function Overzicht({ nu }: { nu: ServiceMapping }) {
-  const terug = useTerugNaarGroep();
+/** De vier blokken met de diensten (opzet Bidden met de Vroege Kerk, 17-12-2026), op Bidden: een tik opent het gebed.
+ *  Het Ochtend- en Avondgebed staan als korter alternatief bij de Metten en de Vespers. */
+export function UrenBlokken({ nu }: { nu: ServiceMapping }) {
   return (
-    <section id="etmaal" className="am em">
-      <div className="em-banner">
-        {/* Eigen kop voor Etmaal (15-12-2026): raam met avondlicht en een olielamp; de kapel met lamp blijft bij Pascha */}
-        <img src={`${BEELD}/etmaal-kop.webp`} alt="" width={1248} height={1024} decoding="async" />
-        <Kop terug={terug} merk slim />
-        <div className="em-banner-tekst">
-          <h1 className="em-titel">Etmaal</h1>
-          <p className="am-onder">De uren van de dag</p>
-          <Sierlijn />
-        </div>
-      </div>
-      <div className="em-papier">
-        {/* Het gebedsuur van nu staat in de tijdlijn zelf (goud, "nu" en de gedachtenis), zoals Jaar; geen aparte kaart
-            (11-12-2026). De andere uren alleen met naam en tijd. */}
-        {/* De diensten in vier blokken, in de volgorde van de kerkelijke dag (opzet Bidden met de Vroege Kerk, 17-12-2026);
-            het Ochtend- en Avondgebed staan als korter alternatief bij de Metten en de Vespers. */}
+    <>
         {BLOKKEN.map((blok) => (
           <section key={blok.titel}>
             <h2 className="am-label em-kop">{blok.titel}</h2>
@@ -104,7 +89,7 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
                 const d = serviceConfig.find((x) => x.title === r)!;
                 return (
                   <li key={r}>
-                    <a className={d === nu ? 'is-nu' : undefined} href={`#etmaal/${slugVan(d)}`} aria-current={d === nu ? 'time' : undefined}>
+                    <a className={d === nu ? 'is-nu' : undefined} href={bidPad(slugVan(d))} aria-current={d === nu ? 'time' : undefined}>
                       <span className="cy-tekst">
                         <b>{naamVan(d)}{d === nu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
                         {d === nu && <span>{d.hoofdgedachtenis}</span>}
@@ -117,6 +102,69 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
             </ol>
           </section>
         ))}
+    </>
+  );
+}
+
+/** Bidden > Gebedsuren (#bidden/uren, 17-12-2026): een eigen scherm met alle uren, zodat Bidden zelf rustig blijft. */
+export function UrenKeuze({ nu }: { nu: ServiceMapping }) {
+  return (
+    <Laag className="em-laag em-uren" label="Gebedsuren">
+      <section id="gebedsuren" className="am em">
+        <div className="em-banner">
+          <img src={`${BEELD}/etmaal-kop.webp`} alt="" width={1248} height={1024} decoding="async" />
+          <Kop terug="#bidden" merk slim />
+          <div className="em-banner-tekst">
+            <h1 className="em-titel" tabIndex={-1}>Gebedsuren</h1>
+            <p className="am-onder">Bid de uren van dag en nacht</p>
+            <Sierlijn />
+          </div>
+        </div>
+        <div className="em-papier">
+          <UrenBlokken nu={nu} />
+        </div>
+      </section>
+    </Laag>
+  );
+}
+
+// De acht uren in de volgorde van de blokken (voor "Over dit moment" op Etmaal)
+const UREN = BLOKKEN.flatMap((b) => b.rijen).flatMap((r) => serviceConfig.filter((d) => d.title === r));
+
+// 1. Overzicht
+function Overzicht({ nu }: { nu: ServiceMapping }) {
+  const terug = useTerugNaarGroep();
+  return (
+    <section id="etmaal" className="am em">
+      <div className="em-banner">
+        {/* Eigen kop voor Etmaal (15-12-2026): raam met avondlicht en een olielamp; de kapel met lamp blijft bij Pascha */}
+        <img src={`${BEELD}/etmaal-kop.webp`} alt="" width={1248} height={1024} decoding="async" />
+        <Kop terug={terug} merk slim />
+        <div className="em-banner-tekst">
+          <h1 className="em-titel">Etmaal</h1>
+          <p className="am-onder">Over de uren van de dag</p>
+          <Sierlijn />
+        </div>
+      </div>
+      <div className="em-papier">
+        {/* Bidden van de uren staat sinds 17-12-2026 op Bidden (UrenBlokken); hier alleen de achtergrond: per uur
+            "Over dit moment" en de verdieping */}
+        <section>
+          <h2 className="am-label em-kop">De uren</h2>
+          <ol className="em-lijst cy-lijst">
+            {UREN.map((d) => (
+              <li key={d.title}>
+                <a className={d === nu ? 'is-nu' : undefined} href={`#etmaal/${slugVan(d)}/over`} aria-current={d === nu ? 'time' : undefined}>
+                  <span className="cy-tekst">
+                    <b>{naamVan(d)}</b>
+                    <span>{d.hoofdgedachtenis}</span>
+                  </span>
+                  <ChevronRight className="am-pijl" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
         {/* Verdieping met een eigen kop, zodat het niet bij Bidden overdag lijkt te horen (17-12-2026) */}
         <section>
           <h2 className="am-label em-kop">Verdieping</h2>
@@ -177,7 +225,7 @@ function Over({ d }: { d: ServiceMapping }) {
   const moment = momentVan(d);
   const kernvers = d.kernvers.reference.replace('Psalm Kernvers:', 'Psalm');
   return (
-    <LeesWeergave slim className="em-laag em-lees" titel={naamVan(d)} ondertitel="Over dit moment" onder={d.hoofdgedachtenis} terug={`#etmaal/${slugVan(d)}`} deelPad={`etmaal/${slugVan(d)}/over`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+    <LeesWeergave slim className="em-laag em-lees" titel={naamVan(d)} ondertitel="Over dit moment" onder={d.hoofdgedachtenis} terug="#etmaal" deelPad={`etmaal/${slugVan(d)}/over`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
       {moment && (
         <section>
           <h2>Plaats in het etmaal</h2>
@@ -231,7 +279,7 @@ function useBidTerug(slug: string, standaard: string) {
 }
 
 function DienstIngang({ sleutel, pad }: { sleutel: DienstSleutel; pad: string[] }) {
-  const { terug, slim } = useBidTerug(sleutel, '#etmaal');
+  const { terug, slim } = useBidTerug(sleutel, '#bidden');
   return <Dienstweg sleutel={sleutel} pad={pad} terug={terug} slim={slim} />;
 }
 
@@ -239,7 +287,7 @@ function BidIngang({ d, pad }: { d: ServiceMapping; pad: string[] }) {
   const { vandaagYmd, mode } = useApp();
   const slug = slugVan(d);
   const kathisma = d.title === 'Metten' ? 'metten' : d.title === 'Vespers' ? 'vespers' : null;
-  const { terug, slim } = useBidTerug(slug, `#etmaal/${slug}`);
+  const { terug, slim } = useBidTerug(slug, '#bidden');
   return (
     <Gebedsweg
       d={d}

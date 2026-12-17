@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import { naamVan, slugVan } from '../lib/etmaal';
@@ -5,6 +6,7 @@ import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
 import { communieTitel, heeftInhoud } from '../lib/communie';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { Sierlijn } from './MobielLaag';
+import { UrenKeuze } from './EtmaalMobiel';
 import './bidden.css';
 import DonkerKnop from './DonkerKnop';
 
@@ -24,7 +26,9 @@ const OPBOUW = import.meta.env.DEV;
 // Twee groepen (15-12-2026), zoals Ontdek en Meer: wat je elke dag bidt, en gebed bij bijzondere momenten
 const GROEPEN: { titel: string; regels: Regel[] }[] = [
   { titel: 'Elke dag', regels: [
-    // Gebeden bovenaan bij Elke dag; Mijn gebedsritme staat niet meer in Bidden (17-12-2026)
+    // Alle gebedsuren op een eigen scherm (17-12-2026), bovenaan bij Elke dag; de achtergrond van de uren staat onder Ontdek
+    { href: '#bidden/uren', titel: 'Gebedsuren', onder: 'Bid de uren van dag en nacht', beeld: '/images/banners/rond/etmaal.webp' },
+    // Gebeden direct onder Gebedsuren (17-12-2026; was bovenaan); Mijn gebedsritme staat niet meer in Bidden (17-12-2026)
     // Gebeden online sinds 16-12-2026: de vrijgegeven gebeden (Begingebeden, Onze Vader, Wees gegroet, Geloofsbelijdenis)
     { href: '#gebeden', titel: 'Gebeden', onder: GEBEDEN_ZICHTBAAR ? 'Morgen, avond, maaltijd en akathisten' : 'Onze Vader, Wees gegroet en meer', beeld: '/images/banners/rond/gebeden.webp' },
     { href: '#psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen', beeld: '/images/psalmen/manuscript-800.webp', positie: '62% 50%' },
@@ -44,11 +48,17 @@ const Rond = ({ src, positie }: { src: string; positie?: string }) => (
   </span>
 );
 
+const volgHash = (f: () => void) => {
+  window.addEventListener('hashchange', f);
+  return () => window.removeEventListener('hashchange', f);
+};
+
 export default function Bidden() {
   const open = usePaginaOpen('bidden');
   // Het gebedsuur van nu, volgens de eigen gebedstijden (lib/gebedstijden.ts)
   const uur = useDienstNu();
   const samen = useGebedstijden().derdeZesdeSamen;
+  const uren = useSyncExternalStore(volgHash, () => window.location.hash === '#bidden/uren');
 
   return (
     <section id="bidden" className="am bd">
@@ -83,9 +93,6 @@ export default function Bidden() {
             </span>
             <ChevronRight className="vm2-pijl" aria-hidden="true" />
           </a>
-          <a className="bd-ander" href="#etmaal">
-            Kies een ander gebedsuur <ChevronRight aria-hidden="true" />
-          </a>
         </section>
         {GROEPEN.map((g, i) => (
           <section key={g.titel} aria-labelledby={`bd-groep-${i}`}>
@@ -107,6 +114,7 @@ export default function Bidden() {
           </section>
         ))}
       </nav>
+      {uren && <UrenKeuze nu={uur} />}
     </section>
   );
 }

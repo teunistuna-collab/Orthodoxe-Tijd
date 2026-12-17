@@ -297,7 +297,7 @@ function Gebedsuren() {
       </ul>
       <h2 className="ism-label">Meer</h2>
       <ul className="ism-lijst">
-        <Regel href="#etmaal" symbool={<Clock strokeWidth={1.4} />} titel="De uren van de dag" onder="Bekijk alle gebedsuren op Etmaal" />
+        <Regel href="#bidden/uren" symbool={<Clock strokeWidth={1.4} />} titel="De uren van de dag" onder="Bid de gebedsuren op Bidden" />
         <Regel href="#instellingen/herinneringen" symbool={<Bell strokeWidth={1.4} />} titel="Herinneringen" onder="Een melding bij de gebedsuren" />
       </ul>
     </Scherm>

@@ -14,7 +14,7 @@ const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: st
     titel: 'Gebed en dagelijks leven',
     regels: [
       { href: '#adem', titel: 'Adem', onder: 'Het Jezusgebed en de adem', beeld: '/images/ontdek/adem-kaart.webp', positie: '18% 50%' },
-      { href: '#etmaal', titel: 'Gebedsuren', onder: 'De acht diensten van dag en nacht', beeld: '/images/banners/rond/etmaal.webp' },
+      { href: '#etmaal', titel: 'Over de gebedsuren', onder: 'Betekenis en achtergrond van de uren', beeld: '/images/banners/rond/etmaal.webp' },
       { href: '#week', titel: 'De week', onder: 'Elke dag een eigen gedachtenis', beeld: '/images/banners/rond/week.webp' },
     ],
   },
