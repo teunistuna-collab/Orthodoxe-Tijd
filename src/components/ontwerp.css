@@ -649,6 +649,9 @@ button.vt-tegel-binnen { cursor: pointer; }
   #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .bronnen-lijst a { font-family: var(--font-lees) !important; font-size: 17px !important; color: var(--bordeaux-diep, #850d17) !important; text-decoration: underline; text-underline-offset: 2px; }
   #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud a:focus-visible { outline: 3px solid #6b4512 !important; outline-offset: 2px; border-radius: 2px; }
   #top#top#top#top#top#top#top#top#top#top#top#top#top .vg-losse-balk :focus-visible { outline: 3px solid #e0b95a !important; outline-offset: 2px; }
+  /* Een woord vooraf: bovenaan, in een fijn gouden kader (17-12-2026) */
+  #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .woord-vooraf { padding: 16px; border: 1px solid var(--kaartrand, #b99455); border-radius: 8px; background: rgba(255, 250, 238, .55); }
+  html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-inhoud .woord-vooraf { border-color: rgba(214, 163, 64, .55); background: rgba(62, 32, 12, .42); }
 }
 
 /* Hallmark-audit stap 1, alleen desktop: rasters met afbeeldingen krimpen mee (minmax(0, 1fr) in plaats van 1fr) */
