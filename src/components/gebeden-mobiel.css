@@ -58,3 +58,10 @@ html.donker #top#top#top#top#top#top#top#top .gbm-symbool svg { filter: brightne
 
 /* Grote titel iets krapper gespatieerd, zoals Apple bij grote koppen aanraadt (17-12-2026) */
 #top#top#top#top#top#top#top#top#top#top#top .gbm-banner .em-titel { letter-spacing: -0.01em !important; }
+
+/* Leesbaarheid gebedsteksten (17-12-2026): een afgebroken versregel verdeelt zich evenwichtig over twee regels (geen
+   los woord als "Onsterfelijke,"), springt duidelijker in, en tussen de gebeden zit meer lucht dan tussen de regels */
+#top#top#top#top#top#top#top#top .gbm-gebedstekst { text-wrap: pretty; }
+#top#top#top#top#top#top#top#top .gbm-gebedstekst + .gbm-gebedstekst { margin-top: 1.4em; }
+.gbm-vers { padding-left: 1.5em; text-indent: -1.5em; text-wrap: balance; }
+.gbm-vers + .gbm-vers { margin-top: .15em; }
