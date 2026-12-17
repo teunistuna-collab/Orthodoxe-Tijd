@@ -234,3 +234,16 @@ html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top #psalmen .psl-noo
 html.donker #top#top#top#top#top#top#top#top#top#top#top #psalmen .psr-pijl { color: #e8b54f; }
 .pm-uitleg-link { color: var(--goud-pijl, #6b4512); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .pm-inleiding { display: flex; justify-content: center; margin: 8px 0 4px; }
+
+/* Psalter in lijn met Bidden en Gebeden (17-12-2026): zijmarge 16 px, gouden lijnen even sterk als .ov-lijst, de kathisma's
+   van vandaag als gewone rijen met pijl in plaats van losse knoppen */
+.pm { --pm-lijn: rgba(185, 148, 85, .6); }
+#top#top#top#top#top#top#top#top#top#top .pm-papier { padding-left: 16px; padding-right: 16px; }
+#top#top#top#top#top#top#top#top#top#top .pm-vandaag { padding: 0; }
+#top#top#top#top#top#top#top#top#top#top#top .pm-vandaag .pm-kop { margin-left: 0 !important; margin-right: 0 !important; }
+#top#top#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .pm-intro { padding: 0; }
+#top#top#top#top#top#top#top#top#top#top .pm-alle.pm-naar-kathismas { padding: 0; }
+#top#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .psr-rij { padding-left: 0 !important; }
+#top#top#top#top#top#top#top#top#top#top .pm-vandaag .psl-lezingen { display: block; }
+#top#top#top#top#top#top#top#top#top#top .pm-vandaag .psl a.psl-kathisma { display: flex; gap: 4px; width: 100%; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--pm-lijn); border-radius: 0; background: none; }
+.pm-vandaag .psl a.psl-kathisma::after { content: "›"; margin-left: auto; font-size: 24px; line-height: 1; color: var(--goud-pijl, #6b4512); }

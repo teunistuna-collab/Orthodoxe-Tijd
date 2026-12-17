@@ -35,7 +35,7 @@ function Lezingen({ lezingen, datum, onKies }: { lezingen: Lezing[]; datum: stri
 const beschikbaarheid = (lezingen: Lezing[]) => {
   const stand = lezingen.flatMap((l) => (l.soort === 'keuze' ? l.opties : [l])).map(tekstBeschikbaar);
   if (stand.every((s) => s === 'nee')) return 'Tekst nog niet beschikbaar.';
-  return stand.every((s) => s === 'ja') ? null : 'Nog niet alle teksten zijn beschikbaar.';
+  return null; // deels beschikbaar: de kathisma-pagina zegt per stasis welke tekst er nog niet is (17-12-2026)
 };
 
 /** Eén dienst: de lezingen of de status, met de toelichting. */

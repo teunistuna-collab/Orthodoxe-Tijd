@@ -131,7 +131,8 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
   return (
     <Laag className="gw gw-begin" label={gebedTitel(d)}>
       <div className="gw-banner">
-        <img src={`/images/etmaal/onder/${slug}.webp`} alt="" width={900} height={507} decoding="async" />
+        {/* Zelfde beeld als de dienstpagina van dit uur (17-12-2026), niet meer de oude onderbanner */}
+        <img src={`/images/etmaal/uur/${slug}.webp`} alt="" width={864} height={1024} decoding="async" />
         <Kop terug={terug} slim={slim} />
         <div className="gw-banner-tekst">
           <h1 tabIndex={-1}>{gebedTitel(d)}</h1>

@@ -194,7 +194,7 @@ export function psalterlezing(datum: Date | string, dienst: Dienst, mode: Mode):
     const groot = grootFeest(feesten);
     if (groot) return uitkomst('vastgesteld', [{ soort: 'polyeleos' }], [`In de Lichte Week geen kathisma's; op een feest met Polyeleos (${groot.naam}) alleen de Polyeleos.`]);
     const feest = polyeleosFeest(feesten);
-    if (feest) return uitkomst('onbekend', [], [`In de Lichte Week geen kathisma's; op een feest met Polyeleos alleen de Polyeleos. De rang van ${feest.naam} is hier niet gecontroleerd.`]);
+    if (feest) return uitkomst('onbekend', [], [`In de Lichte Week geen kathisma's; op een feest met Polyeleos alleen de Polyeleos.`]);
     return uitkomst('geen', [], ['In de Lichte Week is er geen psalterlezing bij de Metten; op een feest met Polyeleos wordt alleen de Polyeleos gezongen.']);
   }
 
@@ -220,7 +220,7 @@ export function psalterlezing(datum: Date | string, dienst: Dienst, mode: Mode):
       return uitkomst('geen', [], [`Na de vigilie van ${vandaagGroot.naam} de vorige nacht is er geen psalterlezing.`]);
     }
     const feest = polyeleosFeest(feesten);
-    if (feest) return onbekendFeest(`Vesper van ${feest.naam}: op een feest kan alleen het eerste deel van kathisma 1 worden gelezen; de rang en rubrieken zijn hier niet gecontroleerd.`);
+    if (feest) return onbekendFeest(`Vesper van ${feest.naam}: op een feest kan alleen het eerste deel van kathisma 1 worden gelezen.`);
     if (cel === '') return uitkomst('onbekend', [], ['Het OCA-overzicht laat dit vak leeg.']);
     if (cel === '-') return uitkomst('geen', [], ['Op zondagavond is er geen psalterlezing, tenzij een feest wordt gevierd waarvoor de rubrieken „Zalig de man” voorschrijven.']);
     const toelichting = weekdag === 6 ? ['Vesper van de dag des Heren: het hele eerste kathisma (in parochies vaak ingekort).'] : [];
@@ -241,7 +241,7 @@ export function psalterlezing(datum: Date | string, dienst: Dienst, mode: Mode):
   // Lazaruszaterdag (zaterdag van week 6) staat zelf in de tabel van de bron: "Great Lent: Weeks 1–4 & 6".
   if (feesten.some((f) => f.id === 'lazarus')) return uitkomst('vastgesteld', gewoon, ['Lazaruszaterdag: de zaterdag van de zesde vastenweek in de tabel van de bron.']);
   const feest = polyeleosFeest(feesten);
-  if (feest) return onbekendFeest(`${feest.naam}: op een feest met Polyeleos verandert de indeling; de rang en rubrieken zijn hier niet gecontroleerd.`);
+  if (feest) return onbekendFeest(`${feest.naam}: op een feest met Polyeleos verandert de indeling.`);
   const toelichting =
     weekdag === 0
       ? [`Na kathisma 2 en 3 volgt kathisma 17 of de Polyeleos (Psalm 134 en 135), afhankelijk van het rooster van de dag.${vasten ? ' In de Grote Vasten volgt de Polyeleos, als die wordt gezongen, op het derde kathisma.' : ''}`]

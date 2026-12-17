@@ -221,7 +221,7 @@ export function PsalterKathisma({ k, datum }: { k: Kathisma; datum: string | nul
   return (
     <section id="psalmen" className="am pm pm-kat" ref={inschuif}>
       <div className="pm-kat-balk">
-        <Kop terug={kathismaPad(null, undefined, datum)} merk />
+        <Kop terug={kathismaPad(null, undefined, datum)} />
       </div>
       <div className="pm-papier pm-kat-papier">
         <p className="am-label pm-midden">Het Psalter</p>
@@ -235,7 +235,6 @@ export function PsalterKathisma({ k, datum }: { k: Kathisma; datum: string | nul
             return (
               <li key={d}>
                 <a className="pm-stasis" href={kathismaPad(k, eerste, datum)}>
-                  <span className="pm-tegel">{SIERKRUIS}</span>
                   <span className="pm-rij-tekst">
                     <b>Stasis {d + 1}</b>
                     <span>{deel.length > 1 ? psalmBereik(deel[0].psalm, deel[deel.length - 1].psalm) : stukNaam(deel[0])}{metTekst(deel) ? '' : ' · nog geen tekst'}</span>
