@@ -1,0 +1,127 @@
+{
+  "bron": "Opzet Bidden met de Vroege Kerk 20261216 (D Bidden overdag): het Derde uur volgens de opzet; Eerste, Zesde en Negende uur alleen begin, psalmen (public/data/uren) en slot. tekst null = volgt nog.",
+  "eerste": {
+    "onderdelen": [
+      {
+        "gebed": "begingebeden"
+      },
+      {
+        "gebed": "kom-laat-ons"
+      },
+      {
+        "psalm": 5
+      },
+      {
+        "psalm": 89
+      },
+      {
+        "psalm": 100
+      },
+      {
+        "titel": "Eer aan de Vader, alleluia, Heer ontferm U",
+        "tekst": "Eer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen.\n\nAlleluia, alleluia, alleluia, eer aan U, o God. (3x)\n\nHeer, ontferm U. (3x)\n\nEer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen."
+      },
+      {
+        "gebed": "door-de-gebeden"
+      }
+    ]
+  },
+  "derde": {
+    "onderdelen": [
+      {
+        "gebed": "begingebeden"
+      },
+      {
+        "gebed": "kom-laat-ons"
+      },
+      {
+        "psalm": 16
+      },
+      {
+        "psalm": 24
+      },
+      {
+        "psalm": 50
+      },
+      {
+        "titel": "Eer aan de Vader, alleluia, Heer ontferm U",
+        "tekst": "Eer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen.\n\nAlleluia, alleluia, alleluia, eer aan U, o God. (3x)\n\nHeer, ontferm U. (3x)\n\nEer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen."
+      },
+      {
+        "titel": "Tropaar van het uur",
+        "tekst": null
+      },
+      {
+        "titel": "Eer aan de Vader, nu en altijd",
+        "tekst": "Eer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen."
+      },
+      {
+        "titel": "Kondak van de dag",
+        "tekst": null
+      },
+      {
+        "titel": "Heer, ontferm U (40x) en U die te allen tijde",
+        "tekst": null
+      },
+      {
+        "titel": "Gebed van het uur",
+        "tekst": null
+      },
+      {
+        "gebed": "door-de-gebeden"
+      }
+    ]
+  },
+  "zesde": {
+    "onderdelen": [
+      {
+        "gebed": "begingebeden"
+      },
+      {
+        "gebed": "kom-laat-ons"
+      },
+      {
+        "psalm": 53
+      },
+      {
+        "psalm": 54
+      },
+      {
+        "psalm": 90
+      },
+      {
+        "titel": "Eer aan de Vader, alleluia, Heer ontferm U",
+        "tekst": "Eer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen.\n\nAlleluia, alleluia, alleluia, eer aan U, o God. (3x)\n\nHeer, ontferm U. (3x)\n\nEer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen."
+      },
+      {
+        "gebed": "door-de-gebeden"
+      }
+    ]
+  },
+  "negende": {
+    "onderdelen": [
+      {
+        "gebed": "begingebeden"
+      },
+      {
+        "gebed": "kom-laat-ons"
+      },
+      {
+        "psalm": 83
+      },
+      {
+        "psalm": 84
+      },
+      {
+        "psalm": 85
+      },
+      {
+        "titel": "Eer aan de Vader, alleluia, Heer ontferm U",
+        "tekst": "Eer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen.\n\nAlleluia, alleluia, alleluia, eer aan U, o God. (3x)\n\nHeer, ontferm U. (3x)\n\nEer aan de Vader, de Zoon en de Heilige Geest.\nNu en altijd, en in de eeuwen der eeuwen, Amen."
+      },
+      {
+        "gebed": "door-de-gebeden"
+      }
+    ]
+  }
+}

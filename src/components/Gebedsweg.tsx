@@ -6,7 +6,7 @@ import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
-import { AANBIDDING, DIENSTEN, SLOTGEBED, bidPad, laadDienst, uurVanDienst, type DienstBestand, type DienstSleutel, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
+import { AANBIDDING, DIENSTEN, SLOTGEBED, bidPad, laadDienst, uurVan, type DienstBestand, type DienstSleutel, type DienstVorm, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
@@ -66,6 +66,9 @@ function useNacht(d: ServiceMapping) {
   const v = useLeesvoorkeur();
   return v.kleur === 'systeem' ? v.nacht || isAvonduur(d) : v.nacht;
 }
+
+/** "De psalm als opname" bij één psalm, anders "2 van 3 psalmen als opname" */
+const opnameTekst = (opnames: number, totaal: number) => (totaal === 1 ? 'De psalm als opname' : `${opnames} van ${totaal} psalmen als opname`);
 
 export default function Gebedsweg({ d, pad, terug, slim, extra }: { d: ServiceMapping; pad: string[]; terug: string; slim: boolean; extra?: ReactNode }) {
   const delen = useOnderdelen(d);
@@ -171,7 +174,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
           {luister.length > 0 && (
             <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, samen ? 'Derde en zesde uur' : naamVan(d))}>
               <b>Beluister dit uur</b>
-              <span className="gw-keuze-onder">{`${opnames} van ${aantalPsalmen} psalmen als opname`}</span>
+              <span className="gw-keuze-onder">{opnameTekst(opnames, aantalPsalmen)}</span>
               <Headphones className="gw-keuze-pijl" aria-hidden="true" />
             </button>
           )}
@@ -206,7 +209,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
 }
 
 // 2. Bidden: één onderdeel, niets anders
-function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel, context }: { d: ServiceMapping; weg: 'kort' | 'heel'; stap: Onderdeel | KortStap | PsalmSlotStap; i: number; aantal: number; nacht: boolean; amen: string; basis?: string; titel?: string; context?: string }) {
+function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel, context }: { d: ServiceMapping; weg: string; stap: Onderdeel | KortStap | PsalmSlotStap; i: number; aantal: number; nacht: boolean; amen: string; basis?: string; titel?: string; context?: string }) {
   useSchermAan(true);
   const lees = useLeesvoorkeur();
   // Bij een dienst (ochtend of avond) lopen de adressen via de dienst, het uur van de stap staat bovenin
@@ -315,7 +318,12 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap | PsalmSlotStap; d
     <>
       <h1 className="gw-titel" tabIndex={-1}>{stap.titel}</h1>
       <Sierlijn />
-      <p className="gw-gebed">{tekst}</p>
+      {/* Alinea's apart, versregels elk evenwichtig afgebroken (zoals op Gebeden) */}
+      {(tekst ?? '').split(/\n\s*\n/).map((alinea, i) => (
+        <p key={i} className="gw-gebed">
+          {alinea.split('\n').map((regel, j) => <span key={j} className="gw-vers">{regel}</span>)}
+        </p>
+      ))}
     </>
   );
 }
@@ -393,16 +401,17 @@ function Afsluiting({ d, nacht, terug, titel }: { d: ServiceMapping; nacht: bool
   );
 }
 
-// 4. Bidden in de ochtend en in de avond (17-12-2026, opzet Bidden met de Vroege Kerk), onder #etmaal/ochtend/bid en
-// #etmaal/avond/bid: Kort (het ochtend- of avondgebed) of Lang (gebeden uit de Metten of de Vespers), elk in de volgorde
-// van public/data/diensten/<sleutel>.json. De keuze blijft per dienst bewaard op dit toestel.
-type Vorm = 'kort' | 'lang';
-function useVorm(sleutel: string): [Vorm, (v: Vorm) => void] {
+// 4. Bidden met de Vroege Kerk (17-12-2026, opzet 20261216), onder #etmaal/<ochtend|overdag|avond|nacht>/bid: een keuze
+// uit vormen (Kort | Lang, of de uren), elk in de volgorde van public/data/diensten/<sleutel>.json; het adres van een
+// stap is #etmaal/<dienst>/bid/<pad van de vorm>/<n>. De keuze blijft per dienst bewaard op dit toestel.
+function useVorm(sleutel: DienstSleutel): [DienstVorm, (v: DienstVorm) => void] {
   const opslag = `dienstvorm-${sleutel}`;
-  const [vorm, zet] = useState<Vorm>(() => (localStorage.getItem(opslag) === 'kort' ? 'kort' : 'lang'));
+  const dienst = DIENSTEN[sleutel];
+  const kies = (k: string | null) => dienst.vormen.find((v) => v.sleutel === k);
+  const [vorm, zet] = useState<DienstVorm>(() => kies(localStorage.getItem(opslag)) ?? kies(dienst.standaard)!);
   return [vorm, (v) => {
     zet(v);
-    localStorage.setItem(opslag, v);
+    localStorage.setItem(opslag, v.sleutel);
   }];
 }
 
@@ -418,49 +427,53 @@ function useDienst(sleutel: DienstSleutel): DienstBestand | null | undefined {
   return b?.k === sleutel ? b.b : undefined;
 }
 
+const delenVan = (bestand: DienstBestand | null | undefined, v: DienstVorm) =>
+  bestand ? onderdelenVan(uurVan(v.uur), bestand[v.sleutel], (nr) => !!PSALMEN[nr - 1]?.hasText, true) : null;
+
 export function Dienstweg({ sleutel, pad, terug, slim }: { sleutel: DienstSleutel; pad: string[]; terug: string; slim: boolean }) {
-  const d = uurVanDienst(sleutel);
+  const dienst = DIENSTEN[sleutel];
   const bestand = useDienst(sleutel);
-  const nacht = useNacht(d);
-  const titel = DIENSTEN[sleutel].titel;
   const [weg, n] = pad;
-  const delenVan = (v: Vorm) => (bestand ? onderdelenVan(d, bestand[v], (nr) => !!PSALMEN[nr - 1]?.hasText, true) : null);
-  if (weg === 'einde') return <Afsluiting d={d} nacht={nacht} terug={terug} titel={titel} />;
-  if (weg === 'kort' || weg === 'heel') {
+  const vorm = dienst.vormen.find((v) => v.pad === weg);
+  const d = uurVan((vorm ?? dienst.vormen[0]).uur);
+  const nacht = useNacht(d);
+  if (weg === 'einde') return <Afsluiting d={d} nacht={nacht} terug={terug} titel={dienst.titel} />;
+  if (vorm) {
     if (bestand === undefined) return null;
-    const vorm: Vorm = weg === 'kort' ? 'kort' : 'lang';
-    const stappen = (delenVan(vorm) ?? []).filter((o) => o.beschikbaar);
+    const stappen = (delenVan(bestand, vorm) ?? []).filter((o) => o.beschikbaar);
     const i = stapIndex(n, stappen.length);
     if (i === null) return <Doorsturen adres={bidPad(sleutel)} />;
-    return <Stap key={weg} d={d} basis={sleutel} titel={titel} context={DIENSTEN[sleutel][vorm]} weg={weg} stap={stappen[i]} i={i} aantal={stappen.length} nacht={nacht} amen={bidPad(sleutel, 'einde')} />;
+    return <Stap key={weg} d={d} basis={sleutel} titel={dienst.titel} context={vorm.naam} weg={weg} stap={stappen[i]} i={i} aantal={stappen.length} nacht={nacht} amen={bidPad(sleutel, 'einde')} />;
   }
   if (weg) return <Doorsturen adres={bidPad(sleutel)} />;
-  return <DienstBegin sleutel={sleutel} kort={delenVan('kort')} lang={delenVan('lang')} geladen={bestand !== undefined} terug={terug} slim={slim} />;
+  return <DienstBegin sleutel={sleutel} bestand={bestand} terug={terug} slim={slim} />;
 }
 
-function DienstBegin({ sleutel, kort, lang, geladen, terug, slim }: { sleutel: DienstSleutel; kort: Onderdeel[] | null; lang: Onderdeel[] | null; geladen: boolean; terug: string; slim: boolean }) {
+function DienstBegin({ sleutel, bestand, terug, slim }: { sleutel: DienstSleutel; bestand: DienstBestand | null | undefined; terug: string; slim: boolean }) {
   const [vorm, kiesVorm] = useVorm(sleutel);
   const dienst = DIENSTEN[sleutel];
-  const naam = dienst[vorm];
-  const delen = vorm === 'kort' ? kort : lang;
-  const weg = vorm === 'kort' ? 'kort' : 'heel';
+  const naam = vorm.naam;
+  const delen = delenVan(bestand, vorm);
+  const geladen = bestand !== undefined;
+  const weg = vorm.pad;
   const tebidden = delen?.filter((o) => o.beschikbaar) ?? [];
   const { lijst: luister, opnames, totaal } = opnamesVan(delen ?? [], heeftOpname);
   return (
     <Laag className="gw gw-begin" label={dienst.titel}>
       <div className="gw-banner">
-        <img src={`/images/etmaal/uur/${slugVan(uurVanDienst(sleutel))}.webp`} alt="" width={864} height={1024} decoding="async" />
+        {/* Eigen beeld per dienst (aangeleverd 17-12-2026, staand 864 × 1024; ook mobiel/breed/panorama in de zip) */}
+        <img src={`/images/etmaal/dienst/${sleutel}.webp`} alt="" width={864} height={1024} decoding="async" />
         <Kop terug={terug} slim={slim} />
         <div className="gw-banner-tekst">
           <h1 tabIndex={-1}>{dienst.titel}</h1>
-          <p>{dienst.kort} of {dienst.lang[0].toLowerCase() + dienst.lang.slice(1)}</p>
+          <p>{dienst.onder}</p>
         </div>
       </div>
       <div className="gw-papier">
-        <div className="gw-vorm" role="radiogroup" aria-label={`Vorm van ${dienst.titel.toLowerCase()}`}>
-          {(['kort', 'lang'] as const).map((v) => (
-            <button key={v} type="button" role="radio" aria-checked={vorm === v} onClick={() => kiesVorm(v)}>
-              {v === 'kort' ? 'Kort' : 'Lang'}
+        <div className="gw-vorm" role="radiogroup" aria-label={`Keuze bij ${dienst.titel.toLowerCase()}`}>
+          {dienst.vormen.map((v) => (
+            <button key={v.sleutel} type="button" role="radio" aria-checked={vorm === v} onClick={() => kiesVorm(v)}>
+              {v.knop}
             </button>
           ))}
         </div>
@@ -480,7 +493,7 @@ function DienstBegin({ sleutel, kort, lang, geladen, terug, slim }: { sleutel: D
           {luister.length > 0 && (
             <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, naam)}>
               <b>Beluister de psalmen</b>
-              <span className="gw-keuze-onder">{`${opnames} van ${totaal} psalmen als opname`}</span>
+              <span className="gw-keuze-onder">{opnameTekst(opnames, totaal)}</span>
               <Headphones className="gw-keuze-pijl" aria-hidden="true" />
             </button>
           )}

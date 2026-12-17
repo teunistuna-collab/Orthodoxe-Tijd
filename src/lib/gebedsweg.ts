@@ -119,7 +119,7 @@ export function stapIndex(raw: string | undefined, lengte: number): number | nul
   return raw && Number.isInteger(n) && n >= 1 && n <= lengte ? n - 1 : null;
 }
 
-export function bidPad(slug: string, weg?: 'kort' | 'heel' | 'einde', n?: number): string {
+export function bidPad(slug: string, weg?: string, n?: number): string {
   return `#etmaal/${slug}/bid${weg ? `/${weg}` : ''}${n ? `/${n}` : ''}`;
 }
 
@@ -179,30 +179,47 @@ export function opnamesVan(onderdelen: Onderdeel[], heeftOpname: (nr: number) =>
 export const uurOpnames = (d: ServiceMapping, zonOfFeest: boolean, heeftOpname: (nr: number) => boolean) =>
   laadUurBestand(slugVan(d)).then((b) => opnamesVan(onderdelenVan(d, b, () => true, true, zonOfFeest), heeftOpname, metPsalmenSlot(d)));
 
-/** Bidden in de ochtend en in de avond (17-12-2026, opzet Bidden met de Vroege Kerk): elk met een korte vorm (het
- *  ochtend- of avondgebed) en een lange (gebeden uit de Metten of de Vespers). De volgorde staat in
- *  public/data/diensten/<sleutel>.json; `uur` geeft de psalm-PDF's en de nachtkleuren. */
+/** Bidden met de Vroege Kerk (17-12-2026, opzet 20261216): ochtend, overdag, avond en nacht, elk met een keuze uit
+ *  vormen (Kort | Lang, of de uren). De volgorde per vorm staat in public/data/diensten/<sleutel>.json onder de
+ *  `sleutel` van de vorm; `pad` is het stuk van het adres, `uur` geeft de psalm-PDF's en de nachtkleuren. */
+export type DienstVorm = { sleutel: string; pad: string; knop: string; naam: string; uur: string };
+type Dienst = { titel: string; onder: string; standaard: string; vormen: DienstVorm[] };
+const vorm = (sleutel: string, knop: string, naam: string, uur: string, pad = sleutel): DienstVorm => ({ sleutel, pad, knop, naam, uur });
 export const DIENSTEN = {
-  ochtend: { titel: 'Bidden in de ochtend', kort: 'Ochtendgebed', lang: 'Gebeden uit de Metten', uur: 'Metten' },
-  avond: { titel: 'Bidden in de avond', kort: 'Avondgebed', lang: 'Gebeden uit de Vespers', uur: 'Vespers' },
-} as const;
+  ochtend: { titel: 'Bidden in de ochtend', onder: 'Ochtendgebed of gebeden uit de Metten', standaard: 'lang',
+    vormen: [vorm('kort', 'Kort', 'Ochtendgebed', 'Metten'), vorm('lang', 'Lang', 'Gebeden uit de Metten', 'Metten', 'heel')] },
+  overdag: { titel: 'Bidden overdag', onder: 'Eerste, Derde, Zesde of Negende uur', standaard: 'derde',
+    vormen: [vorm('eerste', 'Eerste', 'Het Eerste uur', 'Eerste Uur'), vorm('derde', 'Derde', 'Het Derde uur', 'Derde Uur'), vorm('zesde', 'Zesde', 'Het Zesde uur', 'Zesde Uur'), vorm('negende', 'Negende', 'Het Negende uur', 'Negende Uur')] },
+  avond: { titel: 'Bidden in de avond', onder: 'Avondgebed of gebeden uit de Vespers', standaard: 'lang',
+    vormen: [vorm('kort', 'Kort', 'Avondgebed', 'Vespers'), vorm('lang', 'Lang', 'Gebeden uit de Vespers', 'Vespers', 'heel')] },
+  nacht: { titel: 'Bidden in de nacht', onder: 'Gebeden uit de Completen of de Middernachtdienst', standaard: 'completen',
+    vormen: [vorm('completen', 'Completen', 'Gebeden uit de Completen', 'Completen'), vorm('middernacht', 'Middernacht', 'Gebeden uit de Middernachtdienst', 'Middernachtdienst')] },
+} satisfies Record<string, Dienst>;
 export type DienstSleutel = keyof typeof DIENSTEN;
-export type DienstBestand = { kort: UurBestand; lang: UurBestand };
-export const uurVanDienst = (k: DienstSleutel) => serviceConfig.find((s) => s.title === DIENSTEN[k].uur)!;
+export type DienstBestand = Record<string, UurBestand>;
+export const uurVan = (titel: string) => serviceConfig.find((s) => s.title === titel)!;
+/** De dienst waar dit uur bij hoort (voor de nu-markering op Etmaal) */
+export const dienstVanUur = (titel: string) => (Object.keys(DIENSTEN) as DienstSleutel[]).find((k) => DIENSTEN[k].vormen.some((v) => v.uur === titel));
 
 const dienstBestanden = new Map<DienstSleutel, Promise<DienstBestand | null>>();
-/** Laadt public/data/diensten/<sleutel>.json één keer; null als het ontbreekt of een onbekende vorm heeft. */
+/** Laadt public/data/diensten/<sleutel>.json één keer; null als het ontbreekt of een vorm een onbekende vorm heeft. */
 export function laadDienst(k: DienstSleutel): Promise<DienstBestand | null> {
   let p = dienstBestanden.get(k);
   if (!p) {
     p = fetch(`/data/diensten/${k}.json`)
       .then(async (r) => {
         if (!r.ok || !r.headers.get('content-type')?.includes('json')) return null;
-        const j = (await r.json().catch(() => undefined)) as { kort?: unknown; lang?: unknown } | undefined;
-        const kort = leesUurBestand(j?.kort);
-        const lang = leesUurBestand(j?.lang);
-        if (!kort || !lang) console.warn(`public/data/diensten/${k}.json heeft een onbekende vorm.`);
-        return kort && lang ? { kort, lang } : null;
+        const j = (await r.json().catch(() => undefined)) as Record<string, unknown> | undefined;
+        const b: DienstBestand = {};
+        for (const v of DIENSTEN[k].vormen) {
+          const u = leesUurBestand(j?.[v.sleutel]);
+          if (!u) {
+            console.warn(`public/data/diensten/${k}.json: "${v.sleutel}" ontbreekt of heeft een onbekende vorm.`);
+            return null;
+          }
+          b[v.sleutel] = u;
+        }
+        return b;
       })
       .catch(() => null);
     dienstBestanden.set(k, p);

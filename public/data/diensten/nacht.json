@@ -1,0 +1,44 @@
+{
+  "bron": "Opzet Bidden met de Vroege Kerk 20261216 (B Bidden in de Nacht): alleen de namen; de psalmen uit public/data/uren. tekst null = volgt nog.",
+  "completen": {
+    "onderdelen": [
+      {
+        "gebed": "begingebeden"
+      },
+      {
+        "gebed": "kom-laat-ons"
+      },
+      {
+        "psalm": 50
+      },
+      {
+        "psalm": 69
+      },
+      {
+        "psalm": 142
+      },
+      {
+        "gebed": "door-de-gebeden"
+      }
+    ]
+  },
+  "middernacht": {
+    "onderdelen": [
+      {
+        "gebed": "begingebeden"
+      },
+      {
+        "gebed": "kom-laat-ons"
+      },
+      {
+        "psalm": 50
+      },
+      {
+        "psalm": 118
+      },
+      {
+        "gebed": "door-de-gebeden"
+      }
+    ]
+  }
+}

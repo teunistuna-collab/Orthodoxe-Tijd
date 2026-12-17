@@ -11,7 +11,7 @@ import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from '.
 import Psalterlezing from './Psalterlezing';
 import DienstTekst from './DienstTekst';
 import Gebedsweg, { Dienstweg, Doorsturen } from './Gebedsweg';
-import { DIENSTEN, bidPad, type DienstSleutel } from '../lib/gebedsweg';
+import { DIENSTEN, bidPad, dienstVanUur, type DienstSleutel } from '../lib/gebedsweg';
 import { SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
 
@@ -42,7 +42,7 @@ const VERDIEPING: { key: InfoKey; titel: string }[] = [
   { key: 'praktisch', titel: 'Praktisch' },
 ];
 
-// Bidden in de ochtend en in de avond: online sinds 17-12-2026 (false = alleen in de ontwikkelversie)
+// Bidden met de Vroege Kerk: online sinds 17-12-2026 (false = alleen in de ontwikkelversie)
 const DIENSTEN_AAN = true;
 
 // Bidden of Ontdek, gelezen na de paginawissel in App (die de groep bijhoudt)
@@ -54,12 +54,11 @@ const volgHash = (f: () => void) => {
 const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#etmaal\/(.+)$/)?.[1] ?? '');
 
 // 1. Overzicht
-const kleineBeginletter = (t: string) => t[0].toLowerCase() + t.slice(1);
-
 function Overzicht({ nu }: { nu: ServiceMapping }) {
   const terug = useTerugNaarGroep();
-  // Van de Metten tot en met het Derde uur is het ochtend, vanaf het Zesde uur (± 12.00) avond
-  const dienstNu: DienstSleutel = ['Metten', 'Eerste Uur', 'Derde Uur'].includes(nu.title) ? 'ochtend' : 'avond';
+  // Nu: de dienst waar het huidige uur bij hoort (Metten: ochtend; Eerste tot Negende uur: overdag; Vespers: avond;
+  // Completen en Middernacht: nacht)
+  const dienstNu = dienstVanUur(nu.title);
   return (
     <section id="etmaal" className="am em">
       <div className="em-banner">
@@ -75,9 +74,9 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
       <div className="em-papier">
         {/* Het gebedsuur van nu staat in de tijdlijn zelf (goud, "nu" en de gedachtenis), zoals Jaar; geen aparte kaart
             (11-12-2026). De andere uren alleen met naam en tijd. */}
-        {/* Bidden in de ochtend en in de avond (17-12-2026): elk Kort of Lang */}
+        {/* Bidden met de Vroege Kerk (17-12-2026): ochtend, overdag, avond en nacht */}
         {DIENSTEN_AAN && <>
-        <h2 className="am-label em-kop">Ochtend en avond</h2>
+        <h2 className="am-label em-kop">Bidden door de dag</h2>
         <ul className="em-lijst cy-lijst">
           {(Object.keys(DIENSTEN) as DienstSleutel[]).map((k) => (
             <li key={k}>
@@ -85,7 +84,7 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
               <a className={k === dienstNu ? 'is-nu' : undefined} href={`#etmaal/${k}/bid`} aria-current={k === dienstNu ? 'time' : undefined}>
                 <span className="cy-tekst">
                   <b>{DIENSTEN[k].titel}{k === dienstNu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
-                  <span>{DIENSTEN[k].kort} of {kleineBeginletter(DIENSTEN[k].lang)}</span>
+                  <span>{DIENSTEN[k].onder}</span>
                 </span>
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>
