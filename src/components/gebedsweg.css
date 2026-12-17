@@ -169,6 +169,18 @@
 /* Versregels van een gebed elk op een eigen regel, evenwichtig afgebroken (17-12-2026, zoals op Gebeden) */
 .gw-vers { display: block; text-wrap: balance; }
 .gw-vers + .gw-vers { margin-top: .3em; }
+.gw-vers.is-in { padding-left: 1.1em; }
+.is-psalmvorm .gw-vers { padding-left: 2.2em; text-indent: -2.2em; }
+.is-psalmvorm .gw-vers.is-in { text-indent: -1.1em; }
 /* Indrukken: meteen een lichte vlek, zonder vertraging (17-12-2026) */
 #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(90, 60, 25, .08); transition: none; }
 html.donker #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(232, 181, 79, .1); }
+/* Verder tussen de gebeden (17-12-2026): kleiner dan de oude knop maar goed te raken, rechts naast de teller op één regel.
+   Amen (de laatste stap, .is-amen) houdt de grote knop, gevuld zodat hij duidelijk het einde is. */
+.gw-voet:has(> a.gw-verder:not(.is-amen)) { flex-direction: row; justify-content: space-between; padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); }
+.gw-voet:has(> a.gw-verder:not(.is-amen)) .gw-teller { order: -1; }
+#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder:not(.is-amen) { gap: 6px; min-width: 132px; min-height: 48px; padding: 0 16px 0 22px; font-family: var(--font-lees); font-size: 18px; letter-spacing: normal; text-transform: none; -webkit-tap-highlight-color: transparent; }
+.gw-voet a.gw-verder:not(.is-amen)::after { content: "›"; font-size: 24px; line-height: 1; }
+#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder:active { opacity: .6; }
+#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen { background: var(--gw-accent); color: #f5e6c8 !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen { border-color: #e0b95a; background: #e0b95a; color: #1d1009 !important; }

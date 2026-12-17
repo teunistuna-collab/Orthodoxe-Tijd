@@ -75,7 +75,7 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
           </button>
         )}
         {laatste ? (
-          <a className="gw-verder" href={terug} onClick={sluit}>
+          <a className="gw-verder is-amen" href={terug} onClick={sluit}>
             Amen
           </a>
         ) : (

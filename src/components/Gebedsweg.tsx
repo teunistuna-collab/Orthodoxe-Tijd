@@ -242,7 +242,7 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel, context }: {
       </BidVlak>
       <div className="gw-voet">
         {/* Amen: Kort sluit af (vervagen), het hele uur gaat door naar de afsluiting */}
-        <a className="gw-verder" href={laatste ? amen : bidPad(slug, weg, i + 2)} onClick={laatste && kortBeeld ? sluitNaar(amen) : bladerKlik('volgende')}>{laatste ? 'Amen' : 'Verder'}</a>
+        <a className={laatste ? 'gw-verder is-amen' : 'gw-verder'} href={laatste ? amen : bidPad(slug, weg, i + 2)} onClick={laatste && kortBeeld ? sluitNaar(amen) : bladerKlik('volgende')}>{laatste ? 'Amen' : 'Verder'}</a>
         <span className="gw-teller">{i + 1} van {aantal}</span>
       </div>
     </Laag>
@@ -320,8 +320,10 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap | PsalmSlotStap; d
       <Sierlijn />
       {/* Alinea's apart, versregels elk evenwichtig afgebroken (zoals op Gebeden) */}
       {(tekst ?? '').split(/\n\s*\n/).map((alinea, i) => (
-        <p key={i} className="gw-gebed">
-          {alinea.split('\n').map((regel, j) => <span key={j} className="gw-vers">{regel}</span>)}
+        <p key={i} className={/\n\s/.test(alinea) ? 'gw-gebed is-psalmvorm' : 'gw-gebed'}>
+          {/* Een regel die met een spatie begint springt in, zoals in de Psalmen; dan ook een hangende inspringing bij
+              afbreken, zodat een afgebroken regel niet als een nieuwe regel leest */}
+          {alinea.split('\n').map((regel, j) => <span key={j} className={/^\s/.test(regel) ? 'gw-vers is-in' : 'gw-vers'}>{regel.trim()}</span>)}
         </p>
       ))}
     </>
