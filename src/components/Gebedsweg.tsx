@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { bladerKlik } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
 import { sluitNaar, useStartVan } from '../lib/bidstap';
@@ -470,7 +470,7 @@ function DienstBegin({ sleutel, bestand, terug, slim }: { sleutel: DienstSleutel
         </div>
       </div>
       <div className="gw-papier">
-        <div className="gw-vorm" role="radiogroup" aria-label={`Keuze bij ${dienst.titel.toLowerCase()}`}>
+        <div className="gw-vorm" role="radiogroup" aria-label={`Keuze bij ${dienst.titel.toLowerCase()}`} style={{ '--n': dienst.vormen.length, '--i': dienst.vormen.indexOf(vorm) } as CSSProperties}>
           {dienst.vormen.map((v) => (
             <button key={v.sleutel} type="button" role="radio" aria-checked={vorm === v} onClick={() => kiesVorm(v)}>
               {v.knop}

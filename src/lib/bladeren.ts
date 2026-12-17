@@ -67,7 +67,30 @@ const rubber = (x: number, breedte: number, c = 0.55) => (x * breedte * c) / (br
  *  dagen bij Heiligen, Feesten en Vasten); ontbreekt er een, dan geeft de inhoud met weerstand mee. 10px om te zien of het vegen of scrollen is, dan 1:1 met de vinger, bij loslaten de vaart doorgerekend. De randen
  *  (24px) blijven voor de terugveeg van de browser. */
 export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: string | (() => void), volgende?: string | (() => void)) {
-  const veeg = useRef<{ x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null } | null>(null);
+  const veeg = useRef<{ x: number; y: number; t: number; dx: number; v: number; as: 'x' | 'y' | null; toon: number } | null>(null);
+  // Terugveren na een afgebroken veeg (17-12-2026): kritisch gedempte veer (respons 0,3 s) die de vaart van de vinger
+  // overneemt en onderweg weer te pakken is; `stand` = waar het vlak nu staat.
+  const veer = useRef<{ raf: number; stand: number } | null>(null);
+  const zet = (el: HTMLElement, x: number) => {
+    el.style.transition = 'none';
+    el.style.transform = x ? `translateX(${x}px)` : '';
+    el.style.opacity = x ? String(Math.max(0.4, 1 - Math.abs(x) / 600)) : '';
+  };
+  const veerTerug = (el: HTMLElement, x0: number, v0: number) => {
+    const w = (2 * Math.PI) / 0.3;
+    const begin = performance.now();
+    const stap = (nu: number) => {
+      const t = (nu - begin) / 1000;
+      const x = (x0 + (v0 + w * x0) * t) * Math.exp(-w * t);
+      if (Math.abs(x) < 0.5 && t > 0.05) {
+        veer.current = null;
+        return zet(el, 0);
+      }
+      zet(el, x);
+      veer.current = { raf: requestAnimationFrame(stap), stand: x };
+    };
+    veer.current = { raf: requestAnimationFrame(stap), stand: x0 };
+  };
   const eind = (e: TouchEvent) => {
     const s = veeg.current;
     const el = ref.current;
@@ -97,16 +120,23 @@ export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: strin
       window.setTimeout(ga, duur);
       return;
     }
-    el.style.transition = rustig() ? 'none' : `transform .3s ${ZACHT}, opacity .3s`;
-    el.style.transform = '';
-    el.style.opacity = '';
+    if (rustig() || !s.toon) return zet(el, 0);
+    veerTerug(el, s.toon, s.v);
   };
   return {
     // Het vlak dat bij bladeren met een knop kort wegwijkt (bladerNaar)
     'data-blader': '',
     onTouchStart: (e: TouchEvent) => {
       const t = e.touches[0];
-      veeg.current = e.touches.length > 1 || t.clientX < 24 || t.clientX > window.innerWidth - 24 ? null : { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, v: 0, as: null };
+      // Pak je het vlak tijdens het terugveren, dan blijft het staan waar het is en volgt het de vinger vanaf daar
+      const onderweg = veer.current;
+      if (onderweg) {
+        cancelAnimationFrame(onderweg.raf);
+        veer.current = null;
+      }
+      const stand = onderweg?.stand ?? 0;
+      veeg.current = e.touches.length > 1 || t.clientX < 24 || t.clientX > window.innerWidth - 24 ? null : { x: t.clientX - stand, y: t.clientY, t: e.timeStamp, dx: stand, v: 0, as: onderweg ? 'x' : null, toon: stand };
+      if (!veeg.current && onderweg && ref.current) zet(ref.current, 0);
     },
     onTouchMove: (e: TouchEvent) => {
       const s = veeg.current;
@@ -125,9 +155,8 @@ export function useVeegBlader(ref: RefObject<HTMLElement | null>, vorige?: strin
       s.dx = dx;
       s.t = e.timeStamp;
       const x = (dx < 0 ? volgende : vorige) ? dx : rubber(dx, el.offsetWidth);
-      el.style.transition = 'none';
-      el.style.transform = `translateX(${x}px)`;
-      el.style.opacity = String(Math.max(0.4, 1 - Math.abs(x) / 600));
+      s.toon = x;
+      zet(el, x);
     },
     onTouchEnd: eind,
     onTouchCancel: eind,
