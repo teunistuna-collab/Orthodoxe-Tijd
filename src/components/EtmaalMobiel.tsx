@@ -15,9 +15,9 @@ import { DIENSTEN, bidPad, type DienstSleutel } from '../lib/gebedsweg';
 
 // De vier blokken van Etmaal: een rij is een korte bidvorm (sleutel uit DIENSTEN) of een uur (titel uit serviceConfig)
 const BLOKKEN = [
-  { titel: 'Bidden in de avond', rijen: ['avondgebed', 'Vespers'] },
-  { titel: 'Bidden in de nacht', rijen: ['Completen', 'Middernachtdienst'] },
-  { titel: 'Bidden in de ochtend', rijen: ['ochtendgebed', 'Metten', 'Eerste Uur'] },
+  { titel: 'Bidden in de avond', rijen: ['Vespers', 'avondgebed', 'Completen'] },
+  { titel: 'Bidden in de nacht', rijen: ['Middernachtdienst'] },
+  { titel: 'Bidden in de ochtend', rijen: ['Metten', 'ochtendgebed', 'Eerste Uur'] },
   { titel: 'Bidden overdag', rijen: ['Derde Uur', 'Zesde Uur', 'Negende Uur'] },
 ];
 import { SIERKRUIS } from './symbolen';
@@ -92,9 +92,9 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
                   return (
                     <li key={r}>
                       <a href={bidPad(r)}>
+                        {/* Alleen "Korter alternatief voor …": een eigen naam naast Vespers of Metten verwarde (17-12-2026) */}
                         <span className="cy-tekst">
-                          <b>{g.titel}</b>
-                          <span>{g.onder}</span>
+                          <b>{g.onder}</b>
                         </span>
                         <ChevronRight className="am-pijl" aria-hidden="true" />
                       </a>
@@ -109,7 +109,6 @@ function Overzicht({ nu }: { nu: ServiceMapping }) {
                         <b>{naamVan(d)}{d === nu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
                         {d === nu && <span>{d.hoofdgedachtenis}</span>}
                       </span>
-                      {momentVan(d) && <small className="em-tijd">{momentVan(d)}</small>}
                       <ChevronRight className="am-pijl" aria-hidden="true" />
                     </a>
                   </li>
@@ -139,7 +138,6 @@ function Dienst({ d }: { d: ServiceMapping }) {
         <div className="em-dienst-tekst">
           <h1 className="em-titel" tabIndex={-1}>{naamVan(d)}</h1>
           <Sierlijn />
-          {momentVan(d) && <p className="em-dienst-tijd">{momentVan(d)}</p>}
           <p className="em-dienst-onder">{d.hoofdgedachtenis}</p>
         </div>
       </div>
