@@ -19,7 +19,8 @@ export interface Boek {
 }
 
 /** Omslagen pas aanzetten na toestemming (de definitieve omslagen worden later aangeleverd). Aangeleverde omslagen in
- *  public/images/boeken/omslagen (een lokaal pad in boeken.json, 14-12-2026) staan altijd aan. */
+ *  public/images/boeken/omslagen (een lokaal pad in boeken.json, 14-12-2026) staan altijd aan. Sinds 17-12-2026 staan daar
+ *  alle omslagen: de 67 van orthodoxlogos.com zijn op verzoek opgehaald (max. 600 px breed, webp). */
 export const OMSLAGEN_AAN = false;
 
 /** Tijdelijke afbeelding per categorie (aangeleverd 04-11-2026, vrijstaand uitgesneden, public/images/boeken; geen echte omslag):
