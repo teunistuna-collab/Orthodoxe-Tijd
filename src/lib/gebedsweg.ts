@@ -33,7 +33,9 @@ export const SLOTGEBED: { regels: string[]; herhaal?: string }[] = [
   { regels: ['Heer, ontferm U.'], herhaal: '(3x)' },
   { regels: ['Door de gebeden van onze heilige vaders en moeders, Heer Jezus Christus onze God, ontferm U over ons. Amen.'] },
 ];
-export type BronOnderdeel = { psalm: number; alleen?: 'zon-en-feestdag' } | { hexapsalm: number } | { gebed: string } | { titel: string; tekst: string | null };
+export type BronOnderdeel = { psalm: number; alleen?: 'zon-en-feestdag' } | { hexapsalm: number } | { gebed: string } | { titel: string; tekst: string | null }
+  /** Een tekst per weekdag, zondag eerst (de zeven lichtgebeden: 1 op zondagavond, 2 op maandagavond …) */
+  | { titel: string; perWeekdag: string[] };
 export interface UurBestand {
   onderdelen: BronOnderdeel[];
 }
@@ -64,6 +66,7 @@ function geldigOnderdeel(o: unknown): o is BronOnderdeel {
   if ('psalm' in x) return typeof x.psalm === 'number' && Number.isInteger(x.psalm) && x.psalm >= 1 && x.psalm <= 150 && (x.alleen === undefined || x.alleen === 'zon-en-feestdag');
   if ('hexapsalm' in x) return typeof x.hexapsalm === 'number' && HEXAPSALM_NRS.includes(x.hexapsalm);
   if ('gebed' in x) return typeof x.gebed === 'string';
+  if ('perWeekdag' in x) return typeof x.titel === 'string' && Array.isArray(x.perWeekdag) && x.perWeekdag.length === 7 && x.perWeekdag.every((t) => typeof t === 'string');
   return typeof x.titel === 'string' && (typeof x.tekst === 'string' || x.tekst === null);
 }
 
@@ -89,6 +92,10 @@ export function onderdelenVan(d: ServiceMapping, aangeleverd: UurBestand | null,
     if ('gebed' in o) {
       const g = GEBEDEN.find((x) => x.id === o.gebed);
       return { soort: 'gebed', titel: g?.titel ?? NOG_AAN_TE_LEVEREN[o.gebed] ?? o.gebed, id: o.gebed, beschikbaar: gebedenZichtbaar && !!g };
+    }
+    if ('perWeekdag' in o) {
+      const i = new Date().getDay();
+      return { soort: 'tekst', titel: `${o.titel} ${i + 1}`, tekst: o.perWeekdag[i], beschikbaar: !!o.perWeekdag[i].trim() };
     }
     return { soort: 'tekst', titel: o.titel, tekst: o.tekst, beschikbaar: !!o.tekst?.trim() };
   });
