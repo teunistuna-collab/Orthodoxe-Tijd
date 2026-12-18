@@ -731,7 +731,6 @@ export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zon
           <p className="ps-leeg">{laadFout ? 'De tekst kon niet worden geladen.' : 'Tekst wordt geladen…'}</p>
         ) : (
           <>
-            <PsalmMiniatuur plek="boven" />
             <div className={`ps-verzen lees-tekst${ontwerp ? ' ot-verzen' : ''}`}>
               {tekst.verzen.map((v, k) =>
                 v.kop ? (
@@ -748,7 +747,7 @@ export function PsalmLezer({ psalm, tekst, laadFout, idVoorvoegsel, ontwerp, zon
                 ),
               )}
             </div>
-            <PsalmMiniatuur plek="onder" />
+            <PsalmMiniatuur />
             <p className="ps-bron">Nederlandse vertaling naar de Septuagint.</p>
           </>
         )}
