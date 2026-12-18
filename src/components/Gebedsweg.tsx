@@ -70,6 +70,9 @@ function useNacht(d: ServiceMapping) {
 /** "De psalm als opname" bij één psalm, anders "2 van 3 psalmen als opname" */
 const opnameTekst = (opnames: number, totaal: number) => (totaal === 1 ? 'De psalm als opname' : `${opnames} van ${totaal} psalmen als opname`);
 
+// Het Griekse woord nous blijft onvertaald en staat cursief (zoals bij Louth en Behr; aangegeven 18-12-2026)
+const metNous = (regel: string) => regel.split(/\b(nous)\b/).map((deel, k) => (k % 2 ? <i key={k}>{deel}</i> : deel));
+
 export default function Gebedsweg({ d, pad, terug, slim, extra }: { d: ServiceMapping; pad: string[]; terug: string; slim: boolean; extra?: ReactNode }) {
   const delen = useOnderdelen(d);
   const nacht = useNacht(d);
@@ -324,7 +327,7 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap | PsalmSlotStap; d
           {/* Een regel die met een spatie begint springt in, zoals in de Psalmen; dan ook een hangende inspringing bij
               afbreken, zodat een afgebroken regel niet als een nieuwe regel leest. Vier spaties: dubbel (het antwoord
               "Heer ontferm u." bij de voorbeden, 18-12-2026) */}
-          {alinea.split('\n').map((regel, j) => <span key={j} className={/^\s{3}/.test(regel) ? 'gw-vers is-in is-in2' : /^\s/.test(regel) ? 'gw-vers is-in' : 'gw-vers'}>{regel.trim()}</span>)}
+          {alinea.split('\n').map((regel, j) => <span key={j} className={/^\s{3}/.test(regel) ? 'gw-vers is-in is-in2' : /^\s/.test(regel) ? 'gw-vers is-in' : 'gw-vers'}>{metNous(regel.trim())}</span>)}
         </p>
       ))}
     </>
