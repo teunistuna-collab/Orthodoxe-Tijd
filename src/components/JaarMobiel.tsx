@@ -14,7 +14,7 @@ import './week-mobiel.css';
 // Jaar op mobiel (mock-up jaar), zelfde opbouw als Week (WeekMobiel.tsx): 1. overzicht met de tijd van nu, de zes
 // seizoenen van het heil, de feesten en de verdieping; 2. een seizoen (#jaar/<tijd>) met banner en de bestaande tekst;
 // 3. de verdieping (#jaar/lees/<onderwerp>). Inhoud uit Jaarcyclus.tsx (PERIOD_POPUPS, "De orthodoxe jaarcyclus.docx")
-// en lib/cyclusTeksten.ts (JAAR_INFO). Banner: aangeleverd op 26-10-2026, voor nu voor elk seizoen dezelfde.
+// en lib/cyclusTeksten.ts (JAAR_INFO). Banner van de overzichtspagina: aangeleverd 15-12-2026; elk seizoen heeft sinds 18-12-2026 een eigen banner.
 
 export type JaarTijd = { key: string; label: string; short: string; movable: boolean };
 export type JaarTekst = { title: string; subtitle?: string; paragraphs: string[]; highlight?: string };
@@ -136,7 +136,8 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
       {/* Vegen of de knoppen onderaan: naar de vorige of volgende tijd (lib/bladeren.ts, zoals Week) */}
       <div ref={vlakRef} className="wm-veeg" {...veeg}>
       <div className="em-dienst-beeld wm-dag-beeld">
-        <img src={BANNER.src} srcSet={BANNER.srcSet} alt="" width={1170} height={960} decoding="async" />
+        {/* Elk seizoen een eigen banner (aangeleverd 18-12-2026, 1170 × 1092, public/images/jaar/seizoen) */}
+        <img src={`/images/jaar/seizoen/${tijd.key}.webp`} alt="" width={1170} height={1092} decoding="async" />
         <div className="em-dienst-tekst">
           <h1 className="em-titel" tabIndex={-1}>{tijd.label}</h1>
           {grens && (
