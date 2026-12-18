@@ -143,6 +143,7 @@ export default function Vandaag() {
   const mobielKaarten = (
     <VandaagMobiel
       cyclus={thema?.cyclus ?? null}
+      feestIcoon={feest ? null : feestIcoonKnop}
       dag={dag}
       kerkDag={kerkDag}
       kerkLabel={kerkLabel}
@@ -226,7 +227,8 @@ export default function Vandaag() {
       <div className={`vg-papier${mobiel ? ' vm2-papier' : ''}`}>
         {/* Feesttijd: de begroeting en de link naar het feest, in de stijl van de andere rijen op Vandaag */}
         {/* Feestdag buiten de feesttijd (bijv. Kruisverheffing): het feesticoon klein bovenaan het perkament */}
-        {!feest && feestIcoonKnop && <div className="vg-feest-icoon-los">{feestIcoonKnop}</div>}
+        {/* Mobiel staat het onder de kerkelijke periode (VandaagMobiel, 18-12-2026) */}
+        {!feest && !mobiel && feestIcoonKnop && <div className="vg-feest-icoon-los">{feestIcoonKnop}</div>}
         {feest && (
           <section className="vg-feest" aria-labelledby="vg-feest-kop">
             <h2 id="vg-feest-kop" className="vg-label">{feest.fase === 'dag' ? 'Vandaag vieren wij' : 'In deze feesttijd vieren wij'}</h2>

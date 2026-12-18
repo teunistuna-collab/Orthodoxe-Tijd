@@ -85,6 +85,8 @@ export interface VandaagMobielProps {
   aftelling: Aftelling;
   /** "Vandaag in de cyclus" (lib/feestdagen.ts dagThema); buiten de cycli null */
   cyclus?: CyclusKaart | null;
+  /** Het icoon van het feest of de heilige van vandaag (buiten de feesttijd); een tik opent het tropaar of "Over de dag" */
+  feestIcoon?: ReactNode;
   /** Tijdens de Pascha- en Geboortecyclus: de betekenis van vandaag (BetekenisVanVandaag), zoals op het web */
   betekenis?: ReactNode;
   /** Tropaar van de dag (feest, Paastijd, Geboorte, Theofanie); null op een dag zonder aangeleverd tropaar */
@@ -97,7 +99,7 @@ export interface VandaagMobielProps {
   gedachtenis: { namen: string[]; zaterdag: boolean; /** Gedenkdag van een ontslapene of zielenzaterdag (lib/gedachtenis.ts) */ gedenk: { titel: string; onder: string } | null };
 }
 
-export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus, tropaar, weekthema, psalter, gedachtenis }: VandaagMobielProps) {
+export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur, vasten, feest, lezingen, ritme, aftelling, betekenis, cyclus, tropaar, weekthema, psalter, gedachtenis, feestIcoon }: VandaagMobielProps) {
   const refs = (lezingen.lijst ?? []).slice(0, 2);
   const tropaarSoort = tropaar?.soort.replace(/^Tropaar( · |$)/, '');
   // De namen zelf in plaats van aantallen (11-12-2026): drie namen, daarna "en N anderen"
@@ -286,6 +288,8 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
         </a>
         </div>
       )}
+      {/* Het feest- of heiligenicoon van vandaag onder de kerkelijke periode (18-12-2026; eerder bovenaan het perkament) */}
+      {feestIcoon && <div className="vg-feest-icoon-los vm2-feest-icoon">{feestIcoon}</div>}
 
       {/* Overgang van het gebedsgedeelte (pijlgebed, gebedsuur) naar de liturgische informatie over de dag */}
       <div className="vm2-gloed">
