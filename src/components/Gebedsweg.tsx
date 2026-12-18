@@ -243,10 +243,13 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel, context }: {
       <BidVlak key={i} vorige={i > 0 ? bidPad(slug, weg, i) : undefined} volgende={laatste ? undefined : bidPad(slug, weg, i + 2)}>
         <StapInhoud stap={stap} d={d} />
       </BidVlak>
-      <div className="gw-voet">
+      {/* Onderbalk (18-12-2026): links Vorige (zichtbaar naast het vegen; op stap 1 een lege plek, zodat Verder niet
+          verspringt), in het midden de teller, rechts Verder of op de laatste stap Amen, op dezelfde plek onder de duim */}
+      <div className="gw-voet gw-stapvoet">
+        {i > 0 ? <a className="gw-vorige" href={bidPad(slug, weg, i)} onClick={bladerKlik('vorige')}>Vorige</a> : <span aria-hidden="true" />}
+        <span className="gw-teller">{i + 1} van {aantal}</span>
         {/* Amen: Kort sluit af (vervagen), het hele uur gaat door naar de afsluiting */}
         <a className={laatste ? 'gw-verder is-amen' : 'gw-verder'} href={laatste ? amen : bidPad(slug, weg, i + 2)} onClick={laatste && kortBeeld ? sluitNaar(amen) : bladerKlik('volgende')}>{laatste ? 'Amen' : 'Verder'}</a>
-        <span className="gw-teller">{i + 1} van {aantal}</span>
       </div>
     </Laag>
   );
