@@ -151,9 +151,9 @@ export function gedenkTitel(g: Gedenkdag[]): { titel: string; onder: string } | 
 export const WAARLIJK = [
   'Waarlijk, het is waardig',
   'u zalig te prijzen, Moeder Gods,',
-  'u, de altijd zaliggeprezen, alreine Moeder van onze God.',
+  'u de altijd zaliggeprezen, alreine Moeder van onze God:',
   'U, eerbiedwaardiger dan de cherubijnen,',
   'en onvergelijkelijk glorierijker dan de serafijnen,',
-  'die ongerept God het Woord hebt gebaard,',
+  'die als maagd God, het Woord, hebt gebaard,',
   'in waarheid Gods Moeder: u verheffen wij.',
 ];

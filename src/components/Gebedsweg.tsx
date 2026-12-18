@@ -322,8 +322,9 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap | PsalmSlotStap; d
       {(tekst ?? '').split(/\n\s*\n/).map((alinea, i) => (
         <p key={i} className={/\n\s/.test(alinea) ? 'gw-gebed is-psalmvorm' : 'gw-gebed'}>
           {/* Een regel die met een spatie begint springt in, zoals in de Psalmen; dan ook een hangende inspringing bij
-              afbreken, zodat een afgebroken regel niet als een nieuwe regel leest */}
-          {alinea.split('\n').map((regel, j) => <span key={j} className={/^\s/.test(regel) ? 'gw-vers is-in' : 'gw-vers'}>{regel.trim()}</span>)}
+              afbreken, zodat een afgebroken regel niet als een nieuwe regel leest. Vier spaties: dubbel (het antwoord
+              "Heer ontferm u." bij de voorbeden, 18-12-2026) */}
+          {alinea.split('\n').map((regel, j) => <span key={j} className={/^\s{3}/.test(regel) ? 'gw-vers is-in is-in2' : /^\s/.test(regel) ? 'gw-vers is-in' : 'gw-vers'}>{regel.trim()}</span>)}
         </p>
       ))}
     </>

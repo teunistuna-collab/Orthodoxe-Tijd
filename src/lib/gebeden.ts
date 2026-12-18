@@ -135,15 +135,16 @@ Amen.`,
     wanneer: 'Waarmee elk gebed eindigt',
     bron: 'Aangeleverd (17-12-2026)',
     categorie: 'dagelijks',
+    // Een regel die met spaties begint springt in (aangeleverd 18-12-2026, GebedenMobiel.tsx)
     tekst: `Waarlijk, het is waardig, u zalig te prijzen, Moeder Gods,
-u de altijd zaliggeprezen, alreine Moeder van onze God:
+  u de altijd zaliggeprezen, alreine Moeder van onze God:
 U, eerbiedwaardiger dan de cherubijnen,
-en onvergelijkelijk glorierijker dan de serafijnen,
+  en onvergelijkelijk glorierijker dan de serafijnen,
 die als maagd God, het Woord, hebt gebaard,
-in waarheid Gods Moeder: u verheffen wij.
+  in waarheid Gods Moeder: u verheffen wij.
 
 Door de gebeden van onze heilige vaders en moeders,
-Heer Jezus Christus onze God, ontferm u over ons. Amen.`,
+  Heer Jezus Christus onze God, ontferm u over ons. Amen.`,
   },
   {
     // De aanbidding (aangeleverd 17-12-2026); ook de eerste stap van Bid kort (lib/gebedsweg.ts, AANBIDDING)
@@ -164,7 +165,7 @@ Kom, laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en onze G
     bron: 'Aangeleverd (17-12-2026)',
     categorie: 'dagelijks',
     tekst: `Door de gebeden van onze heilige vaders en moeders,
-Heer Jezus Christus onze God, ontferm u over ons. Amen.`,
+  Heer Jezus Christus onze God, ontferm u over ons. Amen.`,
   },
   {
     id: 'jezusgebed',

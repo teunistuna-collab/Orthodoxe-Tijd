@@ -172,6 +172,8 @@
 .gw-vers.is-in { padding-left: 1.1em; }
 .is-psalmvorm .gw-vers { padding-left: 2.2em; text-indent: -2.2em; }
 .is-psalmvorm .gw-vers.is-in { text-indent: -1.1em; }
+.is-psalmvorm .gw-vers.is-in2 { text-indent: 0; font-style: italic; color: var(--gw-accent, #8a5a1c); }
+/* Voorbeden: het antwoord cursief in de accentkleur, zodat het niet samenvalt met een afgebroken bede */
 /* Indrukken: meteen een lichte vlek, zonder vertraging (17-12-2026) */
 #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(90, 60, 25, .08); transition: none; }
 html.donker #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(232, 181, 79, .1); }

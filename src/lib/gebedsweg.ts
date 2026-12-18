@@ -34,7 +34,8 @@ export const SLOTGEBED: { regels: string[]; herhaal?: string }[] = [
   { regels: ['Door de gebeden van onze heilige vaders en moeders, Heer Jezus Christus onze God, ontferm U over ons. Amen.'] },
 ];
 export type BronOnderdeel = { psalm: number; alleen?: 'zon-en-feestdag' } | { hexapsalm: number } | { gebed: string } | { titel: string; tekst: string | null }
-  /** Een tekst per weekdag, zondag eerst (de zeven lichtgebeden: 1 op zondagavond, 2 op maandagavond …) */
+  /** Een tekst per weekdag, zondag eerst. Het avondgebed hoort al bij de volgende kerkelijke dag: lichtgebed 1 (zondag)
+   *  op zaterdagavond, 2 (maandag) op zondagavond … (aangeleverd 18-12-2026) */
   | { titel: string; perWeekdag: string[] };
 export interface UurBestand {
   onderdelen: BronOnderdeel[];
@@ -94,7 +95,7 @@ export function onderdelenVan(d: ServiceMapping, aangeleverd: UurBestand | null,
       return { soort: 'gebed', titel: g?.titel ?? NOG_AAN_TE_LEVEREN[o.gebed] ?? o.gebed, id: o.gebed, beschikbaar: gebedenZichtbaar && !!g };
     }
     if ('perWeekdag' in o) {
-      const i = new Date().getDay();
+      const i = (new Date().getDay() + 1) % 7;
       return { soort: 'tekst', titel: `${o.titel} ${i + 1}`, tekst: o.perWeekdag[i], beschikbaar: !!o.perWeekdag[i].trim() };
     }
     return { soort: 'tekst', titel: o.titel, tekst: o.tekst, beschikbaar: !!o.tekst?.trim() };

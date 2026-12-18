@@ -201,8 +201,10 @@ export default function GebedenMobiel() {
         <LeesWeergave className="em-laag em-lees gbm-lees" titel={gebed.titel} ondertitel="Orthodoxe gebeden" terug={`#gebeden/${cat.key}`} deelPad={`gebeden/${cat.key}/${gebed.id}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
           {/* Versregels elk als eigen regel: wat op een smal scherm doorloopt, springt in (zoals in een gebedenboek) */}
           {gebed.tekst.split(/\n\s*\n/).map((alinea, i) => (
-            <p key={i} className="gbm-gebedstekst">
-              {alinea.includes('\n') ? alinea.split('\n').map((regel, j) => <span key={j} className="gbm-vers">{regel}</span>) : alinea}
+            <p key={i} className={/\n\s/.test(alinea) ? 'gbm-gebedstekst is-psalmvorm' : 'gbm-gebedstekst'}>
+              {/* Een regel die met spaties begint springt in (18-12-2026), zoals in de Psalmen; dan ook een hangende
+                  inspringing bij afbreken, zodat een afgebroken regel niet als een nieuwe regel leest */}
+              {alinea.includes('\n') ? alinea.split('\n').map((regel, j) => <span key={j} className={/^\s/.test(regel) ? 'gbm-vers is-in' : 'gbm-vers'}>{regel.trim()}</span>) : alinea}
             </p>
           ))}
         </LeesWeergave>
