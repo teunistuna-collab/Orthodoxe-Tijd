@@ -1,5 +1,5 @@
-// Minimale service worker van Orthodoxe Tijd. Bewaart niets en maakt de site NIET offline beschikbaar:
-// alleen als een pagina niet geladen kan worden (geen verbinding) toont hij een korte melding in plaats van een foutpagina.
+// Service worker van Orthodoxe Tijd. Bewaart wat je gebruikt, zodat de app ook zonder verbinding werkt (zie onderaan).
+// Is de app nog nooit geladen en is er geen verbinding, dan een korte melding in plaats van een foutpagina.
 // Geregistreerd in src/main.tsx (alleen in de productiebuild).
 // Daarnaast: een tik op een herinnering (lib/herinneringen.ts) opent het juiste scherm.
 
@@ -69,7 +69,100 @@ self.addEventListener('notificationclick', (event) => {
   );
 });
 
+// Offline (18-12-2026): de app bewaart wat je gebruikt, zodat je ook zonder verbinding kunt bidden en lezen.
+// - De pagina zelf: eerst het netwerk (altijd de nieuwste versie), zonder verbinding de bewaarde versie.
+// - De code (/assets/, met een vaste naam per versie): uit de bewaarde kopie als die er is.
+// - Teksten en gegevens (/data/ en de rest): meteen de bewaarde kopie, op de achtergrond bijgewerkt.
+// - Beelden: net zo, in een eigen bewaarplaats met een maximum, zodat de opslag niet onbeperkt groeit.
+// De gebedsuren, diensten en psalmen worden bij het installeren meteen bewaard. Geluid (/audio/) en de
+// meldingenserver gaan altijd via het netwerk.
+const APP = 'ot-app-1';
+const BEELDEN = 'ot-beelden-1';
+const VOORAF = [
+  '/',
+  '/manifest.webmanifest',
+  '/data/psalmen.json',
+  '/data/hexapsalm.json',
+  '/data/dagen.json',
+  ...['metten', 'eerste-uur', 'derde-uur', 'zesde-uur', 'negende-uur', 'vespers', 'completen', 'middernacht'].map((u) => `/data/uren/${u}.json`),
+  '/data/diensten/ochtendgebed.json',
+  '/data/diensten/avondgebed.json',
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  // Eén ontbrekend bestand mag de installatie niet tegenhouden
+  event.waitUntil(caches.open(APP).then((c) => Promise.all(VOORAF.map((u) => c.add(u).catch(() => {})))));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((namen) => Promise.all(namen.filter((n) => n !== APP && n !== BEELDEN).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+// ponytail: oudste eerst weg boven een vast aantal; bij elke nieuwe versie blijft oude code staan tot dat maximum
+async function begrens(naam, max) {
+  const c = await caches.open(naam);
+  const sleutels = await c.keys();
+  for (const s of sleutels.slice(0, Math.max(0, sleutels.length - max))) await c.delete(s);
+}
+
+async function bewaar(naam, verzoek, antwoord, max) {
+  if (!antwoord.ok || antwoord.type !== 'basic') return;
+  const c = await caches.open(naam);
+  await c.put(verzoek, antwoord);
+  if (max) await begrens(naam, max);
+}
+
 self.addEventListener('fetch', (event) => {
-  if (event.request.mode !== 'navigate') return; // al het andere gaat gewoon via het netwerk
-  event.respondWith(fetch(event.request).catch(() => new Response(MELDING, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
+  const verzoek = event.request;
+  if (verzoek.method !== 'GET') return;
+  const url = new URL(verzoek.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/audio/') || url.pathname.startsWith('/api/') || verzoek.headers.has('range')) return;
+
+  if (verzoek.mode === 'navigate') {
+    event.respondWith(
+      fetch(verzoek)
+        .then((antwoord) => {
+          const kopie = antwoord.clone();
+          event.waitUntil(bewaar(APP, '/', kopie));
+          return antwoord;
+        })
+        .catch(async () => (await caches.match('/')) || new Response(MELDING, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })),
+    );
+    return;
+  }
+
+  // Code met een vaste naam per versie: de bewaarde kopie volstaat
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(verzoek).then(
+        (bewaard) =>
+          bewaard ||
+          fetch(verzoek).then((antwoord) => {
+            event.waitUntil(bewaar(APP, verzoek, antwoord.clone(), 400));
+            return antwoord;
+          }),
+      ),
+    );
+    return;
+  }
+
+  // Al het andere: meteen de bewaarde kopie, op de achtergrond bijgewerkt
+  const naam = url.pathname.startsWith('/images/') ? BEELDEN : APP;
+  event.respondWith(
+    caches.match(verzoek).then((bewaard) => {
+      const vers = fetch(verzoek).then((antwoord) => {
+        event.waitUntil(bewaar(naam, verzoek, antwoord.clone(), naam === BEELDEN ? 600 : 0));
+        return antwoord;
+      });
+      if (!bewaard) return vers;
+      event.waitUntil(vers.catch(() => {}));
+      return bewaard;
+    }),
+  );
 });

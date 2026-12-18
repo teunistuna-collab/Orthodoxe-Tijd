@@ -20,7 +20,6 @@ import './instellingen-mobiel.css';
 // (localStorage "orthodoxe-kalender-mode"), dezelfde als op desktop; de berekeningen zelf veranderen niet.
 
 const MAX = MAX_LENGTE;
-const BANNER = '/images/ontwerp/instellingen-banner.webp';
 
 /** Vier stappen van de bestaande schaal (LEES_STAPPEN: 0.9, 1, 1.1, 1.2, 1.35, 1.5). */
 const GROOTTES = [

@@ -4,7 +4,7 @@ import { vergrendelScroll } from '../lib/scrollLock';
 import { SLUITDUUR, grijpTerug, losLaten, rustig } from '../lib/sluiten';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
-import { huidigAdres, vervangAdres, vorigeAdres } from '../lib/vorigAdres';
+import { huidigAdres, vorigeAdres } from '../lib/vorigAdres';
 import { markeerTerug } from '../lib/navigatie';
 import { bladerNaar, netGebladerd, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import Leesbediening from './Leesbediening';
@@ -54,7 +54,7 @@ window.addEventListener('popstate', () => {
   terugOp = performance.now();
 });
 // Wanneer "Volgende" in een leeslaag het laatst ging: het oude hoofdstuk wijkt dan onder het nieuwe weg (zie Laag).
-let volgendeOp = -1e9;
+const volgendeOp = -1e9;
 
 /** Terugvegen vanaf de linkerrand (10-12-2026): als zelfstandige app heeft de iPhone geen terugveeg, en Terug zit bovenin.
  *  Voor een laag en (sinds 10-12-2026) ook voor een pagina met Terug (Kop). Het vlak volgt de vinger (alleen naar rechts);

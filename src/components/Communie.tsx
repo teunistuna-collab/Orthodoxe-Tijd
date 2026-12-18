@@ -97,14 +97,17 @@ function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
 const lees = () => leesAdres(decodeURIComponent(window.location.hash));
 
 export default function Communie() {
-  const [kant, setKant] = useState<Kant>('communie');
+  // Open je een onderdeel rechtstreeks, dan staat de juiste kant al gekozen (ook bij een nieuw adres, zie opAdres)
+  const [kant, setKant] = useState<Kant>(() => lees()?.onderdeel.kant ?? 'communie');
   const [adres, setAdres] = useState(lees);
   const [kaars, setKaars] = useState(false);
   // Terug gaat naar waar je vandaan kwam (bijv. stap 10 van de Liturgie), anders naar Bidden (11-12-2026)
   const [terug, setTerug] = useState(() => herkomstVan('#communie', '#bidden'));
   useEffect(() => {
     const opAdres = () => {
-      setAdres(lees());
+      const nieuw = lees();
+      setAdres(nieuw);
+      if (nieuw) setKant(nieuw.onderdeel.kant);
       if (window.location.hash.split('/')[0] === '#communie') setTerug(herkomstVan('#communie', '#bidden'));
     };
     window.addEventListener('hashchange', opAdres);
@@ -121,10 +124,6 @@ export default function Communie() {
       requestAnimationFrame(() => document.querySelector<HTMLElement>('.cm-lees .cm-bidknop')?.focus({ preventScroll: true }));
     }
   }, [bidden]);
-  // Open je een onderdeel rechtstreeks, dan staat de juiste kant al gekozen
-  useEffect(() => {
-    if (adres) setKant(adres.onderdeel.kant);
-  }, [adres]);
 
   const kanten = kantenMetTekst();
   const rijen = zichtbaar(kant);

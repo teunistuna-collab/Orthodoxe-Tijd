@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from './lib/events';
 import Header from './components/Header';
@@ -31,41 +31,68 @@ import './components/ontwerp.css';
 import './components/donker.css';
 import { FooterInhoud } from './components/Footer';
 import Vandaag from './components/Vandaag';
-import Kalender from './components/Kalender';
-import UrenCyclus from './components/UrenCyclus';
-import Feesten from './components/Feesten';
-import Psalmen from './components/Psalmen';
-import Vasten from './components/Vasten';
-import Pascha from './components/Pascha';
-import Geboorte from './components/Geboorte';
-import Heiligen from './components/Heiligen';
-import Gebeden from './components/Gebeden';
-import Meer from './components/Meer';
-import BoekenMobiel from './components/BoekenMobiel';
-import Woordenlijst from './components/Woordenlijst';
-import Gedachtenis from './components/Gedachtenis';
-import Gebedsregel from './components/Gebedsregel';
-import Communie from './components/Communie';
-import LiturgieMobiel from './components/LiturgieMobiel';
-import Cycli from './components/Cycli';
-import Bidden from './components/Bidden';
 import DagModal from './components/DagModal';
 import DagLezingen from './components/DagLezingen';
 import DagHeiligen from './components/DagHeiligen';
 import DagPascha from './components/DagPascha';
 import LezingModal from './components/LezingModal';
 import KalenderUitleg from './components/KalenderUitleg';
-import Instellingen from './components/Instellingen';
 import Zoeken from './components/Zoeken';
 import { TAB_PAGINAS, gaNaar, netTerug, onthoudGroep } from './lib/navigatie';
-import Ademcyclus from './components/Ademcyclus';
-import Weekcyclus from './components/Weekcyclus';
-import Jaarcyclus from './components/Jaarcyclus';
 import PaginaOpening from './components/PaginaOpening';
 import { AppContext, type HeiligenData, type LezingKeuze } from './lib/context';
 import { vandaag as bepaalVandaag, hoofdletter, ymd, type Mode } from './lib/kalender';
 import { kerkjaarVan, laadRoosterJaar, type Rooster } from './lib/htc';
 import { useHerinneringPlanner } from './lib/herinneringen';
+
+// Snelheid (18-12-2026): alleen Vandaag zit in het startbestand; de andere pagina's laden pas als je ze opent, en kort
+// na het opstarten in stilte vooruit (zie App), zodat wisselen daarna toch direct gaat.
+const PAGINA_CODE = {
+  Kalender: () => import('./components/Kalender'),
+  UrenCyclus: () => import('./components/UrenCyclus'),
+  Feesten: () => import('./components/Feesten'),
+  Psalmen: () => import('./components/Psalmen'),
+  Vasten: () => import('./components/Vasten'),
+  Pascha: () => import('./components/Pascha'),
+  Geboorte: () => import('./components/Geboorte'),
+  Heiligen: () => import('./components/Heiligen'),
+  Gebeden: () => import('./components/Gebeden'),
+  Meer: () => import('./components/Meer'),
+  BoekenMobiel: () => import('./components/BoekenMobiel'),
+  Woordenlijst: () => import('./components/Woordenlijst'),
+  Gedachtenis: () => import('./components/Gedachtenis'),
+  Gebedsregel: () => import('./components/Gebedsregel'),
+  Communie: () => import('./components/Communie'),
+  LiturgieMobiel: () => import('./components/LiturgieMobiel'),
+  Cycli: () => import('./components/Cycli'),
+  Bidden: () => import('./components/Bidden'),
+  Instellingen: () => import('./components/Instellingen'),
+  Ademcyclus: () => import('./components/Ademcyclus'),
+  Weekcyclus: () => import('./components/Weekcyclus'),
+  Jaarcyclus: () => import('./components/Jaarcyclus'),
+};
+const Kalender = lazy(PAGINA_CODE.Kalender);
+const UrenCyclus = lazy(PAGINA_CODE.UrenCyclus);
+const Feesten = lazy(PAGINA_CODE.Feesten);
+const Psalmen = lazy(PAGINA_CODE.Psalmen);
+const Vasten = lazy(PAGINA_CODE.Vasten);
+const Pascha = lazy(PAGINA_CODE.Pascha);
+const Geboorte = lazy(PAGINA_CODE.Geboorte);
+const Heiligen = lazy(PAGINA_CODE.Heiligen);
+const Gebeden = lazy(PAGINA_CODE.Gebeden);
+const Meer = lazy(PAGINA_CODE.Meer);
+const BoekenMobiel = lazy(PAGINA_CODE.BoekenMobiel);
+const Woordenlijst = lazy(PAGINA_CODE.Woordenlijst);
+const Gedachtenis = lazy(PAGINA_CODE.Gedachtenis);
+const Gebedsregel = lazy(PAGINA_CODE.Gebedsregel);
+const Communie = lazy(PAGINA_CODE.Communie);
+const LiturgieMobiel = lazy(PAGINA_CODE.LiturgieMobiel);
+const Cycli = lazy(PAGINA_CODE.Cycli);
+const Bidden = lazy(PAGINA_CODE.Bidden);
+const Instellingen = lazy(PAGINA_CODE.Instellingen);
+const Ademcyclus = lazy(PAGINA_CODE.Ademcyclus);
+const Weekcyclus = lazy(PAGINA_CODE.Weekcyclus);
+const Jaarcyclus = lazy(PAGINA_CODE.Jaarcyclus);
 
 const MODE_KEY = 'orthodoxe-kalender-mode';
 
@@ -216,12 +243,15 @@ export default function App() {
       }
       const html = document.documentElement;
       html.dataset.overgang = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'rustig' : richting;
-      vt(async () => {
+      const overgang = vt(async () => {
         flushSync(wissel);
         // De eerste beelden van de nieuwe pagina eerst klaar (hooguit 150ms), anders schuift er een leeg vlak binnen
         const beelden = [...document.querySelectorAll<HTMLImageElement>('main .pagina:not(.pagina-verborgen) img')].slice(0, 4);
         await Promise.race([Promise.all(beelden.map((b) => b.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 150))]);
-      }).finished.finally(() => delete html.dataset.overgang);
+      });
+      // Een overgang die wordt overgeslagen (snel opnieuw tikken) is geen fout: geen melding in de console
+      overgang.ready.catch(() => {});
+      overgang.finished.finally(() => delete html.dataset.overgang);
     };
     // Interne paginalinks zelf afhandelen: zo springt de browser niet eerst naar het element met die id.
     const opKlik = (e: MouseEvent) => {
@@ -256,7 +286,14 @@ export default function App() {
   }, [pagina]);
   const p = (id: string) => (id === pagina ? 'pagina' : 'pagina pagina-verborgen');
   // Alleen bezochte pagina's staan in de DOM; de rest wordt pas bij het eerste bezoek opgebouwd.
-  const blad = (id: string, inhoud: ReactNode) => (bezocht.has(id) ? <div className={p(id)}>{inhoud}</div> : null);
+  const blad = (id: string, inhoud: ReactNode) => (bezocht.has(id) ? <div className={p(id)}><Suspense fallback={null}>{inhoud}</Suspense></div> : null);
+
+  // Na het opstarten, als de telefoon niets te doen heeft, de code van de andere pagina's alvast ophalen
+  useEffect(() => {
+    const haal = () => Object.values(PAGINA_CODE).forEach((f) => f().catch(() => {}));
+    const id = 'requestIdleCallback' in window ? requestIdleCallback(haal, { timeout: 4000 }) : setTimeout(haal, 2000);
+    return () => ('cancelIdleCallback' in window ? cancelIdleCallback(id as number) : clearTimeout(id));
+  }, []);
 
   // De tabtitel volgt de pagina (handig bij delen, bladwijzers en voor schermlezers).
   useEffect(() => {

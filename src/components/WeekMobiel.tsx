@@ -23,7 +23,6 @@ export type WeekDag = 'zondag' | 'maandag' | 'dinsdag' | 'woensdag' | 'donderdag
 export type WeekTekst = { title: string; subtitle?: string; paragraphs: string[]; highlight?: string };
 
 const DAGEN: WeekDag[] = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
-const BANNER = { src: '/images/week/banner-800.webp', srcSet: '/images/week/banner-800.webp 800w, /images/week/banner-1086.webp 1086w' };
 // Per dag een eigen banner (aangeleverd 26-10-2026): zondag de Verrijzenis, maandag de engelen, dinsdag Johannes de
 // Voorloper, woensdag het verraad, donderdag de heilige Nicolaas, vrijdag de Kruisiging, zaterdag alle heiligen.
 // Eigen beeld per dag (aangeleverd 16-12-2026, 1170 × 1170)
