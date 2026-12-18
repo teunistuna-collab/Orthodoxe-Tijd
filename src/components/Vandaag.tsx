@@ -46,7 +46,8 @@ const BEELD = '/images/vandaag';
 
 // De kop op mobiel: altijd "Christus Pantocrator in kaarslicht" (public/images/vandaag, aangeleverd en alleen verkleind).
 // Op feestdagen en in de feesttijd komt het feesticoon klein en klikbaar in de kop (FeestIcoonKnop), niet als banner.
-const FOTO_KOP = { naam: 'kaarslicht', srcSet: '/images/vandaag/christus-kaarslicht-800.webp 800w, /images/vandaag/christus-kaarslicht-1086.webp 1086w', breedte: 1086, hoogte: 1003 };
+// Banner Vandaag (18-12-2026): het Christusicoon in een lemen nis met één kaarsje (aangeleverd, iets ingezoomd: uitsnede 675 × 675 uit 756)
+const FOTO_KOP = { naam: 'kaarslicht', srcSet: '/images/vandaag/christus-nis.webp 675w', breedte: 675, hoogte: 675 };
 
 export default function Vandaag() {
   const open = usePaginaOpen('vandaag');

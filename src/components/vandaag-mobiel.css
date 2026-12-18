@@ -98,24 +98,11 @@
 /* Het pijlgebed bidden: stil scherm in warm donker, alleen het gebed */
 /* Achtergrond: de iconenhoek bij kaarslicht (aangeleverd 31-10-2026); onderaan donkerder, zodat het gebed leesbaar blijft */
 .vm2-bidden { background: #150b06; color: #f6ead2; }
-/* De gebedshoek met kaarsen om aan te steken (PijlgebedHoek.tsx), met de donkere waas erover */
-.vm2-hoek { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Alleen het Christusicoon (18-12-2026), met de donkere waas erover */
+.vm2-hoek { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .vm2-bidden:before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 42%, rgba(21, 11, 6, .82) 66%, rgba(21, 11, 6, .94)); }
 .vm2-bidden-vlak { position: relative; z-index: 2; pointer-events: none; }
 .vm2-bidden-vlak > * { pointer-events: auto; }
-.vm2-hoek :is(.pk-vlam, .pk-licht) { opacity: 0; }
-.vm2-hoek .pk-vlam { transform-box: view-box; }
-.vm2-hoek rect { cursor: pointer; outline: none; }
-.vm2-hoek.is-aan rect { cursor: default; }
-.vm2-hoek.is-aan .pk-vlam { animation: pk-ontsteek .9s cubic-bezier(.22, 1, .36, 1) both; }
-.vm2-hoek.is-aan .pk-licht { animation: pk-licht 2.6s ease-in-out 1s both; }
-@keyframes pk-ontsteek { from { opacity: 0; transform: scale(.2); } 60% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
-@keyframes pk-licht { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .vm2-hoek.is-aan .pk-vlam { animation: none; }
-  .vm2-hoek.is-aan .pk-licht { animation: pk-licht .8s ease both; }
-}
-#top#top#top#top#top#top#top#top .vm2-aansteek { min-height: 48px; margin-top: 4px; padding: 0 16px; border: 1px solid rgba(224, 183, 101, .5); border-radius: 6px; background: rgba(20, 10, 5, .55); color: #f6ead2; font-family: var(--font-lees); font-size: 16px; cursor: pointer; }
 .vm2-bidden-gebed { text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 /* Het gebed onderin het scherm, dicht bij de duim en weg van de kopbalk */
 .vm2-bidden-vlak { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: calc(100dvh - 64px); padding: 40px 24px 72px; text-align: center; }
@@ -444,7 +431,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-al
   #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { box-shadow: 0 -6px 18px rgba(20, 10, 4, .35); }
   /* Achter de afgeronde hoeken van het blad loopt de banner gespiegeld 32 px door; anders verschijnt daar het lichte perkament
      van .vg met een rechte lijn op de onderrand van de banner */
-  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-achter::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 32px; background: url('/images/vandaag/christus-kaarslicht-800.webp') center bottom / 100% auto no-repeat; transform: scaleY(-1); pointer-events: none; }
+  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-achter::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 32px; background: url('/images/vandaag/christus-nis.webp') center bottom / 100% auto no-repeat; transform: scaleY(-1); pointer-events: none; }
   html.donker #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { border-top: 1px solid rgba(214, 165, 64, .45); }
 }
 
@@ -462,9 +449,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-ge
   box-shadow: inset 0 0 0 3px rgba(20, 10, 4, .35), inset 0 0 0 4px rgba(214, 165, 64, .45), 0 4px 16px rgba(0, 0, 0, .4);
 }
 
-/* Leem-achtergrond op Vandaag (aangeleverd en gekozen 17-12-2026), licht en donker; via het perkamentbeeld van de pagina */
-#vandaag .vm2-papier { --perkament-beeld: url('/images/ui/vandaag-leem-licht.webp'); }
-html.donker #vandaag .vm2-papier { --perkament-beeld: url('/images/ui/vandaag-leem-donker.webp'); }
 /* Verantwoording onderaan Vandaag (17-12-2026): één rustige regel naar Bronnen */
 #top#top#top#top#top#top#top#top #vandaag .vm2-verantwoording { display: block; margin: 24px 16px 8px; padding: 12px 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; line-height: 1.4; text-align: center; color: var(--gedempt, #5d5040); text-decoration: underline; text-decoration-color: rgba(138, 95, 44, .4); text-underline-offset: 3px; }
 html.donker #top#top#top#top#top#top#top#top#top #vandaag .vm2-verantwoording { color: rgba(239, 228, 204, .82) !important; text-decoration-color: rgba(224, 185, 90, .4); }

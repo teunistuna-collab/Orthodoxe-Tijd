@@ -1,6 +1,5 @@
 import { samenvoegen } from '../lib/gedachtenis';
-import { useState, useSyncExternalStore, type ReactNode } from 'react';
-import PijlgebedHoek from './PijlgebedHoek';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { daysBetween, formatKort, type DagInfo } from '../lib/kalender';
 import type { HtcLezingRef } from '../lib/htc';
@@ -55,16 +54,15 @@ const volgHash = (f: () => void) => {
 const usePijlgebedOpen = () => useSyncExternalStore(volgHash, () => window.location.hash === '#vandaag/pijlgebed');
 
 /** Het pijlgebed bidden: een stil, schermvullend venster met alleen het gebed. */
+// Achtergrond (18-12-2026): alleen het Christusicoon in de nis, zonder andere iconen, kaarsen of voorwerpen, zodat niets afleidt
 function PijlgebedBidden({ pijlgebed }: { pijlgebed: string }) {
-  const [aan, setAan] = useState(false);
   return (
     <Laag className="em-laag vm2-bidden" label="Het pijlgebed">
-      <PijlgebedHoek aan={aan} steekAan={() => setAan(true)} />
+      <img className="vm2-hoek" src="/images/vandaag/christus-kaarslicht-1086.webp" alt="" width={1086} height={1003} decoding="async" />
       <Kop terug="#vandaag" merk slim />
       <div className="vm2-bidden-vlak">
         <h1 className="vm2-bidden-gebed" tabIndex={-1}>{pijlgebed}</h1>
         <Sierlijn />
-        {!aan && <button type="button" className="vm2-aansteek" onClick={() => setAan(true)}>Steek aan</button>}
         <a className="vm2-bidden-aanpassen" href="#instellingen/pijlgebed">Pas je pijlgebed aan</a>
       </div>
     </Laag>

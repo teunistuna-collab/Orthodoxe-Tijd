@@ -12,8 +12,8 @@ const OPEN = ['', '#', '#vandaag', '#vandaag/'];
 const DUUR = 4000; // tot ook de onderbalk staat (Vandaag.css)
 const DUUR_ZOOM = 6600; // met uitzoomen (html.met-zoom in Vandaag.css)
 const LANDING = 5150; // uitzoomen klaar: de echte banner neemt het over
-// Het kader van het ikoon in christus-kaarslicht-*.webp, als deel van het beeld (links, boven, rechts, onder)
-const KADER = [0.297, 0.1, 0.7, 0.813];
+// Het kader van het ikoon in christus-nis.webp (18-12-2026), als deel van het beeld (links, boven, rechts, onder)
+const KADER = [0.29, 0.193, 0.711, 0.951];
 
 /** Vaste kopie van het bannerbeeld, ingezoomd op het ikoon; geeft null als het niet kan (geen beeld, minder beweging) */
 function maakZoom(beeld: HTMLImageElement | null) {
