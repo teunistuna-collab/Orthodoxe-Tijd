@@ -47,13 +47,15 @@ const tegel = async (px, deel, afgerond, bron = kruis) => {
   return sharp(achtergrond).composite([{ input: k, left: Math.round((px - w) / 2), top: Math.round((px - h) / 2) }]).png();
 };
 
-// Leemtegel met zacht licht in het midden en iets donkerder randen; lichte leem van Vandaag zodat het houten kruis afsteekt.
+// Leemtegel met zacht licht in het midden; lichte leem van Vandaag zodat het houten kruis afsteekt. Geen donkere randen
+// (19-12-2026): het opstartscherm van de telefoon zet het icoon op de achtergrondkleur uit het manifest (#cea16b, het
+// gemiddelde van de tegelrand); zonder donkere rand loopt de tegel daar naadloos in over en zie je geen vierkantje.
 const leemTegel = async (px, deel) => {
   const leem = await sharp('public/images/ui/vandaag-leem-licht.webp').resize(px, px, { fit: 'cover' }).png().toBuffer();
   const licht = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}"><defs>
     <radialGradient id="l" cx="50%" cy="44%" r="55%"><stop offset="0" stop-color="#ffe2aa" stop-opacity=".2"/><stop offset="1" stop-color="#ffe2aa" stop-opacity="0"/></radialGradient>
-    <radialGradient id="v" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#281408" stop-opacity="0"/><stop offset="1" stop-color="#281408" stop-opacity=".22"/></radialGradient></defs>
-    <rect width="${px}" height="${px}" fill="url(#l)"/><rect width="${px}" height="${px}" fill="url(#v)"/></svg>`);
+    </defs>
+    <rect width="${px}" height="${px}" fill="url(#l)"/></svg>`);
   const h = Math.round(px * deel);
   const k = await sharp(icoonKruis).resize({ height: h }).png().toBuffer();
   const w = (await sharp(k).metadata()).width;
