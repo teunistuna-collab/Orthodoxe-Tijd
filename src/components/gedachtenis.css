@@ -30,7 +30,7 @@
 /* Gebedsscherm (zoals Bid kort): de gebedshoek van de gebruiker (8-12-2026), eerst met gedoofde kaarsen. "Steek de kaarsen
    aan" laat de foto met brandende kaarsen (::before, dezelfde opbouw) zacht invloeien; de tekst staat onderaan op het
    donkere deel, zoals bij Bid kort. */
-.gw.is-kort.gd-bid, .gw.is-kort.gd-bid::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-uit.webp') center top / cover no-repeat, #150b06; }
+.gw.is-kort.gd-bid, .gw.is-kort.gd-bid::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-uit.webp') center top / 100% auto no-repeat, #150b06; }
 .gw.is-kort.gd-bid::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-aan.webp'); opacity: 0; transition: opacity 1.6s ease-out; pointer-events: none; }
 .gw.is-kort.gd-bid.is-aan::before { opacity: 1; }
 /* Aanwijzingen op de donkere gebedshoek in het lichtere rood van de nachtweergave (gebedsweg.css) */
