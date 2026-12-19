@@ -288,11 +288,12 @@ export default function App() {
   // Alleen bezochte pagina's staan in de DOM; de rest wordt pas bij het eerste bezoek opgebouwd.
   const blad = (id: string, inhoud: ReactNode) => (bezocht.has(id) ? <div className={p(id)}><Suspense fallback={null}>{inhoud}</Suspense></div> : null);
 
-  // Na het opstarten, als de telefoon niets te doen heeft, de code van de andere pagina's alvast ophalen
+  // Na het opstarten, als de telefoon niets te doen heeft, de code van de andere pagina's alvast ophalen. Pas na de
+  // stille opening (± 7 s, lib/stilleOpening.ts), zodat het uitzoomen van het ikoon niet hapert (19-12-2026)
   useEffect(() => {
     const haal = () => Object.values(PAGINA_CODE).forEach((f) => f().catch(() => {}));
-    const id = 'requestIdleCallback' in window ? requestIdleCallback(haal, { timeout: 4000 }) : setTimeout(haal, 2000);
-    return () => ('cancelIdleCallback' in window ? cancelIdleCallback(id as number) : clearTimeout(id));
+    const id = setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(haal) : haal()), 7500);
+    return () => clearTimeout(id);
   }, []);
 
   // De tabtitel volgt de pagina (handig bij delen, bladwijzers en voor schermlezers).

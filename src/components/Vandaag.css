@@ -835,6 +835,11 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
    Transities (geen keyframes), zodat een tik alles vanaf de huidige stand kort afrondt (is-klaar). Individuele
    eigenschappen scale/translate, zodat bestaande transforms blijven werken. */
 html.stille-opening #vandaag .vg-kop-achter img { opacity: 0 !important; scale: 1.06; }
+/* De spiegelrand onder de banner (vandaag-mobiel.css, ::before met het kaarsje) hoort bij de banner: verborgen tot die er
+   staat, anders zie je bij het openen eerst los het kaarsje in de nis (19-12-2026) */
+html.stille-opening #vandaag .vg-kop-achter::before { opacity: 0 !important; }
+html.stille-opening.is-ontmoet:not(.met-zoom) #vandaag .vg-kop-achter::before { opacity: 1 !important; transition: opacity 1.8s ease-out !important; }
+html.stille-opening.met-zoom.is-geland #vandaag .vg-kop-achter::before { opacity: 1 !important; }
 html.stille-opening :is(#vandaag .vg-balk, #vandaag .vg-datum, #vandaag .vg-kop-kerkdatum, .bottom-nav) { opacity: 0 !important; }
 html.stille-opening #vandaag .vg-papier { opacity: 0 !important; translate: 0 28px; }
 html.stille-opening:not(.is-klaar) :is(#vandaag .vg-balk, #vandaag .vg-papier, .bottom-nav) { pointer-events: none; }

@@ -18,7 +18,11 @@ const KADER = [0.29, 0.193, 0.711, 0.951];
 /** Vaste kopie van het bannerbeeld, ingezoomd op het ikoon; geeft null als het niet kan (geen beeld, minder beweging) */
 function maakZoom(beeld: HTMLImageElement | null) {
   if (!beeld || !beeld.naturalWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  // Meten zonder de begin-scale (1.06, Vandaag.css): de kopie moet landen op de banner zoals die er straks staat
+  // (scale 1), anders verspringt het beeld bij de landing 6 % (19-12-2026)
+  beeld.style.scale = '1';
   const b = beeld.getBoundingClientRect();
+  beeld.style.scale = '';
   const [px, py] = getComputedStyle(beeld).objectPosition.split(' ').map((w) => parseFloat(w) / 100);
   const m = Math.max(b.width / beeld.naturalWidth, b.height / beeld.naturalHeight);
   const w = beeld.naturalWidth * m, h = beeld.naturalHeight * m;
