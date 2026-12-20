@@ -81,8 +81,8 @@
 /* Bid kort: de tekst onderaan op het beeld; bij lange tekst gewoon vanaf boven te scrollen (geen flex-end, zelfde reden) */
 /* Bid kort (14-12-2026): eigen gebedshoek, eerst met gedoofde kaarsen; bij de eerste stap gaan ze zacht aan (::before),
    daarna branden ze meteen (is-aan). Dezelfde opbouw als de gebedshoek van de gedachtenislijst (gedachtenis.css). */
-.gw.is-kort.gw-kort, .gw.is-kort.gw-kort::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-uit.webp') center top / 100% auto no-repeat, #150b06; }
-.gw.is-kort.gw-kort::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-aan.webp'); opacity: 0; pointer-events: none; }
+.gw.is-kort.gw-kort, .gw.is-kort.gw-kort::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/plank-uit.webp') center top / 100% auto no-repeat, #150b06; }
+.gw.is-kort.gw-kort::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/plank-aan.webp'); opacity: 0; pointer-events: none; }
 .gw.is-kort.gw-kort.is-aan::before { opacity: 1; }
 .gw.is-kort.gw-kort.is-ontsteek::before { animation: gw-ontsteek 1.6s ease-out .3s forwards; }
 @keyframes gw-ontsteek { to { opacity: 1; } }
