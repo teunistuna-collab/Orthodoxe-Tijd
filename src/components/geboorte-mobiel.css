@@ -6,10 +6,8 @@
 
 /* Banners: gelijke hoogte als de andere nieuwe pagina's; het geboorte-icoon zonder de lichte onderrand van het beeld */
 .gm-banner { position: relative; height: min(82vw, 350px); overflow: hidden; background: #150b06; color: var(--am-ivoor, #f6ead2); }
-.gm-banner img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.gm-banner.is-feest img { height: 165%; object-position: 50% 0; }
+.gm-banner img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .gm-banner:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(12, 6, 2, .62), rgba(12, 6, 2, .08) 26%, rgba(12, 6, 2, .2) 55%, rgba(24, 12, 5, .9)); }
-.gm-banner.is-feest:after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(60% 45% at 50% 42%, rgba(255, 214, 140, .16), transparent 70%); pointer-events: none; }
 .gm-banner-tekst { position: absolute; inset: 0; z-index: 2; }
 .gm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
 .gm-banner .am-merk, .gm-periodelaag > .am-kop .am-merk { font-size: 12px; }
@@ -83,17 +81,11 @@
 
 /* Hoogfeest: de Geboorte van Christus */
 .gm-feestgroet { margin: 4px 0 8px; font-family: var(--font-lees); font-size: clamp(26px, 7.4vw, 31px); line-height: 1.2; color: var(--gm-rood); }
-#top#top#top#top#top#top#top#top .gm-feestkaart { position: relative; display: block; margin-top: 16px; overflow: hidden; border: 1px solid rgba(185, 148, 85, .7); border-radius: 8px; box-shadow: 0 4px 14px rgba(60, 35, 15, .3); text-decoration: none; }
-.gm-feestkaart img { display: block; width: 100%; height: 180px; object-fit: cover; object-position: 50% 55%; }
-.gm-feestkaart > span { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; border-radius: 6px; background: rgba(250, 240, 218, .94); font-family: var(--font-lees); font-size: 18px; color: var(--gm-inkt); box-shadow: 0 2px 8px rgba(30, 15, 5, .3); }
-.gm-feestkaart svg { width: 18px; height: 18px; }
 
-#top#top#top#top#top#top#top#top :is(.gm-rij, .gm-knop, .gm-feestkaart, .gm-aftel):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.gm-rij, .gm-knop, .gm-aftel):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 .gm-lees-icoon { display: block; width: min(70%, 260px); height: auto; margin: 8px auto 8px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; box-shadow: 0 4px 12px rgba(60, 35, 15, .25); }
-.gm-banner.is-kerst img { object-position: 50% 40%; }
 /* In de laag (flex-kolom) niet laten krimpen, anders valt de banner weg en daarmee de afgeronde overgang */
 .gm-laag .gm-banner, .gm-laag .gm-laag-papier { flex: none; }
-.gm-banner.is-theofanie img { object-position: 50% 35%; }
 /* Onderkant: het perkament eindigt ook met afgeronde hoeken en ligt over het kaarslicht heen (geen donkere strook) */
 .gm-papier { border-radius: 16px; padding-bottom: 16px; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35), 0 3px 10px rgba(10, 5, 2, .4); }
 .gm-slot { position: relative; z-index: 2; height: 190px; margin-top: -16px; -webkit-mask-image: none; mask-image: none; }
@@ -117,7 +109,6 @@
 
 /* Sectiekoppen als kleine kapitalen, zoals Pascha (pm2-sectie); het troparion als hymne */
 #top#top#top#top#top#top#top#top#top#top#top .gm-laag .gm-sectie { margin: 24px 4px 4px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
-.gm-hymne { margin: 4px 0 0; padding: 0 8px; font-family: var(--font-lees); font-size: 18px; font-style: italic; line-height: 1.5; text-align: center; color: #3b2a1a; }
 /* Het merk in de kopbalk leesbaar op lichte plekken van de banner (Theofanie) */
 .gm-periodelaag > .am-kop .am-merk { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .7); }
 /* Bladeren in de leesweergave */
@@ -142,7 +133,7 @@ html.donker .gm-lijst, html.donker .gm-lijst li { border-color: rgba(232, 181, 7
 #top#top#top#top#top#top#top#top#top .gm-rij:active { background-color: rgba(90, 60, 25, .07); transition: none; }
 html.donker #top#top#top#top#top#top#top#top#top .gm-rij:active { background-color: rgba(232, 181, 79, .1); }
 /* Knoppen en de kaders (aftelling) dimmen even */
-:is(.gm-knop, .gm-aftel, .gm-feestkaart):active { filter: brightness(.94); }
+:is(.gm-knop, .gm-aftel):active { filter: brightness(.94); }
 
 /* Beoordeling 10-12-2026 (Geboorte; bladeren ook Pascha) */
 /* In de cyclus: de aftelling als regel in de kaart van vandaag */
