@@ -80,7 +80,6 @@
 .gm-dagen { margin-top: 8px; }
 #top#top#top#top#top#top#top#top#top#top .gm-sectie { margin: 16px 4px 4px; font-family: var(--font-lees) !important; font-size: 22px; font-weight: 500; letter-spacing: 0; text-align: left; text-transform: none; color: var(--gm-inkt) !important; }
 .gm-concept { margin: 8px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--gm-gedempt); text-align: left; }
-.gm-sfeer { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 16px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 6px; object-fit: cover; box-shadow: 0 3px 10px rgba(60, 35, 15, .2); }
 
 /* Hoogfeest: de Geboorte van Christus */
 .gm-feestgroet { margin: 4px 0 8px; font-family: var(--font-lees); font-size: clamp(26px, 7.4vw, 31px); line-height: 1.2; color: var(--gm-rood); }

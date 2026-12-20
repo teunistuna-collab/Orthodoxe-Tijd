@@ -191,10 +191,7 @@ function Periode({ stap, stappen }: { stap: GeboorteStap; stappen: GeboorteStap[
             <span>Lees meer over de Geboorte <ChevronRight aria-hidden="true" /></span>
           </a>
         ) : (
-          <>
-            <img className="gm-sfeer" src={beeld('klooster-sneeuw').src} srcSet={beeld('klooster-sneeuw').srcSet} sizes="100vw" alt="" width={1672} height={941} loading="lazy" decoding="async" />
-            <a className="gm-knop gm-knop-breed" href={`#geboorte/${stap.key}/lees`}>{meerOver(stap)} <ChevronRight aria-hidden="true" /></a>
-          </>
+          <a className="gm-knop gm-knop-breed" href={`#geboorte/${stap.key}/lees`}>{meerOver(stap)} <ChevronRight aria-hidden="true" /></a>
         )}
         <h2 className="gm-sectie">Verder in de Geboortecyclus</h2>
         <ul className="gm-lijst gm-dagen">
