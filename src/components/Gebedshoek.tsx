@@ -38,8 +38,9 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
   terugLabel: string;
   kaars: boolean;
   steekAan: () => void;
-  /** Eigen achtergrond in plaats van de gebedshoek, zonder kaarsen: 'biecht' is de lezenaar (communie.css) */
-  beeld?: 'biecht';
+  /** Eigen achtergrond in plaats van de gebedshoek: 'biecht' is de lezenaar zonder kaarsen (communie.css), 'plank' de
+   *  iconenplank met twee kaarsen van Gedachtenis (gedachtenis.css, 20-12-2026) */
+  beeld?: 'biecht' | 'plank';
 }) {
   useSchermAan(true);
   useStartVan(terug, stap === 1);
@@ -48,7 +49,7 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
   const laatste = stap === aantal;
   const sluit = sluitNaar(terug);
   return (
-    <Laag className={`gw gw-bid is-kort gd-bid${beeld ? ` is-${beeld}` : kaars ? ' is-aan' : ''}`} label={`${label}, ${stap} van ${aantal}`}>
+    <Laag className={`gw gw-bid is-kort gd-bid${beeld ? ` is-${beeld}` : ''}${beeld !== 'biecht' && kaars ? ' is-aan' : ''}`} label={`${label}, ${stap} van ${aantal}`}>
       <div className="am-kop">
         <a className="am-terug" href={terug} onClick={sluit} aria-label={terugLabel}>
           ×
@@ -69,7 +70,7 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
       </BidVlak>
       <div className="gw-voet">
         {/* Op het begin: de kaarsen in de gebedshoek aansteken (bij elk gebed opnieuw uit) */}
-        {stap === 1 && !kaars && !beeld && (
+        {stap === 1 && !kaars && beeld !== 'biecht' && (
           <button type="button" className="gw-verder" onClick={steekAan}>
             Steek de kaarsen aan
           </button>

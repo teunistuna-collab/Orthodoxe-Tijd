@@ -182,6 +182,7 @@ function Bidscherm({ lijst, stap, namen, kaars, steekAan }: Bid & { namen: Naam[
       stapAdres={(n) => (n === 1 ? `#gedachtenis/${lijst}` : `#gedachtenis/${lijst}/${n}`)}
       kaars={kaars}
       steekAan={steekAan}
+      beeld="plank"
       stappen={[
         <Aanbidding key="1" />,
         <Fragment key="2">

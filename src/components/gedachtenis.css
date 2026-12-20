@@ -33,6 +33,9 @@
 .gw.is-kort.gd-bid, .gw.is-kort.gd-bid::before { background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-uit.webp') center top / 100% auto no-repeat, #150b06; }
 .gw.is-kort.gd-bid::before { content: ''; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/hoek-aan.webp'); opacity: 0; transition: opacity 1.6s ease-out; pointer-events: none; }
 .gw.is-kort.gd-bid.is-aan::before { opacity: 1; }
+/* Gedachtenis: de iconenplank met twee kaarsen (aangeleverd 20-12-2026); Communie houdt de nis */
+.gw.is-kort.gd-bid.is-plank { background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/plank-uit.webp'); }
+.gw.is-kort.gd-bid.is-plank::before { background-image: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, .12) 18%, rgba(21, 11, 6, .5) 40%, rgba(21, 11, 6, .82) 64%, rgba(21, 11, 6, .94)), url('/images/gedachtenis/plank-aan.webp'); }
 /* Aanwijzingen op de donkere gebedshoek in het lichtere rood van de nachtweergave (gebedsweg.css) */
 .gw.is-kort.gd-bid { --pm-rood: #d0685a; }
 /* Het gebed met de namen: zelfde letter als de andere stappen (gw-gebed), maar gecentreerd zoals die */
