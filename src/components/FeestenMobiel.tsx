@@ -371,7 +371,7 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
         )}
       </BidVlak>
       <div className="gw-voet">
-        <a className="gw-verder" href={i === 1 ? feest : `${feest}/bid/2`} onClick={i === 1 ? sluitNaar(feest) : bladerKlik('volgende')}>{i === 1 ? 'Amen' : 'Verder'}</a>
+        <a className={i === 1 ? 'gw-verder is-amen' : 'gw-verder'} href={i === 1 ? feest : `${feest}/bid/2`} onClick={i === 1 ? sluitNaar(feest) : bladerKlik('volgende')}>{i === 1 ? 'Amen' : 'Verder'}</a>
         <span className="gw-teller">{i + 1} van 2</span>
       </div>
     </Laag>

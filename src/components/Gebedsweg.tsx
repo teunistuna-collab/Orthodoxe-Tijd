@@ -6,7 +6,7 @@ import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN } from '../lib/gebeden';
-import { AANBIDDING, DIENSTEN, SLOTGEBED, bidPad, laadDienst, uurVan, type DienstBestand, type DienstSleutel, type DienstVorm, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
+import { AANBIDDING, DIENSTEN, SLOTGEBED, bidPad, zonderAmen, laadDienst, uurVan, type DienstBestand, type DienstSleutel, type DienstVorm, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
 import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
@@ -241,15 +241,25 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel, context }: {
         </div>
       </div>
       <BidVlak key={i} vorige={i > 0 ? bidPad(slug, weg, i) : undefined} volgende={laatste ? undefined : bidPad(slug, weg, i + 2)}>
-        <StapInhoud stap={stap} d={d} />
+        <StapInhoud stap={stap} d={d} laatste={laatste} />
       </BidVlak>
       {/* Onderbalk (18-12-2026): links Vorige (zichtbaar naast het vegen; op stap 1 een lege plek, zodat Verder niet
           verspringt), in het midden de teller, rechts Verder of op de laatste stap Amen, op dezelfde plek onder de duim */}
       <div className="gw-voet gw-stapvoet">
         {i > 0 ? <a className="gw-vorige" href={bidPad(slug, weg, i)} onClick={bladerKlik('vorige')}>Vorige</a> : <span aria-hidden="true" />}
-        <span className="gw-teller">{i + 1} van {aantal}</span>
-        {/* Amen: Kort sluit af (vervagen), het hele uur gaat door naar de afsluiting */}
-        <a className={laatste ? 'gw-verder is-amen' : 'gw-verder'} href={laatste ? amen : bidPad(slug, weg, i + 2)} onClick={laatste && kortBeeld ? sluitNaar(amen) : bladerKlik('volgende')}>{laatste ? 'Amen' : 'Verder'}</a>
+        {/* Amen op de laatste stap in het midden, de teller dan rechts (20-12-2026). Kort sluit af (vervagen), het hele uur
+            gaat door naar de afsluiting */}
+        {laatste ? (
+          <>
+            <a className="gw-verder is-amen" href={amen} onClick={kortBeeld ? sluitNaar(amen) : bladerKlik('volgende')}>Amen</a>
+            <span className="gw-teller">{i + 1} van {aantal}</span>
+          </>
+        ) : (
+          <>
+            <span className="gw-teller">{i + 1} van {aantal}</span>
+            <a className="gw-verder" href={bidPad(slug, weg, i + 2)} onClick={bladerKlik('volgende')}>Verder</a>
+          </>
+        )}
       </div>
     </Laag>
   );
@@ -286,7 +296,8 @@ export function Slotgebed({ delen = SLOTGEBED }: { delen?: { regels: string[]; h
         <p key={k} className="gw-gebed gw-slot">
           {a.regels.map((r, i) => (
             <span key={r}>
-              {r}
+              {/* Altijd de laatste stap: het slot-Amen staat al op de knop */}
+              {k === delen.length - 1 && i === a.regels.length - 1 ? zonderAmen(r) : r}
               {a.herhaal && i === a.regels.length - 1 && <> <span className="gw-rubriek">{a.herhaal}</span></>}
             </span>
           ))}
@@ -299,7 +310,7 @@ export function Slotgebed({ delen = SLOTGEBED }: { delen?: { regels: string[]; h
 /** Eigen pagina na de drie psalmen van een klein uur */
 type PsalmSlotStap = { soort: 'psalmslot' };
 
-function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap | PsalmSlotStap; d: ServiceMapping }) {
+function StapInhoud({ stap, d, laatste }: { stap: Onderdeel | KortStap | PsalmSlotStap; d: ServiceMapping; laatste: boolean }) {
   if (stap.soort === 'psalmslot')
     return (
       <>
@@ -319,7 +330,8 @@ function StapInhoud({ stap, d }: { stap: Onderdeel | KortStap | PsalmSlotStap; d
   if (stap.soort === 'aanbidding') return <Aanbidding />;
   if (stap.soort === 'psalm') return <PsalmStap nr={stap.nr} titel={stap.titel} d={d} />;
   if (stap.soort === 'hexapsalm') return <HexapsalmStap nr={stap.nr} d={d} />;
-  const tekst = stap.soort === 'gebed' ? GEBEDEN.find((g) => g.id === stap.id)?.tekst : stap.tekst;
+  const bron = (stap.soort === 'gebed' ? GEBEDEN.find((g) => g.id === stap.id)?.tekst : stap.tekst) ?? '';
+  const tekst = laatste ? zonderAmen(bron) : bron;
   return (
     <>
       <h1 className="gw-titel" tabIndex={-1}>{stap.titel}</h1>

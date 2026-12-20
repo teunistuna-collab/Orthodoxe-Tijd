@@ -5,6 +5,7 @@ import { BRON, KANT_TITEL, communieTitel, kantenMetTekst, UITLEG, alineas, leesA
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { herkomstVan } from '../lib/vorigAdres';
+import { zonderAmen } from '../lib/gebedsweg';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './meer-mobiel.css';
@@ -195,7 +196,7 @@ export default function Communie() {
                 {d.titel}
               </h1>
               <Sierlijn />
-              <GebedTekst tekst={d.tekst} className="gw-gebed" />
+              <GebedTekst tekst={i === adres.onderdeel.delen.length - 1 ? zonderAmen(d.tekst) : d.tekst} className="gw-gebed" />
             </Fragment>
           ))}
         />

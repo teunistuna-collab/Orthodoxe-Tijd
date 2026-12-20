@@ -187,10 +187,14 @@ html.donker #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:acti
 .gw-stapvoet a.gw-verder:not(.is-amen)::after { content: "›"; font-size: 24px; line-height: 1; }
 #top#top#top#top#top#top#top#top#top .gw-stapvoet .gw-vorige { justify-self: start; min-width: 44px; margin-left: -8px; padding: 0 12px 0 8px; border-radius: 999px; color: var(--gw-zacht) !important; }
 .gw-stapvoet .gw-vorige::before { content: "‹"; font-size: 24px; line-height: 1; }
-#top#top#top#top#top#top#top#top#top .gw-stapvoet a.gw-verder.is-amen { padding: 0 22px; background: var(--gw-accent); color: #f5e6c8 !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gw-stapvoet a.gw-verder.is-amen { border-color: #e0b95a; background: #e0b95a; color: #1d1009 !important; }
+/* Laatste stap: Amen in het midden, de teller rechts (20-12-2026) */
+#top#top#top#top#top#top#top#top#top .gw-stapvoet a.gw-verder.is-amen { justify-self: center; min-width: 0; }
+.gw-stapvoet .is-amen + .gw-teller { justify-self: end; }
+/* Amen overal gelijk (20-12-2026): gebedsuren, Gedachtenis, Communie en het feest. Gevuld, in de leesletter, in het midden */
+#top#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen { min-width: 0; min-height: 48px; padding: 0 22px; font-family: var(--font-lees); font-size: 18px; letter-spacing: normal; text-transform: none; text-decoration: none; background: var(--gw-accent); color: #f5e6c8 !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen, #top#top#top#top#top#top#top#top#top#top#top#top#top .gw.is-kort .gw-voet a.gw-verder.is-amen { border-color: #e0b95a; background: #e0b95a; color: #1d1009 !important; }
 #top#top#top#top#top#top#top#top#top .gw-stapvoet :is(a.gw-verder:not(.is-amen), .gw-vorige):active { background: color-mix(in srgb, var(--gw-accent) 14%, transparent); transform: scale(.97); transition: none; }
-#top#top#top#top#top#top#top#top#top .gw-stapvoet a.gw-verder.is-amen:active { filter: brightness(.92); transform: scale(.97); transition: none; }
+#top#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen:active { filter: brightness(.92); transform: scale(.97); transition: none; }
 #top#top#top#top#top#top#top#top#top .gw-stapvoet .gw-vorige:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 /* Amen (18-12-2026): bij aankomst op de laatste stap groeit de knop zacht aan en straalt één keer een gouden kring uit, als
    het licht van een kaars dat opvlamt; daarna stil. Geen herhaling, en bij minder beweging niets. */
@@ -199,7 +203,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gw-stapvoet a.
   60% { transform: scale(1); box-shadow: 0 0 0 12px rgba(224, 185, 90, 0); }
   to { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 185, 90, 0); }
 }
-.gw-stapvoet a.gw-verder.is-amen { animation: gw-amen-in .9s cubic-bezier(.22, 1, .36, 1) .25s backwards; }
-@media (prefers-reduced-motion: reduce) { #top#top#top#top#top#top#top#top#top .gw-stapvoet :is(a.gw-verder, .gw-vorige):active { transform: none; } .gw-stapvoet a.gw-verder.is-amen { animation: none; } }
+.gw-voet a.gw-verder.is-amen { animation: gw-amen-in .9s cubic-bezier(.22, 1, .36, 1) .25s backwards; }
+@media (prefers-reduced-motion: reduce) { #top#top#top#top#top#top#top#top#top .gw-stapvoet :is(a.gw-verder, .gw-vorige):active { transform: none; } .gw-voet a.gw-verder.is-amen { animation: none; } }
 /* Zachte overgang van de tekst naar de onderbalk: de onderste 24 px van het leesvlak vervagen, geen harde lijn */
 .gw-bid .gw-vlak { -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }

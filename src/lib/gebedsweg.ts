@@ -33,6 +33,9 @@ export const SLOTGEBED: { regels: string[]; herhaal?: string }[] = [
   { regels: ['Heer, ontferm U.'], herhaal: '(3x)' },
   { regels: ['Door de gebeden van onze heilige vaders en moeders, Heer Jezus Christus onze God, ontferm U over ons. Amen.'] },
 ];
+/** Het slot-Amen van de laatste tekst valt weg: daar staat de knop Amen al (20-12-2026, anders dubbel) */
+export const zonderAmen = (s: string) => s.replace(/\s*Amen\.?\s*$/, '');
+
 export type BronOnderdeel = { psalm: number; alleen?: 'zon-en-feestdag' } | { hexapsalm: number } | { gebed: string } | { titel: string; tekst: string | null }
   /** Een tekst per weekdag, zondag eerst. Het avondgebed hoort al bij de volgende kerkelijke dag: lichtgebed 1 (zondag)
    *  op zaterdagavond, 2 (maandag) op zondagavond … (aangeleverd 18-12-2026) */
