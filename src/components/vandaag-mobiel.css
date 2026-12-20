@@ -427,7 +427,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-al
    blijft. In donker een fijne gouden lijn langs de bovenrand, anders verdwijnt de bocht tegen de nis. */
 @media (max-width: 767.98px) {
   #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-christus { margin-bottom: -20px; }
-  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier { margin-top: -8px; padding-top: 16px; }
+  /* Nieuwe banner (20-12-2026): de kerkelijke datum onder het kaarsje op de rand van de nis in plaats van ervoor; het blad
+     schuift daarvoor 24 px omlaag (de gespiegelde banner loopt eronder door) */
+  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-kerkdatum { translate: 0 30px; }
+  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier { margin-top: 16px; padding-top: 16px; }
   #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { box-shadow: 0 -6px 18px rgba(20, 10, 4, .35); }
   /* Achter de afgeronde hoeken van het blad loopt de banner gespiegeld 32 px door; anders verschijnt daar het lichte perkament
      van .vg met een rechte lijn op de onderrand van de banner */
