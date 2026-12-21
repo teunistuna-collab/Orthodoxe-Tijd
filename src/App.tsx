@@ -203,6 +203,8 @@ export default function App() {
     for (const e of wachtend.current.splice(0)) window.dispatchEvent(e);
   }, [bezocht]);
   const [zoekOpen, setZoekOpen] = useState(false);
+  // Een link met een tikfout (#heilgen): Vandaag opent, met een korte melding (21-12-2026)
+  const [nietGevonden, setNietGevonden] = useState(false);
   // Herinneringen (Instellingen): tonen wat aan de beurt is zolang de app open is.
   useHerinneringPlanner(mode);
 
@@ -215,10 +217,16 @@ export default function App() {
     history.scrollRestoration = 'manual';
     // Een onbekend anker (#bestaatniet) of een leeg anker: naar Vandaag; het adres wordt dan ook #vandaag.
     const herstelAnker = () => {
-      if (window.location.hash && !paginaUitHash()) history.replaceState(history.state, '', '#vandaag');
+      if (window.location.hash && !paginaUitHash()) {
+        const id = decodeURIComponent(window.location.hash.slice(1)).split('/')[0];
+        // Echt onbekend, niet: leeg, de overslaglink #inhoud, of een pagina die alleen op mobiel bestaat (web: null)
+        if (id && id !== 'inhoud' && !PAGINAS.includes(id)) setNietGevonden(true);
+        history.replaceState(history.state, '', '#vandaag');
+      }
     };
     herstelAnker();
     const opHash = () => {
+      setNietGevonden(false); // naar een andere pagina: de melding is niet meer van toepassing
       herstelAnker();
       const p = paginaUitHash() ?? 'vandaag';
       if (p === huidige.current) return;
@@ -432,6 +440,12 @@ export default function App() {
         <LezingModal keuze={lezing} onClose={sluitLezing} />
         <KalenderUitleg open={uitlegOpen} onClose={sluitKalenderUitleg} />
         <Zoeken open={zoekOpen} onOpen={openZoeken} onClose={sluitZoeken} />
+        {nietGevonden && (
+          <div className="niet-gevonden" role="status">
+            <span>Deze pagina bestaat niet. Je bent op Vandaag.</span>
+            <button type="button" onClick={() => setNietGevonden(false)}>Sluiten</button>
+          </div>
+        )}
       </div>
     </AppContext.Provider>
   );

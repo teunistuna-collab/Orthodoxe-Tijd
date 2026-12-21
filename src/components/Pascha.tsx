@@ -53,7 +53,7 @@ const betekenis = (k: StapKey) => {
 };
 type Rij = { label: string; titel: string; tekst?: string; open?: () => void; href?: string };
 
-// Lijnsymbool en kleur per stap op de tijdlijn (public/images/ontwerp/pascha-*.svg, uit het overdrachtspakket): paars
+// Kleur per stap op de tijdlijn: paars
 // voor de voorbereiding en de Grote Vasten, rood voor de Heilige Week en Pascha, goud voor de Paastijd en Pinksteren.
 
 export default function Pascha() {
