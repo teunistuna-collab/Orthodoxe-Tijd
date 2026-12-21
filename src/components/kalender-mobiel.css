@@ -190,3 +190,13 @@ html.donker .km-band.is-begin { box-shadow: inset 1px 1px 0 var(--lijn), inset 0
 html.donker .km-band.is-eind { box-shadow: inset -1px 1px 0 var(--lijn), inset 0 -1px 0 var(--lijn); }
 html.donker .km-band.is-begin.is-eind { box-shadow: inset 0 0 0 1px var(--lijn); }
 html.donker .km-band-staal { background: rgba(232, 181, 79, .08); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .4); }
+
+/* Meeglijdend rondje (21-12-2026): één rondje voor de gekozen dag dat naar de nieuwe dag schuift (Kalender.tsx zet de
+   plek). Het ligt boven de vastenband en onder de cijfers; de cel zelf tekent bij de gekozen dag geen vulling meer. */
+.km-raster.met-kiezer { position: relative; }
+.km-kiezer { position: absolute; top: 0; left: 0; z-index: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #8a5a2b; box-shadow: 0 1px 3px rgba(60, 30, 10, .35); opacity: 0; pointer-events: none; transition: transform .38s var(--ease); will-change: transform; }
+.km-raster.met-kiezer .km-cel.is-gekozen::before { background: transparent; box-shadow: none; }
+.km-raster.met-kiezer .km-cel.is-gekozen.is-vandaag::before { box-shadow: 0 0 0 2px #fbf1dc, 0 0 0 4px #8a5a2b; }
+/* De cijfers wisselen van kleur terwijl het rondje aankomt */
+.km-raster.met-kiezer .km-nr { transition: color .18s var(--ease) .12s; }
+@media (prefers-reduced-motion: reduce) { .km-kiezer, .km-raster.met-kiezer .km-nr { transition: none !important; } }

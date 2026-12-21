@@ -78,7 +78,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.km-maandnav bu
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.km-cel.is-zondag .km-nr, .km-cel.is-feest .km-nr, .km-teken.is-groot, .km-nr-staal) { color: #e58a7c !important; }
 /* De gekozen dag: goud vlak met donkere cijfers */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen :is(.km-nr, .km-tekens, .km-teken.is-groot) { color: #1b130d !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-staal.is-gekozen { background: #e8b54f !important; box-shadow: 0 1px 4px rgba(0, 0, 0, .5) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-kiezer, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-staal.is-gekozen { background: #e8b54f !important; box-shadow: 0 1px 4px rgba(0, 0, 0, .5) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen { background: transparent !important; }
 
 /* ---------- Lagen en leesweergaven: papier ---------- */

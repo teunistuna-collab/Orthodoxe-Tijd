@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { kerkRegel, MAANDEN, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang } from '../lib/kalender';
@@ -123,6 +123,29 @@ export default function Kalender() {
   // Mobiel (10-12-2026): een andere maand schuift in vanuit de richting waarin je bladert (220ms, bij "minder beweging"
   // alleen invagen); vegen volgt de vinger en beslist bij loslaten op waar de beweging uitkomt (projectie zoals iOS).
   const rasterRef = useRef<HTMLDivElement | null>(null);
+  // Het rondje van de gekozen dag glijdt naar de nieuwe dag (21-12-2026); bij een andere maand of maatwissel springt het
+  const kiezerRef = useRef<HTMLSpanElement | null>(null);
+  const kiezerMaand = useRef('');
+  useLayoutEffect(() => {
+    const raster = rasterRef.current;
+    const kiezer = kiezerRef.current;
+    if (!raster || !kiezer) return;
+    const zet = (glij: boolean) => {
+      const cel = raster.querySelector<HTMLElement>('.km-cel.is-gekozen');
+      if (!cel) return;
+      kiezer.style.transition = glij ? '' : 'none';
+      kiezer.style.transform = `translate(${cel.offsetLeft + cel.offsetWidth / 2}px, ${cel.offsetTop + cel.offsetHeight / 2}px)`;
+      kiezer.style.opacity = '1';
+    };
+    const maand = `${cur.y}-${cur.m}`;
+    zet(kiezerMaand.current === maand);
+    kiezerMaand.current = maand;
+    // ResizeObserver meldt zich ook direct bij observe(); die eerste melding overslaan, anders springt het rondje
+    let eerste = true;
+    const ro = new ResizeObserver(() => (eerste ? (eerste = false) : zet(false)));
+    ro.observe(raster);
+    return () => ro.disconnect();
+  }, [geselecteerd.ymd, cur.y, cur.m]);
   const maandRichting = useRef<'l' | 'r' | null>(null);
   const stil = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const naarMaand = (y: number, m: number) => {
@@ -255,7 +278,8 @@ export default function Kalender() {
               Naar vandaag ›
             </button>
           )}
-          <div className="km-raster" ref={rasterRef} {...veegRaster} onTouchCancel={veegRaster.onTouchEnd}>
+          <div className="km-raster met-kiezer" ref={rasterRef} {...veegRaster} onTouchCancel={veegRaster.onTouchEnd}>
+            <span className="km-kiezer" ref={kiezerRef} aria-hidden="true" />
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
               <span key={d} className="km-weekdag" aria-hidden="true">{WEEKDAGEN_KORT[d]}</span>
             ))}
