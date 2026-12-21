@@ -286,7 +286,11 @@ function Groot({ groot }: { groot: FeestItem[] }) {
   // beweeglijke met hun datum van dit jaar.
   return (
     <Laag className="em-laag fm-laag" label="De grote feesten">
-      <Kop terug="#feesten" merk slim />
+      {/* Smalle banner van de hoofdpagina (21-12-2026) */}
+      <div className="em-banner fm-banner is-smal">
+        <img src="/images/banners/feesten.webp" alt="" width={1170} height={657} decoding="async" />
+        <Kop terug="#feesten" merk slim />
+      </div>
       <div className="fm-laag-papier">
         <h1 className="fm-titel" tabIndex={-1}>De grote feesten</h1>
         <p className="fm-onder">De belangrijkste feesten van het kerkelijk jaar</p>

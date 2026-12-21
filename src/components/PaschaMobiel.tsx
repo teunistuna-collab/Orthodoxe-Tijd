@@ -156,7 +156,11 @@ function Overzicht({ cyclus }: { cyclus: Paascyclus }) {
   }, []);
   return (
     <Laag className="em-laag gm-laag gm-overzicht pm2-laag" label="De Paschacyclus">
-      <Kop terug="#pascha" licht merk={false} slim />
+      {/* Smalle banner van de hoofdpagina (21-12-2026) */}
+      <div className="gm-banner is-smal">
+        <img src="/images/banners/pascha.webp" alt="" width={1170} height={657} decoding="async" />
+        <Kop terug="#pascha" merk={false} slim />
+      </div>
       <div ref={papier} className="gm-laag-papier">
         <h1 className="gm-laag-titel" tabIndex={-1}>De Paschacyclus</h1>
         <p className="gm-laag-onder">Pascha {jaar}</p>

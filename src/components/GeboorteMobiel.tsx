@@ -123,8 +123,11 @@ function Overzicht({ stappen, huidige }: { stappen: GeboorteStap[]; huidige: Geb
   }, []);
   return (
     <Laag className="em-laag gm-laag gm-overzicht" label="De Geboortecyclus">
-      {/* Het merk alleen op de hoofdpagina (10-12-2026) */}
-      <Kop terug="#geboorte" licht merk={false} slim />
+      {/* Smalle banner van de hoofdpagina (21-12-2026); het merk alleen op de hoofdpagina (10-12-2026) */}
+      <div className="gm-banner is-smal">
+        <img src="/images/banners/geboorte.webp" alt="" width={1170} height={657} decoding="async" />
+        <Kop terug="#geboorte" merk={false} slim />
+      </div>
       <div ref={papier} className="gm-laag-papier">
         <h1 className="gm-laag-titel" tabIndex={-1}>De Geboortecyclus</h1>
         <p className="gm-laag-onder">Van verwachting tot openbaring</p>

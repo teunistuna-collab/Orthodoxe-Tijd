@@ -203,3 +203,9 @@ html.donker #top#top#top#top#top#top .lm-lees .bg-gezang { color: #e8c37a; }
 #top#top#top#top#top#top#top#top#top#top .em-lees :is(p, li) { hyphens: auto; -webkit-hyphens: auto; }
 #top#top#top#top#top#top#top#top#top#top#top .em-lees .am-lees-vlak p + p { margin-top: 18px; }
 #top#top#top#top#top#top#top#top#top#top#top .em-lees .am-lees-vlak h2 { margin: 32px 0 4px; font-size: 24px; line-height: 1.25; }
+
+/* Smalle banner op de lijstpagina's onder een hoofdpagina (De Paschacyclus, de Geboortecyclus, De grote feesten,
+   21-12-2026): het beeld van de hoofdpagina, lager, met het perkament er afgerond overheen zoals bij een periode. */
+.is-smal:is(.gm-banner, .em-banner) { height: min(48vw, 200px); flex: none; }
+.is-smal:is(.gm-banner, .em-banner) img { object-position: 50% 55%; }
+.is-smal:is(.gm-banner, .em-banner) + :is(.gm-laag-papier, .fm-laag-papier) { position: relative; z-index: 3; margin-top: -16px; border-radius: 16px 16px 0 0; background: inherit; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
