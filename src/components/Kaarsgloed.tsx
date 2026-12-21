@@ -12,6 +12,8 @@ const VLAMMEN: Record<string, [number, number, number][]> = {
   'vasten-banner': [[81.1, 32, 6.5]],
   'psalmen-adem-banner': [[8.5, 60.5, 6.5], [88.3, 42.5, 4.5]],
   'psalmen-banner': [[13, 43, 4.5], [83.6, 26, 3]],
+  // Vandaag mobiel (21-12-2026): de olielamp onder het Christusicoon in de nis
+  'christus-nis': [[50, 86.9, 5.5]],
   'cycli-banner': [[1.25, 44, 3], [5.5, 60, 3], [9.4, 79, 3], [96, 26, 2.6]],
 };
 
@@ -29,7 +31,7 @@ export default function Kaarsgloed() {
     let img: HTMLImageElement | null = null;
     const meet = () => {
       img = vak.querySelector<HTMLImageElement>('img.is-actief') ?? vak.querySelector<HTMLImageElement>('img');
-      const naam = img?.currentSrc.split('/').pop()?.replace(/-(\d+|web-\d+)\.\w+$/, '') ?? '';
+      const naam = img?.currentSrc.split('/').pop()?.replace(/(-(\d+|web-\d+))?\.\w+$/, '') ?? '';
       const vlammen = VLAMMEN[naam];
       if (!img || !vlammen || !img.naturalWidth || !img.getBoundingClientRect().width) return setPlekken([]);
       // De echte beeldbox binnen het img-vak (object-fit: cover + object-position)
