@@ -69,3 +69,17 @@
   .ku-kop { height: 256px; }
 }
 @media (prefers-reduced-motion: reduce) { .ku-keuze { transition: none; } }
+
+/* Donkere weergave (21-12-2026): het perkament wordt hier het donkere hout van de app; de kaarten, het vinkje en de knop
+   dan zoals Instellingen › Kalendertraditie en de knoppen in de leeslagen (donker.css): warm bruin met gouden rand,
+   lichte tekst (#efe4cc en #cdbd9c op hout) en goud #e8b54f. */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-groep legend { color: #e8b54f !important; }
+html.donker .ku-keuze { background: rgba(62, 32, 12, .42); border-color: rgba(214, 163, 64, .55); box-shadow: none; }
+html.donker .ku-keuze:active { background: rgba(62, 32, 12, .6); }
+html.donker .ku-keuze:has(input:checked) { background: rgba(232, 181, 79, .16); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); }
+html.donker .ku-keuze:has(input:focus-visible) { outline-color: #e8b54f; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-keuze-tekst b { color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.ku-keuze-tekst span, .ku-noot) { color: #cdbd9c !important; }
+html.donker .ku-vink { color: #e8b54f; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .ku-verder { border-color: rgba(214, 163, 64, .55) !important; background: rgba(62, 32, 12, .42) !important; color: #efe4cc !important; box-shadow: none !important; }
+html.donker #top#top#top#top#top#top#top#top .ku-verder:focus-visible { outline-color: #e8b54f; }
