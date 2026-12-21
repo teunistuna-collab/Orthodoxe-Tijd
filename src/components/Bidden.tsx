@@ -89,7 +89,7 @@ export default function Bidden() {
               <h2 className="vm2-label">Huidige gebedsuur</h2>
               <b className="vm2-groot">{naamVan(uur)}</b>
               <span>{samen && uur.title === 'Derde Uur' ? `${uur.hoofdgedachtenis} · samen met het Zesde uur` : uur.hoofdgedachtenis}</span>
-              <i className="vm2-kernvers">“{uur.kernvers.verses.join(' ')}”</i>
+              <i className="vm2-kernvers">„{uur.kernvers.verses.join(' ')}”</i>
             </span>
             <ChevronRight className="vm2-pijl" aria-hidden="true" />
           </a>

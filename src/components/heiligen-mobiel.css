@@ -154,13 +154,13 @@
 .hm-dagwissel { touch-action: pan-y pinch-zoom; }
 .hm-dagwissel.is-r { animation: hm-van-rechts .22s cubic-bezier(.22, 1, .36, 1); }
 .hm-dagwissel.is-l { animation: hm-van-links .22s cubic-bezier(.22, 1, .36, 1); }
-@media (prefers-reduced-motion: reduce) { .hm-dagwissel:is(.is-r, .is-l) { animation: hm-vervaag .15s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .hm-dagwissel:is(.is-r, .is-l) { animation: hm-vervaag .15s var(--ease); } }
 /* Reactie bij het indrukken: de vakjes een lichte tint, de tekstlinks dimmen even */
 #top#top#top#top#top#top#top#top#top :is(.hm-stap, .hm-datum):active { background: rgba(235, 220, 190, .9); }
 #top#top#top#top#top#top#top#top#top :is(.hm-vandaag, .fm-kop a):active { opacity: .55; }
 
 /* Toevoegen zoals Gedachtenis (10-12-2026): venster en knoppen uit gedachtenis.css; de nieuwe heilige licht even op */
-.oh .oh-rij.is-nieuw { animation: gd-nieuw 1.6s ease-out .25s both; }
+.oh .oh-rij.is-nieuw { animation: gd-nieuw 1.6s var(--ease) .25s both; }
 .gd-venster .oh-zoeken { margin-top: 16px; }
 .gd-venster .oh-zoeken .oh-lijst { margin-top: 8px; }
 .oh-gekozen { margin: 16px 0 0; }

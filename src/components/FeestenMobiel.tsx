@@ -268,7 +268,7 @@ function Resultaten({ alle, q, zoek }: { alle: FeestItem[]; q: string; zoek: str
       </div>
       {gevonden.length === 0 ? (
         <div className="vg-hl-leeg fm-leegblok">
-          <p>Geen feest gevonden voor “{zoek.trim()}”. Probeer een deel van de naam.</p>
+          <p>Geen feest gevonden voor „{zoek.trim()}”. Probeer een deel van de naam.</p>
           <a className="fm-actie" href="#feesten/groot">Bekijk de grote feesten</a>
         </div>
       ) : (

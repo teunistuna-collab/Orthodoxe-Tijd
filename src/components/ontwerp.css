@@ -522,7 +522,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-knoppen > b
 .ot-vasten .vt { position: relative; width: 100%; aspect-ratio: 1860 / 441; margin: 14px auto 0; }
 @media (min-width: 768px) { .ot-vasten .vg-papier > .vt { max-width: 1040px; } }
 .ot-vasten .vt-tafel { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
-.ot-vasten .vt-gerecht { position: absolute; height: auto; transition: opacity .35s ease; }
+.ot-vasten .vt-gerecht { position: absolute; height: auto; transition: opacity .35s var(--ease); }
 .ot-vasten .vt-gerecht.is-weg { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .ot-vasten .vt-gerecht { transition: none; } }
 @media (max-width: 767.98px) { .ot-vasten .vg-papier > .vt { width: calc(100% + 2 * var(--rand)); margin-inline: calc(-1 * var(--rand)); } } /* mobiel: tot de schermranden */
@@ -535,13 +535,13 @@ html.lees-nacht #top#top#top#top#top#top#top#top .ot-lezer .ot-lezer-knoppen > b
 .vt-tegel-binnen {
   position: relative; display: flex !important; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; min-height: 84px; margin: 0;
   padding: 8px 4px 6px; border: 1px solid #b99455; border-radius: 3px; background: #f7ecd4; box-shadow: inset 0 0 0 3px #f7ecd4, inset 0 0 0 4px rgba(185, 148, 85, .55);
-  font: inherit; color: #0b1b2a; transition: background-color .35s ease, border-color .25s ease, box-shadow .25s ease;
+  font: inherit; color: #0b1b2a; transition: background-color .35s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
 }
 button.vt-tegel-binnen { cursor: pointer; }
-.vt-tegel-binnen img { display: block; width: 100%; max-width: 92px; height: 46px; object-fit: contain; transition: opacity .35s ease, filter .35s ease; }
+.vt-tegel-binnen img { display: block; width: 100%; max-width: 92px; height: 46px; object-fit: contain; transition: opacity .35s var(--ease), filter .35s var(--ease); }
 .vt-naam { font-family: var(--font-lees); font-size: 14px; line-height: 1.2; }
-.vt-teken { position: absolute; top: 4px; right: 4px; display: grid; width: 20px; height: 20px; border: 1.5px solid var(--goud-pijl); border-radius: 50%; color: var(--ivoor); background: var(--goud-pijl); transition: background-color .35s ease, border-color .35s ease, color .35s ease; }
-.vt-teken svg { grid-area: 1 / 1; place-self: center; width: 13px; height: 13px; stroke-width: 3; transition: opacity .35s ease; }
+.vt-teken { position: absolute; top: 4px; right: 4px; display: grid; width: 20px; height: 20px; border: 1.5px solid var(--goud-pijl); border-radius: 50%; color: var(--ivoor); background: var(--goud-pijl); transition: background-color .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease); }
+.vt-teken svg { grid-area: 1 / 1; place-self: center; width: 13px; height: 13px; stroke-width: 3; transition: opacity .35s var(--ease); }
 .vt-tegel .vt-nee, .vt-tegel.is-niet .vt-ja { opacity: 0; }
 .vt-tegel.is-niet .vt-nee { opacity: 1; }
 /* Statusmerk: toegestaan = gevuld diep goud met vinkje; niet = omlijnd in inkt met kruis (vorm én kleur, geen stoplicht) */
@@ -557,7 +557,7 @@ button.vt-tegel-binnen { cursor: pointer; }
 .ot-vasten .vt-test button[aria-pressed="true"] { background: #e9d5a8; }
 .ot-vasten .vt-test span { color: var(--ot-gedempt); }
 /* Schaduwen: zachte, warme contactschaduw onder elk gerecht, iets sterker voor de voorste rij */
-.ot-vasten .vt-gerecht { filter: drop-shadow(0 2px 1.5px rgba(58, 30, 10, .30)) drop-shadow(0 5px 6px rgba(58, 30, 10, .16)); transition: opacity .35s ease, filter .25s ease; }
+.ot-vasten .vt-gerecht { filter: drop-shadow(0 2px 1.5px rgba(58, 30, 10, .30)) drop-shadow(0 5px 6px rgba(58, 30, 10, .16)); transition: opacity .35s var(--ease), filter .25s var(--ease); }
 .ot-vasten .vt-gerecht.vt-voor { filter: drop-shadow(0 2px 1.5px rgba(58, 30, 10, .34)) drop-shadow(0 6px 7px rgba(58, 30, 10, .2)); }
 .ot-vasten .vt-gerecht.is-weg { pointer-events: none; }
 .ot-vasten .vt-gerecht.is-licht { filter: drop-shadow(0 2px 1.5px rgba(58, 30, 10, .3)) drop-shadow(0 0 4px rgba(201, 160, 80, .75)) brightness(1.06); }

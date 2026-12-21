@@ -113,6 +113,8 @@ const PAGINAS = ['vandaag', 'kalender', 'adem', 'etmaal', 'week', 'jaar', 'pasch
 
 // "#psalmen/50" hoort bij de pagina "psalmen" (de Psalmenpagina opent zelf Psalm 50).
 function paginaUitHash(): string | null {
+  // #ontdek is de naam die mensen zien; de pagina heet intern cycli
+  if (/^#ontdek(\/|$)/.test(window.location.hash)) history.replaceState(null, '', window.location.hash.replace('#ontdek', '#cycli'));
   const id = decodeURIComponent(window.location.hash.slice(1)).split('/')[0];
   // Bidden (#bidden), Ontdek (#cycli) en Verdieping (#meer) horen bij de mobiele onderbalk; op het web staat alles al in de kopbalk.
   if ((id === 'meer' || id === 'cycli' || id === 'bidden' || id === 'boeken' || id === 'woordenlijst' || id === 'gedachtenis' || id === 'gebedsregel' || id === 'communie' || id === 'liturgie') && window.matchMedia('(min-width: 768px)').matches) return null;

@@ -189,11 +189,11 @@ html.donker :is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .p
 .pm-lees-vlak { touch-action: pan-y pinch-zoom; }
 /* Aa-paneel: klapt open en langs dezelfde weg weer dicht (4px ruimte zodat de focusrand niet wordt afgesneden) */
 .pm-lees .am-lb { flex-shrink: 0; padding-block: 4px; overflow: hidden; animation: pm-lb-in .2s cubic-bezier(.22, 1, .36, 1); }
-.pm-lees .am-lb.is-sluitend { animation: pm-lb-uit .18s ease-in forwards; }
+.pm-lees .am-lb.is-sluitend { animation: pm-lb-uit .18s var(--ease-in) forwards; }
 @keyframes pm-lb-in { from { max-height: 0; margin-top: 0; opacity: 0; } to { max-height: 80px; opacity: 1; } }
 @keyframes pm-lb-uit { from { max-height: 80px; opacity: 1; } to { max-height: 0; margin-top: 0; opacity: 0; } }
 /* Verder lezen: het vers waar je instapt licht even op en vervaagt dan */
-.pm-vers { border-radius: 4px; transition: background-color .8s ease-out, box-shadow .8s ease-out; }
+.pm-vers { border-radius: 4px; transition: background-color .8s var(--ease), box-shadow .8s var(--ease); }
 .pm-vers.is-hervat { background-color: rgba(184, 145, 63, .18); box-shadow: 0 0 0 8px rgba(184, 145, 63, .18); transition: none; }
 /* ---------- Geen kaders (10-12-2026), zoals Vandaag en Instellingen: Verder lezen, Vandaag in het Psalter, de stasen en de
    psalmrijen direct op het perkament, gescheiden door een fijne lijn; het symbool los in een kolom van 50px. Knoppen

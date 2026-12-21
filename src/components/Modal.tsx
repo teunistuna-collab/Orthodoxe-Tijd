@@ -217,7 +217,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
     frame.style.transition = zacht ? 'transform .3s cubic-bezier(.22, 1, .36, 1)' : 'none';
     frame.style.transform = '';
     if (achter) {
-      achter.style.transition = zacht ? 'opacity .3s ease' : 'none';
+      achter.style.transition = zacht ? 'opacity .3s var(--ease)' : 'none';
       achter.style.opacity = '';
     }
   };

@@ -178,12 +178,14 @@ section[id] {
   letter-spacing: .15em;
   text-transform: uppercase;
   color: #6b4512;
-  transition: color .18s ease, transform .18s ease;
+  transition: color .18s var(--ease), transform .18s var(--ease);
 }
 .today-link:hover { color:#2b1a0e; transform: translateX(2px); }
 
 /* Orthodoxe Tijd — sitebrede editorial polish */
 :root { color-scheme: light; }
+/* Eén bewegingstaal (21-12-2026): alles komt snel op gang en loopt zacht uit, zonder overshoot */
+:root { --ease: cubic-bezier(.25, 1, .5, 1); --ease-heen-weer: cubic-bezier(.65, 0, .35, 1); --ease-in: cubic-bezier(.5, 0, .75, 0); }
 /* Ook wat de browser zelf tekent hoort bij het perkament: tekstselectie in goud, de cursor in diep goud */
 ::selection { background: rgba(196, 147, 50, .32); color: inherit; }
 :root { caret-color: #6b4512; }
@@ -213,7 +215,7 @@ main > section[id] > img {
 .exact-content .rounded-2xl,.exact-content .rounded-xl,.exact-content .rounded-lg,.exact-content .rounded-md{border-radius:2px!important}
 .exact-content [class*="shadow-"]{box-shadow:none!important}.exact-content [class*="max-w-"]{max-width:100%!important}
 .exact-content h1,.exact-content h2,.exact-content h3{font-family:var(--font-display);font-weight:500}.exact-content h2{color:#2b1a0e}.exact-content h3{color:#4a2b1d}
-.exact-content button,.exact-content a{transition:filter .15s ease,color .15s ease}.exact-content button:hover,.exact-content a:hover{filter:brightness(1.08)}
+.exact-content button,.exact-content a{transition:filter .15s var(--ease),color .15s var(--ease)}.exact-content button:hover,.exact-content a:hover{filter:brightness(1.08)}
 .exact-content .bg-bark,.exact-content .bg-wine-deep{border-color:rgba(213,169,72,.45)!important}
 .exact-content svg{stroke-width:1.5}.exact-content [class*="text-gold"] svg,.exact-content svg[class*="text-gold"]{color:#a87825}
 @media(max-width:560px){.exact-design-page{padding:16px 8px 40px}.exact-content>section:first-child{height:205px!important}.exact-content>section:not(:first-child)>div{padding-left:16px!important;padding-right:16px!important}.exact-content>section:not(:first-child){padding-top:24px!important;padding-bottom:24px!important}}
@@ -1111,7 +1113,7 @@ html{scrollbar-color:rgba(138,90,30,.55) transparent}
 
 /* Pagina's verschijnen direct (geen vervaging): de nieuwe pagina laadt bij het wisselen nog haar afbeeldingen, en een
    vervaging die tijdens dat werk start, liet de pagina even leeg. */
-.exact-modal-backdrop{animation:venster-achtergrond .22s ease-out}
+.exact-modal-backdrop{animation:venster-achtergrond .22s var(--ease)}
 @keyframes venster-achtergrond{from{opacity:0}}
 .exact-modal-frame{animation:venster-in .36s cubic-bezier(.22,1,.36,1)}
 @keyframes venster-in{from{opacity:0;transform:translateY(16px)}}
@@ -1254,15 +1256,15 @@ html{scrollbar-color:rgba(138,90,30,.55) transparent}
    · Adem: "Adem mee" laat de ringen rond het icoon 4 s uitzetten (inademen) en 4 s krimpen (uitademen); de regel die bij
      dat moment hoort licht op. Bij "beweging beperken" alleen het oplichten, zonder uitzetten.
    · Uitklapblokken (<details>) schuiven vloeiend open waar de browser dat kan (interpolate-size); anders gewoon direct. */
-.adem-ritme.is-actief .adem-ring{animation:adem-ring 8s ease-in-out infinite}
+.adem-ritme.is-actief .adem-ring{animation:adem-ring 8s var(--ease-heen-weer) infinite}
 .adem-ritme.is-actief .adem-ring-2{animation-delay:.25s}
 @keyframes adem-ring{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.09);opacity:1}}
-.adem-ritme.is-actief .adem-in{animation:adem-in 8s ease-in-out infinite}
-.adem-ritme.is-actief .adem-uit{animation:adem-uit 8s ease-in-out infinite}
+.adem-ritme.is-actief .adem-in{animation:adem-in 8s var(--ease-heen-weer) infinite}
+.adem-ritme.is-actief .adem-uit{animation:adem-uit 8s var(--ease-heen-weer) infinite}
 @keyframes adem-in{0%,45%{opacity:1}55%,95%{opacity:.4}100%{opacity:1}}
 @keyframes adem-uit{0%,45%{opacity:.4}55%,95%{opacity:1}100%{opacity:.4}}
 :root{interpolate-size:allow-keywords}
-details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
+details::details-content{height:0;overflow:clip;transition:height .28s var(--ease),content-visibility .28s allow-discrete}
 details[open]::details-content{height:auto}
 @media(prefers-reduced-motion:reduce){
   .adem-ritme.is-actief .adem-ring{animation:none}
@@ -1271,7 +1273,7 @@ details[open]::details-content{height:auto}
 
 /* Bouw 98 — ademhaling duidelijker: gouden gloed achter het icoon die groeit en krimpt, sterkere ringen */
 .adem-gloed{position:absolute;inset:-12px;z-index:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ot-gold2) 70%,transparent) 0 45%,color-mix(in srgb,var(--ot-gold) 25%,transparent) 62%,transparent 72%);opacity:0;transform:scale(.8);pointer-events:none}
-.adem-ritme.is-actief .adem-gloed{animation:adem-gloed 8s ease-in-out infinite}
+.adem-ritme.is-actief .adem-gloed{animation:adem-gloed 8s var(--ease-heen-weer) infinite}
 @keyframes adem-gloed{0%,100%{opacity:.15;transform:scale(.85)}50%{opacity:.85;transform:scale(1.45)}}
 .adem-ritme.is-actief .adem-ring{animation-name:adem-ring-sterk}
 @keyframes adem-ring-sterk{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.2);opacity:1}}
@@ -1593,7 +1595,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 .exact-content:has(>#gebeden){--kaart-vlak:linear-gradient(rgba(252,244,224,.55),rgba(252,244,224,.55)),var(--perkament-beeld) center/cover;--kaart-rand:url(/images/ui/kaart-rand.png) 130 / 32px stretch}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij,.prayer-category-grid .ornate-card,.prayer-choice-card,.ot-zoek input){
   background:var(--kaart-vlak)!important;border:2px solid transparent!important;border-image:var(--kaart-rand)!important;border-radius:3px!important;
-  box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s ease,filter .18s ease,background .18s ease}
+  box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s var(--ease),filter .18s var(--ease),background .18s var(--ease)}
 /* tekst vrij van de hoekornamenten */
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.gebed-lijst .vm-rij,.gebed-rij){min-height:78px!important;padding:12px 32px 12px 32px!important;gap:8px}
 #top#top#top#top#top#top#top .exact-content:has(>#gebeden) :is(.prayer-category-grid .ornate-card,.prayer-choice-card){padding:32px 40px!important}
@@ -1640,7 +1642,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 :root{--kaart-vlak:linear-gradient(rgba(252,244,224,.55),rgba(252,244,224,.55)),var(--perkament-beeld) center/cover;--veld-vlak:linear-gradient(rgba(150,100,45,.26),rgba(150,100,45,.26)),var(--perkament-beeld) center/cover}
 #top#top#top#top#top#top#top :is(.vm-rij,.ps-rij,.dienst-kaart,.ornate-card,.vandaag-item,.prayer-choice-card,.gebed-rij,.saints-category-grid>button){
   background:var(--kaart-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/kaart-rand.png) 130 / 22px stretch!important;border-radius:3px!important;
-  box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s ease,filter .18s ease,background .18s ease}
+  box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s var(--ease),filter .18s var(--ease),background .18s var(--ease)}
 /* rijen: hoog genoeg voor de hoekornamenten, tekst ertussen */
 #top#top#top#top#top#top#top :is(.vm-rij,.ps-rij,.dienst-kaart-rij,.saints-category-grid>button){min-height:62px!important;padding:8px 24px 8px 24px!important}
 @media(max-width:767.98px){#top#top#top#top#top#top#top#top .ornate-card{min-height:72px!important;padding:12px 24px 12px 24px!important}}
@@ -1659,7 +1661,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 /* ook de lijstrijen (Feesten, Vasten-week), de heiligenrijen, de Paascyclus-uitklapper en de vastenvakjes */
 #top#top#top#top#top#top#top :is(.mlr,.bieb-rij,.ot-kaart,.fasting-food-item){
   background:var(--kaart-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/kaart-rand.png) 130 / 22px stretch!important;border-radius:3px!important;
-  box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s ease,filter .18s ease,background .18s ease}
+  box-shadow:0 1px 2px rgba(70,40,15,.12)!important;color:#3b2314!important;transition:transform .18s var(--ease),filter .18s var(--ease),background .18s var(--ease)}
 #top#top#top#top#top#top#top :is(.mlr,.bieb-rij,.ot-kaart){min-height:64px!important;padding:8px 24px 8px 24px!important}
 @media(hover:hover){#top#top#top#top#top#top#top :is(.mlr,.bieb-rij,.ot-kaart):hover{background:linear-gradient(rgba(245,222,170,.42),rgba(245,222,170,.42)),var(--perkament-beeld) center/cover!important;filter:contrast(1.06);transform:translateY(-1px)}}
 /* Bouw 148 — Vandaag (alleen web): minder lege ruimte. Kleiner icoon dichter bij de datum, compactere dagkop en
@@ -2142,7 +2144,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 #top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling{position:absolute;inset:auto;left:50%;top:37.2%;display:flex;width:52%;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%);pointer-events:none}
 #top#top#top#top#top#top#top#top .snoer-boog{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 #top#top#top#top#top#top#top#top .snoer-boog circle{fill:none;stroke:rgba(154,106,31,.22);stroke-width:1.2}
-#top#top#top#top#top#top#top#top .snoer-boog .is-voortgang{stroke:var(--ot-antiekgoud);stroke-width:2;stroke-linecap:round;transition:stroke-dashoffset .35s ease-out}
+#top#top#top#top#top#top#top#top .snoer-boog .is-voortgang{stroke:var(--ot-antiekgoud);stroke-width:2;stroke-linecap:round;transition:stroke-dashoffset .35s var(--ease)}
 #top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling b{position:relative;font-size:clamp(40px,5vw,60px);color:var(--ot-chocolade)}
 #top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling small{position:relative;font-family:var(--font-titel);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--ot-tekst)}
 #top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling em{position:relative;margin-top:4px;font-size:14px;color:var(--ot-titel)}
@@ -2160,7 +2162,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 #top#top#top#top#top#top#top#top .ad-onderdeel{border-bottom:1px solid rgba(154,106,31,.35)}
 #top#top#top#top#top#top#top#top .ad-onderdeel-kop{display:flex;width:100%;min-height:56px;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px;border:0;background:none;text-align:left;cursor:pointer}
 #top#top#top#top#top#top#top#top .ad-onderdeel-kop h3{margin:0;font-family:var(--font-titel);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ot-titel)}
-#top#top#top#top#top#top#top#top .ad-pijl{font-size:22px;color:var(--color-gold-deep);transition:transform .2s ease}
+#top#top#top#top#top#top#top#top .ad-pijl{font-size:22px;color:var(--color-gold-deep);transition:transform .2s var(--ease)}
 #top#top#top#top#top#top#top#top .ad-onderdeel-kop[aria-expanded=true] .ad-pijl{transform:rotate(90deg)}
 #top#top#top#top#top#top#top#top .ad-onderdeel-inhoud{display:none;padding:0 4px 12px}
 #top#top#top#top#top#top#top#top .ad-onderdeel-inhoud.is-open{display:block}
@@ -2190,8 +2192,8 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
    volle ronde licht het snoer één keer zacht op. Het beeld zelf blijft onveranderd. */
 #top#top#top#top#top#top#top#top .snoer-getal{position:relative;display:grid;place-items:center}
 #top#top#top#top#top#top#top#top .snoer-getal b{grid-area:1/1}
-#top#top#top#top#top#top#top#top .snoer-getal .is-oud{animation:snoer-getal-uit .26s ease-out forwards}
-#top#top#top#top#top#top#top#top .snoer-getal .is-nieuw{animation:snoer-getal-in .28s ease-out both}
+#top#top#top#top#top#top#top#top .snoer-getal .is-oud{animation:snoer-getal-uit .26s var(--ease) forwards}
+#top#top#top#top#top#top#top#top .snoer-getal .is-nieuw{animation:snoer-getal-in .28s var(--ease) both}
 @keyframes snoer-getal-uit{to{opacity:0;transform:translateY(-10px)}}
 @keyframes snoer-getal-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #top#top#top#top#top#top#top#top .snoer-beeld{touch-action:pan-y}
@@ -2209,7 +2211,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 /* Bouw 186 — gebedssnoer met de lichttechniek van "Interactive prayer rope.html" (Gebedssnoer.tsx): één SVG met het beeld
    drie keer; de gloed volgt de omtrek van het touw. Nieuwe knopen komen rustig op. */
 #top#top#top#top#top#top#top#top .snoer-svg{display:block;width:100%;height:auto;overflow:visible}
-#top#top#top#top#top#top#top#top .snoer-masker circle{animation:snoer-licht-in .35s ease-out both}
+#top#top#top#top#top#top#top#top .snoer-masker circle{animation:snoer-licht-in .35s var(--ease) both}
 @keyframes snoer-licht-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#top#top#top#top#top#top#top#top .snoer-masker circle{animation:none}}
 
@@ -2422,7 +2424,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 @keyframes venster-uit{to{opacity:0;transform:translateY(16px)}}
 @keyframes achtergrond-uit{to{opacity:0}}
 .am-laag:not(.gw),.ku-venster,.zoek-paneel{animation:venster-in .28s cubic-bezier(.22,1,.36,1)}
-.ku-achter,.zoek-achtergrond{animation:venster-achtergrond .22s ease-out}
+.ku-achter,.zoek-achtergrond{animation:venster-achtergrond .22s var(--ease)}
 .am-laag.is-sluitend,.exact-modal-frame.is-sluitend,.ku-achter.is-sluitend .ku-venster,.zoek-achtergrond.is-sluitend .zoek-paneel{animation:venster-uit .24s cubic-bezier(.32,.72,0,1) forwards}
 .ku-achter.is-sluitend .ku-venster,.zoek-achtergrond.is-sluitend .zoek-paneel{pointer-events:none}
 .exact-modal-backdrop.is-sluitend,.ku-achter.is-sluitend,.zoek-achtergrond.is-sluitend{animation:achtergrond-uit .24s cubic-bezier(.32,.72,0,1) forwards;pointer-events:none}
@@ -2516,7 +2518,7 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
   html[data-overgang="heen"]::view-transition-new(root){animation-name:vt-van-rechts}
   html[data-overgang="terug"]::view-transition-old(root){animation-name:vt-naar-rechts;z-index:1}
   html[data-overgang="terug"]::view-transition-new(root){animation-name:vt-kom-terug}
-  html[data-overgang="rustig"]::view-transition-old(root),html[data-overgang="rustig"]::view-transition-new(root){animation-duration:.15s;animation-timing-function:ease}
+  html[data-overgang="rustig"]::view-transition-old(root),html[data-overgang="rustig"]::view-transition-new(root){animation-duration:.15s;animation-timing-function:var(--ease)}
 
   html.sheet-achter #top{background-color:#120c08}
   html.sheet-achter .naar-boven{visibility:hidden}
@@ -2529,8 +2531,8 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
 @keyframes rustig-in{from{opacity:0}}
 @keyframes rustig-uit{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  #top :is(.am-laag:not(.gw,.is-blader),.exact-modal-frame,.exact-modal-backdrop,.ku-achter,.ku-venster,.zoek-achtergrond,.zoek-paneel){animation:rustig-in .15s ease-out!important}
-  #top :is(.am-laag,.exact-modal-frame,.exact-modal-backdrop,.ku-achter,.zoek-achtergrond).is-sluitend,#top :is(.ku-achter,.zoek-achtergrond).is-sluitend :is(.ku-venster,.zoek-paneel){animation:rustig-uit .15s ease-in forwards!important}
+  #top :is(.am-laag:not(.gw,.is-blader),.exact-modal-frame,.exact-modal-backdrop,.ku-achter,.ku-venster,.zoek-achtergrond,.zoek-paneel){animation:rustig-in .15s var(--ease)!important}
+  #top :is(.am-laag,.exact-modal-frame,.exact-modal-backdrop,.ku-achter,.zoek-achtergrond).is-sluitend,#top :is(.ku-achter,.zoek-achtergrond).is-sluitend :is(.ku-venster,.zoek-paneel){animation:rustig-uit .15s var(--ease-in) forwards!important}
 }
 
 /* Eén stijl voor mobiel (10-12-2026, review visuele consistentie). De regels stonden verspreid over de paginabestanden

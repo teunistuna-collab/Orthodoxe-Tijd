@@ -27,7 +27,7 @@ export function CycleTransition({
   return (
     <section className="cyclus-overgang">
       <div className="mx-auto box-border w-full max-w-[760px] px-5 py-8 text-center min-[900px]:py-12">
-        <blockquote className="italic break-words">“{quote}”</blockquote>
+        <blockquote className="italic break-words">„{quote}”</blockquote>
         <cite className="ot-label mt-3 block">{citation}</cite>
         <p className="mt-5 break-words">{text}</p>
         <a href={buttonHref} className="btn-pill cyclus-verder mt-5">

@@ -156,8 +156,8 @@ html:not(.lees-nacht) .am-lees { --inkt: #2b1d12; }
 .am-kaarshoek.is-aan .kh-tik { cursor: default; }
 .am-kaarshoek:not(.is-aan) .kh-tik:focus-visible { stroke: #e0b95a; stroke-width: 4; }
 .am-kaarshoek.is-aan .kh-vonk { animation: kh-vonk .5s cubic-bezier(.22, 1, .36, 1) both; }
-.am-kaarshoek.is-aan .kh-vlam { animation: kh-ontsteek 1.1s cubic-bezier(.22, 1, .36, 1) .12s both, kh-flakker 3.4s ease-in-out 1.3s infinite; }
-.am-kaarshoek.is-aan .kh-gloed { animation: kh-gloed-aan 1.4s ease-out .3s both, kh-gloed-adem 3.4s ease-in-out 1.7s infinite; }
+.am-kaarshoek.is-aan .kh-vlam { animation: kh-ontsteek 1.1s cubic-bezier(.22, 1, .36, 1) .12s both, kh-flakker 3.4s var(--ease-heen-weer) 1.3s infinite; }
+.am-kaarshoek.is-aan .kh-gloed { animation: kh-gloed-aan 1.4s var(--ease) .3s both, kh-gloed-adem 3.4s var(--ease-heen-weer) 1.7s infinite; }
 .am-kaarshoek.is-aan .kh-licht { animation: kh-licht-aan 1.8s cubic-bezier(.22, 1, .36, 1) .35s both; }
 .am-kaarshoek.is-aan .kh-lichtcirkel { animation: kh-uitwaaier 1.8s cubic-bezier(.22, 1, .36, 1) .35s both; }
 @keyframes kh-vonk { 0% { opacity: 0; transform: scale(.2); } 35% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(.4); } }
@@ -169,7 +169,7 @@ html:not(.lees-nacht) .am-lees { --inkt: #2b1d12; }
 @keyframes kh-uitwaaier { from { transform: scale(.05); } to { transform: scale(1); } }
 /* Minder beweging: vlam en licht verschijnen met een rustige overgang, zonder groeien of flakkeren */
 @media (prefers-reduced-motion: reduce) {
-  .am-kaarshoek.is-aan :is(.kh-vlam, .kh-gloed, .kh-licht) { animation: kh-licht-aan .6s ease-out both; }
+  .am-kaarshoek.is-aan :is(.kh-vlam, .kh-gloed, .kh-licht) { animation: kh-licht-aan .6s var(--ease) both; }
   .am-kaarshoek.is-aan .kh-lichtcirkel { animation: none; transform: scale(1); }
   .am-kaarshoek.is-aan .kh-vonk { animation: none; }
 }

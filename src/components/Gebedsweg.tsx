@@ -153,10 +153,10 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
           {gedachtenis && <span className="m-kader-onder">{gedachtenis}</span>}
           <span className="m-kader-onder">{ritme}</span>
         </section>
-        {/* Drie gelijke knoppen (9-12-2026): het hele uur bovenaan, dan Kort en Beluister. Een pijltje rechts nodigt uit om te tikken. */}
+        {/* Het hele uur is de hoofdkeuze (21-12-2026); Kort en Beluister rustiger eronder. Een pijltje rechts nodigt uit om te tikken. */}
         <div className="gw-keuzes">
           {tebidden.length ? (
-            <a className="gw-keuze is-sober" href={bidPad(slug, 'heel', 1)}>
+            <a className="gw-keuze is-hoofd" href={bidPad(slug, 'heel', 1)}>
               {/* Zegt wat de knop werkelijk opent: het hele uur, of alleen de onderdelen die er al zijn */}
               <b>{heelUurLabel(delen ?? [])}</b>
               <span className="gw-keuze-onder">{tebidden.map((o) => o.titel).join(' · ')}</span>

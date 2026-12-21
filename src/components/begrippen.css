@@ -21,7 +21,7 @@
 /* Letterbalk (telefoonboek), 10-12-2026: smal tegen de rechterrand, zodat hij de pijlen van de rijen niet raakt; het raakvlak
    loopt 18px verder naar links (40px breed). Vaagt zacht in en uit (200ms) als de banner uit of in beeld komt. Bij aanraken
    meteen een donkerder vlak; de bel staat naast de vinger, op de hoogte van de gekozen letter. */
-.wl-balk { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; padding: 8px 2px; border-radius: 12px 0 0 12px; background: rgba(255, 244, 219, .6); touch-action: none; user-select: none; -webkit-user-select: none; opacity: 0; pointer-events: none; transition: opacity .2s ease, background-color .1s ease; }
+.wl-balk { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; padding: 8px 2px; border-radius: 12px 0 0 12px; background: rgba(255, 244, 219, .6); touch-action: none; user-select: none; -webkit-user-select: none; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease), background-color .1s var(--ease); }
 .wl-balk.is-zichtbaar { opacity: 1; pointer-events: auto; }
 .wl-balk::before { content: ''; position: absolute; inset: 0 0 0 -18px; }
 .wl-balk.is-bezig { background: rgba(235, 215, 175, .85); }

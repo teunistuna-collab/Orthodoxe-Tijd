@@ -52,7 +52,7 @@ function entiteiten(s) {
     .replace(/&([a-z]+);/gi, (m, n) => (n in ENTITEITEN ? ENTITEITEN[n] : (onbekendeEntiteiten.add(m), m)));
 }
 let kommasHersteld = 0;
-const schoon = (s) => entiteiten(s).replace(/‚(?=,)/g, () => (kommasHersteld++, '')).replace(/‚(?=[\s;.])/g, () => (kommasHersteld++, ',')).replace(/\s+/g, ' ').trim();
+const schoon = (s) => entiteiten(s).replace(/‚(?=,)/g, () => (kommasHersteld++, '')).replace(/‚(?=[\s;.])/g, () => (kommasHersteld++, ',')).replace(/\s+/g, ' ').replace(/(?<=\S) - (?=\S)/g, ' – ').trim(); // los streepje als gedachtestreepje (21-12-2026)
 // HTML van één alinea naar tekst: inline-tags verdwijnen zonder spatie, andere tags worden een spatie.
 const naarTekst = (html) => schoon(html.split(BEELD).filter((_, i) => i % 2 === 0).join(' ').replace(/<\/?(b|i|u|em|strong|font|span|a|sup|sub|small|big)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/\s+([,.;:)])/g, '$1').replace(/\(\s+/g, '(').replace(/\s*>$/, ''); // losse ">" = rest van een tag in de bron
 
