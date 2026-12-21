@@ -73,8 +73,9 @@ if (window.top === window && breed.matches) {
 stilleOpening()
 
 // Intro (index.html, alleen mobiel): weg zodra de eerste pagina staat en het bovenste beeld klaar is, hooguit 2,5 s na het laden.
+// Bij de stille opening van Vandaag haalt lib/stilleOpening.ts het intro zelf weg, pas als het ikoon klaarstaat (21-12-2026).
 const intro = document.getElementById('intro')
-if (intro) {
+if (intro && !document.documentElement.classList.contains('stille-opening')) {
   const weg = () => {
     intro.classList.add('is-weg')
     setTimeout(() => intro.remove(), 600)

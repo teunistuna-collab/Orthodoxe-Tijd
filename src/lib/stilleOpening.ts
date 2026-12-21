@@ -15,6 +15,15 @@ const LANDING = 5150; // uitzoomen klaar: de echte banner neemt het over
 // Het kader van het ikoon in christus-nis.webp (nieuw beeld 20-12-2026), als deel van het beeld (links, boven, rechts, onder)
 const KADER = [0.321, 0.222, 0.672, 0.889];
 
+// Het intro (index.html) blijft staan tot de opening klaarstaat en vloeit dan weg over het donkere zoomvlak; anders
+// flitst tussen intro en ikoon de half opgebouwde pagina (21-12-2026)
+function introWeg() {
+  const intro = document.getElementById('intro');
+  if (!intro || intro.classList.contains('is-weg')) return;
+  intro.classList.add('is-weg');
+  setTimeout(() => intro.remove(), 600);
+}
+
 /** Vaste kopie van het bannerbeeld, ingezoomd op het ikoon; geeft null als het niet kan (geen beeld, minder beweging) */
 function maakZoom(beeld: HTMLImageElement | null) {
   if (!beeld || !beeld.naturalWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
@@ -55,7 +64,7 @@ export function stilleOpening() {
 
   let klaar = false;
   let zoom: HTMLDivElement | null = null;
-  const opruimen = () => { html.classList.remove('stille-opening', 'is-ontmoet', 'is-klaar', 'met-zoom', 'is-geland'); zoom?.remove(); html.style.removeProperty('--stil-glij'); };
+  const opruimen = () => { introWeg(); html.classList.remove('stille-opening', 'is-ontmoet', 'is-klaar', 'met-zoom', 'is-geland'); zoom?.remove(); html.style.removeProperty('--stil-glij'); };
   const afronden = (e?: Event) => {
     if (klaar) return;
     klaar = true;
@@ -66,6 +75,7 @@ export function stilleOpening() {
       window.addEventListener('click', slik, { capture: true, once: true });
       setTimeout(() => window.removeEventListener('click', slik, { capture: true }), 600);
     }
+    introWeg();
     html.classList.add('is-ontmoet', 'is-klaar', 'is-geland');
     setTimeout(opruimen, 350);
   };
@@ -83,6 +93,7 @@ export function stilleOpening() {
       scrollTo(0, 0);
       zoom = maakZoom(beeld);
       if (zoom) html.classList.add('met-zoom');
+      introWeg();
       requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('is-ontmoet')));
       if (zoom) setTimeout(() => { if (!klaar) html.classList.add('is-geland'); }, LANDING);
       setTimeout(() => {
@@ -96,7 +107,7 @@ export function stilleOpening() {
 
   // Eerst de verantwoording (als die er staat); daarna de opening
   const wacht = () => {
-    const bezet = () => !!document.querySelector('ot-verantwoording, #intro:not(.is-weg)');
+    const bezet = () => !!document.querySelector('ot-verantwoording');
     if (!bezet()) {
       requestAnimationFrame(() => requestAnimationFrame(begin));
       return;
