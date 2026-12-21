@@ -54,11 +54,11 @@ const volgHash = (f: () => void) => {
 const usePijlgebedOpen = () => useSyncExternalStore(volgHash, () => window.location.hash === '#vandaag/pijlgebed');
 
 /** Het pijlgebed bidden: een stil, schermvullend venster met alleen het gebed. */
-// Achtergrond (18-12-2026): alleen het Christusicoon in de nis, zonder andere iconen, kaarsen of voorwerpen, zodat niets afleidt
+// Achtergrond (18-12-2026; 21-12-2026 het beeld van de Vandaag-banner, zonder lijst): alleen het Christusicoon in de nis, zonder andere iconen, kaarsen of voorwerpen, zodat niets afleidt
 function PijlgebedBidden({ pijlgebed }: { pijlgebed: string }) {
   return (
     <Laag className="em-laag vm2-bidden" label="Het pijlgebed">
-      <img className="vm2-hoek" src="/images/vandaag/christus-kaarslicht-1086.webp" alt="" width={1086} height={1003} decoding="async" />
+      <img className="vm2-hoek" src="/images/vandaag/christus-nis.webp" alt="" width={756} height={756} decoding="async" />
       <Kop terug="#vandaag" merk slim />
       <div className="vm2-bidden-vlak">
         <h1 className="vm2-bidden-gebed" tabIndex={-1}>{pijlgebed}</h1>
