@@ -7,7 +7,7 @@ import type { KeyboardEvent } from 'react';
 
 const B = 941;
 const H = 1672;
-const LONT = { x: 134, y: 622 }; // onderkant van de vlam, net boven het lontje (gemeten in de gedoofde foto)
+const LONT = { x: 135, y: 636 }; // onderkant van de vlam, net boven het lontje (gemeten in de foto's van 21-12-2026)
 
 export default function KaarsHoek({ aan, steekAan }: { aan: boolean; steekAan: () => void }) {
   const toets = (e: KeyboardEvent) => {
