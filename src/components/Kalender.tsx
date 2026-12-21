@@ -27,6 +27,13 @@ import DonkerKnop from './DonkerKnop';
 // lezingen, vasten, feesten en Paschacyclus. Alle gegevens uit de bestaande kalender, het leesrooster en het Heiligenjaar;
 // elke regel opent het bestaande venster. Op brede schermen staan maand en dag naast elkaar.
 
+// Vastentijden als band in het raster (21-12-2026): de vier grote vasten (Heilige Week hoort bij de Grote Vasten)
+const VASTENTIJDEN = new Set(['Grote Vasten', 'Apostelvasten', 'Dormitionvasten', 'Geboortevasten']);
+const vastentijd = (c?: { vasten: { periode: string | null } }) => {
+  const p = c?.vasten.periode === 'Heilige Week' ? 'Grote Vasten' : c?.vasten.periode;
+  return p && VASTENTIJDEN.has(p) ? p : null;
+};
+
 const TEKEN = { pascha: <KruisTeken />, groot: '✠', ander: '✦' };
 const kleineLetter = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const SOORT_LABEL = { apostel: 'Apostel', evangelie: 'Evangelie', oud: 'Oude Testament' } as const;
@@ -252,7 +259,22 @@ export default function Kalender() {
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
               <span key={d} className="km-weekdag" aria-hidden="true">{WEEKDAGEN_KORT[d]}</span>
             ))}
-            {cellen.map((c) => {
+            {/* De vastentijd als doorlopende band achter de dagen: per week één stuk, afgerond waar de vasten begint of eindigt */}
+            {Array.from({ length: cellen.length / 7 }, (_, r) => {
+              const stukken: { c0: number; c1: number; t: string }[] = [];
+              for (let k = 0; k < 7; k++) {
+                const t = vastentijd(cellen[r * 7 + k]);
+                const laatste = stukken[stukken.length - 1];
+                if (t && laatste && laatste.t === t && laatste.c1 === k - 1) laatste.c1 = k;
+                else if (t) stukken.push({ c0: k, c1: k, t });
+              }
+              return stukken.map(({ c0, c1, t }) => {
+                const begin = vastentijd(cellen[r * 7 + c0 - 1]) !== t && r * 7 + c0 > 0;
+                const eind = vastentijd(cellen[r * 7 + c1 + 1]) !== t && r * 7 + c1 < cellen.length - 1;
+                return <span key={`${r}-${c0}`} className={`km-band${begin ? ' is-begin' : ''}${eind ? ' is-eind' : ''}`} style={{ gridRow: r + 2, gridColumn: `${c0 + 1} / ${c1 + 2}` }} aria-hidden="true" />;
+              });
+            })}
+            {cellen.map((c, i) => {
               const feest = c.feesten[0];
               const isPascha = feest?.soort === 'pascha';
               const groot = !!feest?.groot;
@@ -269,11 +291,13 @@ export default function Kalender() {
                   aria-pressed={c.ymd === geselecteerd.ymd}
                   aria-current={c.isVandaag ? 'date' : undefined}
                   tabIndex={buiten ? -1 : undefined}
+                  style={{ gridRow: Math.floor(i / 7) + 2, gridColumn: (i % 7) + 1 }}
                 >
                   <span className="km-nr">{c.dag}</span>
                   <span className="km-tekens" aria-hidden="true">
                     {!buiten && teken && <span className={`km-teken${isPascha || groot ? ' is-groot' : ''}`}>{teken}</span>}
-                    {!buiten && groep && <VastenSymbool groep={groep} className="km-vastenteken" />}
+                    {/* Binnen een vastentijd zegt de band het al; het druppeltje blijft voor de losse vastendagen */}
+                    {!buiten && groep && !vastentijd(c) && <VastenSymbool groep={groep} className="km-vastenteken" />}
                   </span>
                 </button>
               );
@@ -285,6 +309,7 @@ export default function Kalender() {
               <li><span className="km-teken" aria-hidden="true">{TEKEN.ander}</span> Feest</li>
               <li><span className="km-teken is-groot" aria-hidden="true">{TEKEN.groot}</span> Groot feest</li>
               <li><VastenSymbool groep="olie" className="km-vastenteken" /> Vastendag</li>
+              <li><span className="km-band-staal" aria-hidden="true" /> Vastentijd</li>
             </ul>
             <button type="button" className="km-tekstknop km-legenda-knop" aria-expanded={legendaOpen} onClick={() => setLegendaOpen((o) => !o)}>
               Alle tekens <ChevronDown className={legendaOpen ? 'is-open' : undefined} aria-hidden="true" />

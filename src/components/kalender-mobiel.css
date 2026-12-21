@@ -175,3 +175,18 @@ html.donker .km-cel:not(.is-gekozen):active::before { background: rgba(232, 181,
 html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top .km-dag :is(.km-seizoen, .km-kerkdatum, small) { color: #5d4a38; }
 html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top .km-dag .km-dagtitel { font-size: 22px; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top .km-dag .km-dagtitel { font-size: 22px; }
+
+/* Vastentijd als band (21-12-2026): een heel zachte, iets donkerdere perkamentstrook met goudkleurige haarlijnen achter
+   de dagen van de vier grote vasten, doorlopend van dag tot dag; afgerond waar de vasten begint of eindigt, recht waar
+   hij doorloopt naar de vorige of volgende week. De cellen liggen erboven (z-index 1). */
+.km-raster > .km-cel { z-index: 1; }
+.km-band { align-self: center; height: 32px; margin: 0 -4px; background: rgba(140, 95, 45, .07); box-shadow: inset 0 1px 0 rgba(176, 126, 37, .28), inset 0 -1px 0 rgba(176, 126, 37, .28); pointer-events: none; }
+.km-band.is-begin { margin-left: 4px; border-top-left-radius: 16px; border-bottom-left-radius: 16px; box-shadow: inset 1px 1px 0 rgba(176, 126, 37, .28), inset 0 -1px 0 rgba(176, 126, 37, .28); }
+.km-band.is-eind { margin-right: 4px; border-top-right-radius: 16px; border-bottom-right-radius: 16px; box-shadow: inset -1px 1px 0 rgba(176, 126, 37, .28), inset 0 -1px 0 rgba(176, 126, 37, .28); }
+.km-band.is-begin.is-eind { box-shadow: inset 0 0 0 1px rgba(176, 126, 37, .28); }
+.km-band-staal { display: inline-block; width: 18px; height: 8px; margin-right: 2px; border-radius: 4px; background: rgba(140, 95, 45, .1); box-shadow: inset 0 0 0 1px rgba(176, 126, 37, .4); vertical-align: middle; }
+html.donker .km-band { background: rgba(232, 181, 79, .05); --lijn: rgba(232, 181, 79, .22); box-shadow: inset 0 1px 0 var(--lijn), inset 0 -1px 0 var(--lijn); }
+html.donker .km-band.is-begin { box-shadow: inset 1px 1px 0 var(--lijn), inset 0 -1px 0 var(--lijn); }
+html.donker .km-band.is-eind { box-shadow: inset -1px 1px 0 var(--lijn), inset 0 -1px 0 var(--lijn); }
+html.donker .km-band.is-begin.is-eind { box-shadow: inset 0 0 0 1px var(--lijn); }
+html.donker .km-band-staal { background: rgba(232, 181, 79, .08); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .4); }
