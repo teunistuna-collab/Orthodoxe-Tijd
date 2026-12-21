@@ -3,7 +3,7 @@ import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { addDays, bepaalToon, dagInfo, formatDag, ymd } from '../lib/kalender';
 import { WEEK_INFO } from '../lib/cyclusTeksten';
-import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
+import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, Verdieping } from './MobielLaag';
 import { volgendeVan, vorigeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
@@ -79,7 +79,7 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
             </li>
           ))}
         </ol>
-        <VerdiepingKlap items={VERDIEPING} pad="week" />
+        <Verdieping items={VERDIEPING} pad="week" />
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { JAAR_INFO } from '../lib/cyclusTeksten';
 import { bereikLang } from '../lib/kalender';
-import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, VerdiepingKlap } from './MobielLaag';
+import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, Verdieping } from './MobielLaag';
 import { volgendeVan, vorigeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
 import Leesbediening from './Leesbediening';
@@ -92,7 +92,7 @@ function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; kom
             </a>
           </li>
         </ul>
-        <VerdiepingKlap items={VERDIEPING} pad="jaar" />
+        <Verdieping items={VERDIEPING} pad="jaar" />
       </div>
     </section>
   );

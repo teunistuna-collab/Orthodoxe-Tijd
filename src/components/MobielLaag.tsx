@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
 import { SLUITDUUR, grijpTerug, losLaten, rustig } from '../lib/sluiten';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
@@ -14,26 +14,22 @@ import './adem-mobiel.css';
 // Gedeelde onderdelen van de mobiele weergaven volgens de mock-ups (Adem, Etmaal): sierlijn, schermvullende laag en
 // kopbalk met "Terug". Opmaak: adem-mobiel.css (.am-…).
 
-// Verdieping als één regel die openklapt (Etmaal, Week, Jaar): het overzicht houdt zo minder knoppen over
-// (review "niet als een opgave", 11-12-2026). Opmaak: etmaal-mobiel.css .em-verdieping.
-export function VerdiepingKlap({ items, pad }: { items: { key: string; titel: string }[]; pad: string }) {
+// Verdieping (Etmaal, Week, Jaar): een eigen kopje met een open lijst, zoals Etmaal sinds 17-12-2026 (21-12-2026).
+export function Verdieping({ items, pad }: { items: { key: string; titel: string }[]; pad: string }) {
   return (
-    <details className="em-verdieping">
-      <summary>
-        <span>Verdieping</span>
-        <ChevronDown className="am-pijl" aria-hidden="true" />
-      </summary>
-      <ul className="em-lijst">
+    <section>
+      <h2 className="am-label em-kop">Verdieping</h2>
+      <ul className="em-lijst cy-lijst">
         {items.map(({ key, titel }) => (
           <li key={key}>
             <a href={`#${pad}/lees/${key}`}>
-              <span>{titel}</span>
+              <span className="cy-tekst"><b>{titel}</b></span>
               <ChevronRight className="am-pijl" aria-hidden="true" />
             </a>
           </li>
         ))}
       </ul>
-    </details>
+    </section>
   );
 }
 

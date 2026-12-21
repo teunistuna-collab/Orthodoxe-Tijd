@@ -171,21 +171,9 @@ html.donker :is(.em-lijst a, .em-nu, .em-kaart)::before { background: rgba(232, 
 .cy-kruis svg { width: 100%; height: 100%; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cy-nu { color: #e8b54f !important; }
 
-/* Etmaal, Week en Jaar: Verdieping als één regel die openklapt (MobielLaag.tsx VerdiepingKlap) */
-.em-verdieping { --em-lijn: rgba(185, 148, 85, .45); margin-top: 24px; border-top: 1px solid var(--em-lijn); border-bottom: 1px solid var(--em-lijn); }
-html.donker .em-verdieping { --em-lijn: rgba(232, 181, 79, .3); }
-.em-verdieping > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 8px 0 16px; border-radius: 4px; list-style: none; cursor: pointer; font-family: var(--font-lees); font-size: 17px; color: var(--inkt); }
-.em-verdieping > summary::-webkit-details-marker { display: none; }
-.em-verdieping > summary svg { transition: transform .2s cubic-bezier(.32, .72, 0, 1); }
-.em-verdieping[open] > summary svg { transform: rotate(180deg); }
-.em-verdieping > summary:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
-.em-verdieping > .em-lijst li:last-child { border-bottom: 0; }
-#top#top#top#top#top#top#top#top#top .em-verdieping .em-lijst a { padding-left: 32px; }
 /* Geen kaart meer die over de banner valt: het eerste kopje begint op het perkament */
 /* (padding, geen marge op het kopje: die zou door het perkament heen vallen en het kopje op de banner zetten) */
 #top#top#top#top#top#top#top#top#top#top#top :is(#etmaal, #gebedsuren, #week, #jaar, #liturgie) > .em-papier { padding-top: 56px; }
-.em-verdieping > summary > span { flex: 1; }
-#top#top#top#top#top#top#top#top#top#top .em-verdieping > summary { display: flex; width: 100%; } /* tegen een algemene summary-regel in */
 
 /* Liturgie (11-12-2026, spec 2026-12-11-liturgie-design.md): ruimte boven de groepskoppen */
 #top#top#top#top#top#top #liturgie section > .em-kop { margin-top: 32px !important; }
