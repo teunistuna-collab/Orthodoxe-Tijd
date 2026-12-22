@@ -30,9 +30,9 @@ const twee = kort([
 assert.deepEqual(twee.map(([t]) => t), ['Lezingen van de dag', 'Lezingen voor H. Gregorius', 'Lezingen voor H. Vladimir']);
 assert.deepEqual(kort([{ ref: 'Philippians 2:5-11', tag: 'Epistle, Theotokos' }, { ref: 'Luke 10:38-42', tag: 'Gospel, Theotokos' }]).map(([t]) => t), ['Lezingen voor de Moeder Gods']);
 
-// Dienstlezingen horen bij de dag, met hun eigen type
+// Dienstlezingen horen bij de dag, met hun eigen type; het Mettenevangelie van een feest zonder eigen groep sluit aan (14-12-2026)
 const dienst = groepeerLezingen([{ ref: 'John 10:9-16', tag: 'Matins Gospel' }, { ref: 'Isaiah 1:1-20', tag: '(6th Hour)' }, { ref: 'Hebrews 1:1-12', tag: 'Royal Hours � 1st Hour' }]);
 assert.equal(dienst.length, 1);
-assert.deepEqual(dienst[0].lezingen.map((l) => l.type), ['Evangelie van de Metten', '6e Uur · Lezing uit het Oude Testament', 'Koninklijke Uren, 1e Uur · Apostellezing']);
+assert.deepEqual(dienst[0].lezingen.map((l) => l.type), ['6e Uur · Lezing uit het Oude Testament', 'Koninklijke Uren, 1e Uur · Apostellezing', 'Evangelie van de Metten']);
 
 console.log('lezinggroepen: alles klopt');

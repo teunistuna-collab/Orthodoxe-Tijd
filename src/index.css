@@ -2591,7 +2591,7 @@ html.donker { --perkament-beeld: url('/images/ui/perkament-donker.webp'); }
 
 /* Onbekende link (21-12-2026): een korte melding bovenaan, op perkament; sluit met de knop */
 .niet-gevonden { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; z-index: 90; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); padding: 8px 8px 8px 16px; border: 1px solid rgba(176, 126, 37, .6); border-radius: 8px; background: #f6ead0; box-shadow: 0 4px 14px rgba(40, 20, 6, .3); font-family: var(--font-lees); font-size: 16px; color: #2b1d12; translate: -50% 0; animation: niet-gevonden-in .35s var(--ease); }
-.niet-gevonden button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font: inherit; font-weight: 600; color: #6b4512; cursor: pointer; }
+.niet-gevonden button { min-height: 48px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font: inherit; font-weight: 600; color: #6b4512; cursor: pointer; }
 .niet-gevonden button:focus-visible { outline: 3px solid #6b4512; outline-offset: 0; }
 html.donker .niet-gevonden { border-color: rgba(214, 163, 64, .55); background: #2a1f17; color: #efe4cc; }
 html.donker .niet-gevonden button { color: #e8b54f; }

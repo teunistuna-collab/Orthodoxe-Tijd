@@ -173,7 +173,7 @@ assert.equal(tekstBeschikbaar({ soort: 'kathisma', nr: 17 }), 'ja');
 assert.equal(tekstBeschikbaar({ soort: 'kathisma', nr: 4 }), 'deels');
 assert.equal(tekstBeschikbaar({ soort: 'kathisma', nr: 1 }), 'deels'); // Psalm 3 heeft tekst (Hexapsalm, 21-11-2026)
 assert.equal(tekstBeschikbaar({ soort: 'kathisma', nr: 2 }), 'deels'); // Psalm 16 heeft tekst (28-11-2026)
-assert.equal(tekstBeschikbaar({ soort: 'kathisma', nr: 3 }), 'nee'); // Psalm 17–23: nog geen tekst
+assert.equal(tekstBeschikbaar({ soort: 'kathisma', nr: 3 }), 'deels'); // Psalm 22 en 23 hebben tekst (12-12-2026)
 assert.equal(tekstBeschikbaar({ soort: 'deel', nr: 1, deel: 1 }), 'deels'); // eerste stasis met Psalm 3
 assert.equal(tekstBeschikbaar({ soort: 'deel', nr: 2, deel: 1 }), 'nee');
 assert.equal(tekstBeschikbaar({ soort: 'polyeleos' }), 'nee');

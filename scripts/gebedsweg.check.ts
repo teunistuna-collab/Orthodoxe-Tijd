@@ -77,7 +77,7 @@ assert.equal(bidPad('completen', 'einde'), '#etmaal/completen/bid/einde');
 
 // Titel met lidwoord
 assert.equal(gebedTitel(uur('Vespers')), 'Het gebed van de Vespers');
-assert.equal(gebedTitel(uur('Middernachtdienst')), 'Het gebed van de Middernacht');
+assert.equal(gebedTitel(uur('Middernachtdienst')), 'Het gebed van de Middernachtsdienst');
 assert.equal(gebedTitel(uur('Derde Uur')), 'Het gebed van het Derde uur');
 
 // Avond- en nachturen

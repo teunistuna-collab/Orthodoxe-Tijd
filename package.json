@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "check": "node scripts/check-alles.mjs",
+    "check:beelden": "node scripts/beelden.check.mjs",
     "preview": "vite preview",
     "check:leesrooster": "node scripts/leesrooster.check.mjs",
     "check:leefvandaag": "esbuild scripts/leefvandaag.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/leefvandaag.check.mjs --log-level=warning && node node_modules/.cache/leefvandaag.check.mjs",
