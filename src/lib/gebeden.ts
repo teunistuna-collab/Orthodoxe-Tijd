@@ -57,6 +57,7 @@ Onze Vader in de hemelen,
 laat uw naam geheiligd worden,
 laat uw koninkrijk komen,
 laat uw wil geschieden, zoals in de hemel, zo ook op aarde.
+
 Geef ons vandaag het brood dat wij nodig hebben,
 en vergeef ons onze schulden, zoals ook wij vergeven wie ons iets schuldig zijn,
 en leid ons niet in beproeving,
@@ -78,6 +79,7 @@ nu en altijd, en in de eeuwen der eeuwen. Amen.`,
 laat uw naam geheiligd worden,
 laat uw koninkrijk komen,
 laat uw wil geschieden, zoals in de hemel, zo ook op aarde.
+
 Geef ons vandaag het brood dat wij nodig hebben,
 en vergeef ons onze schulden, zoals ook wij vergeven wie ons iets schuldig zijn,
 en leid ons niet in beproeving,
@@ -101,29 +103,35 @@ maar verlos ons van de kwade. Amen.`,
     tekst: `Ik geloof in één God, Vader, Alheerser,
 Schepper van hemel en aarde,
 van al het zichtbare en onzichtbare.
+
 En in één Heer, Jezus Christus,
 de eniggeboren Zoon van God,
 geboren uit de Vader vóór alle eeuwen.
 Licht uit Licht, ware God uit de ware God,
 geboren, niet geschapen, één in wezen met de Vader;
 en door wie alles geworden is.
+
 Die om ons mensen en om onze redding
 uit de hemel is neergedaald
 en vlees heeft aangenomen door de heilige Geest
 uit de maagd Maria, en mens geworden is.
+
 Die voor ons onder Pontius Pilatus gekruisigd is,
 geleden heeft en begraven is,
 die opgestaan is op de derde dag, zoals in de Schriften staat,
 die opgestegen is naar de hemelen,
 en zetelt aan de rechterhand van de Vader.
+
 Die zal wederkomen in glorie,
 om levenden en doden te oordelen,
 en aan wiens koninkrijk geen einde zal zijn.
+
 En in de heilige Geest, Heer en Levendmaker,
 die uitgaat van de Vader;
 die aanbeden en verheerlijkt wordt
 samen met de Vader en de Zoon;
 die door de profeten gesproken heeft.
+
 In één heilige, katholieke en apostolische Kerk;
 Ik belijd één doop tot vergeving van zonden;
 Ik verwacht de opstanding van de doden,
