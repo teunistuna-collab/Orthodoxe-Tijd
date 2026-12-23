@@ -1,3 +1,4 @@
+import { hashNu, zetStil } from './lib/adres';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { OPEN_DIENST_EVENT, OPEN_POPUP_EVENT, type OpenPopupDetail } from './lib/events';
@@ -107,22 +108,24 @@ function leesMode(): Mode {
 
 const UITLEG_KEY = 'orthodoxe-kalender-uitleg-gezien';
 
-const STANDAARD_TITEL = document.title;
+const STANDAARD_TITEL = 'Orthodoxe Tijd — Gebed, Kalender, Heiligen, Vasten & Pascha';
+// Het adres waarmee de app openging houdt de titel uit zijn eigen HTML (scripts/paginas.ts); die lezen zoekmachines
+const BEGIN = { adres: hashNu(), titel: document.title };
 
 const PAGINAS = ['vandaag', 'kalender', 'adem', 'etmaal', 'week', 'jaar', 'pascha', 'geboorte', 'gebeden', 'vasten', 'heiligen', 'feesten', 'psalmen', 'bronnen', 'instellingen', 'meer', 'cycli', 'bidden', 'boeken', 'woordenlijst', 'gedachtenis', 'gebedsregel', 'communie', 'liturgie'];
 
 // "#psalmen/50" hoort bij de pagina "psalmen" (de Psalmenpagina opent zelf Psalm 50).
 function paginaUitHash(): string | null {
-  // #ontdek is de naam die mensen zien; de pagina heet intern cycli
-  if (/^#ontdek(\/|$)/.test(window.location.hash)) history.replaceState(null, '', window.location.hash.replace('#ontdek', '#cycli'));
-  const id = decodeURIComponent(window.location.hash.slice(1)).split('/')[0];
+  const id = decodeURIComponent(hashNu().slice(1)).split('/')[0];
   // Bidden (#bidden), Ontdek (#cycli) en Verdieping (#meer) horen bij de mobiele onderbalk; op het web staat alles al in de kopbalk.
   if ((id === 'meer' || id === 'cycli' || id === 'bidden' || id === 'boeken' || id === 'woordenlijst' || id === 'gedachtenis' || id === 'gebedsregel' || id === 'communie' || id === 'liturgie') && window.matchMedia('(min-width: 768px)').matches) return null;
   return PAGINAS.includes(id) ? id : null;
 }
 
 // De uitleg over oud/nieuw verschijnt alleen bij een eerste bezoek: nog geen uitleg gezien en nog geen kalender gekozen.
+// Alleen op Vandaag: wie via een zoekmachine of gedeelde link op een psalm binnenkomt, leest meteen die psalm (23-12-2026).
 function moetUitlegTonen(): boolean {
+  if (hashNu() !== '#vandaag') return false;
   try {
     return localStorage.getItem(UITLEG_KEY) === null && localStorage.getItem(MODE_KEY) === null;
   } catch {
@@ -217,11 +220,11 @@ export default function App() {
     history.scrollRestoration = 'manual';
     // Een onbekend anker (#bestaatniet) of een leeg anker: naar Vandaag; het adres wordt dan ook #vandaag.
     const herstelAnker = () => {
-      if (window.location.hash && !paginaUitHash()) {
-        const id = decodeURIComponent(window.location.hash.slice(1)).split('/')[0];
+      if (hashNu() && !paginaUitHash()) {
+        const id = decodeURIComponent(hashNu().slice(1)).split('/')[0];
         // Echt onbekend, niet: leeg, de overslaglink #inhoud, of een pagina die alleen op mobiel bestaat (web: null)
         if (id && id !== 'inhoud' && !PAGINAS.includes(id)) setNietGevonden(true);
-        history.replaceState(history.state, '', '#vandaag');
+        zetStil('#vandaag');
       }
     };
     herstelAnker();
@@ -271,7 +274,7 @@ export default function App() {
       if (!doel || !PAGINAS.includes(doel.split('/')[0])) return;
       e.preventDefault();
       // Zelfde adres: naar boven. Binnen een pagina (#psalmen/50 → #psalmen) wel het adres wisselen.
-      if (doel === window.location.hash.slice(1)) window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (doel === hashNu().slice(1)) window.scrollTo({ top: 0, behavior: 'smooth' });
       else gaNaar(doel);
     };
     window.addEventListener('hashchange', opHash);
@@ -284,7 +287,7 @@ export default function App() {
   // Deeplink (bijvoorbeeld gedeeld vanuit de dag-pop-up): #kalender/2026-09-26 opent die dag.
   useEffect(() => {
     const opDag = () => {
-      const m = /^#kalender\/(\d{4}-\d{2}-\d{2})$/.exec(window.location.hash);
+      const m = /^#kalender\/(\d{4}-\d{2}-\d{2})$/.exec(hashNu());
       if (m) setDagOpen(m[1]);
     };
     opDag();
@@ -308,7 +311,12 @@ export default function App() {
 
   // De tabtitel volgt de pagina (handig bij delen, bladwijzers en voor schermlezers).
   useEffect(() => {
-    document.title = pagina === 'vandaag' ? STANDAARD_TITEL : `${pagina === 'meer' ? 'Meer' : pagina === 'cycli' ? 'Ontdek' : pagina === 'gebedsregel' ? 'Mijn gebedsritme' : hoofdletter(pagina)} — Orthodoxe Tijd`;
+    const zet = () => {
+      document.title = hashNu() === BEGIN.adres && BEGIN.titel !== STANDAARD_TITEL ? BEGIN.titel : pagina === 'vandaag' ? STANDAARD_TITEL : `${pagina === 'meer' ? 'Meer' : pagina === 'cycli' ? 'Ontdek' : pagina === 'gebedsregel' ? 'Mijn gebedsritme' : hoofdletter(pagina)} — Orthodoxe Tijd`;
+    };
+    zet();
+    window.addEventListener('hashchange', zet);
+    return () => window.removeEventListener('hashchange', zet);
   }, [pagina]);
 
   // Leesrooster: het huidige en het volgende kerkjaar meteen, andere jaren pas als je er een datum uit opent.

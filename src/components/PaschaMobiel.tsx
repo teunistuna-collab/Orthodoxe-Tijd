@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useLayoutEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -69,7 +70,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#pascha\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#pascha\/(.+)$/)?.[1] ?? '');
 
 function Banner({ beeld, children, className = '' }: { beeld: ReturnType<typeof bannerVoor>; children?: ReactNode; className?: string }) {
   return (

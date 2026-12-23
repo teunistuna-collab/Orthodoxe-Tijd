@@ -1,3 +1,4 @@
+import { naarAdres } from '../lib/adres';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { bladerKlik } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
@@ -34,7 +35,7 @@ import './gebedsweg.css';
 
 /** Vervangt het adres (geen extra stap in de geschiedenis), bijvoorbeeld van een oud of onbekend adres naar het begin. */
 export function Doorsturen({ adres }: { adres: string }) {
-  useEffect(() => window.location.replace(adres), [adres]);
+  useEffect(() => naarAdres(adres, true), [adres]);
   return null;
 }
 

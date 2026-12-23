@@ -128,8 +128,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(verzoek)
         .then((antwoord) => {
-          const kopie = antwoord.clone();
-          event.waitUntil(bewaar(APP, '/', kopie));
+          // Elke pagina heeft eigen HTML (scripts/paginas.ts); zonder verbinding volstaat die van de startpagina
+          if (url.pathname === '/') event.waitUntil(bewaar(APP, '/', antwoord.clone()));
           return antwoord;
         })
         .catch(async () => (await caches.match('/')) || new Response(MELDING, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })),

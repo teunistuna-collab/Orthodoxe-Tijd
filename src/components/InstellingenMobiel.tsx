@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { Bell, BookOpen, CalendarDays, Check, ChevronRight, Clock, Info, Lock, Sun } from 'lucide-react';
 import { KALENDER_KEUZES } from '../lib/kalender';
@@ -61,7 +62,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#instellingen\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#instellingen\/(.+)$/)?.[1] ?? '');
 
 function Regel({ href, symbool, titel, onder, waarde, slot }: { href?: string; symbool: ReactNode; titel: string; onder?: string; waarde?: string; slot?: boolean }) {
   const inhoud = (

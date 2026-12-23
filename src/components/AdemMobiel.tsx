@@ -1,3 +1,4 @@
+import { hashNu, naarAdres } from '../lib/adres';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { BookOpen, Check, ChevronRight, Heart } from 'lucide-react';
 import { ADEM_INLEIDING, ADEM_POPUPS } from '../lib/cyclusTeksten';
@@ -48,7 +49,7 @@ const volgHash = (f: () => void) => {
   return () => window.removeEventListener('hashchange', f);
 };
 /** Het deel na "#adem/" ("bidden/kortst", "lees/wat", "vormen"), of '' op de beginweergave. */
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#adem\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#adem\/(.+)$/)?.[1] ?? '');
 
 /** Het gebed regel voor regel, afgebroken na elke komma (zoals in de mock-up). */
 export function Gebedsregels({ tekst }: { tekst: string }) {
@@ -254,9 +255,9 @@ function Vormen({ huidig, vormen }: { huidig: string; vormen: Vorm[] }) {
     // Kwam je uit het gebed, dan eerst terug naar dat gebed en het daar vervangen: zo staat er één gebed in de
     // geschiedenis en brengt Terug je daarna naar de gebedshoek
     if (vorigeAdres().startsWith('#adem/bidden')) {
-      window.addEventListener('hashchange', () => window.location.replace(doel), { once: true });
+      window.addEventListener('hashchange', () => naarAdres(doel, true), { once: true });
       window.history.back();
-    } else window.location.replace(doel);
+    } else naarAdres(doel, true);
   };
   return (
     <Laag className="am-lees am-vormen" label="Kies een gebedsvorm">

@@ -1,3 +1,4 @@
+import { hashNu, naarAdres } from '../lib/adres';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, ChevronUp, X } from 'lucide-react';
 import { GEBEDEN, type Gebed } from '../lib/gebeden';
@@ -27,7 +28,7 @@ type Bid = { moment: Moment | 'kort'; stap: number };
 const KEER: Record<number, string> = { 1: 'Eenmaal', 3: 'Driemaal' };
 
 const leesBid = (): Bid | null => {
-  const m = window.location.hash.match(/^#gebedsregel\/(ochtend|avond|kort)(?:\/(\d+))?$/);
+  const m = hashNu().match(/^#gebedsregel\/(ochtend|avond|kort)(?:\/(\d+))?$/);
   return m ? { moment: m[1] as Bid['moment'], stap: Math.max(1, Number(m[2] ?? 1)) } : null;
 };
 
@@ -210,7 +211,7 @@ export default function Gebedsregel() {
   // Een moment zonder gebeden heeft geen gebedsscherm: terug naar het samenstellen
   const leeg = bid && bid.moment !== 'kort' && !regel[bid.moment].length;
   useEffect(() => {
-    if (leeg) window.location.replace('#gebedsregel');
+    if (leeg) naarAdres('#gebedsregel', true);
   }, [leeg]);
 
   return (

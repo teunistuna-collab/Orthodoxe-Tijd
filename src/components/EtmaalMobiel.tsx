@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -59,7 +60,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#etmaal\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#etmaal\/(.+)$/)?.[1] ?? '');
 
 /** De vier blokken met de diensten (opzet Bidden met de Vroege Kerk, 17-12-2026), op Bidden: een tik opent het gebed.
  *  Het Ochtend- en Avondgebed staan als korter alternatief bij de Metten en de Vespers. */

@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { ChevronRight, Search, X } from 'lucide-react';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR, type Gebed } from '../lib/gebeden';
@@ -46,7 +47,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#gebeden\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#gebeden\/(.+)$/)?.[1] ?? '');
 
 function Regel({ href, symbool, titel, onder }: { href: string; symbool: ReactNode; titel: string; onder?: string }) {
   return (

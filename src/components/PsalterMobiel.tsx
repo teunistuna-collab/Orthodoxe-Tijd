@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
@@ -42,7 +43,7 @@ function useInschuif() {
   const ref = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     const van = vorigeAdres();
-    const d = Math.sign(diepte(window.location.hash) - diepte(van));
+    const d = Math.sign(diepte(hashNu()) - diepte(van));
     if (!ref.current || !d || !van.startsWith('#psalmen') || LEZER.test(van)) return;
     ref.current.animate(rustig() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${24 * d}px)` }, { opacity: 1, transform: 'none' }], { duration: rustig() ? 150 : d > 0 ? 280 : 180, easing: ZACHT });
   }, []);

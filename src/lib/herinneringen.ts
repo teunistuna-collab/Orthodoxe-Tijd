@@ -1,3 +1,4 @@
+import { naarAdres } from './adres';
 import { useEffect, useSyncExternalStore } from 'react';
 import type { Mode } from './kalender';
 import { huidigeGebedstijden, useGebedstijden } from './gebedstijden';
@@ -147,7 +148,7 @@ export async function toon(m: Pick<Melding, 'id' | 'titel' | 'tekst' | 'url'>) {
   const n = new Notification(m.titel, opties);
   n.onclick = () => {
     window.focus();
-    window.location.hash = m.url;
+    naarAdres(m.url);
     n.close();
   };
 }
@@ -194,7 +195,7 @@ export function useHerinneringPlanner(mode: Mode) {
     document.addEventListener('visibilitychange', tik);
     const opBericht = (e: MessageEvent) => {
       const url: unknown = e.data?.type === 'herinnering-open' ? e.data.url : null;
-      if (typeof url === 'string' && url.startsWith('#')) window.location.hash = url;
+      if (typeof url === 'string' && url.startsWith('#')) naarAdres(url);
     };
     navigator.serviceWorker?.addEventListener('message', opBericht);
     return () => {

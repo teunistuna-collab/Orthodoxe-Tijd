@@ -1,16 +1,54 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/vandaag",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cycli",
+      "destination": "/ontdek",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/vandaag/:rest*",
+      "destination": "/"
+    },
+    {
+      "source": "/:pagina(kalender|adem|etmaal|week|jaar|pascha|geboorte|gebeden|vasten|heiligen|feesten|psalmen|bronnen|instellingen|meer|ontdek|bidden|boeken|woordenlijst|gedachtenis|gebedsregel|communie|liturgie)/:rest*",
+      "destination": "/:pagina"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
       ]
     }
   ]

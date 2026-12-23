@@ -1,8 +1,9 @@
 // Naar een andere pagina (#vasten, #psalmen, …) zonder dat de browser eerst naar het element met die id springt;
 // App.tsx wisselt dan de pagina en zet de onthouden scrollpositie terug.
+import { duwAdres } from './adres';
+
 export function gaNaar(pagina: string) {
-  history.pushState(null, '', `#${pagina}`);
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  duwAdres(pagina);
 }
 
 // Richting van een paginawissel (App.tsx speelt hem als overgang, 11-12-2026): Terug op een pagina en de terugknop van de
@@ -16,7 +17,7 @@ export const netTerug = () => performance.now() - terugOp < 600;
 /** De tabs in de onderbalk: daartussen wisselen gaat meteen, zonder overgang (zoals in iOS). */
 export const TAB_PAGINAS = ['vandaag', 'kalender', 'bidden', 'cycli', 'meer'];
 
-// De vijf tabs van de app-mapping (mobile/docs/APP-MAPPING.md): Vandaag · Kalender · Bidden · Ontdek · Meer.
+// De vijf tabs van de app-mapping (docs/APP-MAPPING.md): Vandaag · Kalender · Bidden · Ontdek · Meer.
 // Adem en Etmaal horen bij Bidden én Ontdek; ze blijven bij de groep waarvandaan je kwam (standaard Ontdek).
 export type Groep = 'bidden' | 'ontdek';
 export const BIDDEN_PAGINAS = ['bidden', 'gebeden', 'psalmen', 'gedachtenis', 'gebedsregel', 'communie'];

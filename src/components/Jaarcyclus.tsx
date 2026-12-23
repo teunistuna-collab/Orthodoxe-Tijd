@@ -15,89 +15,10 @@ import { usePaginaOpen } from '../lib/paginaOpen';
 import { useMobiel } from '../lib/desktop';
 import JaarMobiel from './JaarMobiel';
 import { PERIODS, huidigeTijd, type PeriodKey } from '../lib/jaartijd';
+import { PASCHALE_NOOT, PERIOD_POPUPS, VOORFEEST_NOOT } from '../lib/weekJaarTeksten';
 import './Vandaag.css';
 
 type InfoKey = 'wat' | 'jaarcyclus' | 'betekenis' | 'praktisch';
-
-type PopupContent = {
-  title: string;
-  subtitle?: string;
-  paragraphs: string[];
-  highlight?: string;
-};
-
-// Gedeelde tekst over voorfeest/feest/nafeest, van toepassing op de vaste grote feesten (bron: docx).
-const VOORFEEST_NOOT =
-  'De Kerk beleeft een groot feest vaak niet als één geïsoleerde dag. Belangrijke feesten kunnen liturgisch worden voorbereid door een voorfeest en vervolgens nog enige tijd worden voortgezet in een nafeest. Daardoor krijgt de gelovige tijd om het gevierde mysterie te ontvangen, te bezingen en opnieuw te overwegen.';
-
-// Gedeelde notitie: deze periode behoort tot de beweeglijke Paschacyclus, niet tot de vaste jaarcyclus (bron: docx).
-const PASCHALE_NOOT =
-  'Deze periode behoort tot de beweeglijke Paschacyclus, waarvan de data verschuiven met de datum van het heilige Pascha — en dus niet tot de vaste jaarcyclus. Niet al deze perioden behoren uitsluitend tot de vaste jaarcyclus: de Grote Vasten en het begin van de Apostelvasten zijn afhankelijk van de Paschacyclus.';
-
-// Inhoud rechtstreeks gebaseerd op "De orthodoxe jaarcyclus.docx".
-const PERIOD_POPUPS: Record<PeriodKey, PopupContent> = {
-  kersttijd: {
-    title: 'Kersttijd',
-    subtitle: 'Vaste jaarcyclus',
-    highlight: '8 september · 14 september · 21 november · 25 december',
-    paragraphs: [
-      '8 september — Geboorte van de Moeder Gods.',
-      '14 september — Verheffing van het kostbare en levenschenkende Kruis.',
-      '21 november — Intocht van de Moeder Gods in de Tempel.',
-      '25 december — Geboorte van onze Heer Jezus Christus.',
-      'De Orthodoxe Kerk kent vier grote vastenperioden: de Grote Vasten, de Apostelvasten, de vasten vóór de Geboorte van Christus en de vasten vóór de Ontslapenis van de Moeder Gods.',
-      VOORFEEST_NOOT,
-    ],
-  },
-  openbaringstijd: {
-    title: 'Openbaringstijd',
-    subtitle: 'Vaste jaarcyclus',
-    highlight: '6 januari · 2 februari · 25 maart',
-    paragraphs: [
-      '6 januari — Theofanie: de Doop van de Heer.',
-      '2 februari — Ontmoeting van de Heer in de Tempel.',
-      '25 maart — Verkondiging aan de Moeder Gods.',
-      VOORFEEST_NOOT,
-    ],
-  },
-  vastentijd: {
-    title: 'Vastentijd',
-    subtitle: 'Paschacyclus — beweeglijk',
-    paragraphs: [
-      'De Orthodoxe Kerk kent vier grote vastenperioden: de Grote Vasten, de Apostelvasten, de vasten vóór de Geboorte van Christus en de vasten vóór de Ontslapenis van de Moeder Gods. Daarnaast kent de Kerk vaste vastendagen en gewoonlijk de wekelijkse vasten op woensdag en vrijdag, met liturgische uitzonderingen en plaatselijke verschillen.',
-      PASCHALE_NOOT,
-    ],
-  },
-  passietijd: {
-    title: 'Passietijd',
-    subtitle: 'Paschacyclus — beweeglijk',
-    highlight: 'Palmzondag — Intocht van de Heer in Jeruzalem (beweeglijk)',
-    paragraphs: [
-      'Sommige van de Twaalf Grote Feesten behoren tot de vaste kalender, terwijl Palmzondag, Hemelvaart en Pinksteren door Pascha worden bepaald. Het heilige Pascha zelf staat boven deze twaalf als het Feest der feesten.',
-      PASCHALE_NOOT,
-    ],
-  },
-  paschatijd: {
-    title: 'Paschatijd',
-    subtitle: 'Paschacyclus — beweeglijk',
-    highlight: 'Hemelvaart van de Heer — beweeglijk',
-    paragraphs: [
-      'Het heilige Pascha zelf staat boven de Twaalf Grote Feesten als het Feest der feesten. De volledige, beweeglijke Paschacyclus — met onder meer de Grote Vasten, de Heilige Week en Hemelvaart — vind je op de Paschapagina.',
-      PASCHALE_NOOT,
-    ],
-  },
-  pinkstertijd: {
-    title: 'Pinkstertijd',
-    subtitle: 'Paschacyclus — beweeglijk',
-    highlight: 'Pinksteren — neerdaling van de Heilige Geest (beweeglijk)',
-    paragraphs: [
-      'Pinksteren, de neerdaling van de Heilige Geest, wordt door Pascha bepaald en behoort daarmee tot de beweeglijke Paschacyclus.',
-      PASCHALE_NOOT,
-    ],
-  },
-};
-
-
 
 const INFO_CARDS: Array<{ key: InfoKey; title: string; intro: string }> = [
   { key: 'wat', title: 'Wat is het kerkelijk jaar?', intro: 'Het kerkelijk jaar is de heilige tijd waarin de Kerk het leven van Christus herleeft, van Zijn Geboorte tot Zijn Verrijzenis.' },

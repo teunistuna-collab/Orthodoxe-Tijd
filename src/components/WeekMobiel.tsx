@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -38,7 +39,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#week\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#week\/(.+)$/)?.[1] ?? '');
 
 function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; vandaagKey: WeekDag }) {
   const app = useApp();

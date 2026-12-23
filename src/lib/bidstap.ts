@@ -1,3 +1,4 @@
+import { naarAdres } from './adres';
 import { useEffect, type MouseEvent } from 'react';
 import { rustig } from './sluiten';
 import { vorigeAdres } from './vorigAdres';
@@ -44,5 +45,5 @@ export const sluitNaar = (terug: string) => (e: MouseEvent<Element>) => {
     window.setTimeout(() => spook.remove(), UIT + 20);
   }
   if (vorigeAdres() === terug || vanTerug === terug) window.history.back();
-  else window.location.replace(terug);
+  else naarAdres(terug, true);
 };

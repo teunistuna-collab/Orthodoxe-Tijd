@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, ChevronRight, Moon, Search, Sun, X } from 'lucide-react';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR, type Gebed } from '../lib/gebeden';
@@ -107,7 +108,7 @@ export default function Gebeden() {
   // Deeplink (bijvoorbeeld gedeeld vanuit de pop-up): #gebeden/<id> opent dat gebed.
   useEffect(() => {
     const opHash = () => {
-      const g = GEBEDEN_ZICHTBAAR && GEBEDEN.find((x) => window.location.hash === `#gebeden/${x.id}`);
+      const g = GEBEDEN_ZICHTBAAR && GEBEDEN.find((x) => hashNu() === `#gebeden/${x.id}`);
       if (g) setPopupGebed(g);
     };
     opHash();

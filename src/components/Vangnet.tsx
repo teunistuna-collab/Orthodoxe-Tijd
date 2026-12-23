@@ -1,3 +1,4 @@
+import { naarAdres } from '../lib/adres';
 import { Component, type ReactNode } from 'react';
 
 // Vangnet voor de hele app: een onverwachte fout in één pagina (bijvoorbeeld een oude of verkeerde link) geeft geen
@@ -24,7 +25,7 @@ export default class Vangnet extends Component<{ children: ReactNode }, { fout: 
           <button
             type="button"
             onClick={() => {
-              window.location.hash = '#vandaag';
+              naarAdres('#vandaag');
               window.location.reload();
             }}
             style={{ minHeight: 48, padding: '0 24px', border: '1px solid #241710', borderRadius: 4, background: '#3a2818', color: '#f3d48e', fontFamily: 'inherit', fontSize: 19, cursor: 'pointer' }}

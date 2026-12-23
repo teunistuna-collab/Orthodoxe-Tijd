@@ -1,3 +1,4 @@
+import { hashNu, naarAdres, zetStil } from '../lib/adres';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useVeegBlader } from '../lib/bladeren';
 import { OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
@@ -149,7 +150,7 @@ export default function Vasten() {
     const opPopup = (event: Event) => {
       const { pagina, sleutel } = (event as CustomEvent<OpenPopupDetail>).detail;
       if (pagina !== 'vasten') return;
-      if (mobiel) window.location.hash = `#vasten/${sleutel}`;
+      if (mobiel) naarAdres(`#vasten/${sleutel}`);
       else setGeselecteerdeDag(sleutel);
     };
     window.addEventListener(OPEN_POPUP_EVENT, opPopup);
@@ -186,7 +187,7 @@ export default function Vasten() {
   const regelRef = useRef<HTMLDivElement>(null);
   // Een herinnering (Instellingen) of de Vandaag-kaart opent #vasten/<datum>: mobiel toont die dag met het eten open,
   // desktop het bestaande dagvenster. Bladeren door de dagen zet het adres zelf bij (zonder het eten te openen).
-  const hash = useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash));
+  const hash = useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()));
   const hashDag = hash.match(/^#vasten\/(\d{4}-\d{2}-\d{2})$/)?.[1] ?? '';
   const hashOngeldig = !!hashDag && ymd(parseYmd(hashDag)) !== hashDag;
   const [gezienHashDag, setGezienHashDag] = useState('');
@@ -202,7 +203,7 @@ export default function Vasten() {
     setVerschuiving(v);
     setGestapt(true);
     setGezienHashDag(nieuw);
-    window.history.replaceState(null, '', nieuw ? `#vasten/${nieuw}` : '#vasten');
+    zetStil(nieuw ? `#vasten/${nieuw}` : '#vasten', null);
   };
   // Vegen over de dag om naar de vorige of volgende te gaan (lib/bladeren.ts): de dag volgt de vinger en glijdt weg, de nieuwe
   // schuift in vanuit dezelfde kant (10-12-2026)

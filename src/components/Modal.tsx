@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useSwipe } from '../lib/swipe';
@@ -89,7 +90,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   });
   useEffect(() => {
     if (!open) return;
-    const pagina = () => window.location.hash.split('/')[0];
+    const pagina = () => hashNu().split('/')[0];
     const begin = pagina();
     const opAdres = () => pagina() !== begin && sluitRef.current();
     window.addEventListener('hashchange', opAdres);

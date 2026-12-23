@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useVeegBlader } from '../lib/bladeren';
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
@@ -29,7 +30,7 @@ const volgHash = (f: () => void) => {
   return () => window.removeEventListener('hashchange', f);
 };
 /** Het deel na "#heiligen/" ("10", "lage-landen", "categorie-martelaren"), of '' op het overzicht. */
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#heiligen\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#heiligen\/(.+)$/)?.[1] ?? '');
 
 const sorteerMd = (a: string, b: string) => {
   const [am, ad] = a.split('-').map(Number);

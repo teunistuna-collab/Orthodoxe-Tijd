@@ -1,3 +1,4 @@
+import { hashNu } from './lib/adres' // eerst: zet een oud #-adres om vóór de rest laadt
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 // Lettertypen zelf gehost (geen Google Fonts). De browser haalt per gewicht
@@ -53,11 +54,13 @@ if (window.top === window && breed.matches) {
   setInterval(() => {
     const w = kader.contentWindow
     if (!w) return
-    if (w.location.hash !== location.hash) history.replaceState(null, '', w.location.hash || location.pathname + location.search)
+    const adres = w.location.pathname + w.location.search
+    // 'about:blank' zolang de kolom nog laadt
+    if (w.location.origin === location.origin && adres !== location.pathname + location.search) history.replaceState(null, '', adres)
     if (w.document.title && w.document.title !== document.title) document.title = w.document.title
   }, 400)
   // Zelf een ander anker in de adresbalk getypt: de kolom gaat mee.
-  window.addEventListener('hashchange', () => { if (kader.contentWindow) kader.contentWindow.location.hash = location.hash })
+  window.addEventListener('hashchange', () => { if (kader.contentWindow) kader.contentWindow.location.hash = hashNu() })
   // Venster smaller gemaakt tot telefoonbreedte: gewoon de app zonder kolom.
   breed.addEventListener('change', () => location.reload())
 } else {

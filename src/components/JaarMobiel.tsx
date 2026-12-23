@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -40,7 +41,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#jaar\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#jaar\/(.+)$/)?.[1] ?? '');
 
 function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; komend: Komend }) {
   return (

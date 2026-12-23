@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ToetsEvent } from 'react';
 import { tijdVan, useGebedstijden } from '../lib/gebedstijden';
 import { naamVanTitel } from '../lib/etmaal';
@@ -57,7 +58,7 @@ const BLOKKEN = Array.from({ length: Math.ceil(AANTAL / 50) }, (_, b) => ({ van:
 
 // Deep link: #psalmen/50 opent Psalm 50 in de lezer (bovenaan), #psalmen/50/12 op vers 12. Vanaf Vandaag, Etmaal, zoeken.
 const psalmUitHash = () => {
-  const m = /^#psalmen\/(\d+)(?:\/(\d+))?$/.exec(window.location.hash);
+  const m = /^#psalmen\/(\d+)(?:\/(\d+))?$/.exec(hashNu());
   const nr = Number(m?.[1]);
   return nr >= 1 && nr <= AANTAL ? { nr, vers: Number(m?.[2]) || null } : null;
 };
@@ -67,7 +68,7 @@ const psalmUitHash = () => {
 // Een onbekend kathisma geeft het overzicht; een psalm die niet bij dat deel hoort het kathisma zelf.
 // Met ?datum=2026-10-17 (vanaf Vandaag en het etmaal) toont "Per kathisma" de psalterlezing van die datum; zonder: vandaag.
 const kathismaUitHash = () => {
-  const m = /^#psalmen\/kathisma(?:\/(\d+)(?:\/(\d)\/(\d+)|\/(geheel)|\/na\/([123]))?)?(?:\?datum=(\d{4}-\d{2}-\d{2}))?$/.exec(window.location.hash);
+  const m = /^#psalmen\/kathisma(?:\/(\d+)(?:\/(\d)\/(\d+)|\/(geheel)|\/na\/([123]))?)?(?:\?datum=(\d{4}-\d{2}-\d{2}))?$/.exec(hashNu());
   if (!m) return null;
   const k = KATHISMATA[Number(m[1]) - 1] ?? null;
   const i = k ? kathismaStappen(k).findIndex((s) => s.deel === Number(m[2]) && s.psalm === Number(m[3])) : -1;
@@ -94,14 +95,14 @@ export default function Psalmen({ actief }: { actief: boolean }) {
   const [lezen, setLezen] = useState(psalmUitHash);
   const [kat, setKat] = useState(kathismaUitHash);
   // #psalmen/kathisma/rooster: uitleg met het weekrooster van de kathisma's (mobiel)
-  const roosterUitHash = () => window.location.hash === '#psalmen/kathisma/rooster';
+  const roosterUitHash = () => hashNu() === '#psalmen/kathisma/rooster';
   const [rooster, setRooster] = useState(roosterUitHash);
   // Mobiel: de weergaven van de mock-up (PsalterMobiel.tsx). Het begin (#psalmen, ook het oude #psalmen/lijst) is de lijst
   // van alle psalmen met een knop naar de kathisma's (#psalmen/kathisma).
   const mobiel = useMobiel();
   // Scrollposities per adres binnen deze pagina, om na de lezer (of een kathisma) op dezelfde plek terug te komen.
   const posities = useRef<Record<string, number>>({});
-  const vorigeHash = useRef(window.location.hash);
+  const vorigeHash = useRef(hashNu());
   const overgang = useRef<'terug' | 'dieper' | null>(null);
   const weergaveRef = useRef<HTMLDivElement | null>(null);
   const [laatst, setLaatst] = useState(leesLaatst);
@@ -129,7 +130,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
   useEffect(() => {
     const opHash = () => {
       const n = psalmUitHash();
-      const h = window.location.hash;
+      const h = hashNu();
       // Binnen deze pagina: de plek van de vorige weergave onthouden (de pagina staat dan nog op die weergave).
       const zichtbaar = !document.getElementById('psalmen')?.closest('.pagina')?.classList.contains('pagina-verborgen');
       const vorige = vorigeHash.current;
@@ -161,7 +162,7 @@ export default function Psalmen({ actief }: { actief: boolean }) {
     const actie = overgang.current;
     overgang.current = null;
     if (leest) return; // de lezer zet zichzelf bovenaan of bij het vers
-    const y = posities.current[window.location.hash];
+    const y = posities.current[hashNu()];
     if (actie === 'terug' && y !== undefined) window.scrollTo({ top: y, behavior: 'instant' });
     else if (actie === 'dieper' && (weergaveRef.current?.getBoundingClientRect().top ?? 0) < 0) weergaveRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [lezen, kat, leest]);

@@ -239,7 +239,7 @@ const OPSCHRIFT: Record<string, { regels: number; verzen?: number[] }> = {
   24: { regels: 1 }, 50: { regels: 1, verzen: [2] }, 62: { regels: 1 }, 84: { regels: 1 }, 89: { regels: 1 },
   90: { regels: 1 }, 102: { regels: 1 }, 103: { regels: 1 }, 140: { regels: 1 },
 };
-function zonderOpschrift(nr: string, t: PsalmTekst): PsalmTekst {
+export function zonderOpschrift(nr: string, t: PsalmTekst): PsalmTekst {
   const o = OPSCHRIFT[nr];
   const verzen = t.verzen
     .map((v, i) => (o && i === 0 && !v.n ? { ...v, regels: v.regels.slice(o.regels) } : v))

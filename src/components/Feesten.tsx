@@ -1,3 +1,4 @@
+import { naarAdres } from '../lib/adres';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronRight, Search } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -97,7 +98,7 @@ export default function Feesten() {
   const grootInVolgorde = useMemo(() => DERTIEN.map((f) => groot.find((x) => x.f.id === f.id)!), [groot]);
 
   // Pascha heeft een eigen pagina; de andere feesten openen als bladzijde.
-  const openFeest = (f: Feest) => (f.id === 'pascha' ? window.location.assign('#pascha') : setOpen(f.id));
+  const openFeest = (f: Feest) => (f.id === 'pascha' ? naarAdres('#pascha') : setOpen(f.id));
   const soortTekst = (f: Feest) => (f.id.startsWith('hj-') ? 'uit het Heiligenjaar' : f.offset !== undefined ? 'beweeglijk feest' : 'vaste gedachtenis');
 
   const rij = ({ f, datum, dagen }: Item, onder?: string) => (

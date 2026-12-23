@@ -1,3 +1,4 @@
+import { naarAdres } from '../lib/adres';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
@@ -322,7 +323,7 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
   };
   const gaTerug = () => {
     if (!slim) {
-      window.location.href = terug;
+      naarAdres(terug);
       return;
     }
     const pagina = (h: string) => h.split('/')[0];
@@ -332,7 +333,7 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
     // je vandaan kwam: een stap terug zou dat scherm weer openen
     const dieper = !!vorigAdres?.startsWith(`${nu}/`);
     if (vorigAdres && vorigAdres !== nu && !dieper && (vorigAdres === terug || pagina(vorigAdres) === pagina(nu))) window.history.back();
-    else window.location.replace(terug);
+    else naarAdres(terug, true);
   };
   return (
     <div ref={kopRef} className={`am-kop${licht ? ' is-licht' : ''}`}>

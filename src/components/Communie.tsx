@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { PsalmMiniatuur } from './PsalterMobiel';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
@@ -95,7 +96,7 @@ function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
   );
 }
 
-const lees = () => leesAdres(decodeURIComponent(window.location.hash));
+const lees = () => leesAdres(decodeURIComponent(hashNu()));
 
 export default function Communie() {
   // Open je een onderdeel rechtstreeks, dan staat de juiste kant al gekozen (ook bij een nieuw adres, zie opAdres)
@@ -109,7 +110,7 @@ export default function Communie() {
       const nieuw = lees();
       setAdres(nieuw);
       if (nieuw) setKant(nieuw.onderdeel.kant);
-      if (window.location.hash.split('/')[0] === '#communie') setTerug(herkomstVan('#communie', '#bidden'));
+      if (hashNu().split('/')[0] === '#communie') setTerug(herkomstVan('#communie', '#bidden'));
     };
     window.addEventListener('hashchange', opAdres);
     return () => window.removeEventListener('hashchange', opAdres);

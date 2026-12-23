@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useSyncExternalStore } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { GROEPEN, LITURGIE_DIENST_INDELING, LITURGIE_INLEIDING, STAPPEN, WAAR_IN_DE_KERK, stapVan } from '../lib/liturgie';
@@ -26,7 +27,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useLees = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#liturgie\/lees\/(.+)$/)?.[1] ?? '');
+const useLees = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#liturgie\/lees\/(.+)$/)?.[1] ?? '');
 
 const Rij = ({ href, titel }: { href: string; titel: string }) => (
   <li>

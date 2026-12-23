@@ -12,10 +12,12 @@
   const SLEUTEL = 'verantwoording-gezien';
   const gezien = () => { try { return localStorage.getItem(SLEUTEL) === versie; } catch { return false; } };
   const onthoud = () => { try { localStorage.setItem(SLEUTEL, versie); } catch { /* geen opslag */ } };
+  // Alleen op Vandaag: de startpagina, ook met een oud #vandaag-adres
+  const opVandaag = () => /^\/(index\.html)?$/.test(location.pathname) && ['', '#', '#vandaag', '#vandaag/'].includes(location.hash);
   const start = () => {
     if (!document.body || !('showModal' in HTMLDialogElement.prototype) ||
         document.querySelector('ot-verantwoording')) return;
-    if (!voorbeeld && !['', '#', '#vandaag', '#vandaag/'].includes(location.hash)) return;
+    if (!voorbeeld && !opVandaag()) return;
     if (!voorbeeld && gezien()) return;
     const buitenste = () => !voorbeeld && window.self === window.top &&
       [...document.querySelectorAll('iframe')].some(f => {
@@ -74,7 +76,7 @@
       volg.disconnect();
       if (venster.open) venster.close();
       plek.remove();
-      if (voorbeeld) location.assign('https://www.orthodoxetijd.nl/#vandaag');
+      if (voorbeeld) location.assign('https://www.orthodoxetijd.nl/');
     }
     function door(direct=false) {
       if (klaar) return;
@@ -116,7 +118,7 @@
     venster.addEventListener('scroll', () => {if (!stil && venster.scrollTop > 1) pauzeer(true);});
     document.addEventListener('visibilitychange',() => { laatste=0; plan(); },opties);
     if (!voorbeeld) window.addEventListener('hashchange',() => {
-      if (!['','#','#vandaag','#vandaag/'].includes(location.hash)) door(true);
+      if (!opVandaag()) door(true);
     },opties);
     document.body.append(plek);
     try { venster.showModal(); } catch { volg.disconnect(); luisteren.abort(); plek.remove(); return; }

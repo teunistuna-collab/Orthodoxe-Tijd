@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -39,7 +40,7 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
     const opKlik = (e: MouseEvent) => {
       const link = e.target instanceof Element ? e.target.closest('.bottom-nav a, .bottom-nav-blad a') : null;
       const doel = link?.getAttribute('href')?.slice(1).split('/')[0];
-      if (doel && doel === window.location.hash.slice(1).split('/')[0]) onClose();
+      if (doel && doel === hashNu().slice(1).split('/')[0]) onClose();
     };
     window.addEventListener('hashchange', opHash);
     document.addEventListener('click', opKlik);

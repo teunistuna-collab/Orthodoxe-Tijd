@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useLayoutEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { geboorteToon } from '../lib/feestdagen';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -35,7 +36,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#geboorte\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#geboorte\/(.+)$/)?.[1] ?? '');
 
 // Elke periode een eigen banner (aangeleverd 20-12-2026, 1170 × 1092, public/images/geboorte/stap); tijdens de hoogfeesten
 // en hun nafeest ook bovenaan de hoofdpagina.

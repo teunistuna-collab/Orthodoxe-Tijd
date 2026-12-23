@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { bladerKlik, useVeegBlader } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
@@ -63,7 +64,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(window.location.hash).match(/^#feesten\/(.+)$/)?.[1] ?? '');
+const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#feesten\/(.+)$/)?.[1] ?? '');
 
 // Zonder icoon: het kruis van de site (ook in de webkop), op perkament
 const KRUIS = () => <img className="fm-kruis" src="/images/ui/kruis.webp" alt="" width={218} height={256} decoding="async" />;

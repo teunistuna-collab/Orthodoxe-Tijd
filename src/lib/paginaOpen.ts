@@ -1,3 +1,4 @@
+import { hashNu } from './adres';
 import { useSyncExternalStore } from 'react';
 
 const volgHash = (melding: () => void) => {
@@ -8,7 +9,7 @@ const volgHash = (melding: () => void) => {
 /** Staat deze pagina open? (Vandaag ook zonder anker.) Afbeeldingen van verborgen pagina's laden zo pas als ze nodig zijn. */
 export function usePaginaOpen(id: string) {
   return useSyncExternalStore(volgHash, () => {
-    const huidig = window.location.hash.slice(1).split('/')[0];
+    const huidig = hashNu().slice(1).split('/')[0];
     return huidig === id || (id === 'vandaag' && !huidig);
   });
 }

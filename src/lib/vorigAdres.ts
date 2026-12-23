@@ -1,19 +1,21 @@
 // Het vorige adres (hash) binnen de app, voor een "Terug" die echt een stap teruggaat (MobielLaag.tsx, Kop `slim`) en
 // voor schermen die willen weten waar je vandaan kwam (de psalmlezer vanuit Etmaal).
+import { hashNu, naarAdres } from './adres';
+
 let vorig = '';
-let huidig = window.location.hash;
+let huidig = hashNu();
 let vervangen = false;
 window.addEventListener('hashchange', () => {
   // Een vervangen adres (vervangAdres) telt niet als stap: het vorige adres blijft waar je vandaan kwam
   if (!vervangen) vorig = huidig;
   vervangen = false;
-  huidig = window.location.hash;
+  huidig = hashNu();
 });
 /** Naar `href` zonder nieuwe stap in de geschiedenis (11-12-2026): "Volgende" tussen hoofdstukken, zodat Terug meteen naar
  *  het overzicht gaat in plaats van eerst alle gelezen hoofdstukken langs. */
 export function vervangAdres(href: string) {
   vervangen = true;
-  window.location.replace(href);
+  naarAdres(href, true);
 }
 export const vorigeAdres = () => vorig;
 export const huidigAdres = () => huidig;

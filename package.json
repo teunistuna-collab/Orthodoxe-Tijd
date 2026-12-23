@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run -s paginas",
+    "paginas": "esbuild scripts/paginas.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/paginas.mjs --log-level=warning && node node_modules/.cache/paginas.mjs",
     "lint": "eslint .",
     "check": "node scripts/check-alles.mjs",
     "check:beelden": "node scripts/beelden.check.mjs",
@@ -36,6 +37,7 @@
     "check:gebedsregel": "esbuild scripts/gebedsregel.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/gebedsregel.check.mjs --log-level=warning && node node_modules/.cache/gebedsregel.check.mjs",
     "check:communie": "esbuild scripts/communie.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/communie.check.mjs --log-level=warning && node node_modules/.cache/communie.check.mjs",
     "check:liturgie": "esbuild scripts/liturgie.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/liturgie.check.mjs --log-level=warning && node node_modules/.cache/liturgie.check.mjs",
+    "check:adres": "esbuild scripts/adres.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/adres.check.mjs --log-level=warning && node node_modules/.cache/adres.check.mjs",
     "check:grid": "esbuild scripts/grid.check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/grid.check.mjs --log-level=warning && node node_modules/.cache/grid.check.mjs"
   },
   "dependencies": {

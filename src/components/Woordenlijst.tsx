@@ -1,3 +1,4 @@
+import { hashNu, zetStil } from '../lib/adres';
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { ChevronRight, Search, X } from 'lucide-react';
 import { begripVan, perLetter, zoekBegrippen, type Begrip } from '../lib/begrippen';
@@ -13,11 +14,11 @@ import './begrippen.css';
 // De woordenlijst (#woordenlijst, spec docs/superpowers/specs/2026-12-07-woordenlijst-design.md): onder Meer, alleen
 // mobiel. Zoeken, per beginletter een tussenkop en per begrip het uitlegvenster; #woordenlijst/<id> opent meteen dat begrip.
 
-const leesId = () => decodeURIComponent(window.location.hash).match(/^#woordenlijst\/(.+)$/)?.[1] ?? '';
+const leesId = () => decodeURIComponent(hashNu()).match(/^#woordenlijst\/(.+)$/)?.[1] ?? '';
 // Het open begrip staat niet in het adres, maar in state: zo krijgt het venster één eigen stap in de geschiedenis
 // (lib/terug.ts) en brengt Terug na sluiten je naar de vorige pagina, niet naar het begrip. Een link van buitenaf
 // (#woordenlijst/<id>, bv. "Meer in de woordenlijst") opent het begrip en zet het adres terug naar #woordenlijst.
-const zetAdresTerug = () => history.replaceState(history.state, '', '#woordenlijst');
+const zetAdresTerug = () => zetStil('#woordenlijst');
 
 function ZieOok({ ids }: { ids: string[] }) {
   const lijst = ids.map(begripVan).filter((b): b is Begrip => !!b);

@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { GEBEDEN, LIJSTEN, MAX_NAMEN, MAX_TEKST, WAARLIJK, hoortBij, vulGebed, type Lijst, type Naam } from '../lib/gedachtenis';
 import { useGedachtenis, verwijder, voegToe, wijzig } from '../lib/gedachtenisOpslag';
@@ -165,7 +166,7 @@ function ToevoegVenster({ lijst, onKlaar, onToegevoegd }: { lijst: Lijst; onKlaa
 
 type Bid = { lijst: Lijst; stap: number };
 const leesBid = (): Bid | null => {
-  const m = decodeURIComponent(window.location.hash).match(/^#gedachtenis\/(levenden|ontslapenen)(?:\/([234]))?$/);
+  const m = decodeURIComponent(hashNu()).match(/^#gedachtenis\/(levenden|ontslapenen)(?:\/([234]))?$/);
   return m ? { lijst: m[1] as Lijst, stap: Number(m[2] ?? 1) } : null;
 };
 

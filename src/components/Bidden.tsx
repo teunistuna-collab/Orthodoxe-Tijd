@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { useSyncExternalStore } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { usePaginaOpen } from '../lib/paginaOpen';
@@ -58,7 +59,7 @@ export default function Bidden() {
   // Het gebedsuur van nu, volgens de eigen gebedstijden (lib/gebedstijden.ts)
   const uur = useDienstNu();
   const samen = useGebedstijden().derdeZesdeSamen;
-  const uren = useSyncExternalStore(volgHash, () => window.location.hash === '#bidden/uren');
+  const uren = useSyncExternalStore(volgHash, () => hashNu() === '#bidden/uren');
 
   return (
     <section id="bidden" className="am bd">

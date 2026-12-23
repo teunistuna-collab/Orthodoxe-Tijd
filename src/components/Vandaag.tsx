@@ -1,3 +1,4 @@
+import { naarAdres } from '../lib/adres';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BookOpen, ChevronRight, Search, Star } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -87,7 +88,7 @@ export default function Vandaag() {
         const tekst = voor ? voor + wie : hoofdletter(wie);
         if (uit.some((x) => x.tekst === tekst)) return;
         const r = n.bron ? heiligen?.ALLE_HEILIGEN.find((h) => h.id === n.bron) : undefined;
-        uit.push({ tekst, open: () => (r ? setLeesOnze({ ...r, bron: r.nl ? 'nl' : 'hj' } as Resultaat) : (window.location.hash = '#heiligen')) });
+        uit.push({ tekst, open: () => (r ? setLeesOnze({ ...r, bron: r.nl ? 'nl' : 'hj' } as Resultaat) : naarAdres('#heiligen')) });
       }),
     );
     return uit;

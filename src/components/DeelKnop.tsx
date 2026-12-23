@@ -1,3 +1,4 @@
+import { padVan } from '../lib/adres';
 import { useState } from 'react';
 import { Check, Share2 } from 'lucide-react';
 
@@ -8,7 +9,7 @@ export default function DeelKnop({ titel, pad, className = '', label = false }: 
   if (!navigator.share && !navigator.clipboard) return null; // geen van beide (onveilige verbinding): geen knop die niets doet
 
   const deel = async () => {
-    const url = `${location.origin}/#${pad}`;
+    const url = `${location.origin}${padVan(pad)}`;
     if (navigator.share) {
       await navigator.share({ title: `${titel} — Orthodoxe Tijd`, url }).catch(() => {}); // annuleren is geen fout
       return;

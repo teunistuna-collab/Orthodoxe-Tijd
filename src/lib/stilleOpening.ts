@@ -8,6 +8,8 @@
 // schermhoogte vult, en gaat dan met één transitie terug naar precies de plek van de banner (FLIP); daar neemt de echte
 // banner het over.
 
+import { hashNu } from './adres';
+
 const OPEN = ['', '#', '#vandaag', '#vandaag/'];
 const DUUR = 4000; // tot ook de onderbalk staat (Vandaag.css)
 const DUUR_ZOOM = 6600; // met uitzoomen (html.met-zoom in Vandaag.css)
@@ -59,7 +61,7 @@ function maakZoom(beeld: HTMLImageElement | null) {
 
 export function stilleOpening() {
   const html = document.documentElement;
-  if (!OPEN.includes(location.hash) || !matchMedia('(max-width: 767.98px)').matches) return;
+  if (!OPEN.includes(hashNu()) || !matchMedia('(max-width: 767.98px)').matches) return;
   html.classList.add('stille-opening');
 
   let klaar = false;

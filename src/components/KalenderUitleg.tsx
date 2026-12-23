@@ -1,3 +1,4 @@
+import { naarAdres } from '../lib/adres';
 import { useEffect, useRef } from 'react';
 import { Check, ChevronRight, X } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -39,7 +40,7 @@ export default function KalenderUitleg({ open, onClose }: { open: boolean; onClo
 
   const verder = () => {
     onClose();
-    window.location.hash = 'vandaag';
+    naarAdres('#vandaag');
   };
 
   return (

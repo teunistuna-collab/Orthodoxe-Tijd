@@ -15,88 +15,10 @@ import { usePaginaOpen } from '../lib/paginaOpen';
 import { useMobiel } from '../lib/desktop';
 import { gaNaar } from '../lib/navigatie';
 import WeekMobiel from './WeekMobiel';
+import { DAY_POPUPS, type DayKey } from '../lib/weekJaarTeksten';
 import './Vandaag.css';
 
-type DayKey = 'zondag' | 'maandag' | 'dinsdag' | 'woensdag' | 'donderdag' | 'vrijdag' | 'zaterdag';
 type InfoKey = 'wat' | 'dagen' | 'betekenis' | 'praktisch';
-
-type PopupContent = {
-  title: string;
-  subtitle?: string;
-  paragraphs: string[];
-  highlight?: string;
-};
-
-// Gedeelde slotnotitie over de Octoechos, toegevoegd aan iedere dag-popup (bron: "De orthodoxe weekcyclus.docx").
-const OCTOECHOS_NOOT =
-  'Door deze zevendaagse cyclus heen klinkt tevens de cyclus van de acht tonen (echoi) van de Octoechos: achtereenvolgens toon 1 tot en met toon 8, waarna de reeks opnieuw begint. Daardoor keert het thema van een dag terug, maar telkens binnen de eigen hymnografische kleur van de toon van die week.';
-
-// Inhoud rechtstreeks gebaseerd op "De orthodoxe weekcyclus.docx".
-const DAY_POPUPS: Record<DayKey, PopupContent> = {
-  zondag: {
-    title: 'Zondag',
-    subtitle: 'De Verrijzenis van Christus',
-    highlight: 'Verrijzenis · Pascha · Eucharistie · vreugde · overwinning op de dood',
-    paragraphs: [
-      'De eerste dag van de week is de Dag des Heren: de dag van de Verrijzenis. Iedere zondag draagt daarom het karakter van een klein Pascha. De Kerk verzamelt zich rond de verrezen Christus en verkondigt Zijn overwinning op zonde, dood en verderf. Liturgisch vangt de zondag reeds aan op zaterdagavond met de Vespers.',
-      OCTOECHOS_NOOT,
-    ],
-  },
-  maandag: {
-    title: 'Maandag',
-    subtitle: 'De heilige engelen en hemelse machten',
-    highlight: 'Engelen · hemelse eredienst · gehoorzaamheid · waakzaamheid · lofprijzing',
-    paragraphs: [
-      'Na de Dag des Heren eert de Kerk op maandag de onlichamelijke machten: de engelen en aartsengelen die God zonder ophouden dienen en verheerlijken. Hun gehoorzaamheid, waakzaamheid en lofprijzing richten de gelovige op het hemelse leven en de onophoudelijke aanbidding van God.',
-      OCTOECHOS_NOOT,
-    ],
-  },
-  dinsdag: {
-    title: 'Dinsdag',
-    subtitle: 'De heilige Johannes de Voorloper',
-    highlight: 'Johannes de Doper · profeten · bekering · voorbereiding · waakzaamheid',
-    paragraphs: [
-      'Dinsdag is in het bijzonder gewijd aan de heilige profeet, Voorloper en Doper Johannes. In hem klinkt de roep tot bekering en voorbereiding op de komst van Christus. Door de Voorloper worden tevens de profeten in herinnering gebracht, die van oudsher naar de komst van de Messias hebben gewezen.',
-      OCTOECHOS_NOOT,
-    ],
-  },
-  woensdag: {
-    title: 'Woensdag',
-    subtitle: 'Het verraad en het heilige Kruis',
-    highlight: 'Verraad · Kruis · berouw · vasten · Moeder Gods',
-    paragraphs: [
-      'Op woensdag gedenkt de Kerk het verraad van de Heer door Judas en richt zij de blik op het heilige en levenschenkende Kruis. Daarom draagt deze dag een boetvaardig karakter en is woensdag, buiten de vastenvrije perioden en bijzondere liturgische uitzonderingen, een wekelijkse vastendag. In de hymnografie klinkt ook de voorbede van de allerheiligste Moeder Gods.',
-      OCTOECHOS_NOOT,
-    ],
-  },
-  donderdag: {
-    title: 'Donderdag',
-    subtitle: 'De heilige apostelen en de heilige Nicolaas',
-    highlight: 'Apostelen · Evangelie · Kerk · herderschap · heilige Nicolaas',
-    paragraphs: [
-      'Donderdag is gewijd aan de heilige apostelen, die door Christus werden uitgezonden om het Evangelie aan de wereld te verkondigen. Ook de heilige Nicolaas, aartsbisschop van Myra, wordt op deze dag bijzonder herdacht. Zo krijgt de dag een apostolisch en herderlijk karakter: verkondiging, dienstbaarheid en zorg voor de Kerk.',
-      OCTOECHOS_NOOT,
-    ],
-  },
-  vrijdag: {
-    title: 'Vrijdag',
-    subtitle: 'De Kruisiging van onze Heer',
-    highlight: 'Kruisiging · Golgotha · offer · berouw · vasten',
-    paragraphs: [
-      'Vrijdag staat geheel in het teken van het heilige en levenschenkende Kruis en het lijden en sterven van onze Heer Jezus Christus. De Kerk staat bij Golgotha en gedenkt het vrijwillige offer van Christus voor het leven en de verlossing van de wereld. Daarom is vrijdag, behoudens liturgische uitzonderingen, eveneens een wekelijkse vastendag.',
-      OCTOECHOS_NOOT,
-    ],
-  },
-  zaterdag: {
-    title: 'Zaterdag',
-    subtitle: 'De heiligen en de ontslapenen',
-    highlight: 'Heiligen · martelaren · ontslapenen · rust · verwachting · verrijzenis',
-    paragraphs: [
-      'De zaterdag draagt het karakter van rust en verwachting. De Kerk gedenkt de heiligen, in het bijzonder de martelaren, en allen die in de hoop op de verrijzenis in de Heer zijn ontslapen. Zoals Christus op de sabbat lichamelijk in het graf rustte, zo ziet de Kerk de dood in het licht van de komende Verrijzenis. Met de Vespers van zaterdagavond opent zich opnieuw de zondag.',
-      OCTOECHOS_NOOT,
-    ],
-  },
-};
 
 const DAYS: Array<{ key: DayKey; label: string; short: string }> = [
   { key: 'zondag', label: 'Zondag', short: 'De Verrijzenis van Christus' },

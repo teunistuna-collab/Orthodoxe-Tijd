@@ -1,3 +1,4 @@
+import { hashNu } from '../lib/adres';
 import { samenvoegen } from '../lib/gedachtenis';
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
@@ -51,7 +52,7 @@ const volgHash = (f: () => void) => {
   window.addEventListener('hashchange', f);
   return () => window.removeEventListener('hashchange', f);
 };
-const usePijlgebedOpen = () => useSyncExternalStore(volgHash, () => window.location.hash === '#vandaag/pijlgebed');
+const usePijlgebedOpen = () => useSyncExternalStore(volgHash, () => hashNu() === '#vandaag/pijlgebed');
 
 /** Het pijlgebed bidden: een stil, schermvullend venster met alleen het gebed. */
 // Achtergrond (18-12-2026; 21-12-2026 het beeld van de Vandaag-banner, zonder lijst): alleen het Christusicoon in de nis, zonder andere iconen, kaarsen of voorwerpen, zodat niets afleidt
