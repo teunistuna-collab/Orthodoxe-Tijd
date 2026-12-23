@@ -19,7 +19,7 @@
 - **Religieuze afbeeldingen:** voor Christus en heiligen uitsluitend de **authentieke, originele door de gebruiker aangeleverde beelden**. Nooit AI-verbeeldingen, vervangende portretten of herinterpretaties. Het originele Sinaï-Pantocrator-icoon mag als beeldlaag worden geschaald/bijgesneden maar inhoudelijk nooit worden gewijzigd.
 - **Kleur- en stijlafspraak voor Vandaag:** warme chocoladebruine achtergrond, verouderde perkamentkaarten, verstilde kloostersfeer, en een **warm donkerbruine navigatiebalk** met de actieve tab in een kleine verlichte nis (gekozen 22-12-2026; vervangt het eerdere blauwgrijs). Geen glanzende of bronzen 3D-iconen. Hergebruik exact dezelfde bottom-navigation op elke pagina.
 - **Alle inhoud dynamisch en toegankelijk:** tekst, datums, knoppen en interactieve elementen zijn echte React Native-componenten, niet in afbeeldingen ingebakken.
-- **Licht en donker**, consistente tekstgrootte/leesinstellingen, delen waar passend, en bronverantwoording.
+- **Licht en donker**, consistente tekstgrootte/leesinstellingen (Aa-paneel en Instellingen › Tekstgrootte, met *Herhalingen uitschrijven*, standaard uit), delen waar passend, en bronverantwoording.
 
 ## 2. Navigatiekaart
 

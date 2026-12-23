@@ -28,7 +28,6 @@
 .gbm-melding .gbm-melding-titel { margin-top: 8px; font-size: 22px; line-height: 1.25; color: var(--inkt); }
 #top#top#top#top#top#top#top#top .gbm-terug { display: inline-flex; margin-top: 16px; }
 .gbm-gebedstekst { white-space: pre-line; }
-.gbm-vers { display: block; padding-left: 1em; text-indent: -1em; }
 
 /* Donkere leesweergave (avondweergave in de leesinstellingen): diep chocoladebruin, ivoor en gedempt goud, een zachte
    kaarsgloed onderaan */
@@ -64,7 +63,3 @@ html.donker #top#top#top#top#top#top#top#top .gbm-symbool svg { filter: brightne
 #top#top#top#top#top#top#top#top .gbm-gebedstekst { text-wrap: pretty; }
 #top#top#top#top#top#top#top#top .gbm-gebedstekst + .gbm-gebedstekst { margin-top: 1.4em; }
 /* Strak links uitgelijnd, zonder inspringen (17-12-2026): een nieuwe versregel herken je aan de kleine witruimte erboven */
-#top#top#top#top#top#top#top#top .gbm-vers { padding-left: 0; text-indent: 0; text-wrap: balance; }
-#top#top#top#top#top#top#top#top .gbm-vers + .gbm-vers { margin-top: .45em; }
-#top#top#top#top#top#top#top#top .is-psalmvorm .gbm-vers { padding-left: 2.2em; text-indent: -2.2em; }
-#top#top#top#top#top#top#top#top .is-psalmvorm .gbm-vers.is-in { text-indent: -1.1em; }

@@ -25,7 +25,7 @@ export type KortStap = { soort: 'aanbidding' } | { soort: 'kernvers'; kernvers: 
 
 /** De eerste pagina van Kort: de aanbidding, drie regels (aangeleverd 15-11-2026; "neerknielen" aaneen en de middelste
  *  regel aangevuld op aanwijzing van de gebruiker, 27-11-2026; nieuwe tekst aangeleverd 17-12-2026). */
-export const AANBIDDING = GEBEDEN.find((g) => g.id === 'kom-laat-ons')!.tekst.split('\n');
+export const AANBIDDING = GEBEDEN.find((g) => g.id === 'kom-laat-ons')!.tekst.split('\n\n');
 /** De laatste pagina van Kort: het slotgebed (aangeleverd 5-12-2026, in plaats van het Jezusgebed). `herhaal` is een aanwijzing,
  *  niet om hardop te lezen. */
 export const SLOTGEBED: { regels: string[]; herhaal?: string }[] = [

@@ -22,7 +22,8 @@ export function stapUitOpslag(nieuw: string | null, oud: string | null): number 
 }
 
 export type Kleurweergave = 'systeem' | 'licht' | 'donker';
-type Voorkeur = { stap: number; nacht: boolean; kleur: Kleurweergave };
+/** herhalingen: een gebed dat voluit herhaald wordt uitschrijven in plaats van "driemaal" (lib/gebedsvorm.ts) */
+type Voorkeur = { stap: number; nacht: boolean; kleur: Kleurweergave; herhalingen: boolean };
 
 const systeemDonker = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 /** De opgeslagen keuze; zonder keuze de telefoon volgen (de oude sleutel lees-nacht betekent donker). */
@@ -37,9 +38,9 @@ function lees(): Voorkeur {
   try {
     const stap = stapUitOpslag(localStorage.getItem('lees-grootte'), localStorage.getItem('lees-stap'));
     const kleur = kleurUitOpslag(localStorage.getItem('kleurweergave'), localStorage.getItem('lees-nacht'));
-    return { stap, nacht: nachtVoor(kleur), kleur };
+    return { stap, nacht: nachtVoor(kleur), kleur, herhalingen: localStorage.getItem('lees-herhalingen') === '1' };
   } catch {
-    return { stap: STANDAARD, nacht: systeemDonker(), kleur: 'systeem' };
+    return { stap: STANDAARD, nacht: systeemDonker(), kleur: 'systeem', herhalingen: false };
   }
 }
 
@@ -64,6 +65,8 @@ function zet(nieuw: Voorkeur) {
     if (nieuw.nacht) localStorage.setItem('lees-nacht', '1');
     else localStorage.removeItem('lees-nacht');
     localStorage.setItem('kleurweergave', nieuw.kleur);
+    if (nieuw.herhalingen) localStorage.setItem('lees-herhalingen', '1');
+    else localStorage.removeItem('lees-herhalingen');
   } catch {
     /* geen opslag: de keuze geldt dan alleen voor dit bezoek */
   }
@@ -73,6 +76,7 @@ function zet(nieuw: Voorkeur) {
 export const vergroot = () => zet({ ...voorkeur, stap: Math.min(LEES_GROOTTES.length - 1, voorkeur.stap + 1) });
 export const verklein = () => zet({ ...voorkeur, stap: Math.max(0, voorkeur.stap - 1) });
 export const zetKleur = (kleur: Kleurweergave) => zet({ ...voorkeur, kleur, nacht: nachtVoor(kleur) });
+export const zetHerhalingen = (herhalingen: boolean) => zet({ ...voorkeur, herhalingen });
 /** Het maantje in de kopbalk; de avondweergave in een leesvenster doet hetzelfde. */
 export const wisselDonker = () => zetKleur(naMaantje(voorkeur.nacht));
 export const wisselNacht = wisselDonker;

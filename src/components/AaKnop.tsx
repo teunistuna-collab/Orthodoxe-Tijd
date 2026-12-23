@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { LEES_GROOTTES, useLeesvoorkeur, vergroot, verklein, wisselDonker } from '../lib/leesvoorkeur';
+import { LEES_GROOTTES, useLeesvoorkeur, vergroot, verklein, wisselDonker, zetHerhalingen } from '../lib/leesvoorkeur';
 import './aaknop.css';
+
+/** Leesinstelling: gebeden die voluit herhaald worden uitschrijven (standaard uit: één keer, met "driemaal"); ook bij Instellingen */
+export function Herhalingen({ aan }: { aan: boolean }) {
+  return (
+    <label className="aa-herhaal">
+      <input type="checkbox" checked={aan} onChange={(e) => zetHerhalingen(e.target.checked)} />
+      Herhalingen uitschrijven
+    </label>
+  );
+}
 
 // De leesbediening van de hele site (23-12-2026): overal dezelfde knop Aa, uiterst rechts in de kopbalk, met een klein
 // paneel: kleiner, groter en licht of donker. De keuze geldt voor alle leesschermen en is dezelfde als bij Instellingen
 // (lib/leesvoorkeur.ts). `altijdDonker`: schermen op een donkere foto (Bid kort, Gedachtenis); daar doet licht niets.
 export default function AaKnop({ altijdDonker = false }: { altijdDonker?: boolean }) {
   const [open, setOpen] = useState(false);
-  const { stap, nacht, min, max } = useLeesvoorkeur();
+  const { stap, nacht, min, max, herhalingen } = useLeesvoorkeur();
   const ref = useRef<HTMLDivElement>(null);
   const knop = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -47,6 +57,7 @@ export default function AaKnop({ altijdDonker = false }: { altijdDonker?: boolea
               {nacht ? 'Licht scherm' : 'Donker scherm'}
             </button>
           )}
+          <Herhalingen aan={herhalingen} />
         </div>
       )}
     </div>

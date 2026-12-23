@@ -65,7 +65,7 @@
 .pm-opschrift { margin: 8px 0 0; font-family: var(--font-lees); font-size: 17px; color: var(--pm-rood); }
 .pm-lees-kop .am-sierlijn { margin: 12px auto 16px; color: rgba(172, 121, 47, .75); }
 .pm-melding { margin: 8px 0; font-family: var(--font-lees); font-size: 17px; font-style: italic; text-align: center; color: var(--gedempt); }
-.pm-verzen { font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: var(--inkt); }
+.pm-verzen { font-family: var(--font-lees); font-size: 18px; line-height: var(--gebed-regel, 1.45); color: var(--inkt); }
 .pm-vers { display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 8px; margin: 0 0 1.1em; scroll-margin-top: 70px; }
 .pm-vers p { margin: 0; }
 .pm-vers p span { display: block; }

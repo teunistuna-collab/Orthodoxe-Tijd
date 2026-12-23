@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { BRON, KANT_TITEL, communieTitel, kantenMetTekst, UITLEG, alineas, leesAdres, splitsRubrieken, zichtbaar, type Kant, type Onderdeel } from '../lib/communie';
 import { Gebedshoek } from './Gebedshoek';
+import Gebedstekst from './Gebedstekst';
 import { Kop, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { herkomstVan } from '../lib/vorigAdres';
 import { zonderAmen } from '../lib/gebedsweg';
@@ -21,15 +22,15 @@ import './communie.css';
 /** Tekst letterlijk, in alinea's en regels; aanwijzingen tussen haakjes klein en rood (gw-rubriek) */
 // Een psalm (opschrift gezet): opschrift gedempt cursief, versnummers klein in de kantlijn, "diapsalma" gedempt. De tekst
 // zelf blijft letterlijk (12-12-2026).
-function GebedTekst({ tekst, className, opschrift }: { tekst: string; className?: string; opschrift?: number }) {
-  const psalm = opschrift != null;
+function GebedTekst({ tekst, opschrift }: { tekst: string; opschrift?: number }) {
+  if (opschrift == null) return <Gebedstekst tekst={tekst} alleHaakjes />;
   return (
     <>
       {alineas(tekst).map((regels, i) => (
-        <p key={i} className={[className, opschrift != null && (i < opschrift ? 'cm-opschrift' : i === opschrift ? 'cm-vers is-begin' : 'cm-vers')].filter(Boolean).join(' ') || undefined}>
+        <p key={i} className={i < opschrift ? 'cm-opschrift' : i === opschrift ? 'cm-vers is-begin' : 'cm-vers'}>
           {regels.map((r, j) => {
-            const nr = opschrift != null && i >= opschrift && j === 0 ? r.match(/^(\d+) (.*)$/) : null;
-            const dia = psalm ? r.match(/^(.*?)\s*(diapsalma)$/) : null;
+            const nr = i >= opschrift && j === 0 ? r.match(/^(\d+) (.*)$/) : null;
+            const dia = r.match(/^(.*?)\s*(diapsalma)$/);
             const regel = (dia ? dia[1] : r).replace(nr ? /^\d+ / : /^$/, '');
             return (
             <Fragment key={j}>
@@ -49,7 +50,7 @@ function GebedTekst({ tekst, className, opschrift }: { tekst: string; className?
           })}
           {/* Versnummer na de tekst in de DOM (rechts in de kantlijn, zoals het Psalter): zo krijgt de eerste letter van
               het vers de rode initiaal */}
-          {opschrift != null && i >= opschrift && /^\d+ /.test(regels[0]) && <span className="cm-versnr"> {regels[0].split(' ')[0]}</span>}
+          {i >= opschrift && /^\d+ /.test(regels[0]) && <span className="cm-versnr"> {regels[0].split(' ')[0]}</span>}
         </p>
       ))}
     </>
@@ -198,7 +199,7 @@ export default function Communie() {
                 {d.titel}
               </h1>
               <Sierlijn />
-              <GebedTekst tekst={i === adres.onderdeel.delen.length - 1 ? zonderAmen(d.tekst) : d.tekst} className="gw-gebed" />
+              <GebedTekst tekst={i === adres.onderdeel.delen.length - 1 ? zonderAmen(d.tekst) : d.tekst} />
             </Fragment>
           ))}
         />

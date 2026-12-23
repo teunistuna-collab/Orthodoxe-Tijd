@@ -12,3 +12,5 @@ html:is(.donker, .lees-nacht) :is(.am-kop.is-licht, .pk-lees) { --aa-kleur: #e9d
 .gw-bid > .am-kop { z-index: 5; }
 @keyframes aa-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .aa-paneel { animation: none; } }
+.aa-herhaal:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-family: var(--font-lees); font-size: 17px; color: var(--k-tekst); cursor: pointer; }
+.aa-herhaal input { width: 20px; height: 20px; accent-color: var(--k-goud); }

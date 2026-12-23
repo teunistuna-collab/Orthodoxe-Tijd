@@ -4,6 +4,7 @@ import { GEBEDEN, LIJSTEN, MAX_NAMEN, MAX_TEKST, WAARLIJK, hoortBij, vulGebed, t
 import { useGedachtenis, verwijder, voegToe, wijzig } from '../lib/gedachtenisOpslag';
 import { formatDatum, parseYmd, vandaag, ymd } from '../lib/kalender';
 import { Aanbidding, Slotgebed } from './Gebedsweg';
+import Gebedstekst from './Gebedstekst';
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, Sierlijn } from './MobielLaag';
 import Venster, { useVensterSluit } from './Venster';
@@ -191,17 +192,13 @@ function Bidscherm({ lijst, stap, namen, kaars, steekAan }: Bid & { namen: Naam[
           <h1 className="sr-only" tabIndex={-1}>
             {GEBEDEN[lijst].titel}
           </h1>
-          <p className="gw-gebed">{vulGebed(lijst, namen)}</p>
+          <Gebedstekst tekst={vulGebed(lijst, namen)} />
         </Fragment>,
         <Fragment key="3">
           <h1 className="sr-only" tabIndex={-1}>
             Waarlijk, het is waardig
           </h1>
-          <p className="gw-gebed gw-slot">
-            {WAARLIJK.map((r) => (
-              <span key={r}>{r}</span>
-            ))}
-          </p>
+          <Gebedstekst tekst={WAARLIJK} />
         </Fragment>,
         <Slotgebed key="4" />,
       ]}

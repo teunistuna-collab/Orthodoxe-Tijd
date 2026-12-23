@@ -156,7 +156,9 @@ Door de gebeden van onze heilige vaders en moeders,
     bron: 'Aangeleverd (17-12-2026)',
     categorie: 'dagelijks',
     tekst: `Kom, laat ons aanbidden en neerknielen voor God, onze Koning.
+
 Kom, laat ons aanbidden en neerknielen voor Christus, onze Koning en God.
+
 Kom, laat ons aanbidden en neerknielen voor Christus zelf, onze Koning en onze God.`,
   },
   {

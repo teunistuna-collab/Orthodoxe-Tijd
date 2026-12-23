@@ -5,6 +5,7 @@ import { KALENDER_KEUZES } from '../lib/kalender';
 import { useApp } from '../lib/context';
 import { MAX_LENGTE, STANDAARD_PIJLGEBED, bewaarPijlgebed, useEigenPijlgebed } from '../lib/pijlgebed';
 import { LEES_GROOTTES, useLeesvoorkeur, zetKleur, zetStap, type Kleurweergave } from '../lib/leesvoorkeur';
+import { Herhalingen } from './AaKnop';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { HANDEN } from './symbolen';
 import { naamVan, serviceConfig } from '../lib/etmaal';
@@ -144,7 +145,7 @@ function Pijlgebed() {
 }
 
 function Tekstgrootte() {
-  const { stap } = useLeesvoorkeur();
+  const { stap, herhalingen } = useLeesvoorkeur();
   const schaal = LEES_GROOTTES[stap].schaal;
   return (
     <Scherm titel="Tekstgrootte" onder="Pas de tekstgrootte aan naar wat voor jou prettig is" label="Tekstgrootte" beeld="10% 40%">
@@ -163,6 +164,8 @@ function Tekstgrootte() {
         ))}
       </div>
       <p className="ism-klein ism-midden">De grootte geldt voor alle gebeden, psalmen en uitleg. Je kunt haar daar ook wijzigen met Aa.</p>
+      <Herhalingen aan={herhalingen} />
+      <p className="ism-klein ism-midden">Uit: een gebed dat herhaald wordt staat er één keer, met “driemaal”.</p>
     </Scherm>
   );
 }

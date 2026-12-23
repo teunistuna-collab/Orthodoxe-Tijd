@@ -147,13 +147,11 @@ export function gedenkTitel(g: Gedenkdag[]): { titel: string; onder: string } | 
   return { titel, onder: zielen ? 'Zielenzaterdag · bid voor de zielenrust' : 'Bid voor de zielenrust' };
 }
 
-// Lofzang tot de Moeder Gods vóór het slotgebed, aangeleverd door de gebruiker (8-12-2026); regel voor regel
-export const WAARLIJK = [
-  'Waarlijk, het is waardig',
-  'u zalig te prijzen, Moeder Gods,',
-  'u de altijd zaliggeprezen, alreine Moeder van onze God:',
-  'U, eerbiedwaardiger dan de cherubijnen,',
-  'en onvergelijkelijk glorierijker dan de serafijnen,',
-  'die als maagd God, het Woord, hebt gebaard,',
-  'in waarheid Gods Moeder: u verheffen wij.',
-];
+// Lofzang tot de Moeder Gods vóór het slotgebed, aangeleverd door de gebruiker (8-12-2026), letterlijk: hier zonder de
+// komma na "waardig" die in de Slotgebeden (lib/gebeden.ts) wel staat. De regels lopen gelijk met de Slotgebeden.
+export const WAARLIJK = `Waarlijk, het is waardig u zalig te prijzen, Moeder Gods,
+  u de altijd zaliggeprezen, alreine Moeder van onze God:
+U, eerbiedwaardiger dan de cherubijnen,
+  en onvergelijkelijk glorierijker dan de serafijnen,
+die als maagd God, het Woord, hebt gebaard,
+  in waarheid Gods Moeder: u verheffen wij.`;

@@ -4,6 +4,7 @@ import { ChevronDown, ChevronRight, ChevronUp, X } from 'lucide-react';
 import { GEBEDEN, type Gebed } from '../lib/gebeden';
 import { AANTALLEN, JEZUSGEBED, KORT, SAMENSTELLEN, type Stap, MAX_ONDERDELEN, MOMENTEN, gebedVan, korteTitel, type Moment, type Onderdeel } from '../lib/gebedsregel';
 import { bewaarRegel, useGebedsregel } from '../lib/gebedsregelOpslag';
+import Gebedstekst from './Gebedstekst';
 import { SLOTGEBED } from '../lib/gebedsweg';
 import { Kop, LeesWeergave, Sierlijn } from './MobielLaag';
 import { SIERKRUIS } from './symbolen';
@@ -62,11 +63,7 @@ function Bidscherm({ moment, stap, onderdelen }: Bid & { onderdelen: Stap[] }) {
     >
       {g ? (
         <>
-          {g.tekst.split(/\n\s*\n/).map((alinea, i) => (
-            <p key={i} className="gbm-gebedstekst">
-              {alinea}
-            </p>
-          ))}
+          <Gebedstekst tekst={g.tekst} ruim={g.id === 'begingebeden'} />
           {o.keer && o.keer > 1 && <p className="gbm-gebedstekst gr-aantal">{KEER[o.keer] ?? `${o.keer} keer`}</p>}
           {o.aantal && (
             <p className="gbm-gebedstekst gr-aantal">
@@ -75,12 +72,7 @@ function Bidscherm({ moment, stap, onderdelen }: Bid & { onderdelen: Stap[] }) {
           )}
         </>
       ) : (
-        SLOTGEBED.map((a) => (
-          <p key={a.regels[0]} className="gbm-gebedstekst">
-            {a.regels.join('\n')}
-            {a.herhaal && ` ${a.herhaal}`}
-          </p>
-        ))
+        <Gebedstekst tekst={SLOTGEBED.map((a) => a.regels.join('\n') + (a.herhaal ? ` ${a.herhaal}` : '')).join('\n\n')} />
       )}
     </LeesWeergave>
   );

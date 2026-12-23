@@ -1,0 +1,21 @@
+/* Gebedsteksten (Gebedstekst.tsx, 23-12-2026). Regels van één gebed staan dicht op elkaar, gebeden en coupletten duidelijk
+   los; alles in em, zodat de witruimte meegroeit met de tekstgrootte. De regelafstand is die van de psalmen (--gebed-regel). */
+:root { --gebed-regel: 1.45; }
+.gt { --gt-goud: #855818; --gt-rood: #8f2a20; font-family: var(--font-lees); font-size: 18px; line-height: var(--gebed-regel); text-align: left; overflow-wrap: break-word; }
+html:is(.donker, .lees-nacht) .gt, .gw.is-nacht .gt { --gt-goud: #e8b54f; --gt-rood: #d0685a; }
+.gw .gt { font-size: 20px; }
+.gw.is-kort .gt { --gt-goud: #e8b54f; --gt-rood: #ea9382; }
+/* Meer ruimte tussen het sierlijntje onder de titel en de eerste regel */
+/* (bij een psalm met opname staat de luisterknop ertussen) */
+:is(.am-sierlijn, .luister-knop) + :is(.gt, .pm-verzen), .lees-tekst > .gt:first-child { margin-top: 1.6em; }
+.gt-groep:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin: 0; font: inherit; line-height: inherit; text-wrap: pretty; }
+.gt-groep + .gt-groep:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-top: 1.5em; }
+.gt.is-ruim > .gt-groep + .gt-groep:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-top: 1.8em; }
+/* Een afgebroken regel springt 1 em in; een vervolgregel uit de bron begint daar al */
+.gt-regel { display: block; padding-left: 1em; text-indent: -1em; }
+.gt-regel:is(.is-in, .is-antwoord) { padding-left: 2em; }
+.gt-regel.is-antwoord:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { font-style: italic; color: var(--gt-goud) !important; }
+.gt-aanwijzing:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { font-size: .85em; font-style: italic; white-space: nowrap; color: var(--gt-goud) !important; }
+.gt-groep.met-initiaal::first-letter { font-weight: 700; color: var(--gt-rood) !important; }
+.gr-aantal:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { font-style: italic; color: #855818 !important; }
+html:is(.donker, .lees-nacht) .gr-aantal:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) { color: #e8b54f !important; }

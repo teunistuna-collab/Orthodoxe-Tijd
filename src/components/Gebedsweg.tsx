@@ -14,6 +14,7 @@ import { useGekozenVorm } from '../lib/jezusgebed';
 import { dagInfo, formatDag, hoofdletter } from '../lib/kalender';
 import { useLeesvoorkeur } from '../lib/leesvoorkeur';
 import AaKnop from './AaKnop';
+import Gebedstekst from './Gebedstekst';
 import { PSALMEN, laadPsalmTeksten, type PsalmTeksten } from '../lib/psalmen';
 import { useSchermAan } from '../lib/schermAan';
 import { Gebedsregels } from './AdemMobiel';
@@ -72,9 +73,6 @@ function useNacht(d: ServiceMapping) {
 
 /** "De psalm als opname" bij één psalm, anders "2 van 3 psalmen als opname" */
 const opnameTekst = (opnames: number, totaal: number) => (totaal === 1 ? 'De psalm als opname' : `${opnames} van ${totaal} psalmen als opname`);
-
-// Het Griekse woord nous blijft onvertaald en staat cursief (zoals bij Louth en Behr; aangegeven 18-12-2026)
-const metNous = (regel: string) => regel.split(/\b(nous)\b/).map((deel, k) => (k % 2 ? <i key={k}>{deel}</i> : deel));
 
 export default function Gebedsweg({ d, pad, terug, slim, extra }: { d: ServiceMapping; pad: string[]; terug: string; slim: boolean; extra?: ReactNode }) {
   const delen = useOnderdelen(d);
@@ -256,16 +254,7 @@ export function Aanbidding() {
   return (
     <>
       <h1 className="sr-only" tabIndex={-1}>Aanbidding</h1>
-      {/* Elke regel vast afgebroken vóór "voor", zodat de drie regels gelijk lopen ("… aanbidden en neerknielen" / "voor …") */}
-      {AANBIDDING.map((alinea) => {
-        const i = alinea.indexOf(' voor ');
-        return (
-          <p key={alinea} className="gw-gebed gw-aanbidding">
-            <span>{alinea.slice(0, i)}</span>
-            <span>{alinea.slice(i + 1)}</span>
-          </p>
-        );
-      })}
+      <Gebedstekst tekst={AANBIDDING.join('\n\n')} />
     </>
   );
 }
@@ -278,17 +267,8 @@ export function Slotgebed({ delen = SLOTGEBED }: { delen?: { regels: string[]; h
   return (
     <>
       <h1 className="sr-only" tabIndex={-1}>Slotgebed</h1>
-      {delen.map((a, k) => (
-        <p key={k} className="gw-gebed gw-slot">
-          {a.regels.map((r, i) => (
-            <span key={r}>
-              {/* Altijd de laatste stap: het slot-Amen staat al op de knop */}
-              {k === delen.length - 1 && i === a.regels.length - 1 ? zonderAmen(r) : r}
-              {a.herhaal && i === a.regels.length - 1 && <> <span className="gw-rubriek">{a.herhaal}</span></>}
-            </span>
-          ))}
-        </p>
-      ))}
+      {/* Altijd de laatste stap: het slot-Amen staat al op de knop */}
+      <Gebedstekst tekst={zonderAmen(delen.map((a) => a.regels.join('\n') + (a.herhaal ? ` ${a.herhaal}` : '')).join('\n\n'))} />
     </>
   );
 }
@@ -326,15 +306,7 @@ function StapInhoud({ stap, d, laatste }: { stap: Onderdeel | KortStap | PsalmSl
     <>
       <h1 className="gw-titel" tabIndex={-1}>{stap.titel}</h1>
       <Sierlijn />
-      {/* Alinea's apart, versregels elk evenwichtig afgebroken (zoals op Gebeden) */}
-      {(tekst ?? '').split(/\n\s*\n/).map((alinea, i) => (
-        <p key={i} className={/\n\s/.test(alinea) ? 'gw-gebed is-psalmvorm' : 'gw-gebed'}>
-          {/* Een regel die met een spatie begint springt in, zoals in de Psalmen; dan ook een hangende inspringing bij
-              afbreken, zodat een afgebroken regel niet als een nieuwe regel leest. Vier spaties: dubbel (het antwoord
-              "Heer ontferm u." bij de voorbeden, 18-12-2026) */}
-          {alinea.split('\n').map((regel, j) => <span key={j} className={/^\s{3}/.test(regel) ? 'gw-vers is-in is-in2' : /^\s/.test(regel) ? 'gw-vers is-in' : 'gw-vers'}>{metNous(regel.trim())}</span>)}
-        </p>
-      ))}
+      <Gebedstekst tekst={tekst} ruim={stap.soort === 'gebed' && stap.id === 'begingebeden'} />
     </>
   );
 }

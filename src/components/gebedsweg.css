@@ -62,14 +62,12 @@
 .gw-titel:focus { outline: none; }
 .gw-groot { margin: 0; font-family: var(--font-lees); font-size: 24px; line-height: 1.45; text-wrap: balance; }
 .gw-groot > span, .gw-groot .am-regel { display: block; }
+/* Tijdens het bidden een kernvers in dezelfde vorm als de gebeden: links, afgebroken regels 1 em in, rode beginletter */
+.gw-bid blockquote.gw-groot { text-align: left; text-wrap: pretty; }
+.gw-bid blockquote.gw-groot > span { padding-left: 1em; text-indent: -1em; }
+.gw-bid blockquote.gw-groot::first-letter { font-weight: 700; color: var(--pm-rood) !important; }
 .gw-groot cite { display: block; margin-top: 12px; font-family: var(--font-titel); font-size: 15px; font-style: normal; letter-spacing: .16em; color: var(--gw-accent); }
 .gw-noot { margin-top: 24px; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: var(--gw-zacht); }
-.gw-gebed { white-space: pre-line; text-align: left; font-family: var(--font-lees); font-size: 20px; line-height: 1.55; }
-.gw-gebed + .gw-gebed { margin-top: .9em; } /* twee alinea's, zoals de aanbidding in Kort */
-.gw-gebed.gw-aanbidding { text-align: center; text-wrap: balance; } /* de aanbidding in Kort gecentreerd */
-.gw-aanbidding > span { display: block; } /* twee vaste regels per zin (Gebedsweg.tsx) */
-/* Op smalle schermen iets kleiner, zodat elke halve regel op één regel past (langste ± 15,4 × de lettergrootte) */
-.gw-gebed.gw-aanbidding { font-size: min(20px, calc((100vw - 52px) / 15.8)); }
 #top#top#top#top#top#top#top#top#top .gw .pm-verzen { text-align: left; color: var(--gw-tekst); }
 #top#top#top#top#top#top#top#top#top .gw-keuze:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 
@@ -120,6 +118,7 @@
    in het Psalter (psalter-mobiel.css, --pm-rood); in de nachtweergave een lichter rood. */
 .gw { --pm-rood: #8f2a20; }
 .gw.is-nacht { --pm-rood: #d0685a; }
+.gw.is-kort { --pm-rood: #ea9382; }
 
 
 /* De tekstgrootte op de inhoud, niet op het scrollende vlak zelf (zoom op een scrollvlak rekent in Safari de scrollhoogte verkeerd) */
@@ -137,30 +136,18 @@
 
 /* "Beluister dit uur" is een knop (geen link): dezelfde vorm als de andere keuzes */
 #top#top#top#top#top#top#top#top#top button.gw-keuze { width: 100%; font: inherit; color: inherit; cursor: pointer; }
-/* Het slotgebed van Kort (5-12-2026): gecentreerd zoals de aanbidding, elke regel op een eigen regel; de aanwijzing "(3x)" goud */
-.gw-gebed.gw-slot { text-align: center; text-wrap: balance; }
-.gw-slot > span { display: block; }
-.gw.is-kort .gw-slot .gw-rubriek { color: var(--gw-zacht); }
 
 /* Bladeren in het gebed (10-12-2026): horizontaal vegen is voor de stappen, verticaal scrollen blijft (lib/bladeren.ts) */
 .gw-bid .gw-vlak { touch-action: pan-y pinch-zoom; }
 
 /* Leesbaarheid in de gebedshoek (15-12-2026): lange gebeden lopen tot over de foto met brandende kaarsen. De foto is in het
    midden iets donkerder (40 %: .5) en de lichte tekst krijgt een zachte donkere rand, zodat hij ook op vlammen en goud leest. */
-.gw.is-kort .gw-vlak :is(.gw-gebed, .gw-groot, h1, .gw-rubriek) { text-shadow: 0 1px 2px rgba(10, 5, 2, .9), 0 0 14px rgba(10, 5, 2, .75); }
+.gw.is-kort .gw-vlak :is(.gt, .gw-groot, h1, .gw-rubriek) { text-shadow: 0 1px 2px rgba(10, 5, 2, .9), 0 0 14px rgba(10, 5, 2, .75); }
 /* De kop krijgt focus na bladeren (voor schermlezers), maar is geen bedieningselement: geen focuskader */
 .gw-bid .gw-vlak h1[tabindex="-1"]:focus { outline: none; }
 
 /* Kort | Lang bij de ochtend- en avonduren (17-12-2026): twee even brede knoppen in één omlijsting, de gekozen gevuld */
 /* Vier keuzes (Bidden overdag): kleiner, zodat Negende op een smal scherm past */
-/* Versregels van een gebed elk op een eigen regel, evenwichtig afgebroken (17-12-2026, zoals op Gebeden) */
-.gw-vers { display: block; text-wrap: balance; }
-.gw-vers + .gw-vers { margin-top: .3em; }
-.gw-vers.is-in { padding-left: 1.1em; }
-.is-psalmvorm .gw-vers { padding-left: 2.2em; text-indent: -2.2em; }
-.is-psalmvorm .gw-vers.is-in { text-indent: -1.1em; }
-.is-psalmvorm .gw-vers.is-in2 { text-indent: 0; font-style: italic; color: var(--gw-accent, #8a5a1c); }
-/* Voorbeden: het antwoord cursief in de accentkleur, zodat het niet samenvalt met een afgebroken bede */
 /* Indrukken: meteen een lichte vlek, zonder vertraging (17-12-2026) */
 #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(90, 60, 25, .08); transition: none; }
 html.donker #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(232, 181, 79, .1); }
