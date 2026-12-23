@@ -36,10 +36,8 @@ p.vsm-tekst { font-size: 17px; line-height: 1.45; color: var(--gedempt); }
 @media (prefers-reduced-motion: reduce) { .vsm-uitklap svg { transition: none; } }
 .vsm-eten { padding: 0 0 4px; }
 .vsm-eten .vt-tegels { margin-top: 4px; gap: 8px; }
-.vsm-eten .vt-teken { width: 24px; height: 24px; border: 2px solid #9b2c22; background: rgba(247, 236, 212, .92); color: #9b2c22; box-shadow: 0 0 0 1.5px rgba(247, 236, 212, .9); }
-.vsm-eten .vt-tegel.is-toegestaan .vt-teken { border-color: #4d6b3c; color: #4d6b3c; }
-.vsm-eten .vt-tegel.is-niet .vt-teken { border-color: #9b2c22; background: rgba(247, 236, 212, .92); color: #9b2c22; }
-.vsm-eten .vt-teken svg { width: 14px; height: 14px; }
+.vsm-eten .vt-teken { width: 26px; height: 26px; box-shadow: 0 0 0 1.5px rgba(247, 236, 212, .9); }
+.vsm-eten .vt-teken svg { width: 17px; height: 17px; }
 .vsm-dagnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; border-top: 1px solid rgba(172, 121, 47, .35); }
 #top#top#top#top#top#top#top#top .vsm-dagnav button { min-height: 48px; padding: 0 4px; border: 0; background: none; font-family: var(--font-lees); font-size: 17px; color: #3b2a1a; }
 #top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag { font-size: 15px; color: #8a5f2c; }

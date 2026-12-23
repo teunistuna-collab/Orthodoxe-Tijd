@@ -234,3 +234,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .bd-
 
 /* Vasten: de namen staan op de lichte rand van het tegelbeeld; bij toegestane tegels (heldere beelden) donkere inkt, net als in licht */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vt-tegel.is-toegestaan .vt-naam { color: #2b1a0e !important; }
+/* Gedimde tegels: het naamstrookje is daar halfdonker; een donker vlak achter de naam houdt het ivoor leesbaar (23-12-2026) */
+html.donker .vt-tegel.is-niet .vt-naam { border-radius: 2px; background: rgba(23, 17, 13, .62); }
+
+/* Lijniconen en pijlen met een vaste donkere inkt (het vangnet hierboven pakt alleen tekst, geen svg) en het tropaar bij
+   een feest: goud en ivoor, zodat ze op het donkere papier zichtbaar zijn (23-12-2026) */
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.fm-datum svg, .fm-lezing svg, .fm-rij-pijl, .gw-keuze-pijl, .gr-pijl, .hm-datum svg, .hm-pijl, .vg-hl-rij > svg, .ism-pijl, .mm-pijl, .psr-pijl, .vsm-uitklap svg, .vsm-pijl, .vsm-dagnav svg) { color: #e8b54f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .fm-troparion { color: #efe4cc !important; }
