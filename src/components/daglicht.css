@@ -1,0 +1,28 @@
+/* Daglicht op de nis van Vandaag (23-12-2026, Daglicht.tsx): lagen over het bannerbeeld, met het beeld zelf als bron zodat
+   wand en icoon elk hun eigen helderheid hebben. Loopt 32 px onder de banner door, achter de ronde hoeken van het blad. */
+.daglicht { display: none; }
+@media (max-width: 767.98px) {
+  .daglicht { display: block; position: absolute; inset: 0 0 -32px; overflow: hidden; isolation: isolate; container-type: size; pointer-events: none; }
+}
+/* Even groot en op dezelfde plek als het bannerbeeld (vierkant, object-fit: cover, 50% 0) */
+.dl-beeld { position: absolute; top: 0; left: 50%; width: calc(max(100cqw, 100cqh - 32px) + 2px); aspect-ratio: 1; translate: -50% 0; }
+.dl-wand, .dl-icoon { position: absolute; inset: 0; background: url('/images/vandaag/christus-nis.webp') center / 100% 100%; }
+.dl-wand { filter: brightness(calc(var(--wand) * .8)) saturate(var(--kleur)); }
+.dl-wand::after { content: ""; position: absolute; inset: 100% 0 auto; height: 40px; background: url('/images/vandaag/christus-nis.webp') center bottom / 100% auto no-repeat; transform: scaleY(-1); }
+.dl-om { scale: -1 1; opacity: var(--om); }
+.dl-icoon {
+  filter: brightness(var(--icoon));
+  -webkit-mask: linear-gradient(90deg, transparent 31.8%, #000 32.6%, #000 66.8%, transparent 67.6%), linear-gradient(transparent 21.6%, #000 22.6%, #000 88.4%, transparent 90%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 31.8%, #000 32.6%, #000 66.8%, transparent 67.6%), linear-gradient(transparent 21.6%, #000 22.6%, #000 88.4%, transparent 90%);
+  mask-composite: intersect;
+}
+/* Het raster van het voorbeeld (1536 x 1024), passend gelegd op de nis in het bannerbeeld */
+.dl-raster { position: absolute; left: -39.2%; top: -.4%; width: 177%; max-width: none; height: 118%; }
+.dl-zon { mix-blend-mode: color-dodge; opacity: var(--zon); overflow: visible; }
+.dl-nacht { background: rgb(var(--lucht)); mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 27% 62% at 50% 70%, rgb(0 0 0 / var(--kern)) 12%, #000 100%); mask-image: radial-gradient(ellipse 27% 62% at 50% 70%, rgb(0 0 0 / var(--kern)) 12%, #000 100%); }
+.dl-lamp { mix-blend-mode: screen; opacity: var(--lamp); background: radial-gradient(ellipse 21% 27% at 50.1% 74.5%, #ffc45e8c, #e8782b4d 22%, #b9501a21 55%, transparent); }
+
+/* Stille opening: het licht vloeit in zodra de banner er staat, net als het lampje */
+html.stille-opening .daglicht { opacity: 0; }
+html.stille-opening.is-ontmoet:not(.met-zoom) .daglicht, html.stille-opening.met-zoom.is-geland .daglicht { opacity: 1; transition: opacity 1.6s var(--ease) .2s; }

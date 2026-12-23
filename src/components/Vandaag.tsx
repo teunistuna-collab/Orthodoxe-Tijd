@@ -17,6 +17,7 @@ import { dagThema, feestIcoonVanDag, feestVoorDag } from '../lib/feestdagen';
 import { LiturgicalPopup } from './CycleSections';
 import { actieveCyclus } from '../lib/seizoen';
 import { geboorteBannerTitel } from '../lib/geboortecyclus';
+import Daglicht from './Daglicht';
 import Kaarsgloed from './Kaarsgloed';
 import VandaagMobiel from './VandaagMobiel';
 import { useMobiel } from '../lib/desktop';
@@ -203,6 +204,7 @@ export default function Vandaag() {
             {fotoKop && <source media="(max-width: 767.98px)" srcSet={fotoKop.srcSet} sizes="100vw" width={fotoKop.breedte} height={fotoKop.hoogte} />}
             <img src={`${BEELD}/kerk-header-800.webp`} srcSet={`${BEELD}/kerk-header-800.webp 800w, ${BEELD}/kerk-header-1536.webp 1536w`} sizes="(min-width: 960px) 960px, 100vw" alt="" width={1536} height={1024} fetchPriority={open ? 'high' : 'auto'} decoding="async" />
           </picture>
+          {mobiel && <Daglicht />}
           <Kaarsgloed />
         </div>
         <div className="vg-balk">
