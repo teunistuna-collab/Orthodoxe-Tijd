@@ -1,5 +1,5 @@
 import { hashNu } from '../lib/adres';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { JAAR_INFO } from '../lib/cyclusTeksten';
@@ -7,7 +7,7 @@ import { bereikLang } from '../lib/kalender';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, Verdieping } from './MobielLaag';
 import { volgendeVan, vorigeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
-import Leesbediening from './Leesbediening';
+import AaKnop from './AaKnop';
 import { SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
 import './week-mobiel.css';
@@ -107,7 +107,6 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
   const vlakRef = useRef<HTMLDivElement>(null);
   const richting = useBladerIn(vlakRef);
   const veeg = useVeegBlader(vlakRef, `#jaar/${vorige.key}`, `#jaar/${volgende.key}`);
-  const [bediening, setBediening] = useState(false);
   const feesten = tekst.paragraphs.map((p) => p.match(FEESTREGEL)).filter((m): m is RegExpMatchArray => !!m);
   // Zonder de feestregels, de gedeelde noten en alinea's die bij een andere tijd volledig terugkomen (de vier
   // vastenperioden staan bij Vastentijd).
@@ -122,18 +121,11 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
         slim
         rechts={
           <>
-            <button type="button" className="am-knopje am-aa" aria-expanded={bediening} aria-label="Tekstgrootte en avondweergave" onClick={() => setBediening((b) => !b)}>
-              Aa
-            </button>
             <DeelKnop titel={tijd.label} pad={`jaar/${tijd.key}`} className="am-knopje" />
+            <AaKnop />
           </>
         }
       />
-      {bediening && (
-        <div className="wm-lb-houder">
-          <Leesbediening className="am-lb wm-lb" />
-        </div>
-      )}
       {/* Vegen of de knoppen onderaan: naar de vorige of volgende tijd (lib/bladeren.ts, zoals Week) */}
       <div ref={vlakRef} className="wm-veeg" {...veeg}>
       <div className="em-dienst-beeld wm-dag-beeld">

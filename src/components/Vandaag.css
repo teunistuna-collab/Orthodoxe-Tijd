@@ -307,7 +307,7 @@
 .bv-direct { display: grid; gap: 0; border-top: 1px solid rgba(172, 121, 47, .55); }
 .bv-direct > .lk { padding: 8px 4px; border-bottom: 1px solid var(--lijn-zacht); }
 .bv-fase { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 4px; border-bottom: 1px solid var(--lijn-zacht); font-family: var(--font-lees); font-size: 17px; color: var(--inkt) !important; text-decoration: none !important; }
-.bv-fase-label { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud-pijl); }
+.bv-fase-label { font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud-pijl); }
 .bv-fase-naam { display: inline-block; } /* naam en periode samen naar de volgende regel; past het niet, dan breekt het binnenin af */
 .bv-fase-bereik { color: var(--gedempt); white-space: nowrap; } /* "· 28 nov – 6 jan" nooit midden in de datums */
 .bv-fase svg, .bv-rij svg { flex: none; width: 18px; height: 18px; color: var(--goud-pijl); stroke-width: 1.8; }
@@ -323,7 +323,7 @@
 .bv-rij-tekst { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
 .bv-rij-tekst b { font-family: var(--font-lees); font-size: 18px; font-weight: 600; line-height: 1.2; }
 .bv-rij-tekst small { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt); }
-.bv-meer { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--goud-pijl); }
+.bv-meer { font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--goud-pijl); }
 /* Pascha: op de breedte van de kolom, onder "Vandaag binnen deze periode" */
 :is(#pascha, #geboorte) .bv { margin-top: 24px; }
 
@@ -446,7 +446,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-hl-uitleg { margin: 4px 0 8px !important; font-size: 16px; color: var(--gedempt); }
 .vg-hl-leeg { margin: 12px 0 !important; font-size: 17px; font-style: italic; line-height: 1.4; color: var(--gedempt); }
 .vg-hl-dagen > li { padding: 8px 0 4px; border-top: 1px solid var(--lijn-zacht); }
-.vg-hl-dagen h3 { margin: 0; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bordeaux-diep); }
+.vg-hl-dagen h3 { margin: 0; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bordeaux-diep); }
 .vg-hl-rij { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; background: none; font: inherit; text-align: left; color: var(--inkt); cursor: pointer; }
 .vg-hl-rij b { display: block; font-size: 18px; font-weight: 500; line-height: 1.25; }
 .vg-hl-rij b + span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.3; color: var(--gedempt); }
@@ -472,7 +472,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-vk-keuze b { display: block; font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--inkt); }
 .vg-vk-keuze b + span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--gedempt); }
 .vg-vk-noot { margin: 8px 0 0 !important; font-size: 16px; font-style: italic; line-height: 1.4; color: var(--gedempt); }
-.vg-vk-binnenkort { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid rgba(172, 121, 47, .45); border-radius: 999px; background: rgba(34, 24, 18, .07); font-family: var(--font-lees); font-size: 13px; font-weight: 400; color: var(--gedempt); }
+.vg-vk-binnenkort { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid rgba(172, 121, 47, .45); border-radius: 999px; background: rgba(34, 24, 18, .07); font-family: var(--font-lees); font-size: 14px; font-weight: 400; color: var(--gedempt); }
 .vg-vk-later p { color: var(--gedempt); }
 
 /* ---------- Kopbalk met terug (NisKop) ---------- */
@@ -515,7 +515,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-et-lijn button.is-actief > span:last-of-type { font-weight: 700; }
 .vg-et-lijn button.is-actief:before { border: 3px solid #a8752c; background: radial-gradient(circle at 40% 35%, #b02a34, #8a1620 70%); }
 .vg-et-lijn button.is-actief svg { opacity: 1; color: #a8752c; }
-.vg-et-nu { display: inline-flex; margin-left: 8px; padding: 1px 8px; border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-titel); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; vertical-align: 3px; opacity: .85; }
+.vg-et-nu { display: inline-flex; margin-left: 8px; padding: 1px 8px; border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; vertical-align: 3px; opacity: .85; }
 .vg-et-volg { display: flex; margin: 8px auto 0; }
 .vg-et-twee > .vg-et-links { margin-top: 24px; } /* mobiel: de tijdlijn onder het gebedsuur */
 .vg-et-uur { margin-top: 16px; text-align: left; }
@@ -543,7 +543,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-jr-feesten svg:first-child { flex: none; width: 26px; height: 26px; color: var(--goud); }
 .vg-jr-feesten svg:last-child { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--goud-pijl); }
 button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.vg-verd-tekst .vg-et-nu { display: inline-flex; margin: 0 0 0 8px; font-size: 10px; color: var(--inkt); vertical-align: 4px; }
+.vg-verd-tekst .vg-et-nu { display: inline-flex; margin: 0 0 0 8px; font-size: 14px; color: var(--inkt); vertical-align: 4px; }
 @media (max-width: 420px) { .vg-jr-feesten a { gap: 8px; font-size: 16px; } .vg-jr-feesten a + a { padding-left: 8px; } }
 /* Verdieping onder Etmaal, Week en Jaar: geen eigen lichte vlak, gewoon op de papyrus van de pagina. */
 #top#top#top .vg + .exact-design-page :is(.et-cyclus, .pc-pagina, .jr-pagina, .parchment-pattern) { background: transparent !important; box-shadow: none !important; }
@@ -679,7 +679,7 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
   box-shadow: inset 0 0 0 3px var(--nachtblauw), inset 0 0 0 4px rgba(185, 148, 85, .55);
   text-align: left; color: var(--ivoor) !important;
 }
-.vg-seizoen-label { grid-column: 1; font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #d9b36b; }
+.vg-seizoen-label { grid-column: 1; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #d9b36b; }
 .vg-seizoen-titel { grid-column: 1; margin-top: 4px; font-family: var(--font-lees); font-size: clamp(21px, 6cqw, 26px); line-height: 1.2; text-shadow: 0 1px 6px rgba(8, 5, 3, .7); }
 .vg-seizoen svg { grid-column: 2; grid-row: 1 / span 2; width: 18px; height: 18px; color: #d9b36b; }
 .vg-seizoen:focus-visible { outline: 2px solid #6b4512; outline-offset: 3px; }
@@ -717,7 +717,7 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
 
 /* Heiligen: bovenaan de heiligen van vandaag; de huidige maand gemarkeerd */
 #heiligen .vg-hl-vandaag { margin: 8px 0 24px; padding-bottom: 8px; border-bottom: 1px solid var(--lijn-zacht); }
-#heiligen .vg-hl-vandaag h2 { margin: 0 0 4px; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bordeaux-diep); }
+#heiligen .vg-hl-vandaag h2 { margin: 0 0 4px; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bordeaux-diep); }
 #heiligen .vg-hl-meer { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; font-size: 16px; color: var(--gedempt) !important; }
 #heiligen .vg-hl-meer svg { width: 18px; height: 18px; color: var(--goud-pijl); }
 /* Vandaag mobiel: de foto "Christus Pantocrator in kaarslicht" als kop (Vandaag.tsx, .vg-kop-foto). Het medaillon blijft
@@ -743,8 +743,8 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
 .vg-ontdek-beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx) var(--fy); transform: scale(var(--zoom)); transform-origin: var(--fx) var(--fy); }
 .vg-ontdek-tekst { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; margin: 4px 0 4px 4px; padding: 8px 0 8px 8px; border: 1px solid rgba(185, 148, 85, .55); border-right: 0; border-radius: 3px 0 0 3px; }
 .vg-ontdek-tekst b { font-family: var(--font-lees); font-size: 23px; font-weight: 500; line-height: 1.1; }
-.vg-ontdek-tekst span { font-family: var(--font-lees); font-size: 14.5px; line-height: 1.25; }
-.vg-ontdek-tekst small { margin-top: 4px; font-family: var(--font-lees); font-size: 13px; line-height: 1.3; color: var(--gedempt); }
+.vg-ontdek-tekst span { font-family: var(--font-lees); font-size: 15px; line-height: 1.25; }
+.vg-ontdek-tekst small { margin-top: 4px; font-family: var(--font-lees); font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 .vg-ontdek-kaart .vg-verd-pijl { flex: none; align-self: center; width: 20px; height: 20px; margin: 0 4px 0 0; color: var(--goud-pijl); }
 @media (hover: hover) { .vg-ontdek-kaart:hover { background: rgba(255, 251, 236, .85); } }
 .vg-ontdek-kaart:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

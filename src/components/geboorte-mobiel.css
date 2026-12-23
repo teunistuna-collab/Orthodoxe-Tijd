@@ -10,7 +10,7 @@
 .gm-banner:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(12, 6, 2, .62), rgba(12, 6, 2, .08) 26%, rgba(12, 6, 2, .2) 55%, rgba(24, 12, 5, .9)); }
 .gm-banner-tekst { position: absolute; inset: 0; z-index: 2; }
 .gm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-.gm-banner .am-merk, .gm-periodelaag > .am-kop .am-merk { font-size: 12px; }
+.gm-banner .am-merk, .gm-periodelaag > .am-kop .am-merk { font-size: min(14px, 3.8vw); }
 .gm-titels { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 16px; }
 .gm-titels .em-titel { font-size: 44px; }
 .gm-titels .am-onder { font-size: 19px; }
@@ -23,7 +23,7 @@
 .gm-kaart { position: relative; display: block; margin: 0 0 12px; padding: 16px 16px 16px; border: 1px solid rgba(185, 148, 85, .75); border-radius: 6px; background: rgba(250, 240, 218, .82); box-shadow: inset 0 0 0 3px rgba(250, 240, 218, .9), inset 0 0 0 4px rgba(185, 148, 85, .4), 0 3px 10px rgba(60, 35, 15, .18); color: var(--gm-inkt); text-decoration: none; }
 .gm-ornament { display: flex; justify-content: center; width: 26px; height: 26px; margin: 0 auto 4px; color: var(--gm-goud); }
 .gm-ornament svg { width: 100%; height: 100%; }
-.gm-kaart .am-label { margin: 0; font-size: 13px; letter-spacing: .14em; }
+.gm-kaart .am-label { margin: 0; font-size: 14px; letter-spacing: .14em; }
 
 .gm-klein { margin: 0; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: var(--gm-gedempt); }
 .gm-groet { margin: 4px 0; font-family: var(--font-lees); font-size: 28px; line-height: 1.2; color: var(--gm-rood); }
@@ -55,7 +55,7 @@
 .gm-rij-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; font-family: var(--font-lees); }
 .gm-rij-tekst b { font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--gm-inkt); }
 .gm-rij-tekst span { font-size: 15px; line-height: 1.3; color: var(--gm-gedempt); }
-#top#top#top#top#top#top#top#top#top#top .gm-kop { margin: 24px 4px 8px; font-size: 13px; letter-spacing: .16em; text-align: left; }
+#top#top#top#top#top#top#top#top#top#top .gm-kop { margin: 24px 4px 8px; font-size: 14px; letter-spacing: .16em; text-align: left; }
 .gm-lijst { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(172, 121, 47, .35); text-align: left; }
 .gm-lijst li { border-bottom: 1px solid rgba(172, 121, 47, .35); }
 #top#top#top#top#top#top#top#top .gm-rij { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 8px 8px 16px; color: var(--gm-inkt) !important; text-decoration: none; }
@@ -106,7 +106,7 @@
 .gm-rij.met-datum.is-nu:after { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: var(--gm-goud, #a97720); }
 
 /* Sectiekoppen als kleine kapitalen, zoals Pascha (pm2-sectie); het troparion als hymne */
-#top#top#top#top#top#top#top#top#top#top#top .gm-laag .gm-sectie { margin: 24px 4px 4px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
+#top#top#top#top#top#top#top#top#top#top#top .gm-laag .gm-sectie { margin: 24px 4px 4px; font-family: var(--font-titel) !important; font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
 /* Het merk in de kopbalk leesbaar op lichte plekken van de banner (Theofanie) */
 .gm-periodelaag > .am-kop .am-merk { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .7); }
 /* Bladeren in de leesweergave */

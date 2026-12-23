@@ -27,5 +27,5 @@ html.donker .cm-lees, html.lees-nacht .cm-lees { --cm-rood: #c4574a; }
 .cm-lees .cm-vers { position: relative; padding-right: 24px; }
 .cm-lees .cm-vers::first-letter { font-weight: 700; color: var(--cm-rood); }
 .cm-lees .cm-vers.is-begin::first-letter { float: left; margin: .06em .1em 0 0; font-size: 2.6em; font-weight: 400; line-height: .82; }
-#top#top#top#top#top#top#top#top#top .cm-lees .cm-versnr { position: absolute; top: .25em; right: 0; font-size: 12.5px; color: var(--cm-rood); }
+#top#top#top#top#top#top#top#top#top .cm-lees .cm-versnr { position: absolute; top: .25em; right: 0; font-size: 14px; color: var(--cm-rood); }
 #top#top#top#top#top#top#top#top#top .cm-lees .cm-diapsalma { font-style: italic; font-size: .85em; color: #5d4a38; }

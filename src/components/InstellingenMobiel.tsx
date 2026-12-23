@@ -4,7 +4,7 @@ import { Bell, BookOpen, CalendarDays, Check, ChevronRight, Clock, Info, Lock, S
 import { KALENDER_KEUZES } from '../lib/kalender';
 import { useApp } from '../lib/context';
 import { MAX_LENGTE, STANDAARD_PIJLGEBED, bewaarPijlgebed, useEigenPijlgebed } from '../lib/pijlgebed';
-import { useLeesvoorkeur, zetKleur, zetStap, type Kleurweergave } from '../lib/leesvoorkeur';
+import { LEES_GROOTTES, useLeesvoorkeur, zetKleur, zetStap, type Kleurweergave } from '../lib/leesvoorkeur';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { HANDEN } from './symbolen';
 import { naamVan, serviceConfig } from '../lib/etmaal';
@@ -21,18 +21,6 @@ import './instellingen-mobiel.css';
 // (localStorage "orthodoxe-kalender-mode"), dezelfde als op desktop; de berekeningen zelf veranderen niet.
 
 const MAX = MAX_LENGTE;
-
-/** Vier stappen van de bestaande schaal (LEES_STAPPEN: 0.9, 1, 1.1, 1.2, 1.35, 1.5). */
-const GROOTTES = [
-  { label: 'Klein', stap: 0, px: 15 },
-  { label: 'Normaal', stap: 1, px: 18 },
-  { label: 'Groot', stap: 3, px: 22 },
-  { label: 'Zeer groot', stap: 5, px: 26 },
-];
-const SCHAAL = [0.9, 1, 1.1, 1.2, 1.35, 1.5];
-// Precies een van de vier keuzes, of geen (een tussenstap gekozen met Aa in een leesweergave)
-const groottVan = (stap: number) => GROOTTES.find((g) => g.stap === stap);
-const grootteLabel = (stap: number) => groottVan(stap)?.label ?? 'Aangepast';
 
 /** Pijltjestoetsen in een keuzegroep: naar de vorige of volgende keuze, en die meteen kiezen. */
 function pijlen(e: KeyboardEvent<HTMLElement>) {
@@ -157,25 +145,24 @@ function Pijlgebed() {
 
 function Tekstgrootte() {
   const { stap } = useLeesvoorkeur();
-  const gekozen = groottVan(stap);
+  const schaal = LEES_GROOTTES[stap].schaal;
   return (
     <Scherm titel="Tekstgrootte" onder="Pas de tekstgrootte aan naar wat voor jou prettig is" label="Tekstgrootte" beeld="10% 40%">
       <div className="ism-kaart ism-voorbeeld">
         <p className="ism-veldlabel">Voorbeeldtekst</p>
-        <p className="ism-voorbeeld-tekst" style={{ fontSize: `${18 * SCHAAL[stap]}px` }}>Heer Jezus Christus, Zoon van God, ontferm U over mij, een zondaar.</p>
-        <p className="ism-voorbeeld-noot" style={{ fontSize: `${15 * SCHAAL[stap]}px` }}>Dit is een voorbeeld van de leesweergave.</p>
+        <p className="ism-voorbeeld-tekst" style={{ fontSize: `${1.125 * schaal}rem` }}>Heer Jezus Christus, Zoon van God, ontferm U over mij, een zondaar.</p>
+        <p className="ism-voorbeeld-noot" style={{ fontSize: `${schaal}rem` }}>Dit is een voorbeeld van de leesweergave.</p>
       </div>
       {/* De markering is één vlak dat naar het gekozen vak schuift (--i, instellingen-mobiel.css) */}
-      <div className={`ism-grootte${gekozen ? ' heeft-keuze' : ''}`} style={{ '--i': Math.max(0, GROOTTES.indexOf(gekozen!)) } as CSSProperties} role="radiogroup" aria-label="Tekstgrootte" onKeyDown={pijlen}>
-        {GROOTTES.map((g, i) => (
-          <button key={g.label} type="button" role="radio" aria-checked={g === gekozen} tabIndex={tabVan(g === gekozen, i, !!gekozen)} className={g === gekozen ? 'is-gekozen' : undefined} onClick={() => zetStap(g.stap)}>
-            <span className="ism-a" aria-hidden="true" style={{ fontSize: `${g.px}px` }}>A</span>
+      <div className="ism-grootte heeft-keuze" style={{ '--i': stap } as CSSProperties} role="radiogroup" aria-label="Tekstgrootte" onKeyDown={pijlen}>
+        {LEES_GROOTTES.map((g, i) => (
+          <button key={g.label} type="button" role="radio" aria-checked={i === stap} tabIndex={tabVan(i === stap, i, true)} className={i === stap ? 'is-gekozen' : undefined} onClick={() => zetStap(i)}>
+            <span className="ism-a" aria-hidden="true" style={{ fontSize: `${1.25 * g.schaal}rem` }}>A</span>
             <span>{g.label}</span>
           </button>
         ))}
       </div>
-      {!gekozen && <p className="ism-klein ism-midden">Nu: een aangepaste grootte, gekozen met Aa in een leesweergave.</p>}
-      <p className="ism-klein ism-midden">De tekstgrootte wordt toegepast in de leesweergave van gebeden, de Psalter en andere teksten.</p>
+      <p className="ism-klein ism-midden">De grootte geldt voor alle gebeden, psalmen en uitleg. Je kunt haar daar ook wijzigen met Aa.</p>
     </Scherm>
   );
 }
@@ -208,7 +195,7 @@ function Psalter() {
       <p className="ism-uitleg">De Psalter gebruikt dezelfde leesvoorkeuren als de andere leesweergaven. Wat je hier kiest, geldt dus ook voor de gebeden en andere teksten.</p>
       <ul className="ism-lijst">
         <Regel href="#instellingen/kleur" symbool={<Sun strokeWidth={1.4} />} titel="Licht of donker" waarde={KLEUREN.find((k) => k.id === kleur)?.label} />
-        <Regel href="#instellingen/tekst" symbool={<span className="ism-aa">aA</span>} titel="Tekstgrootte" waarde={grootteLabel(stap)} />
+        <Regel href="#instellingen/tekst" symbool={<span className="ism-aa">aA</span>} titel="Tekstgrootte" waarde={LEES_GROOTTES[stap].label} />
         <Regel href="#psalmen" symbool={<BookOpen strokeWidth={1.4} />} titel="Naar de Psalter" onder="Verder lezen waar je gebleven was" />
       </ul>
     </Scherm>
@@ -554,7 +541,7 @@ function Overzicht() {
         <h2 className="ism-label">Weergave</h2>
         <ul className="ism-lijst">
           <Regel href="#instellingen/kleur" symbool={<Sun strokeWidth={1.4} />} titel="Licht of donker" waarde={KLEUREN.find((k) => k.id === kleur)?.label} />
-          <Regel href="#instellingen/tekst" symbool={<span className="ism-aa">aA</span>} titel="Tekstgrootte" waarde={grootteLabel(stap)} />
+          <Regel href="#instellingen/tekst" symbool={<span className="ism-aa">aA</span>} titel="Tekstgrootte" waarde={LEES_GROOTTES[stap].label} />
         </ul>
         <p className="ism-klein">Licht of donker geldt voor de hele app; de tekstgrootte voor alle leesweergaven, ook de Psalter.</p>
         <h2 className="ism-label">Kerkelijke kalender</h2>

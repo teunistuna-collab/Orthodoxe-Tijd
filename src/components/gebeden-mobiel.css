@@ -7,7 +7,7 @@
 .gbm-banner img { object-position: 50% 45%; }
 .gbm-banner:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .05) 30%, rgba(10, 5, 2, .2) 55%, rgba(10, 5, 2, .85)); }
 .gbm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-.gbm-banner .am-merk { font-size: 12px; }
+.gbm-banner .am-merk { font-size: min(14px, 3.8vw); }
 .gbm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 16px; }
 .gbm-banner .em-titel { font-size: 42px; }
 .gbm-banner .am-sierlijn { margin: 8px auto 4px; }

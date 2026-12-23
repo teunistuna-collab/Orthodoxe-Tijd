@@ -6,7 +6,7 @@
 .hm-banner img { object-position: 55% 45%; }
 .hm-banner:before { background: linear-gradient(rgba(10, 5, 2, .78), rgba(10, 5, 2, .45) 30%, rgba(10, 5, 2, .5) 60%, rgba(10, 5, 2, .8)); }
 .hm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-.hm-banner .am-merk { font-size: 12px; }
+.hm-banner .am-merk { font-size: min(14px, 3.8vw); }
 .hm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 16px; }
 .hm-banner .em-titel { font-size: 40px; }
 .hm-banner .am-sierlijn { margin: 8px auto 4px; }
@@ -19,7 +19,7 @@
 /* Labels */
 .hm-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 4px 8px; }
 .hm-kop > span { font-family: var(--font-lees); font-size: 14px; color: var(--gedempt); text-align: right; }
-#top#top#top#top#top#top#top#top#top#top .hm-label { margin: 0; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 500; letter-spacing: .14em; line-height: 1.2; text-transform: uppercase; color: #3b2a1a !important; }
+#top#top#top#top#top#top#top#top#top#top .hm-label { margin: 0; font-family: var(--font-titel) !important; font-size: 14px; font-weight: 500; letter-spacing: .14em; line-height: 1.2; text-transform: uppercase; color: #3b2a1a !important; }
 #top#top#top#top#top#top#top#top#top#top .hm-lijnlabel { display: flex; align-items: center; gap: 12px; margin: 24px 4px 8px; }
 .hm-lijnlabel:after { content: ""; flex: 1; height: 1px; background: rgba(172, 121, 47, .5); }
 
@@ -43,7 +43,7 @@
 .hm-tekst { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 0; font-family: var(--font-lees); }
 .hm-tekst b { font-size: 19px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
 .hm-tekst span { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
-.hm-tekst small { font-size: 14px; line-height: 1.3; color: var(--gedempt); }
+.hm-tekst small { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 .hm-pijl { flex: none; width: 22px; height: 22px; color: #4a3220; }
 .hm-ll .hm-beeld { background: #e9d3a8; }
 .hm-ll .hm-beeld img { object-position: 52% 50%; }
@@ -66,7 +66,7 @@
 .hm .vg-hl-rij > span { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
 #top#top#top#top#top#top#top#top .hm .vg-hl-rij b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 1.32; overflow-wrap: anywhere; }
 #top#top#top#top#top#top#top#top .hm .vg-hl-rij > span > span { font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt, #5d5040); }
-.hm .hm-rij-meta { font-family: var(--font-lees); font-size: 14px; color: #6e4a20; }
+.hm .hm-rij-meta { font-family: var(--font-lees); font-size: 15px; color: #6e4a20; }
 .hm .vg-hl-rij > svg { flex: none; width: 20px; height: 20px; color: #4a3220; }
 #top#top#top#top#top#top#top#top .hm .hm-dag-meer { margin: 4px 0 0 4px; }
 

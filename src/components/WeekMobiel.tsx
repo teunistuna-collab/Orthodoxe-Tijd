@@ -7,7 +7,7 @@ import { WEEK_INFO } from '../lib/cyclusTeksten';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, Verdieping } from './MobielLaag';
 import { volgendeVan, vorigeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
-import Leesbediening from './Leesbediening';
+import AaKnop from './AaKnop';
 import { SIERKRUIS } from './symbolen';
 import Psalterlezing from './Psalterlezing';
 import { vastenGroep } from '../lib/vasten';
@@ -89,7 +89,6 @@ function Overzicht({ dagen, vandaagKey }: { dagen: Record<WeekDag, WeekTekst>; v
 // Een dag: banner met de naam en het thema, daaronder de bestaande tekst; geen beeld onderaan.
 function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
   const { vandaag, mode, openDag } = useApp();
-  const [bediening, setBediening] = useState(false);
   const [kathismaOpen, setKathismaOpen] = useState(false);
   // De datum van deze dag in de huidige week (zondag tot en met zaterdag), zoals op de webpagina.
   const datum = datumIn(vandaag, dag);
@@ -115,19 +114,11 @@ function Dag({ dag, tekst }: { dag: WeekDag; tekst: WeekTekst }) {
         slim
         rechts={
           <>
-            <button type="button" className="am-knopje am-aa" aria-expanded={bediening} aria-label="Tekstgrootte en avondweergave" onClick={() => setBediening((b) => !b)}>
-              Aa
-            </button>
             <DeelKnop titel={tekst.title} pad={`week/${dag}`} className="am-knopje" />
+            <AaKnop />
           </>
         }
       />
-      {/* Het paneel Aa ligt over de banner, direct onder de kopbalk (verschuift niets) */}
-      {bediening && (
-        <div className="wm-lb-houder">
-          <Leesbediening className="am-lb wm-lb" />
-        </div>
-      )}
       <div ref={vlakRef} className="wm-veeg" {...veegDag}>
       <div className="em-dienst-beeld wm-dag-beeld">
         <img src={dagBanner(dag)} alt="" width={1170} height={1170} decoding="async" />

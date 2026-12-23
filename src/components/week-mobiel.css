@@ -15,15 +15,14 @@
 .wm-dag-beeld img { object-position: 50% 30%; }
 .wm-dagweergave .em-dienst-tekst { text-align: center; }
 .wm-dagweergave .am-sierlijn { margin-inline: auto; }
-.wm-lb { position: relative; z-index: 6; }
 .wm-tekst { position: relative; z-index: 3; margin-top: -16px; padding: 16px 24px 40px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
 .wm-tekst section + section { margin-top: 8px; }
 .wm-tekst .am-sierlijn { margin: 16px auto 16px; color: rgba(172, 121, 47, .75); }
-#top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { margin: 0 0 8px; font-family: var(--font-titel) !important; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
+#top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { margin: 0 0 8px; font-family: var(--font-titel) !important; font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
 .wm-tekst p { margin: 0 0 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: var(--inkt); }
 #top#top#top#top#top#top#top#top .wm-kalender { width: 100%; margin-top: 4px; font: inherit; text-align: left; }
 .wm .em-nu-tekst { align-items: center; padding-left: 24px; text-align: center; } /* gecentreerd op de kaart; 26px weegt de pijl rechts op */
-.wm .em-nu-tekst .am-label { font-size: 11px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wm .em-nu-tekst .am-label { font-size: 14px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wm-inleiding { margin: 0 8px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gedempt); text-align: left; }
 
 /* ---------- Kritiek 30-10-2026: avondweergave, kopbalk, ritme en afwerking ---------- */
@@ -31,16 +30,14 @@
 #top#top#top#top#top#top#top#top#top .wm-verdieping a > .wm-verd-titel { flex: 1 1 auto; }
 
 /* Overzicht: het label op de kaart van vandaag en de onderregels groter; een rustig label op vastendagen */
-#top#top#top#top#top#top#top#top .wm .em-nu-tekst .am-label { font-size: 12px; white-space: normal; }
+#top#top#top#top#top#top#top#top .wm .em-nu-tekst .am-label { font-size: 14px; white-space: normal; }
 #top#top#top#top#top#top#top#top .wm-dag > span { font-size: 15px; }
-.em-lijst a > .wm-vastendag { flex: none; align-self: center; margin-right: 8px; padding: 0; border: 0; font-style: italic; font-family: var(--font-lees); font-size: 13.5px; color: #6e4a20; }
+.em-lijst a > .wm-vastendag { flex: none; align-self: center; margin-right: 8px; padding: 0; border: 0; font-style: italic; font-family: var(--font-lees); font-size: 15px; color: #6e4a20; }
 .wm-banner .am-merk { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .7); }
 
 /* Een dag: de kopbalk blijft bovenaan staan (donker, ook boven het perkament); het paneel Aa ligt eronder, zonder de
    banner te verschuiven */
 #top#top#top#top#top#top#top#top .wm-dagweergave > .am-kop { position: sticky; top: 0; margin-bottom: -48px; background: linear-gradient(rgba(20, 10, 5, .9), rgba(20, 10, 5, .72)); }
-.wm-lb-houder { position: sticky; top: 52px; z-index: 6; height: 0; overflow: visible; }
-#top#top#top#top#top#top#top#top .wm-lb { width: fit-content; margin: 0 auto; padding: 4px 8px; border-radius: 0 0 8px 8px; background: rgba(20, 10, 5, .85); }
 .wm-dag-beeld { background: radial-gradient(80% 70% at 50% 40%, #3a2414, #1d1009 70%); }
 
 /* Labels op perkament iets donkerder (ook op de donkere vezels) */

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { bladerKlik } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
 import { amenNaar, sluitNaar, useStartVan } from '../lib/bidstap';
-import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
+import { ChevronRight, Headphones } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN } from '../lib/gebeden';
@@ -12,7 +12,8 @@ import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
 import { dagInfo, formatDag, hoofdletter } from '../lib/kalender';
-import { useLeesvoorkeur, vergroot, verklein, zetKleur } from '../lib/leesvoorkeur';
+import { useLeesvoorkeur } from '../lib/leesvoorkeur';
+import AaKnop from './AaKnop';
 import { PSALMEN, laadPsalmTeksten, type PsalmTeksten } from '../lib/psalmen';
 import { useSchermAan } from '../lib/schermAan';
 import { Gebedsregels } from './AdemMobiel';
@@ -216,7 +217,6 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
 // 2. Bidden: één onderdeel, niets anders
 function Stap({ d, weg, stappen, i, nacht, amen, basis, titel, context }: { d: ServiceMapping; weg: string; stappen: Array<Onderdeel | KortStap | PsalmSlotStap>; i: number; nacht: boolean; amen: string; basis?: string; titel?: string; context?: string }) {
   useSchermAan(true);
-  const lees = useLeesvoorkeur();
   // Bij een dienst (ochtend of avond) lopen de adressen via de dienst, het uur van de stap staat bovenin
   const slug = basis ?? slugVan(d);
   // Het donkere kaarslicht van Bid kort alleen bij een uur; Kort van een dienst is een gewone leesweergave
@@ -232,17 +232,8 @@ function Stap({ d, weg, stappen, i, nacht, amen, basis, titel, context }: { d: S
       <div className="am-kop">
         <a className="am-terug" href={begin} onClick={sluitNaar(begin)} aria-label="Stoppen en terug naar het begin van het uur">×</a>
         <span className="gw-context">{context ?? naamVan(d)}</span>
-        {/* Rechtsboven: tekstgrootte en donker of licht scherm (de leesvoorkeur, ook voor de afsluiting en andere
-            leesteksten); Bid kort heeft altijd het donkere beeld van het pijlgebed, dus daar alleen de tekstgrootte */}
-        <div className="gw-bediening" role="group" aria-label="Leesweergave">
-          <button type="button" className="gw-nachtknop gw-aa" onClick={verklein} disabled={lees.min} aria-label="Tekst verkleinen" title="Tekst verkleinen">A<sup>−</sup></button>
-          <button type="button" className="gw-nachtknop gw-aa" onClick={vergroot} disabled={lees.max} aria-label="Tekst vergroten" title="Tekst vergroten">A<sup>+</sup></button>
-          {!kortBeeld && (
-            <button type="button" className="gw-nachtknop" onClick={() => zetKleur(nacht ? 'licht' : 'donker')} aria-pressed={nacht} aria-label={nacht ? 'Licht scherm' : 'Donker scherm'} title={nacht ? 'Licht scherm' : 'Donker scherm'}>
-              {nacht ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-            </button>
-          )}
-        </div>
+        {/* Bid kort heeft altijd het donkere beeld van het pijlgebed: daar alleen de tekstgrootte */}
+        <AaKnop altijdDonker={!!kortBeeld} />
       </div>
       <BidVlak key={i} vorige={i > 0 ? bidPad(slug, weg, i) : undefined} volgende={laatste ? undefined : bidPad(slug, weg, i + 2)}>
         <StapInhoud stap={stap} d={d} laatste={laatste} />

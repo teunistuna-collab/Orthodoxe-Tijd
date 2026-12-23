@@ -1,5 +1,5 @@
 import { naarAdres } from '../lib/adres';
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { vergrendelScroll } from '../lib/scrollLock';
 import { SLUITDUUR, grijpTerug, losLaten, rustig } from '../lib/sluiten';
@@ -9,7 +9,7 @@ import { huidigAdres, vorigeAdres } from '../lib/vorigAdres';
 import { markeerTerug } from '../lib/navigatie';
 import { Bladwijzer } from './Knoppen';
 import { bladerNaar, netGebladerd, useBladerIn, useVeegBlader } from '../lib/bladeren';
-import Leesbediening from './Leesbediening';
+import AaKnop from './AaKnop';
 import { useBegrippen } from './Begrippen';
 import './adem-mobiel.css';
 
@@ -197,14 +197,14 @@ export function Laag({ className, label, children }: { className: string; label:
   useEffect(() => {
     const el = ref.current;
     const kop = el?.querySelector<HTMLElement>(':scope > .am-kop');
-    if (!el || !kop?.querySelector('.am-aa')) return;
+    if (!el || !kop?.querySelector('.aa')) return;
     let vorig = el.scrollTop;
     const opScroll = () => {
       const y = el.scrollTop;
       const d = y - vorig;
       if (Math.abs(d) < 8) return;
       vorig = y;
-      kop.classList.toggle('is-verborgen', d > 0 && y > kop.offsetHeight * 2 && !el.querySelector('.am-lb'));
+      kop.classList.toggle('is-verborgen', d > 0 && y > kop.offsetHeight * 2 && !el.querySelector('.aa-paneel'));
     };
     el.addEventListener('scroll', opScroll, { passive: true });
     return () => el.removeEventListener('scroll', opScroll);
@@ -355,7 +355,6 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
 type Volgende = { href: string; titel: string; label?: string };
 
 export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, className = '', slim, vlak, volgende, vorige, children }: { titel: string; ondertitel?: string; onder?: ReactNode; boven?: ReactNode; terug: string; deelPad: string; className?: string; slim?: boolean; vlak?: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }; volgende?: Volgende | Volgende[]; vorige?: Volgende; children: ReactNode }) {
-  const [bediening, setBediening] = useState(false);
   // Vorige en volgende hoofdstuk (15-12-2026, gelijkgetrokken): bladeren zoals bij Week en het Psalter (lib/bladeren.ts),
   // met vegen of de knoppen; de laag-over-laag-beweging blijft voor dieper gaan en Terug. Alleen binnen dezelfde pagina;
   // een eigen `vlak` (met eigen vegen) gaat voor.
@@ -378,14 +377,11 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         slim={slim}
         rechts={
           <>
-            <button type="button" className="am-knopje am-aa" aria-expanded={bediening} aria-label="Tekstgrootte en avondweergave" onClick={() => setBediening((b) => !b)}>
-              Aa
-            </button>
             <DeelKnop titel={titel} pad={deelPad} className="am-knopje" />
+            <AaKnop />
           </>
         }
       />
-      {bediening && <Leesbediening className="am-lb" />}
       <article className="am-lees-vlak lees-vlak" {...vlakProps}>
         {boven}
         <h1 className="am-lees-titel" tabIndex={-1}>{titel}</h1>

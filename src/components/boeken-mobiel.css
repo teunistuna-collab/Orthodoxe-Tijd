@@ -6,7 +6,7 @@
 .bkm-banner img { object-position: 40% 50%; }
 .bkm-banner:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .15) 30%, rgba(10, 5, 2, .35) 58%, rgba(10, 5, 2, .82)); }
 .bkm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-.bkm-banner .am-merk { font-size: 12px; }
+.bkm-banner .am-merk { font-size: min(14px, 3.8vw); }
 .bkm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 32px; padding: 0 16px; }
 .bkm-banner .em-titel { font-size: 42px; }
 .bkm-banner .am-sierlijn { margin: 8px auto 4px; }
@@ -32,8 +32,8 @@
 .bkm-kaart .bkm-omslag img { inset: 8px 0; height: calc(100% - 16px); object-fit: contain; }
 .bkm-kaart-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 8px 8px 8px; font-family: var(--font-lees); }
 .bkm-kaart-tekst b { font-size: 16px; font-weight: 500; line-height: 1.2; }
-.bkm-auteur { font-size: 14px; line-height: 1.35; color: var(--gedempt, #5d4a38); }
-.bkm-label { align-self: flex-start; margin-top: auto; padding: 4px 8px; border-radius: 10px; background: rgba(222, 186, 120, .4); font-family: var(--font-lees); font-size: 13.5px; line-height: 1.3; color: #4a3220; }
+.bkm-auteur { font-size: 15px; line-height: 1.35; color: var(--gedempt, #5d4a38); }
+.bkm-label { align-self: flex-start; margin-top: auto; padding: 4px 8px; border-radius: 10px; background: rgba(222, 186, 120, .4); font-family: var(--font-lees); font-size: 14px; line-height: 1.3; color: #4a3220; }
 .bkm-ingangen { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
 #top#top#top#top#top#top#top#top .bkm-ingang { min-height: 72px; }
 
@@ -43,7 +43,7 @@
 .bkm-rij .bkm-omslag { width: 64px; }
 .bkm-rij-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; font-family: var(--font-lees); }
 .bkm-rij-tekst b { font-size: 18px; font-weight: 500; line-height: 1.25; }
-.bkm-samenvatting { display: -webkit-box; overflow: hidden; font-size: 14.5px; line-height: 1.35; color: #3b2a1a; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bkm-samenvatting { display: -webkit-box; overflow: hidden; font-size: 15px; line-height: 1.35; color: #3b2a1a; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .bkm-rij .bkm-label { margin-top: 4px; }
 #top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 

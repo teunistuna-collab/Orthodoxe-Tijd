@@ -6,7 +6,7 @@
 .fm-banner img { object-position: 50% 30%; }
 .fm-banner:before { background: linear-gradient(rgba(10, 5, 2, .72), rgba(10, 5, 2, .3) 32%, rgba(10, 5, 2, .45) 58%, rgba(10, 5, 2, .85)); }
 .fm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-.fm-banner .am-merk { font-size: 12px; }
+.fm-banner .am-merk { font-size: min(14px, 3.8vw); }
 .fm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 16px; }
 .fm-banner .em-titel { font-size: 40px; }
 .fm-banner .am-sierlijn { margin: 8px auto 4px; }
@@ -46,7 +46,7 @@
 .fm-datum svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: #6a4a24; stroke-width: 1.5; }
 .fm-tekst { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: var(--inkt); }
 .fm-leeg { font-style: italic; color: var(--gedempt); }
-.fm-klein { margin: 0 4px 4px; font-family: var(--font-titel); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #6a4a24; }
+.fm-klein { margin: 0 4px 4px; font-family: var(--font-titel); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #6a4a24; }
 .fm-troparion { margin: 0 4px 12px; padding: 0 0 0 12px; border-left: 2px solid rgba(172, 121, 47, .6); font-family: var(--font-lees); font-size: 18px; font-style: italic; line-height: 1.5; color: #3b2a1a; }
 .fm-links { display: grid; gap: 8px; margin-top: 16px; }
 #top#top#top#top#top#top#top#top .fm-links .gm-knop { margin: 0; }
@@ -75,7 +75,7 @@
 .fm-lezingen li { border-bottom: 1px solid rgba(172, 121, 47, .4); }
 #top#top#top#top#top#top#top#top#top .fm-lezing { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; margin: 0; padding: 8px 8px 8px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-align: left; -webkit-tap-highlight-color: transparent; }
 .fm-lezing:active { background: rgba(90, 60, 25, .07); }
-.fm-lezing small { display: block; font-family: var(--font-titel); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #7a6248; }
+.fm-lezing small { display: block; font-family: var(--font-titel); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: #7a6248; }
 .fm-lezing b { display: block; font-family: var(--font-lees); font-size: 18px; font-weight: 500; }
 .fm-lezing svg { flex: none; width: 20px; height: 20px; color: #6b4512; }
 
@@ -91,7 +91,7 @@
 #top#top#top#top#top#top#top#top .fm-rij:focus-visible { outline: 3px solid #6b4512; outline-offset: -3px; }
 .fm-rij-datum { display: flex; flex-direction: column; align-items: center; line-height: 1; color: #3b2314; }
 .fm-rij-datum b { font-family: var(--font-lees); font-size: 27px; font-weight: 500; font-variant-numeric: lining-nums; }
-.fm-rij-datum small { margin-top: 4px; font-family: var(--font-titel); font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4a3220; }
+.fm-rij-datum small { margin-top: 4px; font-family: var(--font-titel); font-size: 15px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4a3220; }
 .fm-rij-tekst { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .fm-rij-tekst b { font-family: var(--font-lees); font-size: 20px; font-weight: 500; line-height: 1.22; overflow-wrap: break-word; hyphens: auto; color: #2b1d12; }
 .fm-rij-tekst > span:not(.sr-only) { font-family: var(--font-lees); font-size: 15.5px; font-style: italic; line-height: 1.3; color: #5d4630; }

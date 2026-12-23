@@ -30,7 +30,7 @@
 #top#top#top#top#top#top#top#top#top#top .pm-kop { margin: 24px 4px 8px !important; color: var(--pm-rood) !important; }
 .pm-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 #top#top#top#top#top#top#top#top .pm-raster a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; border: 1px solid rgba(185, 148, 85, .5); border-radius: 4px; background: rgba(255, 250, 238, .55); box-shadow: inset 0 0 0 3px rgba(246, 231, 201, .6); color: var(--inkt) !important; text-decoration: none; }
-.pm-raster small { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--goud-pijl); }
+.pm-raster small { font-family: var(--font-titel); font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--goud-pijl); }
 .pm-raster b { font-family: var(--font-lees); font-size: 23px; font-weight: 400; line-height: 1; }
 @media (hover: hover) { .pm-raster a:hover, .pm-verder:hover, .pm-stasis:hover, a.pm-psalm:hover { background: rgba(255, 250, 238, .85); } }
 #top#top#top#top#top#top#top#top .pm-alle { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; margin-top: 16px; font-family: var(--font-lees); font-size: 16px; color: var(--gedempt) !important; text-decoration: underline; text-decoration-color: rgba(172, 121, 47, .45); text-underline-offset: 3px; }
@@ -42,7 +42,7 @@
 /* 2. Eén kathisma */
 .pm-kat-balk { position: relative; background: #1b0f09; }
 .pm-kat-balk .am-kop { min-height: 56px; }
-.pm-kat-balk .am-merk { font-size: 12px; }
+.pm-kat-balk .am-merk { font-size: min(14px, 3.8vw); }
 .pm-kat-papier { padding-top: 24px; }
 .pm-midden { margin: 0; text-align: center; color: var(--inkt) !important; }
 #top#top#top#top#top#top#top#top#top#top .pm-kat-titel { margin: 8px 0 0; font-family: var(--font-lees) !important; font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: 0; text-align: center; text-transform: none; color: var(--inkt) !important; }
@@ -58,7 +58,7 @@
 .pm-lees { --pm-rood: #8f2a20; }
 .pm-lees-vlak { width: 100%; max-width: 34em; margin: 0 auto; padding: 16px 16px calc(env(safe-area-inset-bottom) + 72px); text-align: left; }
 .pm-lees-kop { text-align: center; }
-.pm-context { margin: 4px 0 0; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pm-rood); }
+.pm-context { margin: 4px 0 0; font-family: var(--font-titel); font-size: 15px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pm-rood); }
 #top#top#top#top#top#top#top#top#top#top .pm-nummer { margin: 8px 0 0; font-family: var(--font-lees) !important; font-size: 46px; font-weight: 500; line-height: 1; letter-spacing: 0; color: var(--pm-rood) !important; outline: none; }
 .pm-nummer small { font-size: .55em; font-weight: 400; }
 #top#top#top#top#top#top#top#top#top#top .pm-nummer-tekst { font-size: 36px; }
@@ -78,8 +78,8 @@
 .pm-vers.is-begin p span + span { padding-left: 1.1em; text-indent: 0; }
 .pm-vers.met-initiaal p::first-letter { font-weight: 700; color: var(--pm-rood); }
 .pm-vers.met-initiaal.is-begin p::first-letter { float: left; margin: .06em .1em 0 0; font-size: 2.6em; font-weight: 400; line-height: .82; }
-.pm-versnr { padding-top: .25em; font-family: var(--font-lees); font-size: 12.5px; text-align: right; color: var(--pm-rood); }
-.pm-stasis-kop { margin: 1.2em 0 .8em; font-family: var(--font-titel); font-size: 13px; letter-spacing: .14em; text-align: center; text-transform: uppercase; color: var(--goud-pijl); }
+.pm-versnr { padding-top: .25em; font-family: var(--font-lees); font-size: 14px; text-align: right; color: var(--pm-rood); }
+.pm-stasis-kop { margin: 1.2em 0 .8em; font-family: var(--font-titel); font-size: 14px; letter-spacing: .14em; text-align: center; text-transform: uppercase; color: var(--goud-pijl); }
 .pm-geheel-psalm + .pm-geheel-psalm { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(172, 121, 47, .3); }
 .pm-geheel-stasis { margin: 0 0 8px !important; text-align: center; color: var(--pm-rood) !important; }
 #top#top#top#top#top#top#top#top#top#top .pm-geheel-titel { margin: 0 0 12px; font-family: var(--font-lees) !important; font-size: 26px; font-weight: 500; text-align: center; letter-spacing: 0; text-transform: none; color: var(--pm-rood) !important; }
@@ -97,7 +97,7 @@ html.lees-nacht .pm-lees .am-sierlijn { color: rgba(201, 162, 98, .55); }
 /* De lijst van alle psalmen (#psalmen/lijst, mobiel): de banner van het Psalter en de knoppen in de stijl van het
    Psalter-overzicht (zelfde tegels als de kathisma's, rijen als de psalmkaarten). */
 .pm-banner-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-.pm-banner-kop .am-merk { font-size: 12px; }
+.pm-banner-kop .am-merk { font-size: min(14px, 3.8vw); }
 #top#top#top#top#top#top#top main .pm-alle-pagina .ot-psalmraster { max-width: none; gap: 8px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 #top#top#top#top#top#top#top main .pm-alle-pagina .ot-psalmraster button { min-height: 56px !important; border: 1px solid rgba(185, 148, 85, .5) !important; border-style: solid !important; border-radius: 4px !important; background: rgba(255, 250, 238, .55) !important; box-shadow: inset 0 0 0 3px rgba(246, 231, 201, .6) !important; font-family: var(--font-lees); font-size: 21px; font-weight: 400; color: var(--inkt); }
 #top#top#top#top#top#top#top main .pm-alle-pagina .ot-psalmraster button:not(.heeft-tekst) { color: #7b6a55; font-style: italic; }
@@ -127,7 +127,7 @@ html.lees-nacht .pm-lees .am-sierlijn { color: rgba(201, 162, 98, .55); }
 
 /* Uitleg bij de kathisma's en het bereik op de tegels */
 .pm-uitleg { margin: 0 4px 12px; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: var(--gedempt, #5d5040); }
-.pm-raster .pm-bereik { font-family: var(--font-lees); font-size: 13.5px; line-height: 1.1; color: var(--gedempt, #5d5040); }
+.pm-raster .pm-bereik { font-family: var(--font-lees); font-size: 15px; line-height: 1.1; color: var(--gedempt, #5d5040); }
 #top#top#top#top#top#top#top#top .pm-raster a { min-height: 72px; }
 
 /* Thema's: eigen, lichte knoppen (geen derde rij tabbladen); gekozen = donker met kaarsgoud (DESIGN.md) */
@@ -174,11 +174,6 @@ html.donker :is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .p
 .am-laag.pm-lees.is-blader:not(.is-sluitend) { animation: none; }
 /* Vegen over de tekst: verticaal scrollen en zoomen blijven aan de browser, horizontaal is bladeren */
 .pm-lees-vlak { touch-action: pan-y pinch-zoom; }
-/* Aa-paneel: klapt open en langs dezelfde weg weer dicht (4px ruimte zodat de focusrand niet wordt afgesneden) */
-.pm-lees .am-lb { flex-shrink: 0; padding-block: 4px; overflow: hidden; animation: pm-lb-in .2s cubic-bezier(.22, 1, .36, 1); }
-.pm-lees .am-lb.is-sluitend { animation: pm-lb-uit .18s var(--ease-in) forwards; }
-@keyframes pm-lb-in { from { max-height: 0; margin-top: 0; opacity: 0; } to { max-height: 80px; opacity: 1; } }
-@keyframes pm-lb-uit { from { max-height: 80px; opacity: 1; } to { max-height: 0; margin-top: 0; opacity: 0; } }
 /* Verder lezen: het vers waar je instapt licht even op en vervaagt dan */
 .pm-vers { border-radius: 4px; transition: background-color .8s var(--ease), box-shadow .8s var(--ease); }
 .pm-vers.is-hervat { background-color: rgba(184, 145, 63, .18); box-shadow: 0 0 0 8px rgba(184, 145, 63, .18); transition: none; }

@@ -13,8 +13,22 @@ const zonderOntwikkelscripts = {
   },
 };
 
+// Lettergroottes staan in de CSS in px (leesbaar bij het ontwerpen) en gaan bij het bouwen naar rem, zodat alle tekst de
+// tekstgrootte van de telefoon of browser volgt. Bij de standaard (16 px) verandert er niets.
+const lettersInRem = {
+  name: 'letters-in-rem',
+  enforce: 'pre' as const,
+  transform(code: string, id: string) {
+    if (!/\/src\/.*\.css$/.test(id.split('?')[0])) return;
+    return {
+      code: code.replace(/(font-size\s*:)([^;}]*)/g, (_, naam: string, waarde: string) => naam + waarde.replace(/(\d*\.?\d+)px/g, (heel, n: string) => (/vw/.test(waarde) && heel === '52px' ? heel : `${+n / 16}rem`))),
+      map: null,
+    };
+  },
+};
+
 export default defineConfig(async ({ mode, command }) => {
-  const plugins = [react(), tailwindcss(), zonderOntwikkelscripts];
+  const plugins = [lettersInRem, react(), tailwindcss(), zonderOntwikkelscripts];
   // data-source-loc-attributen (voor de element-picker) alleen tijdens ontwikkeling, niet in de gebouwde site.
   if (command === 'serve') {
     try {

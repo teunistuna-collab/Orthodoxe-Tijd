@@ -8,7 +8,7 @@
 .am-held-beeld { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .am-held:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(10, 5, 2, .55), rgba(10, 5, 2, .25) 30%, rgba(10, 5, 2, .3) 55%, rgba(10, 5, 2, .7)); }
 .am-held > :not(img) { position: relative; z-index: 2; }
-.am-merk { margin: 0; font-family: var(--font-titel); font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--am-goud, #e0b765); }
+.am-merk { margin: 0; font-family: var(--font-titel); font-size: min(14px, 3.8vw); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--am-goud, #e0b765); }
 #top#top#top#top#top#top#top#top#top#top .am-titel { margin: 8px 0 0; font-family: var(--font-lees) !important; font-size: 44px; font-weight: 400; line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--am-ivoor) !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
 .am-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 20px; line-height: 1.2; color: var(--am-ivoor); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 12px rgba(0, 0, 0, .7); }
 .am-gebed { max-width: 13em; margin: 24px auto 0; font-family: var(--font-lees); font-size: 27px; line-height: 1.25; color: var(--am-ivoor); text-shadow: 0 2px 10px rgba(0, 0, 0, .75); }
@@ -21,7 +21,7 @@
 
 /* Verdieping */
 .am-verdieping { padding: 16px 12px 24px; background: var(--papyrus) var(--perkament-beeld) center top / 100% auto; text-align: left; }
-.am-label { margin: 0 8px; font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud-pijl); }
+.am-label { margin: 0 8px; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud-pijl); }
 #top#top#top#top#top#top#top#top#top#top .am-verd-kop { margin: 4px 8px 12px; font-family: var(--font-lees) !important; font-size: 25px; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--inkt) !important; }
 .am-lijst, .am-vormen-lijst { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 #top#top#top#top#top#top#top#top .am-rij { display: flex; align-items: center; gap: 16px; min-height: 80px; padding: 8px 8px 8px 8px; border: 1px solid rgba(185, 148, 85, .4); border-radius: 5px; background: rgba(255, 250, 238, .5); color: var(--inkt) !important; text-decoration: none; }
@@ -64,10 +64,8 @@
    de randen */
 .am-lees { background: var(--papyrus) var(--perkament-beeld) center top / 100% auto; color: var(--inkt); }
 .am-kop.is-licht { border-bottom: 1px solid rgba(172, 121, 47, .25); }
-.am-kop.is-licht .am-merk { font-size: 12px; color: var(--inkt); }
+.am-kop.is-licht .am-merk { font-size: min(14px, 3.8vw); color: var(--inkt); }
 #top#top#top#top#top#top#top#top .am-kop.is-licht :is(.am-terug, .am-knopje) { color: var(--inkt) !important; }
-.am-aa { font-size: 19px !important; }
-.am-lb { justify-content: center; margin: 8px auto 0; }
 .am-lees-vlak { width: 100%; max-width: 34em; margin: 0 auto; padding: 24px 24px 48px; text-align: left; }
 .am-tegel-groot { display: flex; width: 64px; height: 64px; margin: 8px auto 0; }
 .am-nr { margin: 12px 0 0; font-family: var(--font-lees); font-size: 22px; text-align: center; color: var(--inkt); }
@@ -113,7 +111,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top#top .am-laag .lees-
 .am-held-onder .am-begin { margin-top: 16px; }
 .am-held:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .2) 24%, rgba(10, 5, 2, .15) 48%, rgba(10, 5, 2, .65) 70%, rgba(10, 5, 2, .88)); }
 /* Gebedsweergave: welke vorm, en de knop voor de vormkeuze als woord */
-.am-bid-vorm { margin: 0 0 8px; font-family: var(--font-titel); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--am-goud, #e0b765); }
+.am-bid-vorm { margin: 0 0 8px; font-family: var(--font-titel); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--am-goud, #e0b765); }
 #top#top#top#top#top#top#top#top#top .am-vormknop { width: auto; padding: 0 12px; border: 1px solid rgba(224, 183, 101, .55); border-radius: 6px; font-size: 16px; text-decoration: none; }
 .am-sec { opacity: .75; font-size: .9em; }
 /* Geen zijwaartse marge van de algemene regel voor icoonlinks: anders scrolt het venster opzij */
@@ -122,7 +120,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top#top .am-laag .lees-
 html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .am-lees-titel { color: #e9dcc0 !important; }
 /* Terug en het merk bovenin de gebedshoek */
 .am-held > .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; padding-left: 8px; padding-right: 8px; }
-.am-held > .am-kop .am-merk { font-size: 12px; }
+.am-held > .am-kop .am-merk { font-size: min(14px, 3.8vw); }
 .am-held { padding-top: calc(48px + env(safe-area-inset-top)); }
 
 /* Minder beweging: geen ademende ring, wel het ritme. Inademen en Uitademen wisselen zonder overgang,

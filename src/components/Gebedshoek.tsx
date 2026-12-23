@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { amenNaar, sluitNaar, useStartVan } from '../lib/bidstap';
-import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
+import AaKnop from './AaKnop';
 import { useSchermAan } from '../lib/schermAan';
 import { Bladwijzer } from './Knoppen';
 import { Laag } from './MobielLaag';
@@ -47,7 +47,6 @@ export function Gebedshoek({ context, label, stappen, titels, stap, stapAdres, t
 }) {
   useSchermAan(true);
   useStartVan(terug, stap === 1);
-  const lees = useLeesvoorkeur();
   const aantal = stappen.length;
   const laatste = stap === aantal;
   const sluit = sluitNaar(terug);
@@ -58,15 +57,7 @@ export function Gebedshoek({ context, label, stappen, titels, stap, stapAdres, t
           ×
         </a>
         <span className="gw-context">{context}</span>
-        {/* Tekstgrootte zoals bij Bid kort (de leesvoorkeur, --lees-schaal) */}
-        <div className="gw-bediening" role="group" aria-label="Leesweergave">
-          <button type="button" className="gw-nachtknop gw-aa" onClick={verklein} disabled={lees.min} aria-label="Tekst verkleinen" title="Tekst verkleinen">
-            A<sup>−</sup>
-          </button>
-          <button type="button" className="gw-nachtknop gw-aa" onClick={vergroot} disabled={lees.max} aria-label="Tekst vergroten" title="Tekst vergroten">
-            A<sup>+</sup>
-          </button>
-        </div>
+        <AaKnop altijdDonker />
       </div>
       <BidVlak key={stap} vorige={stap > 1 ? stapAdres(stap - 1) : undefined} volgende={laatste ? undefined : stapAdres(stap + 1)}>
         {stappen[stap - 1]}

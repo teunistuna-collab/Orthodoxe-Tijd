@@ -5,7 +5,7 @@ import { BookOpen, Bookmark, ChevronRight, Search, X } from 'lucide-react';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik, verzenVanStuk, zoekPsalmen, type Kathisma, type KathismaStap, type Psalm, type PsalmBlok, type PsalmTekst, type PsalmTeksten } from '../lib/psalmen';
 import DeelKnop from './DeelKnop';
-import Leesbediening from './Leesbediening';
+import AaKnop from './AaKnop';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { LuisterKnop, LuisterLijstKnop } from './Speler';
 import { kathismaLijst } from '../lib/speler';
@@ -304,25 +304,6 @@ export function Verzen({ verzen, idVoorvoegsel }: { verzen: PsalmBlok[]; idVoorv
 }
 
 function LeesKop({ terug, titel, deelPad, leeg, slim }: { terug: string; titel: string; deelPad: string; leeg?: boolean; slim?: boolean }) {
-  const [bediening, setBediening] = useState(false);
-  // Het Aa-paneel sluit langs dezelfde weg als het opent (inklappen); opnieuw tikken tijdens het sluiten houdt het open
-  const [sluitend, setSluitend] = useState(false);
-  const sluitTimer = useRef(0);
-  const wisselBediening = () => {
-    if (sluitend) {
-      window.clearTimeout(sluitTimer.current);
-      setSluitend(false);
-    } else if (!bediening) setBediening(true);
-    else if (rustig()) setBediening(false);
-    else {
-      setSluitend(true);
-      sluitTimer.current = window.setTimeout(() => {
-        setBediening(false);
-        setSluitend(false);
-      }, 180);
-    }
-  };
-  useEffect(() => () => window.clearTimeout(sluitTimer.current), []);
   const bewaard = useFavorieten().includes(deelPad);
   // Bewaren voelbaar maken: het bladwijzertje veert even op (en een tikje waar het toestel dat kan); weghalen alleen de kleur
   const wisselBewaard = (knop: HTMLButtonElement) => {
@@ -341,9 +322,6 @@ function LeesKop({ terug, titel, deelPad, leeg, slim }: { terug: string; titel: 
         slim={slim}
         rechts={
           <>
-            <button type="button" className="am-knopje am-aa" aria-expanded={bediening && !sluitend} aria-label="Tekstgrootte en avondweergave" onClick={wisselBediening}>
-              Aa
-            </button>
             {/* Bewaren en delen alleen als er tekst is (een lege pagina bewaar je niet) */}
             {!leeg && (
               <>
@@ -353,10 +331,10 @@ function LeesKop({ terug, titel, deelPad, leeg, slim }: { terug: string; titel: 
                 <DeelKnop titel={titel} pad={deelPad} className="am-knopje" />
               </>
             )}
+            <AaKnop />
           </>
         }
       />
-      {bediening && <Leesbediening className={`am-lb${sluitend ? ' is-sluitend' : ''}`} />}
     </>
   );
 }

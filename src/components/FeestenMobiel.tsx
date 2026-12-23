@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { bladerKlik, useVeegBlader } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
 import { amenNaar, sluitNaar, useStartVan } from '../lib/bidstap';
-import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
+import AaKnop from './AaKnop';
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { bidBeeld, icoonVan } from '../lib/bidbeelden';
@@ -350,7 +350,6 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
   const feest = `#feesten/${f.id}`;
   // Zoals Bid kort: vegen of Verder bladert, × en Amen vervagen en sluiten; A− en A+ rechtsboven (10-12-2026)
   useStartVan(feest, i === 0);
-  const lees = useLeesvoorkeur();
   if (i === null) return <Doorsturen adres={`${feest}/bid/1`} />;
   const titel = titels(f).titel;
   const beeld = bidAchtergrond(f.id);
@@ -360,10 +359,7 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
       <div className="am-kop">
         <a className="am-terug" href={feest} onClick={sluitNaar(feest)} aria-label="Stoppen en terug naar het feest">×</a>
         <span className="gw-context">{titel}</span>
-        <div className="gw-bediening" role="group" aria-label="Leesweergave">
-          <button type="button" className="gw-nachtknop gw-aa" onClick={verklein} disabled={lees.min} aria-label="Tekst verkleinen" title="Tekst verkleinen">A<sup>−</sup></button>
-          <button type="button" className="gw-nachtknop gw-aa" onClick={vergroot} disabled={lees.max} aria-label="Tekst vergroten" title="Tekst vergroten">A<sup>+</sup></button>
-        </div>
+        <AaKnop altijdDonker />
       </div>
       <BidVlak key={i} vorige={i === 1 ? `${feest}/bid/1` : undefined} volgende={i === 0 ? `${feest}/bid/2` : undefined}>
         {i === 0 ? (

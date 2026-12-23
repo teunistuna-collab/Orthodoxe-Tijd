@@ -6,6 +6,7 @@ import { useTerugSluit } from '../lib/terug';
 import { SLUITDUUR, grijpTerug, losLaten, rustig, useSluiten } from '../lib/sluiten';
 import { achteruit } from '../lib/achteruit';
 import { houdFocusBinnen } from '../lib/focus';
+import AaKnop from './AaKnop';
 import Leesbediening, { type Deel } from './Leesbediening';
 import { useSchermAan } from '../lib/schermAan';
 import './popup.css';
@@ -323,6 +324,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
             {lezen && (
               <div className="pk-lees">
                 <Leesbediening audioSrc={leesAudio} deel={deel} />
+                <AaKnop />
               </div>
             )}
             {children}

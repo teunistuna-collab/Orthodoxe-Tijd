@@ -18,11 +18,11 @@
 #top#top#top#top#top#top#top#top#top .pk-kop { min-height: 56px; padding: 4px 8px 4px 8px; background: linear-gradient(180deg, #3a2818, var(--nachtblauw)); border-bottom: 1px solid rgba(201, 154, 69, .75); }
 #top#top#top#top#top#top#top#top#top .pk-kop :is(.pk-nav, .pk-sluit, button) { color: var(--ivoor) !important; }
 #top#top#top#top#top#top#top#top#top .pk-kop .pk-nav:hover { color: var(--goud-licht) !important; }
-#top#top#top#top#top#top#top#top#top .pk-datum { font-family: var(--font-titel); font-size: 14px; letter-spacing: .14em; color: var(--goud-licht); }
+#top#top#top#top#top#top#top#top#top .pk-datum { font-family: var(--font-titel); font-size: 15px; letter-spacing: .14em; color: var(--goud-licht); }
 
 /* ---------- Kop van het blad ---------- */
 #top#top#top#top#top#top#top#top#top .pk-titelblok { margin: 16px 0 8px; }
-#top#top#top#top#top#top#top#top#top .pk-label { font-family: var(--font-titel); font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--nachtblauw); }
+#top#top#top#top#top#top#top#top#top .pk-label { font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .14em; color: var(--nachtblauw); }
 #top#top#top#top#top#top#top#top#top .pk .pk-titel { margin-top: 4px; font-family: var(--font-lees) !important; font-size: clamp(30px, 7vw, 42px) !important; font-weight: 500 !important; color: var(--nachtblauw) !important; }
 #top#top#top#top#top#top#top#top#top .pk-onder { font-family: var(--font-lees); font-size: clamp(17px, 2vw, 20px); font-style: italic; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top#top .pk-sierlijn { width: min(240px, 60%); aspect-ratio: 480 / 40; margin: 8px auto 0; background: url('/images/vandaag/sierlijn.svg') center / contain no-repeat; }

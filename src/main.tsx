@@ -1,6 +1,7 @@
 import { hashNu } from './lib/adres' // eerst: zet een oud #-adres om vóór de rest laadt
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { volgIphoneTekst } from './lib/telefoontekst'
 // Lettertypen zelf gehost (geen Google Fonts). De browser haalt per gewicht
 // alleen het schrift op dat op de pagina staat (Latijn), net als bij Google.
 import '@fontsource/cormorant-garamond/400.css'
@@ -26,6 +27,8 @@ import { stilleOpening } from './lib/stilleOpening'
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => {}))
 }
+
+volgIphoneTekst()
 
 // Web (vanaf 768 px): dezelfde weergave als op de telefoon, in een kolom op telefoonbreedte. De site laadt zichzelf in
 // een iframe; daarbinnen gelden alle mobiele schermen, media-queries en de onderbalk precies zoals op mobiel.

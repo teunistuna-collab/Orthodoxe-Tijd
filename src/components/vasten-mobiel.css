@@ -8,7 +8,7 @@
 .vsm-banner img { object-position: 50% 60%; }
 .vsm-banner:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .1) 30%, rgba(10, 5, 2, .25) 58%, rgba(10, 5, 2, .8)); }
 .vsm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-.vsm-banner .am-merk { font-size: 12px; }
+.vsm-banner .am-merk { font-size: min(14px, 3.8vw); }
 .vsm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 32px; padding: 0 16px; }
 .vsm-banner .am-sierlijn { margin: 8px auto 0; }
 
@@ -71,7 +71,7 @@ p.vsm-tekst { font-size: 17px; line-height: 1.45; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag[aria-disabled="true"] { color: #8a7a64; cursor: default; }
 #top#top#top#top#top#top#top#top#top .vsm-uitklap { min-height: 56px; }
 /* Tegels: namen leesbaar; niet-toegestaan gedimd (zoals op desktop) */
-#top#top#top#top#top#top#top#top .vsm-eten .vt-naam { font-size: 15px; }
+#top#top#top#top#top#top#top#top .vsm-eten .vt-naam { font-size: min(15px, 4.2vw); }
 /* De betekenis van de dag en de pastorale noot */
 .vsm-betekenis { padding: 0 0 12px; }
 .vsm-betekenis .vsm-tekst { margin-top: 0; }

@@ -75,10 +75,10 @@ html:not(.donker) :is(.k-knop, .k-onderwerp):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#
 .k-onderwerp:is([aria-pressed="true"], [aria-current])::before { content: '✓'; font-size: 14px; color: #e8b54f; }
 /* In een raster (maanden, categorieën) vult elke knop zijn vak */
 .k-raster { display: grid; grid-template-columns: repeat(var(--k-kolommen, 2), minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.k-raster .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { width: 100%; padding-inline: 4px; overflow-wrap: anywhere; }
+.k-raster .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { width: 100%; padding-inline: 4px; font-size: min(16px, 4.4vw); overflow-wrap: anywhere; }
 
 /* 6. Luisterknop (Speler.tsx) */
-.luister-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 8px auto 12px; padding: 0 16px; border: 1px solid var(--k-rand) !important; border-radius: 999px; background: var(--k-vlak) !important; font-family: var(--font-lees); font-size: 16px; color: var(--k-tekst) !important; cursor: pointer; }
+.luister-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; line-height: 1.25; margin: 8px auto 12px; padding: 4px 16px; border: 1px solid var(--k-rand) !important; border-radius: 999px; background: var(--k-vlak) !important; font-family: var(--font-lees); font-size: 16px; color: var(--k-tekst) !important; cursor: pointer; }
 .luister-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) svg { width: 18px; height: 18px; color: var(--k-goud) !important; }
 
 /* Amen in een gebed met kaarsen: de kaarsen doven in 2 seconden (amenNaar in lib/bidstap.ts), daarna sluit het gebed */

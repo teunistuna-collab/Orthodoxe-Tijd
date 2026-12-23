@@ -12,7 +12,7 @@
 .psalm-controls button:focus-visible{outline:3px solid #6b4512;outline-offset:4px}
 @media(hover:hover){.psalm-controls button:hover{filter:brightness(1.05)}.psalm-controls button[aria-pressed=false]:hover{color:#7d1521}}
 .psalm-controls button:disabled{opacity:.5;cursor:default;filter:none}
-@media(max-width:540px){.psalm-controls .pc-filters{gap:8px}.psalm-controls .pc-scroll{font-size:15px;padding:8px 4px 8px}.psalm-controls .pc-note{font-size:13px;margin:16px 0}}
+@media(max-width:540px){.psalm-controls .pc-filters{gap:8px}.psalm-controls .pc-scroll{font-size:15px;padding:8px 4px 8px}.psalm-controls .pc-note{font-size:14px;margin:16px 0}}
 @media(prefers-reduced-motion:reduce){.psalm-controls button{transition:none}}
 
 /* Aanvullingen voor deze site */
