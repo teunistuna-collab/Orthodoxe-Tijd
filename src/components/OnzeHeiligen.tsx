@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { formatMd, MAANDEN } from '../lib/kalender';
-import { heiligeTitel, zoekVorm, type Resultaat } from '../lib/heiligenPopup';
+import { heiligeTitel, zoekHeiligen, type Resultaat } from '../lib/heiligenPopup';
 import { dagenTot, geldigeMd, MAX_HEILIGEN, MAX_TEKST, opVolgorde, type OnzeHeilige } from '../lib/onzeHeiligen';
 import { useOnzeHeiligen, verwijder, voegToe, wijzig } from '../lib/onzeHeiligenOpslag';
 import Venster, { useVensterSluit } from './Venster';
@@ -199,21 +199,9 @@ function Toevoegen({ alle, onToegevoegd }: { alle: Resultaat[]; onToegevoegd: (i
     if (id) onToegevoegd(id);
     sluit();
   };
-  const q = zoekVorm(zoek);
-  // Zelfde rangorde als het zoekveld van de Heiligen-pagina: wie precies zo heet, dan wie zo begint, dan de rest
-  const gevonden = useMemo(() => {
-    if (!q) return [];
-    const score = (h: Resultaat) => {
-      const naam = zoekVorm(h.naam);
-      return naam === q ? 0 : naam.startsWith(q) && !h.naam.includes(',') ? 1 : 2;
-    };
-    return alle
-      .filter((h) => zoekVorm(`${h.naam} ${h.titel} ${(h.namen ?? []).join(' ')}`).includes(q))
-      .map((h, i) => ({ h, i, s: score(h) }))
-      .sort((x, y) => x.s - y.s || x.i - y.i)
-      .slice(0, 50)
-      .map((x) => x.h);
-  }, [alle, q]);
+  const q = zoek.trim();
+  // Zelfde zoeken als op de Heiligen-pagina: wie precies zo heet, dan wie zo begint, dan de rest
+  const gevonden = useMemo(() => (q ? zoekHeiligen(alle, q).slice(0, 50) : []), [alle, q]);
   if (gekozen)
     return (
       <>

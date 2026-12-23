@@ -86,11 +86,14 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 #top#top#top#top#top#top#top#top#top#top .zoek-veld { height: 64px !important; min-height: 64px !important; padding: 0 8px 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(201, 154, 69, .75) !important; border-image: none !important; border-radius: 0 !important; box-shadow: none !important; background: linear-gradient(180deg, #3a2818, var(--nachtblauw)) !important; color: var(--ivoor) !important; }
 #top#top#top#top#top#top#top#top#top#top .zoek-veld > svg { color: var(--goud-licht) !important; }
 #top#top#top#top#top#top#top#top#top#top .zoek-veld input { height: 48px !important; padding: 0 8px !important; font-family: var(--font-lees); font-size: 19px; color: var(--ivoor) !important; caret-color: var(--goud-licht); }
-#top#top#top#top#top#top#top#top#top .zoek-veld input::placeholder { color: rgba(255, 242, 214, .6); }
+#top#top#top#top#top#top#top#top#top .zoek-veld input::placeholder { color: rgba(255, 242, 214, .85) !important; } /* de algemene zoekvelden (index.css) zijn bruin op perkament */
 #top#top#top#top#top#top#top#top#top#top .zoek-sluit { color: var(--ivoor) !important; background: none !important; border: 0 !important; box-shadow: none !important; }
-#top#top#top#top#top#top#top#top#top .zoek-hint { color: var(--gedempt); }
+#top#top#top#top#top#top#top#top#top .zoek-hint { font-family: var(--font-lees); font-size: 17px; color: #5c4330; }
+#top#top#top#top#top#top#top#top#top .zoek-hint p { margin: 0 0 8px; }
+.zoek-voorbeelden { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 /* Resultaten als rijen met dunne gouden lijnen */
-#top#top#top#top#top#top#top#top#top .zoek-groep h2 { font-family: var(--font-titel); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud); }
+#top#top#top#top#top#top#top#top#top .zoek-groep h2 { font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #7a521b; }
+html.donker #top#top#top#top#top#top#top#top#top .zoek-groep h2 { color: #e8b54f; }
 #top#top#top#top#top#top#top#top#top .zoek-groep li + li button { border-top: 1px solid rgba(172, 121, 47, .3); }
 #top#top#top#top#top#top#top#top#top .zoek-groep button { border-left: 2px solid transparent; }
 #top#top#top#top#top#top#top#top#top .zoek-groep button:is(:hover, :focus-visible) { border-left-color: var(--bordeaux-diep); background: rgba(255, 251, 236, .55); }
@@ -98,7 +101,11 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .pk .exact-modal-pa
 #top#top#top#top#top#top#top#top#top .zoek-groep button:is(:hover, :focus-visible) .zoek-titel { color: var(--bordeaux-diep); }
 /* Toetsenbord: een duidelijke focusring, niet alleen de streep en achtergrond van aanwijzen */
 #top#top#top#top#top#top#top#top#top .zoek-groep button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-#top#top#top#top#top#top#top#top#top .zoek-onder { color: var(--gedempt); }
+#top#top#top#top#top#top#top#top#top .zoek-onder { font-family: var(--font-lees); font-size: 15px; color: #5c4330; }
+#top#top#top#top#top#top#top#top#top .zoek-over { font-family: var(--font-lees); font-size: 16px; line-height: 1.35; color: var(--inkt); }
+#top#top#top#top#top#top#top#top#top .zoek-titel mark { background: none; color: var(--bordeaux-diep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html.donker #top#top#top#top#top#top#top#top#top .zoek-titel mark { color: #e8b54f; }
+#top#top#top#top#top#top#top#top#top .zoek-alles { display: flex; margin: 16px auto; }
 @media (max-width: 767.98px) { #top#top#top#top#top#top#top#top#top .zoek-achtergrond { background: var(--papyrus); } #top#top#top#top#top#top#top#top#top .zoek-paneel { border: 0; border-radius: 0; } }
 /* Smalle telefoons: in de kop alleen de pijlen (het label blijft voor schermlezers), zodat datum, delen en sluiten passen */
 @media (max-width: 419.98px) { .pk-nav-woord { display: none; } }

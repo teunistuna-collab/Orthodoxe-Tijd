@@ -1,8 +1,8 @@
 import { hashNu } from '../lib/adres';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { ChevronRight, Search, X } from 'lucide-react';
-import { GEBEDEN, GEBEDEN_ZICHTBAAR, type Gebed } from '../lib/gebeden';
-import { normaliseer } from '../lib/heiligenPopup';
+import { GEBEDEN, GEBEDEN_ZICHTBAAR, VRIJ, type Gebed } from '../lib/gebeden';
+import { normaliseer } from '../lib/zoekwoorden';
 import { Kop, Laag, LeesWeergave, Sierlijn } from './MobielLaag';
 import { BLAD, HANDEN, KERK, GEBED_KRUIS, SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
@@ -63,9 +63,6 @@ function Regel({ href, symbool, titel, onder }: { href: string; symbool: ReactNo
     </li>
   );
 }
-
-// Al vrijgegeven (15-12-2026): deze gebeden zijn te lezen terwijl de rest nog uit staat (GEBEDEN_ZICHTBAAR)
-const VRIJ = ['begingebeden', 'onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf', 'slotgebeden'];
 
 /** Zolang de rest nog uit staat (16-12-2026): de vrijgegeven gebeden als lijst, in dezelfde rijen als Bidden (ov-rij,
  *  ontwerp.css), zonder symbool: vier keer hetzelfde kruis zei niets over het gebed */

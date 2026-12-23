@@ -10,6 +10,7 @@ import { Sierlijn } from './MobielLaag';
 import { UrenKeuze } from './EtmaalMobiel';
 import './bidden.css';
 import DonkerKnop from './DonkerKnop';
+import ZoekKnop from './ZoekKnop';
 
 // Bidden (#bidden): het overzicht achter Bidden in de onderbalk: de sfeerbanner, het gebedsuur van nu (één klikbare regel
 // naar het gebed van dit uur, met "Kies een ander gebedsuur" eronder) en de andere gebedsvormen als rustige regels met een
@@ -74,6 +75,7 @@ export default function Bidden() {
         />
         <p className="am-merk">Orthodoxe Tijd</p>
         <DonkerKnop className="is-hoek" />
+        <ZoekKnop />
         <div className="bd-banner-tekst">
           <h1 className="bd-titel">Bidden</h1>
           <Sierlijn />

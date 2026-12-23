@@ -153,6 +153,7 @@ De ondernavigatie is **warm donkerbruin en dekkend** (22-12-2026; vervangt het e
 
 - Stille orthodoxe gebedshoeksfeer met kaarslicht.
 - Zoeken, lezen, favorieten, delen, tekstgrootte, stille leesweergave, lichte/donkere modus.
+- Zoekknop (vergrootglas) rechtsboven op Vandaag, Kalender, Bidden, Ontdek en Meer; het maantje linksboven (23-12-2026). Naamvarianten en gewone woorden (avondgebed, kerst) staan in `src/lib/zoekwoorden.ts` en zijn daar aan te vullen.
 - Alleen gebedsteksten die daadwerkelijk in `ot17` beschikbaar zijn.
 
 ### Psalter

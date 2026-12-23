@@ -17,7 +17,7 @@ import { Doorsturen, Jezusgebed } from './Gebedsweg';
 import { FEEST_HEILIGENJAAR, GEKOPPELDE_FEESTTEKSTEN } from '../lib/feestHeiligenjaar';
 import { useHeiligenjaarTekst } from '../lib/heiligenjaarTekst';
 import { bannerFeest } from '../lib/feestdagen';
-import { normaliseer } from '../lib/heiligenPopup';
+import { normaliseer } from '../lib/zoekwoorden';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';

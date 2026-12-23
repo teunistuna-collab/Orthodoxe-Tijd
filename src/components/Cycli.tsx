@@ -3,6 +3,7 @@ import { Sierlijn } from './MobielLaag';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import './Vandaag.css';
 import DonkerKnop from './DonkerKnop';
+import ZoekKnop from './ZoekKnop';
 
 // Ontdek (#cycli): onder de banner drie groepen (20-11-2026): Gebed en dagelijks leven, Het kerkelijk jaar, Feesten en
 // heiligen. Per onderwerp de naam met een korte vaste informatieregel; aftellingen en wat er nu speelt staan op de
@@ -51,6 +52,7 @@ export default function Cycli() {
         <img src="/images/banners/ontdek.webp" alt="" width={1170} height={657} loading={open ? 'eager' : 'lazy'} decoding="async" />
         <p className="am-merk vg-ontdek-merk">Orthodoxe Tijd</p>
         <DonkerKnop className="is-hoek" />
+        <ZoekKnop />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Ontdek</h1>
           <Sierlijn />

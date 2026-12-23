@@ -3,6 +3,7 @@ import { Sierlijn } from './MobielLaag';
 import './etmaal-mobiel.css';
 import './meer-mobiel.css';
 import DonkerKnop from './DonkerKnop';
+import ZoekKnop from './ZoekKnop';
 
 // Meer (#meer): het overzicht achter Meer in de onderbalk (herziene app-mapping): een compacte paginakop met Boeken, de
 // instellingen en de informatie over de app. Feesten, Heiligen en Vasten staan onder Ontdek; hun adressen (#feesten,
@@ -26,6 +27,7 @@ export default function Meer() {
         <img src="/images/banners/meer.webp" alt="" width={1170} height={657} decoding="async" />
         <p className="am-merk vg-ontdek-merk">Orthodoxe Tijd</p>
         <DonkerKnop className="is-hoek" />
+        <ZoekKnop />
         <div className="em-banner-tekst">
           <h1 className="em-titel">Meer</h1>
           <Sierlijn />

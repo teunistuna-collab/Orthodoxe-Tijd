@@ -1,5 +1,5 @@
 import { hashNu } from '../lib/adres';
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import type { Resultaat } from '../lib/heiligenPopup';
@@ -7,6 +7,7 @@ import HeiligePopup from './HeiligePopup';
 import { FEEST_HEILIGENJAAR } from '../lib/feestHeiligenjaar';
 import { laadVermelding } from '../lib/heiligenjaarTekst';
 import { bouwIndex, datumRegel, zoek, type ZoekTreffer } from '../lib/zoeken';
+import { kern, woordenVan } from '../lib/zoekwoorden';
 import { vergrendelScroll } from '../lib/scrollLock';
 import './popup.css';
 import { useTerugSluit } from '../lib/terug';
@@ -18,10 +19,28 @@ import type { PopupInhoud } from '../lib/cyclusTeksten';
 import type { Deel } from './Leesbediening';
 
 // Centraal zoekvenster: op desktop een donker paneel onder de kop, op mobiel schermvullend (Bouw 70 in index.css).
-// Openen via de zoekknop in de kop, "Zoeken" onder Meer, het vergrootglas op Vandaag (mobiel), of de toets / en Ctrl+K.
+// Openen via de zoekknop in de kop, het vergrootglas op de vijf hoofdpagina's (ZoekKnop.tsx), of de toets / en Ctrl+K.
+
+const VOORBEELDEN = ['Jezusgebed', 'Psalm 50', 'Kruisverheffing', 'Nicolaas', '6 augustus', 'Pascha 2027'];
+const UITWEGEN = [
+  { id: 'bidden/uren', titel: 'Gebedsuren', onder: 'Bid de uren van dag en nacht' },
+  { id: 'psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen' },
+  { id: 'heiligen', titel: 'Heiligen', onder: 'Alle heiligen per dag en maand' },
+];
+
+/** De titel van een heilige, met de gezochte naam gemarkeerd. */
+function Gemarkeerd({ titel, zoekterm }: { titel: string; zoekterm: string }) {
+  const kernen = new Set(woordenVan(zoekterm).map(kern));
+  return titel.split(/([\p{L}\p{M}]+)/u).map((w, i) => (i % 2 && kernen.has(kern(woordenVan(w)[0] ?? '')) ? <mark key={i}>{w}</mark> : w));
+}
 export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpen: () => void; onClose: () => void }) {
   const { heiligen, vandaag, mode, openDag } = useApp();
-  const [invoer, setInvoer] = useState('');
+  const [invoer, setInvoerTekst] = useState('');
+  const [alles, setAlles] = useState(false);
+  const setInvoer = (t: string) => {
+    setInvoerTekst(t);
+    setAlles(false);
+  };
   const [popup, setPopup] = useState<{ content: PopupInhoud; lezen: boolean; deel?: Deel } | null>(null);
   const [heilige, setHeilige] = useState<Resultaat | null>(null);
   const invoerRef = useRef<HTMLInputElement | null>(null);
@@ -51,7 +70,9 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
   }, [open, onClose]);
 
   const index = useMemo(() => (open ? bouwIndex(heiligen?.ALLE_HEILIGEN ?? []) : null), [open, heiligen]);
-  const groepen = useMemo(() => (index ? zoek(invoer, index, vandaag, mode) : []), [index, invoer, vandaag, mode]);
+  // Uitgesteld, zodat het typen op een langzame telefoon niet hapert; Enter wacht op de resultaten bij de invoer (zie onKeyDown)
+  const gezocht = useDeferredValue(invoer);
+  const groepen = useMemo(() => (index ? zoek(gezocht, index, vandaag, mode) : []), [index, gezocht, vandaag, mode]);
 
   // Sneltoetsen: "/" (niet tijdens het typen in een veld) en Ctrl/Cmd+K.
   useEffect(() => {
@@ -113,7 +134,9 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
   };
 
   const eerste = groepen[0]?.items[0];
-  const zoekterm = invoer.trim();
+  const zoekterm = gezocht.trim();
+  const totaal = groepen.reduce((n, g) => n + g.items.length, 0);
+  const getoond = groepen.reduce((n, g) => n + Math.min(g.kort, g.items.length), 0);
 
   return (
     <>
@@ -128,9 +151,9 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
                 value={invoer}
                 onChange={(e) => setInvoer(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.nativeEvent.isComposing && eerste) kies(eerste); // niet tijdens samengestelde invoer (IME)
+                  if (e.key === 'Enter' && !e.nativeEvent.isComposing && eerste && gezocht === invoer) kies(eerste); // niet tijdens samengestelde invoer (IME)
                 }}
-                placeholder="Zoek een gebed, psalm, feest, heilige of datum"
+                placeholder="Gebed, psalm, feest of heilige"
                 aria-label="Zoeken"
                 aria-controls="zoek-resultaten"
                 enterKeyHint="search"
@@ -144,25 +167,50 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
 
             <div id="zoek-resultaten" ref={lijstRef} className="zoek-resultaten" aria-live="polite">
               {zoekterm.length < 2 ? (
-                <p className="zoek-hint">Bijvoorbeeld: <i>Jezusgebed</i> · <i>Psalm 50</i> · <i>Kruisverheffing</i> · <i>Nicolaas</i> · <i>6 augustus</i> · <i>Pascha 2027</i></p>
+                <div className="zoek-hint">
+                  <p>Bijvoorbeeld:</p>
+                  <div className="zoek-voorbeelden">
+                    {VOORBEELDEN.map((v) => (
+                      <button key={v} type="button" className="k-onderwerp" onClick={() => setInvoer(v)}>{v}</button>
+                    ))}
+                  </div>
+                </div>
               ) : groepen.length === 0 ? (
-                <p className="zoek-hint">Niets gevonden voor “{zoekterm}”.</p>
+                <section className="zoek-groep">
+                  <p className="zoek-hint">Niets gevonden voor “{zoekterm}”. Misschien vind je het hier:</p>
+                  <ul>
+                    {UITWEGEN.map((u) => (
+                      <li key={u.id}>
+                        <button type="button" onClick={() => { onClose(); gaNaar(u.id); }}>
+                          <span className="zoek-titel">{u.titel}</span>
+                          <span className="zoek-onder">{u.onder}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ) : (
-                groepen.map((g) => (
-                  <section key={g.titel} className="zoek-groep">
-                    <h2 className="ot-label ot-label-licht">{g.titel}</h2>
-                    <ul>
-                      {g.items.map((t, i) => (
-                        <li key={`${t.soort}-${t.titel}-${i}`}>
-                          <button type="button" onClick={() => kies(t)}>
-                            <span className="zoek-titel">{t.titel}</span>
-                            <span className="zoek-onder">{t.onder}</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ))
+                <>
+                  {groepen.map((g) => (
+                    <section key={g.titel} className="zoek-groep">
+                      <h2 className="ot-label ot-label-licht">{g.titel}</h2>
+                      <ul>
+                        {(alles ? g.items : g.items.slice(0, g.kort)).map((t, i) => (
+                          <li key={`${t.soort}-${t.titel}-${i}`}>
+                            <button type="button" onClick={() => kies(t)}>
+                              <span className="zoek-titel">{t.soort === 'heilige' ? <Gemarkeerd titel={t.titel} zoekterm={zoekterm} /> : t.titel}</span>
+                              {t.soort === 'heilige' && t.over && <span className="zoek-over">{t.over}</span>}
+                              <span className="zoek-onder">{t.onder}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                  {!alles && totaal > getoond && (
+                    <button type="button" className="k-knop zoek-alles" onClick={() => setAlles(true)}>Toon alle resultaten ({totaal})</button>
+                  )}
+                </>
               )}
             </div>
           </div>

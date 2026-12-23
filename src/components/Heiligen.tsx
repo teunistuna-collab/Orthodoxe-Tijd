@@ -6,7 +6,7 @@ import { useApp } from '../lib/context';
 import { addDays, formatLangDitJaar, kerkRegel, civilVanKerkdatum, daysBetween, formatDag, formatMd, hoofdletter, kerkDatum, MAANDEN, parseYmd, ymd } from '../lib/kalender';
 import NaarBoven from './NaarBoven';
 import HeiligePopup from './HeiligePopup';
-import { heiligeTitel, tekstVoorIndeling, zoekVorm, type Resultaat } from '../lib/heiligenPopup';
+import { heiligeTitel, omschrijving, tekstVoorIndeling, zoekHeiligen, type Resultaat } from '../lib/heiligenPopup';
 import { heiligeIcoon } from '../lib/heiligenIconen';
 import { CATEGORIEEN, categorieenVan } from '../lib/heiligenSoort';
 import { usePaginaOpen } from '../lib/paginaOpen';
@@ -42,14 +42,6 @@ const CATEGORIE_LIJST = [...CATEGORIEEN.map((c) => ({ id: c.id, label: c.label }
 // Mobiel zonder "Overige heiligen" (1301 namen, geen echte groep); die heiligen blijven vindbaar per dag, maand en zoeken.
 const CATEGORIE_MOBIEL = CATEGORIE_LIJST.filter((c) => c.id !== 'overige');
 
-/** Korte onderregel uit de eigen bron, om heiligen met dezelfde naam te onderscheiden (niets bedacht): bij de Lage
- *  Landen de titel of korte omschrijving, anders het begin van de tekst uit het Heiligenjaar, tot de eerste zin. */
-function onderregel(h: Resultaat): string {
-  if (h.nl) return h.titel && h.titel !== h.naam ? h.titel : h.kort || 'Heilige van de Lage Landen';
-  const zin = (h.opening ?? '').split(/(?<=[.;])\s/)[0].trim();
-  return zin.length > 92 ? `${zin.slice(0, zin.lastIndexOf(' ', 90))}…` : zin;
-}
-
 export default function Heiligen() {
   const open = usePaginaOpen('heiligen');
   const { mode, vandaag, heiligen } = useApp();
@@ -64,7 +56,7 @@ export default function Heiligen() {
   const maand = maandNr >= 1 && maandNr <= 12 ? maandNr : null;
   const categorie = onderdeel.startsWith('categorie-') ? CATEGORIE_LIJST.find((c) => `categorie-${c.id}` === onderdeel) : undefined;
   const lageLanden = onderdeel === 'lage-landen';
-  const query = zoekVorm(zoek);
+  const query = zoek.trim();
 
   // Op naam (en de andere namen uit de bron) zoeken; op het overzicht vervangen de resultaten dan de maanden.
   const gevonden = useMemo(() => {
@@ -72,16 +64,7 @@ export default function Heiligen() {
     if (lageLanden) return alle.filter((h) => h.nl);
     if (categorie) return alle.filter((h) => categorieenVan(tekstVoorIndeling(h)).includes(categorie.id));
     if (!query) return [];
-    // Eerst wie precies zo heet, dan wie met die naam begint, dan de rest; daarbinnen de volgorde van het jaar.
-    const score = (h: Resultaat) => {
-      const naam = zoekVorm(h.naam);
-      return naam === query ? 0 : naam.startsWith(query) && !h.naam.includes(',') ? 1 : naam.includes(query) ? 2 : 3;
-    };
-    return alle
-      .filter((h) => zoekVorm(`${h.naam} ${h.titel} ${(h.namen ?? []).join(' ')}`).includes(query))
-      .map((h) => ({ h, s: score(h) }))
-      .sort((a, b) => a.s - b.s || sorteerMd(a.h.md, b.h.md))
-      .map((x) => x.h);
+    return zoekHeiligen(alle, query);
   }, [alle, maand, lageLanden, categorie, query]);
 
   const groepen = useMemo(() => {
@@ -144,7 +127,7 @@ export default function Heiligen() {
   // een onderscheidende regel uit de eigen bron (zo zijn twee heiligen met dezelfde naam uit elkaar te houden) en de herdenking.
   const heiligeKaart = (h: Resultaat) => {
     const icoon = heiligeIcoon(h);
-    const onder = onderregel(h);
+    const onder = omschrijving(h);
     return (
       // Rustige regel (19-11-2026): het eigen icoon klein als dat er is, anders een lege kolom (geen kruisvak); de naam en een
       // korte onderscheidende omschrijving. De datum staat al boven de lijst.
@@ -164,7 +147,7 @@ export default function Heiligen() {
   };
 
   const rijKnop = (h: Resultaat, metDatum = false) => {
-    const onder = mobiel ? onderregel(h) : h.titel && h.titel !== h.naam ? h.titel : '';
+    const onder = mobiel ? omschrijving(h) : h.titel && h.titel !== h.naam ? h.titel : '';
     return (
       <li key={h.id}>
         <button type="button" className="vg-hl-rij" onClick={() => setGeselecteerde(h)}>

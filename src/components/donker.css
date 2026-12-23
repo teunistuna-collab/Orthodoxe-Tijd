@@ -7,8 +7,11 @@
 .donker-knop { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--am-ivoor, #f4e6c8); cursor: pointer; }
 .donker-knop svg { width: 22px; height: 22px; stroke-width: 1.6; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); }
 .donker-knop:focus-visible { outline: 3px solid #e8b54f; outline-offset: 2px; }
-/* In een banner (Kalender, Bidden, Ontdek, Meer): rechtsboven, op de hoogte van "Orthodoxe Tijd" */
-.donker-knop.is-hoek { position: absolute; top: calc(4px + env(safe-area-inset-top)); right: 6px; z-index: 4; } /* onder de iPhone-statusbalk, zoals het merk */
+/* In een banner (Kalender, Bidden, Ontdek, Meer), op de hoogte van "Orthodoxe Tijd": het maantje linksboven en het
+   vergrootglas (ZoekKnop.tsx) rechtsboven, zoals op Vandaag (23-12-2026) */
+.donker-knop.is-hoek { position: absolute; top: calc(4px + env(safe-area-inset-top)); left: 32px; z-index: 4; } /* onder de iPhone-statusbalk, zoals het merk */
+.donker-knop.is-hoek.is-zoek { left: auto; right: 34px; }
+.donker-knop.is-zoek svg { width: 24px; height: 24px; }
 /* Meer: de kop is het referentiepunt (zoals de banners op de andere pagina's) */
 .mm-kop:has(> .donker-knop) { position: relative; }
 .vg-balk-rechts { display: inline-flex; align-items: center; }

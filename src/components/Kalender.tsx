@@ -20,6 +20,7 @@ import './Vandaag.css';
 import './ontwerp.css';
 import './kalender-mobiel.css';
 import DonkerKnop from './DonkerKnop';
+import ZoekKnop from './ZoekKnop';
 
 // Kalender volgens het overdrachtspakket (referentie kalender-pascha-feesten-vasten.png, paneel 1): de kop met het
 // verluchte boek, de maand (maandag eerst, de gekozen dag in bordeaux, vandaag met een stip; tekens voor feest, groot
@@ -259,6 +260,7 @@ export default function Kalender() {
           />
           <p className="am-merk">Orthodoxe Tijd</p>
           <DonkerKnop className="is-hoek" />
+          <ZoekKnop />
           <h1 className="km-titel">Kalender</h1>
         </div>
 

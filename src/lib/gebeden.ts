@@ -14,6 +14,8 @@ const BRON = 'Aangeleverde PDF';
  *  toegevoegd" en vindt het zoeken geen gebeden. Sinds 16-12-2026 staan hier alleen de gebeden die de app nu gebruikt;
  *  de rest (morgen-, avondgebeden, akathisten enz.) is weggehaald en staat nog in de git-geschiedenis. */
 export const GEBEDEN_ZICHTBAAR = false;
+// Al vrijgegeven (15-12-2026): deze gebeden zijn te lezen terwijl de rest nog uit staat (GEBEDEN_ZICHTBAAR)
+export const VRIJ = ['begingebeden', 'onze-vader', 'moeder-gods-en-maagd', 'geloofsbelijdenis-pdf', 'slotgebeden'];
 
 export const GEBEDEN: Gebed[] = [
   {

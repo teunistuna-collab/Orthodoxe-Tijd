@@ -1,6 +1,7 @@
 import type { Heilige } from './heiligen';
 import { formatMd, parseYmd } from './kalender';
 import { heiligeIcoon, lageLandenTekst } from './heiligenIconen';
+import { maakVelden, maakVraag, pas, type Velden } from './zoekwoorden';
 
 // Gedeeld door Vandaag, Kalender, de Heiligen-pagina en de pop-up "Heiligen van de dag". Eén bron: lib/heiligen.ts
 // (Heiligenjaar + Heiligen van de Lage Landen); de volledige teksten laadt lib/heiligenjaarTekst.ts per maand.
@@ -10,29 +11,35 @@ export type Resultaat = Heilige & { md: string; bron: 'hj' | 'nl' };
 /** Tekst voor de categorieën op de Heiligen-pagina: namen en het begin van de brontekst. */
 export const tekstVoorIndeling = (h: Resultaat) => `${h.opening ?? ''} ${h.naam} ${h.titel ?? ''}`;
 
-export function normaliseer(tekst: string) {
-  return tekst.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// Eén keer per heilige opgebouwd (de namen veranderen niet)
+const VELDEN = new Map<string, Velden>();
+/** De doorzoekbare velden van een heilige: de naam, elke afzonderlijke naam, de titel, en het begin van de tekst als aanvulling. */
+export function heiligeVelden(h: Heilige): Velden {
+  let v = VELDEN.get(h.id);
+  if (!v) VELDEN.set(h.id, (v = maakVelden([h.naam, ...(h.namen ?? []), h.titel], h.opening ?? h.kort)));
+  return v;
 }
 
-// Gangbare Nederlandse namen naar de schrijfwijze in de bron (al in zoekvorm: kleine letters, c als k).
-const ALIASSEN: [RegExp, string][] = [
-  [/\bservaas\b/g, 'servatius'],
-  [/\b(niklaas|klaas)\b/g, 'nikolaas'],
-  [/\bjoris\b/g, 'georgios'],
-  [/\bmaarten\b/g, 'martinus'],
-];
-/** Zoekvorm van een naam of zoekopdracht: zonder accenten, "sint", "st.", "h." of "heilige", met c en k (en ph en f)
- *  gelijk, zodat "Sint-Nicolaas", "Servaas" en "H. Nikolaas" de heiligen uit de bron vinden. */
-export function zoekVorm(tekst: string) {
-  let t = normaliseer(tekst)
-    .replace(/[-–.,;:()]/g, ' ')
-    .replace(/\b(sint|st|h|heilige|heiligen)\b/g, ' ')
-    .replace(/c/g, 'k')
-    .replace(/ph/g, 'f')
-    .replace(/\s+/g, ' ')
-    .trim();
-  for (const [r, v] of ALIASSEN) t = t.replace(r, v);
-  return t;
+/** Zoeken in een lijst heiligen, met dezelfde spellinghulp als het zoekvenster (lib/zoekwoorden.ts). Eerst wie zo heet,
+ *  dan de rest; daarbinnen wie alleen staat vóór een groep, en verder de volgorde van de lijst. */
+export function zoekHeiligen<T extends Heilige>(lijst: T[], invoer: string): T[] {
+  const vraag = maakVraag(invoer);
+  const ronde = (typefout: boolean) =>
+    lijst.flatMap((h) => {
+      const s = pas(vraag, heiligeVelden(h), typefout);
+      return s === null ? [] : [{ h, s: s * 2 + ((h.namen?.length ?? 1) > 1 ? 1 : 0) }];
+    });
+  let hits = ronde(false);
+  if (!hits.length) hits = ronde(true);
+  return hits.sort((a, b) => a.s - b.s).map((x) => x.h);
+}
+
+/** Korte omschrijving uit de eigen bron, om heiligen met dezelfde naam te onderscheiden (niets bedacht): bij de Lage
+ *  Landen de titel of korte omschrijving, anders het begin van de tekst uit het Heiligenjaar, tot de eerste zin. */
+export function omschrijving(h: Heilige): string {
+  if (h.nl) return h.titel && h.titel !== h.naam ? h.titel : h.kort || 'Heilige van de Lage Landen';
+  const zin = (h.opening ?? '').split(/(?<=[.;])\s/)[0].trim();
+  return zin.length > 92 ? `${zin.slice(0, zin.lastIndexOf(' ', 90))}…` : zin;
 }
 
 const metBron = (md: string) => (h: Heilige): Resultaat => ({ ...h, md, bron: h.nl ? 'nl' : 'hj' });
