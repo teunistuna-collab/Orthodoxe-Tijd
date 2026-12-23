@@ -88,11 +88,14 @@ const VOORAF = [
   '/data/diensten/ochtendgebed.json',
   '/data/diensten/avondgebed.json',
 ];
+// De gebedshoek van het Jezusgebed: anders staat er zonder verbinding een kapot plaatje (23-12-2026)
+const BEELDEN_VOORAF = ['/images/adem/gebedshoek-gedoofd-941.webp', '/images/adem/vlam.webp'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   // Eén ontbrekend bestand mag de installatie niet tegenhouden
-  event.waitUntil(caches.open(APP).then((c) => Promise.all(VOORAF.map((u) => c.add(u).catch(() => {})))));
+  const haal = (naam, adressen) => caches.open(naam).then((c) => Promise.all(adressen.map((u) => c.add(u).catch(() => {}))));
+  event.waitUntil(Promise.all([haal(APP, VOORAF), haal(BEELDEN, BEELDEN_VOORAF)]));
 });
 
 self.addEventListener('activate', (event) => {
