@@ -41,9 +41,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart, html.do
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart { border-color: rgba(214, 163, 64, .55) !important; }
 
 /* ---------- Onderbalk, focus (overal) ---------- */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bottom-nav { background: #14100d linear-gradient(180deg, #221913, #120d0a) !important; border-top-color: rgba(214, 163, 64, .5) !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bottom-nav a { color: rgba(230, 214, 182, .72) !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bottom-nav a.is-actief { color: #e6c072 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(a, button, [role="switch"], input, summary):focus-visible { outline-color: #e8b54f !important; }
 
 /* ---------- Lijniconen en lichte sfeerfoto's ---------- */

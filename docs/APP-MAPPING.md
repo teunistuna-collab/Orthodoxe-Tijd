@@ -17,11 +17,13 @@
 - **Eén pagina, meerdere ingangen:** *Adem* is vanuit Bidden én Ontdek bereikbaar; gebruik dezelfde onderliggende schermcomponenten, geen duplicaten. De gebedsuren: bidden op Bidden, achtergrond op Ontdek (17-12-2026).
 - **Goedgekeurde vormgeving is definitief.** Geen nieuwe iconen, decoraties, banners of kaartstijlen bedenken wanneer een goedgekeurde referentie bestaat.
 - **Religieuze afbeeldingen:** voor Christus en heiligen uitsluitend de **authentieke, originele door de gebruiker aangeleverde beelden**. Nooit AI-verbeeldingen, vervangende portretten of herinterpretaties. Het originele Sinaï-Pantocrator-icoon mag als beeldlaag worden geschaald/bijgesneden maar inhoudelijk nooit worden gewijzigd.
-- **Kleur- en stijlafspraak voor Vandaag:** warme chocoladebruine achtergrond, verouderde perkamentkaarten, verstilde kloostersfeer, en **blauwgrijze navigatiebalk** zoals de laatst goedgekeurde mock-up. Geen glanzende of bronzen 3D-iconen. Hergebruik exact dezelfde bottom-navigation op elke pagina.
+- **Kleur- en stijlafspraak voor Vandaag:** warme chocoladebruine achtergrond, verouderde perkamentkaarten, verstilde kloostersfeer, en een **warm donkerbruine navigatiebalk** met de actieve tab in een kleine verlichte nis (gekozen 22-12-2026; vervangt het eerdere blauwgrijs). Geen glanzende of bronzen 3D-iconen. Hergebruik exact dezelfde bottom-navigation op elke pagina.
 - **Alle inhoud dynamisch en toegankelijk:** tekst, datums, knoppen en interactieve elementen zijn echte React Native-componenten, niet in afbeeldingen ingebakken.
 - **Licht en donker**, consistente tekstgrootte/leesinstellingen, delen waar passend, en bronverantwoording.
 
 ## 2. Navigatiekaart
+
+**Adressen op de website (23-12-2026):** elke pagina heeft een echt adres (`/psalmen/50`, `/feesten/pinksteren`, `/ontdek`); oude links met `#` blijven werken. In de code houden links de vorm `#psalmen/50` (`src/lib/adres.ts` vertaalt). `scripts/paginas.ts` maakt bij het bouwen per pagina de titel en omschrijving voor zoekmachines en de sitemap: een nieuwe pagina ook daar toevoegen, en een nieuwe hoofdpagina ook in `vercel.json`.
 
 ```text
 ORTHODOXE TIJD
@@ -130,7 +132,7 @@ ORTHODOXE TIJD
 6. **Leef vandaag met de Kerk**; bestaande website-inhoud voor overweging / gebed / praktijk.
 7. **Het kerkelijk ritme**; koppeling naar de toepasselijke week- of jaarcyclus.
 
-De kleur van de ondernavigatie is het **goedgekeurde gedempte leiblauw/blauwgrijs**, niet bruin. De achterliggende content blijft diep chocoladebruin; kaarten zijn warm, verweerd perkament. De bestaande mock-up is bepalend voor exacte verhoudingen en iconen. De datum en overige voorbeeldinhoud in afbeeldingen zijn *niet* normatief: altijd vullen uit `ot17`.
+De ondernavigatie is **warm donkerbruin en dekkend** (22-12-2026; vervangt het eerdere blauwgrijs), zonder scheidingslijnen. De actieve tab staat in een kleine verlichte nis, dezelfde boogvorm als de nis van Christus, die naar de aangetikte tab glijdt. Niet-actieve iconen en labels zijn crème, de actieve goud. De achterliggende content blijft diep chocoladebruin; kaarten zijn warm, verweerd perkament. De bestaande mock-up is bepalend voor exacte verhoudingen en iconen. De datum en overige voorbeeldinhoud in afbeeldingen zijn *niet* normatief: altijd vullen uit `ot17`.
 
 ### Kalender
 
@@ -282,7 +284,7 @@ Navigeren vanuit Kalender of Vandaag moet de relevante datum als routeparameter 
 1. **Gebruik de meest recent goedgekeurde Vandaag-mock-up als ongewijzigde visuele referentie.** Niet de later gemaakte alternatieve style boards.
 2. **Origineel Sinaï-icoon:** bestand `Christ_Icon_Sinai_6th_century(5).jpg` (door gebruiker aangeleverd). Geen AI-gegenereerde Christus in productiebanner. Plaats als onveranderde laag, gecombineerd met niet-figuratieve kloosteromgeving en licht.
 3. **Geen nieuwe religieuze figuren genereren.** Ook niet op iconenoverzichten, in banners of als tijdelijk plaatje.
-4. **Blauwgrijze bottom bar** volgens goedgekeurde Vandaag-afbeelding; vijf onderscheiden sobere navigatiesymbolen. Geen goud-bronzen reliëf- of 3D-iconen.
+4. **Donkerbruine bottom bar** met de actieve tab in een verlichte nis (22-12-2026); vijf onderscheiden sobere navigatiesymbolen. Geen goud-bronzen reliëf- of 3D-iconen.
 5. **Vaste kaartstijl:** verweerd perkament, zachte warme randen, rustige bruin/sepiakleurige 2D-symbolen, fijne typografie. Geen nieuwe knopvarianten.
 6. **Assetbestanden tekstvrij:** statische decoratieve afbeeldingen mogen geen bijbeltekst, datum, navigatielabel of andere inhoud bevatten; render die in React Native.
 7. **Niet automatisch alles uit gegenereerde mock-ups halen:** wanneer bronbestand of zuivere losstaande laag ontbreekt, rapporteer dit. Maak niet ongemerkt een nieuw icoon/portret.
