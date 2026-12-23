@@ -1,7 +1,7 @@
 // De woordenlijst (spec docs/superpowers/specs/2026-12-07-woordenlijst-design.md): begrippen uit de Orthodoxe Kerk, met
 // een korte en een uitgebreidere uitleg. Zonder React, zodat scripts/begrippen.check.ts het los kan controleren.
-// De eigen uitleggen zijn concepten (concept: true) tot de gebruiker ze per begrip goedkeurt; de uitleg uit de aangeleverde
-// Verklarende woordenlijst (7-12-2026) is geen concept en vervangt bij hetzelfde woord de eigen uitleg.
+// Alle begrippen zijn goedgekeurd (23-12-2026). De uitleg uit de aangeleverde Verklarende woordenlijst (7-12-2026) vervangt
+// bij hetzelfde woord de eigen uitleg.
 
 export type Begrip = {
   /** Uniek, kleine letters en streepjes; ook het adres #woordenlijst/<id> */
@@ -16,8 +16,6 @@ export type Begrip = {
   uitleg: string[];
   /** Id's van verwante begrippen */
   zie?: string[];
-  /** true tot de gebruiker het begrip heeft goedgekeurd */
-  concept: boolean;
 };
 
 /** Een stuk van een alinea: gewone tekst, of een herkend begrip (de tekst zoals hij er stond) */
@@ -35,7 +33,6 @@ export const BEGRIPPEN: Begrip[] = [
       'De ikonen staan in een vaste orde: rechts van de koninklijke deuren Christus, links de Moeder Gods. De wand verbergt het heiligdom niet, maar toont wie daar aanwezig zijn: Christus en zijn heiligen.',
     ],
     zie: ['koninklijke-deuren', 'altaar', 'icoon'],
-    concept: true,
   },
   {
     id: 'koninklijke-deuren',
@@ -47,7 +44,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Alleen de priester en de diaken gaan erdoor, op vaste momenten in de dienst. Ze heten koninklijk omdat Christus, de Koning der heerlijkheid, er in het Evangelie en in de heilige Gaven doorheen naar de gelovigen komt.',
     ],
     zie: ['ikonostase', 'altaar'],
-    concept: true,
   },
   {
     id: 'altaar',
@@ -59,7 +55,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Op de heilige tafel worden in de Goddelijke Liturgie brood en wijn het Lichaam en Bloed van Christus. Daarom wordt het altaar met grote eerbied benaderd.',
     ],
     zie: ['ikonostase', 'antimension', 'goddelijke-liturgie'],
-    concept: true,
   },
   {
     id: 'narthex',
@@ -71,7 +66,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Sommige diensten of delen ervan worden in de narthex gehouden. Hier steken gelovigen vaak hun kaarsen aan bij binnenkomst.',
     ],
     zie: ['ikonostase'],
-    concept: true,
   },
   {
     id: 'icoon',
@@ -82,7 +76,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: beeld. Afbeelding van Christus, de Moeder Gods, de heiligen, de hoogfeesten. De verering van de ikonen werd bevestigd op het Zevende Oecumenische Concilie in 787 als reactie op de ikonoklasten, die de verering van ikonen afwezen. Gods openbaring in het vlees maakt mogelijk wat voorheen onmogelijk was (Ex 20:4-5): het afbeelden van het aangezicht van de Mensgeworden God (Joh 14:9, Kol 1:15). Noch de Vader, noch de Geest kunnen worden afgebeeld.',
     ],
     zie: ['ikonostase', 'lampada'],
-    concept: false,
   },
   {
     id: 'lampada',
@@ -94,7 +87,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Thuis wordt de lampada in de gebedshoek vaak aangestoken bij het ochtend- en avondgebed, of brandt hij op zon- en feestdagen.',
     ],
     zie: ['icoon', 'wierook'],
-    concept: true,
   },
   {
     id: 'wierook',
@@ -106,7 +98,6 @@ export const BEGRIPPEN: Begrip[] = [
       'De opstijgende rook is een beeld van het gebed: "Laat mijn gebed als wierook naar U opstijgen" (Psalm 140), gezongen in elke Vespers. Wie bewierookt wordt, buigt het hoofd als teken van wederzijdse eerbied.',
     ],
     zie: ['vespers', 'lampada'],
-    concept: true,
   },
   {
     id: 'epitrachelion',
@@ -118,7 +109,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Bij de biecht legt de priester het epitrachelion over het hoofd van de biechteling wanneer hij het gebed van vergeving uitspreekt.',
     ],
     zie: ['biecht'],
-    concept: true,
   },
   {
     id: 'antimension',
@@ -130,7 +120,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het antimension ligt opgevouwen op de heilige tafel en wordt tijdens de Goddelijke Liturgie uitgevouwen. Het laat zien dat de parochie in eenheid met haar bisschop de Eucharistie viert.',
     ],
     zie: ['altaar', 'goddelijke-liturgie'],
-    concept: true,
   },
 
   // ---------- Liturgie en mysteriën ----------
@@ -143,7 +132,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: openbare dienst. In het Westen wordt het woord liturgie vaak gebruikt om de openbare eredienst aan te duiden. In de Orthodoxe Kerk is het de specifieke aanduiding van de Eucharistieviering en wordt dan meestal voorafgegaan door het woord ‘Goddelijke’.',
     ],
     zie: ['eucharistie', 'proskomedie', 'prosfora'],
-    concept: false,
   },
   {
     id: 'eucharistie',
@@ -154,7 +142,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: dankzegging. Dienst van de Dankzegging, ook Liturgie genoemd, met als hoogtepunt de aanwezigheid van Christus onder de gedaante van Brood en Wijn.',
     ],
     zie: ['goddelijke-liturgie', 'epiklese', 'mysterie'],
-    concept: false,
   },
   {
     id: 'prosfora',
@@ -166,7 +153,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Uit de prosfora snijdt de priester in de proskomedie het Lam en partikels voor de Moeder Gods, de heiligen, de levenden en de ontslapenen. Gelovigen geven vaak namen mee om te worden herdacht.',
     ],
     zie: ['proskomedie', 'antidoron'],
-    concept: true,
   },
   {
     id: 'antidoron',
@@ -178,7 +164,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het is niet de Heilige Communie, maar een teken van gemeenschap en zegen; ook wie niet ter Communie ging, mag het ontvangen.',
     ],
     zie: ['prosfora', 'goddelijke-liturgie'],
-    concept: true,
   },
   {
     id: 'proskomedie',
@@ -190,7 +175,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Daarbij legt hij partikels op de diskos voor de Moeder Gods, de heiligen en voor alle levenden en ontslapenen die worden herdacht. Zo is de hele Kerk rond Christus verzameld.',
     ],
     zie: ['prosfora', 'goddelijke-liturgie'],
-    concept: true,
   },
   {
     id: 'epiklese',
@@ -202,7 +186,6 @@ export const BEGRIPPEN: Begrip[] = [
       'De epiklese is het hart van de Eucharistie; de Kerk belijdt dat de verandering van de Gaven het werk is van de Heilige Geest.',
     ],
     zie: ['eucharistie', 'goddelijke-liturgie'],
-    concept: true,
   },
   {
     id: 'mysterie',
@@ -213,7 +196,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Ook: Sacramenten. Het Mysterie bij uitstek is Christus Zelf. In Hem is alles geworden (Joh 1:3); Zijn vleeswording, Doop in de Jordaan, Dood, Opstanding, Hemelvaart en Wederkomst openen voor de gelovigen de deur van Zijn Koninkrijk. In Zijn Lichaam – de Kerk – wordt de mens de hernieuwde eenheid, de communie met God, geboden (Ef 5:32; 2 Petr 1:4). De Mysteriën zijn liturgische vieringen waar het Koninkrijk Gods zich realiseert in de genadevolle werking van de Vader, de Zoon en de Heilige Geest. Het hart van de Mysteriën is de Eucharistie, waar het merendeel van de andere Sacramenten (Doop, Chrisma- of Myronzalving, Biecht, Wijdingen en Huwelijk) onlosmakelijk mee verbonden is. Naast vereniging met God ontvangen de gelovigen ook heiliging op weg naar het Koninkrijk, met name in het Sacrament van de Ziekenzalving. In een wijdere zin wordt het woord ‘mysterie’ gebruikt voor alle handelingen waarin het Koninkrijk Gods zich openbaart: in mensenlevens: monnikswijding; kleinere wijdingen zoals die van lezer en hypo-diaken); in handelingen: liefdadigheid (‘het sacrament van onze broeder’, zoals Johannes Chrysostomus het uitdrukt); in materie: grote waterwijding, kerkwijding, andere wijdingen; in de tijd: de heiliging van de uren, de dag, de week, de maand en het jaar tijdens de diensten. De Orthodoxe Kerk hanteert geen strikt onderscheid tussen een vast aantal sacramenten en sacramentalia, zoals bijvoorbeeld de waterwijding, huiswijding en de wijding van ikonen. Van sacramenteel belang zijn verder het Woord Gods (vooral de verkondiging tijdens de Liturgie van de Katechumenen) en de ikonografie, waarin het gelaat van de vleesgeworden God (zie: Joh 14:9) Zijn aanwezigheid actualiseert.',
     ],
     zie: ['eucharistie', 'chrismatie', 'biecht'],
-    concept: false,
   },
   {
     id: 'biecht',
@@ -225,7 +207,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Aan het einde legt de priester het epitrachelion over het hoofd van de biechteling en bidt het gebed van vergeving. De biecht is geen rechtbank, maar een geneesmiddel: een nieuw begin.',
     ],
     zie: ['epitrachelion', 'mysterie'],
-    concept: true,
   },
   {
     id: 'chrismatie',
@@ -237,7 +218,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Doop en chrismatie horen samen; daarna ontvangt de nieuwe gelovige, ook een kind, de Heilige Communie.',
     ],
     zie: ['mysterie', 'eucharistie', 'myron'],
-    concept: true,
   },
 
   // ---------- Gebedsuren en boeken ----------
@@ -250,7 +230,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Avonddienst, vormt de eerste dienst van de nieuwe dag, die bij zonsondergang begint.',
     ],
     zie: ['metten', 'completen', 'gebedsuren', 'vigilie'],
-    concept: false,
   },
   {
     id: 'metten',
@@ -261,7 +240,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Morgendienst, wordt op de vooravond van de zondagen en hoogfeesten soms voorafgegaan door, of gecombineerd met de Grote Vespers of Grote Completen. In dat geval spreken we van een Vigilie.',
     ],
     zie: ['hexapsalm', 'vespers', 'kathisma', 'vigilie'],
-    concept: false,
   },
   {
     id: 'completen',
@@ -273,7 +251,6 @@ export const BEGRIPPEN: Begrip[] = [
       'In de Grote Vasten wordt de Grote Completen gebeden, in de eerste week met de Grote Canon van de heilige Andreas van Kreta.',
     ],
     zie: ['vespers', 'gebedsuren'],
-    concept: true,
   },
   {
     id: 'gebedsuren',
@@ -284,7 +261,6 @@ export const BEGRIPPEN: Begrip[] = [
       'De Uren vormen een onderdeel van de cyclus van de dagelijkse diensten: Vespers, Completen, Middernachtsdienst, Metten, Eerste Uur, Derde Uur, Zesde Uur, Negende Uur. Tot de vaste structuur van ieder Uur behoren drie Psalmen, het tropaar van het feest en het vaste Gebed der Uren.',
     ],
     zie: ['vespers', 'horologion', 'psalter'],
-    concept: false,
   },
   {
     id: 'psalter',
@@ -295,7 +271,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Boek der Psalmen. Het Psalter is onderverdeeld in twintig kathismen die elk uit drie delen bestaan (zie: kathisma). Het liturgische Psalter omvat, naast de Psalmen, de verdeling in kathismen, en de diverse gebeden die de monastieke traditie van de ononderbroken psalmlezing begeleiden.',
     ],
     zie: ['kathisma', 'hexapsalm'],
-    concept: false,
   },
   {
     id: 'kathisma',
@@ -306,7 +281,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Volgens de Byzantijnse traditie is het Boek der Psalmen verdeeld in twintig afdelingen, kathismen genoemd. Het woord duidt aan dat de gelovigen tijdens het lezen van de Psalmen zitten. Elk kathisma bestaat uit drie delen, van elkaar gescheiden door ‘Eer:’, ‘Nu en’, ‘Alleluja.’ Tijdens de onderbrekingen na elk kathisma staan de gelovigen op. Elk kathisma wordt gevolgd door een Kleine Litanie en een kathisma-zang.',
     ],
     zie: ['psalter', 'kathisma-zang'],
-    concept: false,
   },
   {
     id: 'hexapsalm',
@@ -317,7 +291,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Zes Psalmen die gelezen worden aan het begin van de Metten: Psalm 3, 37, 62, 87, 102 en 142. Deze zes Psalmen zijn gelijkmatig uit de verschillende delen van het Psalter genomen, een overblijfsel van de monastieke traditie om het gehele Psalter ’s nachts te bidden. Deze Psalmen kunnen worden gezien als een voorafbeelding van het leven van Christus op aarde, Zijn lijden en Opstanding. Zij worden midden in kerk gelezen en na de eerste drie onderbroken door ‘Eer aan de Vader, de Zoon en de Heilige Geest, nu en altijd, en in de eeuwen der eeuwen. Amen. Alleluja, alleluja, alleluja, ere zij U, o God. (3x) Heer, ontferm U. (3x) ‘Eer aan de Vader, de Zoon en de Heilige Geest, nu en altijd, en in de eeuwen der eeuwen. Amen.’ Deze Psalmen worden door de gelovigen staande meegebeden.',
     ],
     zie: ['metten', 'psalter'],
-    concept: false,
   },
   {
     id: 'horologion',
@@ -329,7 +302,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Samen met het Psalter, de Octoechos, de Menaion, het Triodion en het Pentekostarion vormt het de boeken waaruit elke dienst wordt samengesteld.',
     ],
     zie: ['gebedsuren', 'psalter', 'toon'],
-    concept: true,
   },
 
   // ---------- Kerkjaar en vasten ----------
@@ -342,7 +314,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het boek, dat de teksten van de diensten van de Veertigdagentijd (de Grote Vasten), de daaraan voorafgaande voorbereidende weken, en de Lijdensweek bevat. Veel van de kanons van deze periode hebben slechts drie oden, vandaar de naam ‘Triodion’.',
     ],
     zie: ['pentekostarion', 'vastenregel'],
-    concept: false,
   },
   {
     id: 'pentekostarion',
@@ -353,7 +324,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het boek dat de teksten bevat van de diensten tussen Pasen en de Eerste Zondag na Pinksteren, het Vijftigdagenfeest.',
     ],
     zie: ['triodion'],
-    concept: false,
   },
   {
     id: 'voorfeest',
@@ -365,7 +335,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het voorfeest van de Geboorte van Christus begint op 20 december, dat van Theofanie op 2 januari.',
     ],
     zie: ['nafeest', 'twaalf-grote-feesten'],
-    concept: true,
   },
   {
     id: 'nafeest',
@@ -377,7 +346,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het nafeest eindigt met de apodosis, de afsluiting van het feest. De lengte verschilt per feest: van één dag tot ruim een week.',
     ],
     zie: ['apodosis', 'voorfeest'],
-    concept: true,
   },
   {
     id: 'apodosis',
@@ -389,7 +357,6 @@ export const BEGRIPPEN: Begrip[] = [
       'De apodosis van Pascha valt op de dag vóór Hemelvaart, na veertig dagen Paastijd.',
     ],
     zie: ['nafeest'],
-    concept: true,
   },
   {
     id: 'twaalf-grote-feesten',
@@ -401,7 +368,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Pascha staat boven alle feesten. Acht van de twaalf zijn feesten van de Heer, vier van de Moeder Gods.',
     ],
     zie: ['voorfeest', 'nafeest', 'theotokos'],
-    concept: true,
   },
   {
     id: 'zielenzaterdag',
@@ -413,7 +379,6 @@ export const BEGRIPPEN: Begrip[] = [
       'De belangrijkste vallen op de zaterdag vóór de Zondag van het Laatste Oordeel, de zaterdagen in de Grote Vasten en de zaterdag vóór Pinksteren. Het gebruik verschilt per traditie.',
     ],
     zie: ['triodion'],
-    concept: true,
   },
   {
     id: 'vastenregel',
@@ -425,7 +390,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Vasten is geen dieet maar een geestelijke oefening, samen met gebed en barmhartigheid. Hoe streng je vast, bespreek je met je eigen priester; in deze app vind je per dag de regel onder Vasten.',
     ],
     zie: ['triodion'],
-    concept: true,
   },
   {
     id: 'theotokos',
@@ -437,7 +401,6 @@ export const BEGRIPPEN: Begrip[] = [
       'In elke dienst wordt de Moeder Gods aangeroepen en geëerd, en vier van de twaalf grote feesten zijn aan haar gewijd.',
     ],
     zie: ['twaalf-grote-feesten', 'icoon'],
-    concept: true,
   },
 
   // ---------- Gezangen ----------
@@ -450,7 +413,6 @@ export const BEGRIPPEN: Begrip[] = [
       '1) een bepaalde vorm van ritmische kerkelijke poëzie die wordt gelezen (troparen van de kanon) of gezongen (bijv. Opstandingstroparen); 2) het wegzendtropaar: kort kerkelijk gezang ter ere van een feest of heilige, waarin een beknopte samenvatting wordt gegeven van de betekenis van het feest of van de heilige. Bijvoorbeeld het tropaar van Pasen.',
     ],
     zie: ['kontakion', 'toon'],
-    concept: false,
   },
   {
     id: 'kontakion',
@@ -462,7 +424,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het kontakion bestond oorspronkelijk uit een modelvers dat door het gehele volk werd meegezongen en een aantal ikos-gezangen (vaak 24), gezongen door een voorzanger. De huidige ikos is een overblijfsel van deze 24 ikos-gezangen. De akathist is een voorbeeld van een volledig kontakion. Het kontakion is een van de oudste hymnografische vormen van de Byzantijnse ritus die zich vaak inspireerde op de Syrische metrische homilieën zoals de heilige Efraïm de Syriër die schreef. De bekendste auteur van kontakia is de heilige Romanos de Melode (ca. † 565). Later hebben de kanons van de Metten de kontakia verdrongen. Meervoud: kontakia.',
     ],
     zie: ['tropaar', 'toon', 'akathist', 'ikos'],
-    concept: false,
   },
   {
     id: 'toon',
@@ -473,7 +434,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Van oudsher bestaat in de kerkmuziek een systeem van acht ‘tonen’, samengesteld door de heilige Johannes van Damaskus (7e eeuw). Iedere toon heeft karakteristieke melodieën, volgens welke bepaalde gebedsteksten worden gezongen. De tonen wisselen per week. Na iedere acht weken begint de cyclus van de acht tonen opnieuw. Het boek, waarin die teksten en melodieën verzameld zijn, heet Oktoich: Achttonen-boek. Gezangen, geschreven in een bepaalde toon, zijn: troparen, kondaken, stichieren, kanons en prokimens. De tonen hebben zich verschillend ontwikkeld in de kerkmuziek van Oost en West, maar ook tussen verschillende Orthodoxe tradities.',
     ],
     zie: ['tropaar', 'stichera', 'irmos'],
-    concept: false,
   },
   {
     id: 'irmos',
@@ -484,7 +444,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: verbinding. Het tropaar waarmee elk van de negen oden van de kanon begint. Hirmos-gezangen verbinden de troparen van de kanon met de bijbelse ode die eraan vooraf gaat. De eerste acht zijn gebaseerd op oden van het Oude Testament, die een voorafbeelding vormen van gebeurtenissen in het Nieuwe Testament. De hirmos van de negende ode (Lk 1:47-55) verwijst altijd naar de Moeder Gods. De hirmos wordt gezongen in de toon van de kanon.',
     ],
     zie: ['toon', 'metten', 'kanon', 'ode'],
-    concept: false,
   },
   {
     id: 'stichera',
@@ -495,7 +454,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Gezongen hymne die wordt ingevoegd tussen de Psalmverzen van ‘Heer, ik roep’ van de Vespers en de Lofpsalmen (Ps 148-150) van de Metten.',
     ],
     zie: ['vespers', 'toon'],
-    concept: false,
   },
   {
     id: 'prokeimenon',
@@ -506,7 +464,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Naam voor een Psalmvers, dat wordt uitgesproken door een lezer of diaken vóór een lezing uit de Heilige Schrift (het Evangelie, de Apostel, of Paremieën uit het Oude Testament).',
     ],
     zie: ['vespers', 'goddelijke-liturgie'],
-    concept: false,
   },
   // ---------- Uit de Verklarende woordenlijst (aangeleverd) ----------
   {
@@ -518,7 +475,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Een hymne, die staand wordt gezongen en gebeden; komt voor in de kerk sinds de 7e eeuw. Deze hymne bestaat uit twaalf tweedelige gezangen, kondaken en ikos-gezangen, voorafgegaan door een inleidend gezang, eveneens een kondak. De akathist behoort tot een van de oudste hymnografische genres, het kontakion. De akathist bij uitstek is de Akathist tot de Moeder Gods, gezongen in de Metten van de vijfde Zaterdag van de Grote Vasten. Er bestaan ook akathist-hymnen van Christus, de heiligen en heilige gebeurtenissen.',
     ],
     zie: ['kontakion', 'ikos'],
-    concept: false,
   },
   {
     id: 'antifoon',
@@ -529,7 +485,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Een gezang dat oorspronkelijk door twee tegenover elkaar staande koren werd gezongen. Komt voor in de Goddelijke Liturgie als Eerste, Tweede en Derde Antifoon vóór de Kleine Intocht; en in de Metten vóór het Prokimen.',
     ],
     zie: ['goddelijke-liturgie'],
-    concept: false,
   },
   {
     id: 'archimandriet',
@@ -539,7 +494,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Abt (hegoemen) van een klooster; wordt ook als eretitel aan monniken gegeven.',
     ],
-    concept: false,
   },
   {
     id: 'chrysostomus',
@@ -550,7 +504,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: guldenmond. De heilige Johannes Chrysostomus, was patriarch van Konstantinopel en kerkleraar (ca. 345-407). Hij is vooral bekend door de Liturgie, die hij heeft samengesteld en die zijn naam draagt. Hij was een begenadigd en geliefd prediker.',
     ],
     zie: ['goddelijke-liturgie'],
-    concept: false,
   },
   {
     id: 'doxologie',
@@ -561,7 +514,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: lofzang. In het algemeen: liturgische verheerlijking van de Drieënheid: ‘Eer aan de Vader, en de Zoon, en de Heilige Geest’; ook de slotgebeden aan het einde van de litanieën waarin de Vader, en de Zoon, en de Heilige Geest worden verheerlijkt. Meer specifiek: de Grote Doxologie en de Kleine Doxologie.',
     ],
     zie: ['litanie'],
-    concept: false,
   },
   {
     id: 'eucharistisch-vasten',
@@ -572,7 +524,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Een kort vasten (onthouding van spijs en drank), als voorbereiding op het ontvangen van de heilige Gaven in de Goddelijke Liturgie.',
     ],
     zie: ['eucharistie'],
-    concept: false,
   },
   {
     id: 'hades',
@@ -583,7 +534,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Hel. In de Griekse oudheid de naam van de god van de onderwereld. In de Griekse vertaling van het Oude Testament, de Septuagint, wordt het Hebreeuwse ‘sheol’, het verblijf van de doden, vertaald met hades (zie: Job 10:21-22; 30:23). Het Nieuwe Testament ziet de hades als de plaats van het gescheiden zijn van God, de gevangenis der ontslapenen waarvan alleen Christus, in Zijn nederdaling ter helle, de poorten kan openen (zie: Hand 2:24, Ef 4:9, 1 Petr 3:19 en 4:6). De hymnografie van het feest van de Opstanding en van de Opwekking van Lazarus verbeeldt de hades als de verpersoonlijking van de greep van de dood en zijn veroorzaker, de duivel (zie: 1 Kor 15:54-55).',
     ],
     zie: ['septuagint'],
-    concept: false,
   },
   {
     id: 'hymnografie',
@@ -593,7 +543,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Het geheel van niet rechtstreeks aan de Bijbel ontleende teksten die worden gebruikt in de Orthodoxe eredienst.',
     ],
-    concept: false,
   },
   {
     id: 'hypakoi',
@@ -604,7 +553,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Gezang na de derde psalmlezing van de Metten van Zondag en in de kanon van feestdiensten.',
     ],
     zie: ['metten', 'kanon'],
-    concept: false,
   },
   {
     id: 'ikos',
@@ -615,7 +563,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het tweede deel van de tweedelige gezangen van een akathist, dat eindigt met dezelfde slotzin als het eraan voorafgaande kondak.',
     ],
     zie: ['akathist', 'kontakion'],
-    concept: false,
   },
   {
     id: 'juliaanse-kalender',
@@ -625,7 +572,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Ingesteld door Julius Caesar (ca. 100-43 v. Chr.), werd in West-Europa in 1582 vervangen door de Gregoriaanse kalender, ook wel genoemd de kalender van de nieuwe stijl, in tegenstelling tot de Juliaanse kalender, die toen de kalender oude stijl werd genoemd. Sinds 1900 is het verschil tussen oude en nieuwe stijl dertien dagen. Sommige Orthodoxe Kerken, waaronder de Russisch-Orthodoxe Kerk, gebruiken tot op heden de kalender oude stijl. Bijvoorbeeld: 25 december oude stijl wordt gevierd op 7 januari nieuwe stijl.',
     ],
-    concept: false,
   },
   {
     id: 'kanon',
@@ -636,7 +582,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: regel, voorbeeld. De kanon is gebaseerd op bijbelse, voornamelijk oudtestamentische oden (gezangen): 1e: Ex 15:1-19, 2e: Deut 32:1-43, 3e: 1 Sam 2:1-10, 4e: Hab 3:2-19, 5e: Jes 26:9-19, 6e: Jona 2:2-9, 7e: Dan 3:26-57 (niet in de Hebreeuwse Bijbel), 8e: Dan 3:57-88 (idem), 9e: Lk 1:47-55 en 1:67-79. De kanon bestaat uit poëtische teksten (troparen) die tussen de verzen van de bijbelse gezangen worden ingevoegd. Het eerste tropaar van elke serie, de hirmos, verwijst naar de overeenkomstige bijbelse ode. De hirmos van de eerste ode is bijvoorbeeld gemaakt volgens het voorbeeld van de ode, die gezongen werd na de wonderbaarlijke doorgang van de Joden door de Rode Zee. De tweede ode is vanwege de lengte in de loop der eeuwen praktisch verdwenen. De hirmos wordt, net als de oden, gezongen. De troparen worden meestal gelezen. In de kerkelijke diensten maakt de kanon onder andere deel uit van de Metten, Completen en de Middernachtsdienst. Een kanon kan ook door de gelovige thuis gebeden worden als voorbereiding op verschillende gelegenheden.',
     ],
     zie: ['irmos', 'ode'],
-    concept: false,
   },
   {
     id: 'kathisma-zang',
@@ -647,7 +592,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Gezang na de Kleine Litanie, die volgt op elk kathisma van de Metten. Ook na de Kleine Litanie, die volgt op de derde ode van de kanon van de Metten.',
     ],
     zie: ['kathisma', 'litanie'],
-    concept: false,
   },
   {
     id: 'katholiek',
@@ -657,7 +601,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Oorspronkelijk: alles-omvattend, over de gehele bewoonde wereld verspreid. ‘Dat wat overal, altijd, door ieder is geloofd’ (de heilige Vincentius van Lerins, ca. † 440).',
     ],
-    concept: false,
   },
   {
     id: 'keervers',
@@ -668,7 +611,6 @@ export const BEGRIPPEN: Begrip[] = [
       'De verzen van de bijbelse oden die tussen de troparen van de kanon worden gezongen of gelezen. Indien de bijbelse oden niet gezongen worden: het vers dat gelezen wordt na de hirmos vóór ieder tropaar van de kanon. Bijvoorbeeld: ‘Alheilige Moeder Gods, red ons.’.',
     ],
     zie: ['kanon'],
-    concept: false,
   },
   {
     id: 'litanie',
@@ -679,7 +621,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Een serie beden, die worden ondersteund door het koor. Er zijn een aantal vormen: de Grote of Vredeslitanie, de Kleine Litanie, de Vragende Litanie, de Dringende Litanie. Zij komen voor in de Liturgie, de Vespers, de Metten en andere diensten en worden gereciteerd door de priester of diaken.',
     ],
     zie: ['litie-gebeden'],
-    concept: false,
   },
   {
     id: 'litie',
@@ -690,7 +631,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: verzoek, bede. Oorspronkelijk een dienst op zich, vormt de Litie nu een deel van de Vespers van feesten. De Litie omvat een processie naar de narthex (het voorportaal) van de kerk tijdens de Vespers van feesten onder het zingen van speciale Litie-troparen. Verder wordt een serie gebeden van voorspraak gelezen, de Litie-gebeden, en sluit de dienst af met een vredewens en het gebed van de hoofdbuiging.',
     ],
     zie: ['vespers', 'litie-troparen', 'litie-gebeden'],
-    concept: false,
   },
   {
     id: 'litie-gebeden',
@@ -701,7 +641,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Een serie beden, in feite een bijzondere Dringende Litanie, die ondersteund worden met een vele malen door het koor herhaald: ‘Heer, ontferm U.’.',
     ],
     zie: ['litie', 'litanie'],
-    concept: false,
   },
   {
     id: 'litie-troparen',
@@ -712,7 +651,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Gezangen, die gezongen worden door het koor vóór het begin van de Litie-gebeden (in de Vespers en in de Panichida).',
     ],
     zie: ['litie', 'panichida'],
-    concept: false,
   },
   {
     id: 'metropoliet',
@@ -723,7 +661,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Titel van een bisschop van een belangrijke stad (metropool) en het gebied daar omheen.',
     ],
     zie: ['patriarch'],
-    concept: false,
   },
   {
     id: 'myron',
@@ -734,7 +671,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Olie die gebruikt wordt bij de voltrekking van het Mysterie van de Myronzalving, dat onmiddellijk na de Doop wordt toegediend als gave van de Heilige Geest (min of meer vergelijkbaar met het vormsel in de Rooms-Katholieke Kerk). De Myron wordt één keer per jaar bereid uit welriekende oliën en kruiden door de hoogste leden van de kerkelijke hiërarchie. De Myron wordt in de kerk op het Altaar bewaard.',
     ],
     zie: ['chrismatie', 'mysterie'],
-    concept: false,
   },
   {
     id: 'myrondragende-vrouwen',
@@ -744,7 +680,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'De vrouwen, die naar het graf gingen, om het Lichaam van Christus te balsemen. De gedachtenis van deze vrouwen valt op de Derde Zondag van Pasen.',
     ],
-    concept: false,
   },
   {
     id: 'mystiek-avondmaal',
@@ -755,7 +690,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Komt voor in het Communiegebed, dat gebeden wordt vóór het ontvangen van het Mysterie van de Communie. Benaming voor de laatste maaltijd, die Christus met Zijn leerlingen gebruikte vóór Zijn gevangenneming.',
     ],
     zie: ['eucharistie'],
-    concept: false,
   },
   {
     id: 'ode',
@@ -766,7 +700,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het woord ‘ode’ wordt gebruikt ter aanduiding van de negen bijbelse gezangen waaruit de kanon van de Metten bestaat (zie: kanon). Iedere ode bevat naast een bijbelse ode, een hirmos die er een verbinding mee vormt, en een aantal troparen.',
     ],
     zie: ['kanon', 'irmos'],
-    concept: false,
   },
   {
     id: 'orthodox',
@@ -776,7 +709,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Letterlijk: rechtgelovig, rechte lofprijzing. Het bijvoeglijk naamwoord Orthodox wordt niet confessioneel maar kwalitatief begrepen; een geloofsleer die trouw is aan het getuigenis van de apostelen (Joh 15:27) en een eredienst in Geest en in waarheid (Joh 4:23).',
     ],
-    concept: false,
   },
   {
     id: 'panichida',
@@ -786,7 +718,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Gebedsdienst ter gedachtenis van de ontslapenen. Deze kan het gehele jaar door gebeden worden, met in de Paastijd de toevoeging van speciale Paasgebeden. Naast de panichida voor individuele gelovigen, bestaat de zogenaamde universele panichida voor alle in het geloof ontslapenen sinds het begin der tijden, die gebonden is aan bepaalde dagen, bijvoorbeeld de panichida aan het begin van de Grote Vasten of vóór Pinksteren.',
     ],
-    concept: false,
   },
   {
     id: 'paremie',
@@ -797,7 +728,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Tekst van het Oude Testament, die gelezen wordt in de Vespers van (hoog)feesten en die een voorafbeelding is van een gebeurtenis, beschreven in het Nieuwe Testament, die de inhoud vormt van het feest.',
     ],
     zie: ['vespers'],
-    concept: false,
   },
   {
     id: 'pascha',
@@ -807,7 +737,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Uitgesproken: pás-cha, Aramees woord, Hebreeuws: Pesach, wat betekent ‘voorbijgang’, ‘overgang’; in het Nederlands: Pasen. Het is de jaarlijkse gedachtenis van de Opstanding des Heren. Als voorafbeeldingen gedenkt de Kerk o.a. het eerste Pascha van Israël in Egypte, de redding van de Israëlitische eerstgeborenen, de uittocht uit Egypte, de instelling van het Oude Verbond. Zoals Pasen voor de Joden de overgang is uit de Egyptische slavernij naar het Beloofde Land van de vrijheid, zo is Pasen voor de christenen ook een overgang. Het is de overgang uit de gebondenheid aan zonde en dood tot de vrijheid van het nieuwe leven met Christus in Zijn Opstanding, het nieuwe leven dat Hij wil geven aan allen die in geloof met Hem zijn verbonden.',
     ],
-    concept: false,
   },
   {
     id: 'patriarch',
@@ -818,7 +747,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Titel die is toegekend aan de hoofden van een aantal plaatselijke Orthodoxe kerken. De patriarch wordt gekozen uit de bisschoppen, en is als bisschop de voorzitter van de Synode (vergadering) van bisschoppen. Hij is de eerste onder gelijken van zijn bisschoppen. Er bestaat een rangorde naar eer van de verschillende patriarchen, waarin de patriarch van Konstantinopel de eerste plaats inneemt. Patriarchen hebben geen zeggenschap over het kerkelijk leven van een andere plaatselijke Orthodoxe kerk.',
     ],
     zie: ['metropoliet'],
-    concept: false,
   },
   {
     id: 'polyeleos',
@@ -829,7 +757,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Het Griekse woord ‘poly’ betekent veel en ‘eleos’ betekent goedertierenheid of barmhartigheid; het Griekse woord ‘elaion’ betekent olie. Het polyeleos is een gezang uit de Metten van zondagen en feestdagen, bestaande uit de Psalmen 134 en 135 (of een aantal verzen hieruit). Het refrein van Psalm 135 ‘want Zijn goedertierenheid is tot in eeuwigheid’ wordt steeds herhaald, vandaar de term ‘poly-éleos’. Een tweede verklaring van de naam is dat tijdens dit gezang alle (olie-)lampen worden ontstoken.',
     ],
     zie: ['metten'],
-    concept: false,
   },
   {
     id: 'septuagint',
@@ -840,7 +767,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Vertaling van het Oude Testament naar het Grieks uit de 2e eeuw voor Christus, opgesteld ten behoeve van de Griekstalige joden in Egypte. Volgens de traditie vertaalden zeventig rabbijnen (‘septuaginta’) de Hebreeuwse tekst op identieke wijze naar het Grieks. De vroege Kerk gebruikte hoofdzakelijk de Septuagint; het Psalter van de Septuagint is tot op heden het psalmenboek van alle Orthodoxe kerken.',
     ],
     zie: ['psalter'],
-    concept: false,
   },
   {
     id: 'starets',
@@ -850,7 +776,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Russisch woord dat wordt gebruikt voor een persoon die door de genade van God bepaalde geestelijke gaven ontvangen heeft, zoals geestelijk inzicht en onderscheiding der geesten, die hem in staat stellen als geestelijk vader of gids op te treden. Het is vaak een oude(re) priestermonnik, maar het kan ook een gewone monnik of een leek zijn. Vrouwelijke vorm: staritsa. Meervoud: startsen.',
     ],
-    concept: false,
   },
   {
     id: 'theotokion',
@@ -861,7 +786,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Een tropaar ter ere van de Moeder Gods, dat meestal gezongen wordt aan het einde van een reeks stichieren na de tweede helft van de Kleine Doxologie: ‘Nu en altijd, en in de eeuwen der eeuwen. Amen.’ Ook na de troparen aan het einde van de oden van de kanon. Meervoud: theotokia.',
     ],
     zie: ['theotokos', 'stichera', 'kanon'],
-    concept: false,
   },
   {
     id: 'trisagion',
@@ -871,7 +795,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'De drievoudige aanroeping van God: ‘Heilige God, heilige Sterke, heilige Onsterfelijke, ontferm U over ons.’ Het gebed herneemt het drievoudig ‘heilig’ van de serafijnen in Jesaja 6:3 en van de dieren in Openbaring 4:8, en actualiseert hierdoor de deelname van de gelovigen aan de hemelse eredienst. Het Trisagion wordt bij vrijwel alle Orthodoxe diensten gebruikt. Tijdens begrafenisdiensten is het eveneens het processiegezang.',
     ],
-    concept: false,
   },
   {
     id: 'typika',
@@ -882,7 +805,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Korte dienst, die gehouden kan worden op dagen wanneer er geen Liturgie gevierd kan of mag worden. De Typika bestaat uit de Psalmen 102 en 145, de Zaligsprekingen, enkele troparen en gebeden, een schriftlezing en de Geloofsbelijdenis. De Typika kan zonder priester gecelebreerd worden.',
     ],
     zie: ['goddelijke-liturgie'],
-    concept: false,
   },
   {
     id: 'typikon',
@@ -892,7 +814,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Boek dat de kerkelijke kalender bevat en aanwijzingen voor de juiste voltrekking van de diensten.',
     ],
-    concept: false,
   },
   {
     id: 'vigilie',
@@ -903,7 +824,6 @@ export const BEGRIPPEN: Begrip[] = [
       'Letterlijk: nachtwake. De Vespers kunnen verbonden worden met de Metten. Samen vormen ze dan een Vigilie, bijvoorbeeld op zaterdagavond of aan de vooravond van een hoogfeest. Op zaterdagavond staat de Vigilie in het teken van Christus’ Opstanding. De Vigilie is de viering van de hoofdmomenten, die de inhoud vormen van de heilsgeschiedenis: schepping, zondeval, verwachting van Christus, aankondiging van de geboorte van Christus, Zijn geboorte, Zijn verblijf op aarde en de verkondiging van de ‘Goede Boodschap’, Zijn dood aan het Kruis, Opstanding, Hemelvaart en de komst van de Heilige Geest. Deze heilsgeschiedenis voltrekt zich wat betreft schepping tot en met aankondiging van de geboorte van Christus gedurende de periode van het Oude Verbond (Oude Testament); geboorte van Christus tot en met de komst van de Heilige Geest voltrekt zich gedurende de periode van het Nieuwe Verbond (Nieuwe Testament). In de monastieke traditie kunnen Vigilies tussen de 5 en 14 uur duren; in de parochiepraktijk wordt de dienst meestal ingekort tot 2 à 3 uur.',
     ],
     zie: ['vespers', 'metten'],
-    concept: false,
   },
   {
     id: 'voorloper',
@@ -913,7 +833,6 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: [
       'Benaming voor de heilige Johannes de Doper, hij was de ‘voorloper’ van Christus.',
     ],
-    concept: false,
   },
   // ---------- Aangeleverd (11-12-2026): woorden uit de Goddelijke Liturgie ----------
   {
@@ -923,7 +842,6 @@ export const BEGRIPPEN: Begrip[] = [
     kort: 'Het grote dankgebed waarin de gaven worden gewijd.',
     uitleg: ['Het grote dankgebed waarin de gaven worden gewijd.'],
     zie: ['epiklese', 'eucharistie'],
-    concept: false,
   },
   {
     id: 'catechumenen',
@@ -932,7 +850,6 @@ export const BEGRIPPEN: Begrip[] = [
     kort: 'Mensen die zich voorbereiden op de doop.',
     uitleg: ['Mensen die zich voorbereiden op de doop.'],
     zie: ['goddelijke-liturgie'],
-    concept: false,
   },
   {
     id: 'cherubijnenhymne',
@@ -941,7 +858,6 @@ export const BEGRIPPEN: Begrip[] = [
     kort: 'Het lied tijdens de grote intocht.',
     uitleg: ['Het lied tijdens de grote intocht.'],
     zie: ['goddelijke-liturgie'],
-    concept: false,
   },
   {
     id: 'diaken',
@@ -950,7 +866,6 @@ export const BEGRIPPEN: Begrip[] = [
     kort: 'Geestelijke die de priester bijstaat en de litanieën zingt.',
     uitleg: ['Geestelijke die de priester bijstaat en de litanieën zingt.'],
     zie: ['litanie'],
-    concept: false,
   },
   {
     id: 'lam',
@@ -959,7 +874,6 @@ export const BEGRIPPEN: Begrip[] = [
     kort: 'Het stuk brood dat wordt gewijd tot het lichaam van Christus.',
     uitleg: ['Het stuk brood dat wordt gewijd tot het lichaam van Christus.'],
     zie: ['prosfora', 'proskomedie'],
-    concept: false,
   },
   {
     id: 'offertafel',
@@ -968,7 +882,6 @@ export const BEGRIPPEN: Begrip[] = [
     kort: 'De zijtafel waar brood en wijn worden voorbereid.',
     uitleg: ['De zijtafel waar brood en wijn worden voorbereid.'],
     zie: ['proskomedie', 'altaar'],
-    concept: false,
   },
 ];
 

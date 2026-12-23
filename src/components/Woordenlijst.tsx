@@ -146,7 +146,6 @@ export default function Woordenlijst() {
                       <span className="ov-tekst">
                         <b>
                           {b.woord}
-                          {b.concept && <span className="bg-concept wl-concept">Concept</span>}
                         </b>
                         <span>{b.kort}</span>
                       </span>
@@ -171,9 +170,8 @@ export default function Woordenlijst() {
         content={
           open && {
             title: open.woord,
-            eyebrow: open.concept ? 'Concept · Woordenlijst' : 'Woordenlijst',
+            eyebrow: 'Woordenlijst',
             paragraphs: open.uitleg,
-            sections: open.concept ? [{ note: 'Deze uitleg is een concept en wordt nog gecontroleerd.' }] : undefined,
           }
         }
         na={open?.zie?.length ? <ZieOok ids={open.zie} /> : null}

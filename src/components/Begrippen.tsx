@@ -66,7 +66,7 @@ export function useBegrippen(inhoud: PopupInhoud | null, aan = true, eigen?: str
     return (
       <div className="bg-uitklap">
         <b>{b.woord}</b>
-        {b.concept && <span className="bg-concept">Concept</span>} {b.kort}{' '}
+        {b.kort}{' '}
         <a className="bg-meer" href={`#woordenlijst/${b.id}`}>
           Meer in de woordenlijst ›
         </a>

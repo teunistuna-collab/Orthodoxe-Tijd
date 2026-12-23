@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { BEGRIPPEN, begripVan, controleer, maakHerkenner, markeer, perLetter, zoekBegrippen, type Begrip, type Stuk } from '../src/lib/begrippen';
 
-const B = (id: string, woord: string, vormen: string[] = [], zie?: string[]): Begrip => ({ id, woord, vormen, kort: 'Kort.', uitleg: ['Uitleg.'], zie, concept: true });
+const B = (id: string, woord: string, vormen: string[] = [], zie?: string[]): Begrip => ({ id, woord, vormen, kort: 'Kort.', uitleg: ['Uitleg.'], zie });
 const proef = [B('toon', 'Toon'), B('tropaar', 'Tropaar', ['troparen', 'troparion'], ['kontakion']), B('kontakion', 'Kontakion'), B('koninklijke-deuren', 'Koninklijke deuren'), B('deur', 'Deur', ['deuren'])];
 const h = maakHerkenner(proef);
 const ids = (s: Stuk[]) => s.flatMap((x) => (typeof x === 'string' ? [] : [x.id]));
@@ -49,14 +49,14 @@ assert.match(controleer([B('Hoofd Letter', 'A')]).join('\n'), /ongeldige id/);
 // De echte lijst
 assert.deepEqual(controleer(BEGRIPPEN), []);
 assert.ok(BEGRIPPEN.length >= 78, `te weinig begrippen: ${BEGRIPPEN.length}`);
-// Verklarende woordenlijst (aangeleverd, 7-12-2026): begrippen uit de bron zijn geen concept; bij bestaande begrippen
+// Verklarende woordenlijst (aangeleverd, 7-12-2026): begrippen uit de bron; bij bestaande begrippen
 // vervangt de bron de eigen uitleg. Verwijzingen naar bladzijden van het boek horen niet in de app.
-assert.equal(begripVan('akathist')?.concept, false);
+assert.ok(begripVan('akathist'));
 assert.deepEqual(begripVan('vespers')?.uitleg, ['Avonddienst, vormt de eerste dienst van de nieuwe dag, die bij zonsondergang begint.']);
-assert.equal(begripVan('vespers')?.concept, false);
+assert.ok(begripVan('vespers'));
 assert.ok(begripVan('kontakion')?.uitleg.some((a) => a.includes('Romanos de Melode (ca. † 565)')), 'bron bij kontakion');
 assert.ok(begripVan('kontakion')?.uitleg.some((a) => a.startsWith('Gezang dat volgt op de zesde ode')), 'bron kondak bij kontakion');
 assert.ok(BEGRIPPEN.every((b) => !/blz\./.test(b.uitleg.join(' '))), 'geen bladzijdeverwijzingen');
 assert.ok(BEGRIPPEN.every((b) => /[.!?]$/.test(b.kort.trim()) && b.kort.length <= 160), 'kort = één zin');
-assert.ok(BEGRIPPEN.filter((b) => b.concept).every((b) => !/\borthodox/.test([b.kort, ...b.uitleg].join(' '))), 'Orthodox met hoofdletter');
+assert.ok(BEGRIPPEN.every((b) => !/\borthodox/.test([b.kort, ...b.uitleg].join(' '))), 'Orthodox met hoofdletter');
 console.log(`check:begrippen in orde (${BEGRIPPEN.length} begrippen)`);

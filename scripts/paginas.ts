@@ -1,7 +1,7 @@
 // Na het bouwen: een eigen HTML-bestand per pagina (dist/psalmen/50.html) met eigen titel, omschrijving en tekst, plus
 // sitemap.xml, robots.txt en 404.html. Zo kent een zoekmachine elke pagina apart. De app zelf is overal dezelfde; de tekst in
 // <noscript> is voor lezers en zoekmachines zonder JavaScript. Teksten komen uit dezelfde bronnen als de app, niets nieuws.
-// Niet opgenomen: persoonlijke schermen, concept-begrippen en losse heiligen (die hebben geen eigen adres).
+// Niet opgenomen: persoonlijke schermen en losse heiligen (die hebben geen eigen adres).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { BEGRIPPEN } from '../src/lib/begrippen';
@@ -57,7 +57,7 @@ const paginas: Pagina[] = [
   { pad: 'liturgie', titel: 'De Goddelijke Liturgie', oms: 'De Goddelijke Liturgie stap voor stap uitgelegd.', tekst: LITURGIE.map((s) => `${s.titel}: ${s.kort}`) },
   { pad: 'communie', titel: 'Communie en biecht', oms: 'Voorbereiding op de heilige Communie en de biecht, met dankgebeden.' },
   { pad: 'boeken', titel: 'Orthodoxe boeken in het Nederlands', oms: 'Een overzicht van Nederlandstalige orthodoxe boeken.' },
-  { pad: 'woordenlijst', titel: 'Orthodoxe woordenlijst', oms: 'Begrippen uit de orthodoxe Kerk kort uitgelegd.', tekst: BEGRIPPEN.filter((b) => !b.concept).map((b) => `${b.woord}: ${b.kort}`) },
+  { pad: 'woordenlijst', titel: 'Orthodoxe woordenlijst', oms: 'Begrippen uit de orthodoxe Kerk kort uitgelegd.', tekst: BEGRIPPEN.map((b) => `${b.woord}: ${b.kort}`) },
   { pad: 'bronnen', titel: 'Bronnen en verantwoording', oms: 'De bronnen en verwijzingen van Orthodoxe Tijd.' },
   // Wel een eigen titel, niet in de zoekmachine
   ...[['meer', 'Meer'], ['instellingen', 'Instellingen'], ['gedachtenis', 'Gedachtenis'], ['gebedsregel', 'Mijn gebedsritme']].map(([pad, titel]) => ({ pad, titel, oms: titel, stil: true as const })),
@@ -92,7 +92,7 @@ const paginas: Pagina[] = [
   }),
   { pad: 'heiligen/lage-landen', titel: 'Heiligen van de Lage Landen', oms: 'De orthodoxe heiligen van Nederland en België, met hun gedachtenisdag.', tekst: heiligen.filter((h) => h.nl).map(heiligeRegel) },
   ...json<Boek[]>('boeken').map((b): Pagina => ({ pad: `boeken/${b.slug}`, titel: `${b.titel}${b.auteur ? ` — ${b.auteur}` : ''}`, oms: b.samenvatting || b.titel, tekst: [b.samenvatting] })),
-  ...BEGRIPPEN.filter((b) => !b.concept).map((b): Pagina => ({ pad: `woordenlijst/${b.id}`, titel: `${b.woord} — orthodoxe woordenlijst`, oms: b.kort, tekst: b.uitleg })),
+  ...BEGRIPPEN.map((b): Pagina => ({ pad: `woordenlijst/${b.id}`, titel: `${b.woord} — orthodoxe woordenlijst`, oms: b.kort, tekst: b.uitleg })),
 ];
 
 const veilig = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
