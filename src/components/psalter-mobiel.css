@@ -84,21 +84,12 @@
 .pm-geheel-stasis { margin: 0 0 8px !important; text-align: center; color: var(--pm-rood) !important; }
 #top#top#top#top#top#top#top#top#top#top .pm-geheel-titel { margin: 0 0 12px; font-family: var(--font-lees) !important; font-size: 26px; font-weight: 500; text-align: center; letter-spacing: 0; text-transform: none; color: var(--pm-rood) !important; }
 .pm-geheel-titel small { font-size: .6em; font-weight: 400; color: var(--gedempt); }
-.pm-blader { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; padding: 0 8px env(safe-area-inset-bottom); border-top: 1px solid rgba(172, 121, 47, .35); background: #f3e5c6 var(--perkament-beeld) center bottom / 100% auto; }
-#top#top#top#top#top#top#top#top .pm-blader a { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 8px; font-family: var(--font-lees); font-size: 15px; color: var(--inkt) !important; text-decoration: none; }
-.pm-blader a.is-volgende { justify-self: end; }
-.pm-blader svg { width: 18px; height: 18px; color: var(--pm-rood); }
-.pm-blader-nr { font-family: var(--font-lees); font-size: 15px; color: var(--gedempt); }
-.pm-lees :is(.pm-blader a):focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 
 /* 4. Avondweergave (de bestaande leesvoorkeur): diep chocoladebruin, ivoor, gedempt rood */
 html.lees-nacht .pm-lees { --pm-rood: #c4574a; background: #1c120c; color: #eadcc6; }
 html.lees-nacht .pm-lees .am-kop.is-licht { border-bottom-color: rgba(201, 162, 98, .22); }
 html.lees-nacht .pm-lees .pm-verzen, html.lees-nacht .pm-lees .pm-melding { color: #eadcc6; }
 html.lees-nacht .pm-lees .am-sierlijn { color: rgba(201, 162, 98, .55); }
-html.lees-nacht .pm-blader { border-top-color: rgba(201, 162, 98, .25); background: #1c120c; }
-html.lees-nacht #top#top#top#top#top#top#top#top .pm-blader a { color: #eadcc6 !important; }
-html.lees-nacht .pm-blader-nr { color: rgba(234, 220, 198, .7); }
 /* Overgang van de banner of de donkere balk naar het perkament: zacht afgeronde hoeken, geen harde lijn (zoals Etmaal) */
 .pm-papier { position: relative; z-index: 3; margin-top: -16px; border-radius: 16px 16px 0 0; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
 .pm-kat-balk { padding-bottom: 16px; }
@@ -140,10 +131,6 @@ html.lees-nacht .pm-blader-nr { color: rgba(234, 220, 198, .7); }
 #top#top#top#top#top#top#top#top .pm-raster a { min-height: 72px; }
 
 /* Thema's: eigen, lichte knoppen (geen derde rij tabbladen); gekozen = donker met kaarsgoud (DESIGN.md) */
-#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; border: 0; background: none; box-shadow: none; }
-#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid #8a6a3a !important; border-radius: 20px !important; background: rgba(250, 241, 222, .75) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; color: var(--inkt) !important; text-decoration: none; }
-#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button[aria-pressed="true"] { border-color: #2c180f !important; background: #2c180f !important; color: #e0b95a !important; }
-#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button:after, #top#top#top#top#top#top#top#top#top main .pm-alle-pagina .ot-segmenten button:before { display: none; }
 
 /* Raster: legenda boven het raster, leesbaar; lege psalmen zichtbaar maar niet aanklikbaar; de psalm van het uur */
 #top#top#top#top#top#top#top main .pm-alle-pagina .ot-ps-legenda { margin: 8px 4px 8px; font-size: 15px; color: var(--gedempt, #5d5040); }
@@ -177,8 +164,8 @@ html.lees-nacht .pm-blader-nr { color: rgba(234, 220, 198, .7); }
 :is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .pm .psl a.psl-kathisma, .pm-alle-pagina button.psr-rij, .pm-alle-pagina a.psr-rij, .pm-alle-pagina .ot-psalmraster button:enabled):active::before { opacity: 1; transition: none; }
 html.donker :is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .pm .psl a.psl-kathisma, .pm-alle-pagina button.psr-rij, .pm-alle-pagina a.psr-rij, .pm-alle-pagina .ot-psalmraster button)::before { background: rgba(232, 181, 79, .08); }
 /* Tekstlinks (bladeren, naar de kathisma's): kort vervagen */
-:is(.pm-blader a, .pm-alle) { transition: opacity .2s; }
-:is(.pm-blader a, .pm-alle):active { opacity: .55; transition: none; }
+.pm-alle { transition: opacity .2s; }
+.pm-alle:active { opacity: .55; transition: none; }
 /* Wat voor Metten en Vespers samen geldt: één keer onder de kaart */
 .pm-vandaag .psl-gedeeld { padding: 0 0 12px; }
 

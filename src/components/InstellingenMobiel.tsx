@@ -142,14 +142,14 @@ function Pijlgebed() {
         <p id="ism-teller" className="ism-teller">{tekst.length} / {MAX}{gewijzigd ? ' · nog niet opgeslagen' : ''}</p>
         <p className="sr-only" aria-live="polite">{over <= 10 ? `Nog ${over} ${over === 1 ? 'teken' : 'tekens'}` : ''}</p>
         <p className="ism-klein">Je kunt hier een korte, persoonlijke gebedszin invullen. Deze wordt alleen op jouw apparaat opgeslagen.</p>
-        <button type="button" className="ism-opslaan" onClick={opslaan}>Opslaan</button>
+        <button type="button" className="k-knop is-breed ism-bewaar" onClick={opslaan}>Opslaan</button>
         {tekst.trim() !== STANDAARD_PIJLGEBED && (
-          <button type="button" className="ism-herstel" onClick={herstel}>
+          <button type="button" className="k-link is-midden ism-herstel" onClick={herstel}>
             Standaardgebed herstellen
           </button>
         )}
         <p className="ism-melding" role="status">{melding}</p>
-        {vorige !== null && <button type="button" className="ism-herstel" onClick={ongedaan}>Ongedaan maken</button>}
+        {vorige !== null && <button type="button" className="k-link is-midden ism-herstel" onClick={ongedaan}>Ongedaan maken</button>}
       </div>
     </Scherm>
   );
@@ -287,10 +287,10 @@ function Gebedsuren() {
       {vorige ? (
         <p className="ism-hersteld" role="status">
           Standaardtijden hersteld ·{' '}
-          <button type="button" className="ism-herstel" onClick={() => { zetTijden(vorige); setVorige(null); }}>Ongedaan maken</button>
+          <button type="button" className="k-link is-midden ism-herstel" onClick={() => { zetTijden(vorige); setVorige(null); }}>Ongedaan maken</button>
         </p>
       ) : afwijkend && (
-        <button type="button" className="ism-herstel" onClick={() => { setVorige(g.tijden); herstelTijden(); }}>Standaardtijden herstellen</button>
+        <button type="button" className="k-link is-midden ism-herstel" onClick={() => { setVorige(g.tijden); herstelTijden(); }}>Standaardtijden herstellen</button>
       )}
       <ul className="ism-lijst">
         <Schakel titel="Derde en zesde uur samen" onder="Eén gebedsuur van het Derde tot het Negende uur" aan={g.derdeZesdeSamen} onWissel={() => zetSamen(!g.derdeZesdeSamen)} />
@@ -440,7 +440,7 @@ function HerinneringScherm() {
               </ul>
             </details>
           )}
-          <button type="button" className="ism-actie" onClick={controleer}>Opnieuw controleren</button>
+          <button type="button" className="k-knop is-midden ism-actie" onClick={controleer}>Opnieuw controleren</button>
           <p className="ism-melding" role="status">{melding}</p>
         </div>
       )}
@@ -516,7 +516,7 @@ function HerinneringScherm() {
 
       {!uit && (
         <>
-          <button type="button" className="ism-herstel" onClick={() => void proef()}>Stuur een proefmelding</button>
+          <button type="button" className="k-link is-midden ism-herstel" onClick={() => void proef()}>Stuur een proefmelding</button>
           <p className="ism-melding" role="status">{melding}</p>
         </>
       )}

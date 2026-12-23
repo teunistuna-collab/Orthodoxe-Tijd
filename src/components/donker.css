@@ -83,16 +83,17 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-cel.is-gekozen 
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-verdieping, .em-kaarten, .gw:not(.is-kort), .gw-papier) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
 /* Kaarten op papier: de omlijste kaart (.m-kader, ook het pijlgebed) en de hoofdkeuzes */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .m-kader::before { background-color: #2a1f17 !important; background-blend-mode: screen !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.em-nu, .gw-keuze.is-hoofd) { background-color: #2a1f17 !important; background-blend-mode: screen !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .em-nu { background-color: #2a1f17 !important; background-blend-mode: screen !important; border-color: rgba(214, 163, 64, .55) !important; }
 /* Lichte, half doorzichtige vlakken (knoppen, tegels, rijen) */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-begin, .am-rij, .am-tegel, .am-vorm, .em-kaart, .gw-keuze.is-sober, .em-kathisma, .luister-knop) { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-rij, .am-tegel, .am-vorm, .em-kaart, .gw-keuze, .em-kathisma) { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gw-keuze.is-hoofd { border-color: #e8b54f !important; box-shadow: none; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .am-vorm.is-gekozen { background: rgba(217, 181, 108, .14) !important; border-color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .em-dienst .is-nu, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .is-nu.em-rij { background: rgba(217, 181, 108, .14) !important; }
 
 /* ---------- Lagen en leesweergaven: tekst ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.m-kader-titel, .gw-keuze b, .psl-hoofd, .em-kaart b, .am-rij b, .am-vorm b, .am-tegel b) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.m-kader-onder, .gw-keuze-onder, .psl-noot, .em-kaart span, .am-rij span, .am-vorm span) { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gw-label, .gw-inhoud-kop, .am-label, .em-kop, .luister-knop, .luister-knop svg) { color: #e8b54f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gw-label, .gw-inhoud-kop, .am-label, .em-kop) { color: #e8b54f !important; }
 /* Gebedsweg: dezelfde variabelen als zijn eigen nachtstand (.gw.is-nacht), ook overdag */
 html.donker .gw.gw:not(.is-kort) { --gw-tekst: #efe4cc; --gw-zacht: #cdbd9c; --gw-accent: #e8b54f; --gw-lijn: rgba(214, 163, 64, .45); }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gw-inhoud :is(li, .gw-inhoud-link) { color: #efe4cc !important; }
@@ -104,8 +105,8 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .m-kader-pil { colo
 /* ---------- Geboorte- en Paschacyclus (.gm, geboorte-mobiel.css) ---------- */
 html.donker :is(.gm, .gm-laag) { --gm-inkt: #efe4cc; --gm-gedempt: #cdbd9c; --gm-goud: #e8b54f; --gm-rood: #e58a7c; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-papier, .gm-laag, .gm-laag-papier, .fm-laag-papier) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-kaart, .gm-knop) { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-laag-titel, .gm-kaart b, .gm-rij b, .gm-knop) { color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gm-kaart { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-laag-titel, .gm-kaart b, .gm-rij b) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gm-laag-onder, .gm-tekst, .gm-rij-datum, .gm-datumregel, .gm-kaart span, .gm-rij span) { color: #cdbd9c !important; }
 
 /* ---------- Psalter (.pm, psalter-mobiel.css) ---------- */
@@ -120,24 +121,22 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .kerk-regel { color
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gm-periode { color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .psr-titel { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .psr-onder { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pc-tab { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.pc-tab[aria-selected="true"], .pc-tab.is-actief) { color: #e6c072 !important; border-color: #e6c072 !important; }
 /* Het raster met de twintig kathisma's (links zonder eigen klasse) */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pm-raster a { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }
 
 /* ---------- Lagen boven de onderbalk: Feesten, Heiligen, Onze heiligen, Vasten, Gebeden, Boeken ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.em-laag:not(.vm2-bidden), .mm-kaart) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek, .hm-stap, .hm-datum, .hm-kaart, .fm-kaart, .bkm-kaart, .bkm-rij, .gbm-melding, .vsm-kaart, .mm-kaart) { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek, .hm-datum, .hm-kaart, .fm-kaart, .bkm-kaart, .bkm-rij, .gbm-melding, .vsm-kaart, .mm-kaart) { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-beeld, .bkm-label) { background-color: rgba(217, 181, 108, .1) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek) input { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek) input::placeholder { color: rgba(205, 189, 156, .75) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart b, .hm-rij b, .bkm-kaart b, .bkm-rij b, .vsm-kaart b, .vsm-kaart h2, .vsm-kaart h3) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart span, .hm-rij span, .vsm-tekst, .vsm-vandaag, .vsm-weekdatum, .vg-hl-leeg, .bkm-auteur) { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-label, .hm-meer, .oh-bewerk, .oh-zelf, .vsm-dag, .vsm-periode, .vsm-datum, .bkm-label) { color: #e8b54f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-label, .oh-bewerk, .oh-zelf, .vsm-dag, .vsm-periode, .vsm-datum, .bkm-label) { color: #e8b54f !important; }
 
 /* ---------- Instellingen (.ism) ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-papier, .ism-laag-papier) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-lijst, .ism-kaart, .ism-grootte, .ism-actie) { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-lijst, .ism-kaart, .ism-grootte) { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-tijd { background: #2a1f17 !important; border-color: rgba(214, 163, 64, .65) !important; color: #efe4cc !important; color-scheme: dark; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-schakel { background: rgba(23, 17, 13, .8) !important; border-color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-schakel::after { background: #e8b54f !important; }
@@ -147,9 +146,8 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-re
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
 html.donker .ism-vink { color: #e8b54f; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-hersteld { color: #a9c48f; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-label, .ism-veldlabel, .ism-herstel, .ism-hoe summary) { color: #e8b54f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-label, .ism-veldlabel, .ism-hoe summary) { color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-klein, .ism-teller, .ism-waarde, .ism-voorbeeld-noot) { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-opslaan { color: #1b130d !important; background: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-pijlgebed-veld, .ism textarea, .ism-laag textarea) { background: #2a1f17 !important; color: #efe4cc !important; border-color: rgba(214, 163, 64, .65) !important; }
 
 /* ---------- Vangnet: losse tekst zonder eigen klasse in de lagen en pagina's wordt ivoor (lage specificiteit, zodat de
@@ -160,12 +158,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .opening-titel { co
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cm-lees :is(p.cm-opschrift, .cm-versnr) { color: #c4574a !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cm-lees .cm-diapsalma { color: #c9b896 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .exact-content { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
-/* Boeken: de filterknoppen */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bkm-filters button { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bkm-filters button[aria-pressed="true"] { background: rgba(232, 181, 79, .16) !important; border-color: rgba(232, 181, 79, .6) !important; box-shadow: none !important; color: #e8b54f !important; } /* zachte keuze, gelijk aan de gesegmenteerde knoppen (9-12-2026) */
+/* zachte keuze, gelijk aan de gesegmenteerde knoppen (9-12-2026) */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vsm-weekdag.is-gekozen { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vsm-weekdag, .vsm-lijst .vsm-rij):active { background: rgba(232, 181, 79, .08) !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-stap, .hm-datum):active { background-color: rgba(70, 52, 36, .95) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .hm-datum:active { background-color: rgba(70, 52, 36, .95) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .hm-vandaag { color: #e8b54f !important; }
 
 /* ---------- Pop-ups (Modal) en Zoeken ---------- */
@@ -182,8 +178,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top [role="dialog"] spa
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top #heiligen h3 { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-hl-rij { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .hm-rij-meta { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-maanden, .vg-hl-categorieen) a { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-maanden, .vg-hl-categorieen) a[aria-current] { background-color: rgba(217, 181, 108, .16) !important; border-color: #e8b54f !important; }
 
 /* ---------- Leesweergaven: geen omkering onder donker, maar het warme palet (spec; index.css Bouw 74 keert .lees-vlak om) ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak :is(img, .leesbediening) { filter: none !important; }
@@ -195,7 +189,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top #vandaag .vg-papier
 /* Woordenlijst: aantikbare begrippen en de uitklap */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bg-woord { text-decoration-color: rgba(217, 181, 108, .85); }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bg-uitklap { border-left-color: #c9a052; background: rgba(217, 181, 108, .1); color: #e6dac2 !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.bg-concept, .bg-meer) { color: #e8b54f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bg-meer { color: #e8b54f !important; }
 
 /* Woordenlijst: pagina */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.wl-letter, .wl-zie h3, .wl-zie a) { color: #e8b54f !important; }
@@ -205,12 +199,9 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pk .exact-popup-se
 
 /* Gedachtenislijst */
 /* Sinds 15-12-2026 is het perkament in donker donkerbruin papyrus: de knop wordt dus donker met ivoren tekst (ook bij Onze heiligen) */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .oh-knop { color: #efe4cc !important; border-color: rgba(214, 163, 64, .55) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.gd-groep h3, .gd-naam span, .gd-opslag, .gd .oh-veld) { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: #e8b54f !important; border-color: #e8b54f !important; color: #2c180f !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-bidknop b { color: #efe4cc !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-bidknop span { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd :is(.oh-veld input, .oh-veld select) { background: #221912 !important; border-color: #7a6040 !important; color: #efe4cc !important; }
 
 /* Communie en biecht */
@@ -218,7 +209,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.cm-uitleg, .cm
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.cm-leeg, .cm-bron, .cm-deel h2) { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .cm-deel .gw-rubriek { color: #d0685a !important; }
 /* Gedachtenis: "+ Naam toevoegen" en het toevoegvenster in de donkere weergave */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-plus { color: #e8b54f !important; text-decoration-color: rgba(224, 185, 90, .45) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-venster { background: #1f1711 !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-venster-onder { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-venster-sluit { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; color: #efe4cc !important; }

@@ -12,11 +12,6 @@
 #top#top#top#top#top#top#top#top#top#top .am-titel { margin: 8px 0 0; font-family: var(--font-lees) !important; font-size: 44px; font-weight: 400; line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--am-ivoor) !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
 .am-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 20px; line-height: 1.2; color: var(--am-ivoor); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 12px rgba(0, 0, 0, .7); }
 .am-gebed { max-width: 13em; margin: 24px auto 0; font-family: var(--font-lees); font-size: 27px; line-height: 1.25; color: var(--am-ivoor); text-shadow: 0 2px 10px rgba(0, 0, 0, .75); }
-#top#top#top#top#top#top#top#top#top#top .am-begin { display: flex; align-items: center; gap: 12px; width: min(80%, 300px); min-height: 56px; margin: 24px auto 0; padding: 0 16px; border: 1px solid rgba(201, 162, 98, .75); border-radius: 6px; background: rgba(244, 230, 200, .9); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; text-align: left; text-decoration: none; }
-.am-begin > span:nth-child(2) { flex: 1; }
-.am-begin-symbool { display: inline-flex; width: 22px; height: 22px; color: var(--goud-pijl); }
-.am-begin-symbool svg { width: 100%; height: 100%; }
-.am-begin-pijl { font-size: 20px; color: var(--goud-pijl); }
 
 /* Sierlijn: dunne lijnen met een klein kruis */
 .am-sierlijn { display: flex; align-items: center; justify-content: center; gap: 8px; width: min(150px, 46%); margin: 8px auto 0; color: rgba(224, 183, 101, .85); }
@@ -48,7 +43,7 @@
 #top#top#top#top#top#top#top#top .am-knopje { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; min-height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--am-ivoor, #f6ead2); font-family: var(--font-lees); font-size: 19px; cursor: pointer; }
 .am-knopje svg { width: 21px; height: 21px; stroke-width: 1.5; }
 /* Focus: goud op donker, warm bruin op perkament */
-#top#top#top#top#top#top#top#top :is(.am-terug, .am-knopje, .am-begin, .am-tempo button, .am-start):focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.am-terug, .am-knopje, .am-tempo button):focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top :is(.am-rij, .am-vorm, .am-kop.is-licht .am-terug, .am-kop.is-licht .am-knopje):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 
 /* 2. De gebedsweergave */
@@ -61,9 +56,8 @@
 .am-bid-tekst.is-actief :is(.adem-in, .adem-uit) { animation-duration: var(--adem-duur, 10s); }
 .am-steun { display: grid; gap: 12px; justify-items: center; margin-top: 16px; }
 .am-tempo { display: flex; gap: 8px; }
-#top#top#top#top#top#top#top#top .am-tempo button, #top#top#top#top#top#top#top#top .am-start { min-height: 48px; padding: 0 16px; border: 1px solid rgba(224, 183, 101, .5); border-radius: 6px; background: rgba(20, 10, 5, .55); color: var(--am-ivoor); font-family: var(--font-lees); font-size: 16px; cursor: pointer; }
-.am-knoppen { display: flex; gap: 8px; justify-content: center; }
-#top#top#top#top#top#top#top#top .am-knoppen .am-start { display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; font-size: 15px; text-decoration: none; }#top#top#top#top#top#top#top#top .am-tempo button[aria-pressed="true"] { border-color: var(--am-goud, #e0b765); color: var(--am-goud, #e0b765); }
+#top#top#top#top#top#top#top#top .am-tempo button { min-height: 48px; padding: 0 16px; border: 1px solid rgba(224, 183, 101, .5); border-radius: 6px; background: rgba(20, 10, 5, .55); color: var(--am-ivoor); font-family: var(--font-lees); font-size: 16px; cursor: pointer; }
+.am-knoppen { display: flex; gap: 8px; justify-content: center; }#top#top#top#top#top#top#top#top .am-tempo button[aria-pressed="true"] { border-color: var(--am-goud, #e0b765); color: var(--am-goud, #e0b765); }
 
 /* 3. Leesweergave en 4. gebedsvorm: warm perkament */
 /* Leesteksten (14-11-2026): achter de doorlopende tekst een lichter, gelijkmatig perkamentvlak; de textuur blijft sterker aan
@@ -115,6 +109,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top#top .am-laag .lees-
 .am-held-onder { display: flex; flex-direction: column; align-items: center; margin-top: auto; } /* onderaan de banner */
 .am-held-onder .am-sierlijn { margin: 0 auto; }
 .am-held-onder .am-gebed { margin: 12px auto 0; font-size: 24px; text-shadow: 0 1px 4px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .8); }
+.am-begin { width: min(80%, 300px); }
 .am-held-onder .am-begin { margin-top: 16px; }
 .am-held:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .2) 24%, rgba(10, 5, 2, .15) 48%, rgba(10, 5, 2, .65) 70%, rgba(10, 5, 2, .88)); }
 /* Gebedsweergave: welke vorm, en de knop voor de vormkeuze als woord */
@@ -179,17 +174,17 @@ html:not(.lees-nacht) .am-lees { --inkt: #2b1d12; }
 #top#top#top#top#top#top#top#top .am-tempo button { display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; white-space: nowrap; }
 .am-knoppen { flex-wrap: wrap; }
 /* Gekozen tempo en ademhulp aan: niet alleen kleur, maar de zachte standaard voor donker (vlak met gouden ring) */
-#top#top#top#top#top#top#top#top :is(.am-tempo button, .am-start)[aria-pressed="true"] { border-color: rgba(232, 181, 79, .6); background: rgba(232, 181, 79, .16); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); color: var(--am-goud, #e0b765); }
+#top#top#top#top#top#top#top#top :is(.am-tempo button)[aria-pressed="true"] { border-color: rgba(232, 181, 79, .6); background: rgba(232, 181, 79, .16); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); color: var(--am-goud, #e0b765); }
 /* Gekozen gebedsvorm: de zachte standaard met een vinkje (zoals de keuzes in Instellingen) */
 #top#top#top#top#top#top#top#top .am-vorm.is-gekozen { border-color: transparent; background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); }
 .am-vink { flex: none; width: 20px; height: 20px; color: #6b4512; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .am-vorm.is-gekozen { background: rgba(232, 181, 79, .16) !important; border-color: transparent !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6); }
 html.donker .am-vink { color: #e8b54f; }
 /* Tikreactie: een zachte tint op het moment van aanraken; op het donkere gebedsscherm goud */
-:is(.am-rij, .am-vorm, .am-begin, .am-start, .am-tempo button) { position: relative; }
-:is(.am-rij, .am-vorm, .am-begin, .am-start, .am-tempo button)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(90, 60, 25, .07); opacity: 0; transition: opacity .2s; pointer-events: none; }
-:is(.am-start, .am-tempo button)::before, html.donker :is(.am-rij, .am-vorm, .am-begin)::before { background: rgba(232, 181, 79, .12); }
-:is(.am-rij, .am-vorm, .am-begin, .am-start, .am-tempo button):active::before { opacity: 1; transition: none; }
+:is(.am-rij, .am-vorm, .am-tempo button) { position: relative; }
+:is(.am-rij, .am-vorm, .am-tempo button)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(90, 60, 25, .07); opacity: 0; transition: opacity .2s; pointer-events: none; }
+:is(.am-tempo button)::before, html.donker :is(.am-rij, .am-vorm)::before { background: rgba(232, 181, 79, .12); }
+:is(.am-rij, .am-vorm, .am-tempo button):active::before { opacity: 1; transition: none; }
 /* ---------- Geen kaders (10-12-2026), zoals Vandaag en Instellingen: rijen direct op het perkament, gescheiden door een
    fijne lijn; het symbool los in een kolom van 50px. Knoppen (Begin met bidden, het gebedsscherm) houden hun vorm; de
    gekozen gebedsvorm houdt het zachte vlak met vinkje. ---------- */
@@ -222,16 +217,6 @@ html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background
 .am-laag > .am-kop { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
 .am-laag > .am-kop.is-verborgen:not(:focus-within) { transform: translateY(-100%); }
 
-/* Leeslaag: "Volgende" onderaan, naar het volgende hoofdstuk van de verdieping (MobielLaag.tsx LeesWeergave) */
-#top#top#top#top#top#top#top#top .am-volgende { display: flex; align-items: center; gap: 12px; min-height: 64px; margin-top: 16px; padding: 8px 8px 8px 16px; border: 1px solid rgba(185, 148, 85, .65); border-radius: 5px; font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; text-decoration: none; }
-.am-volgende > span { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.am-volgende small { font-family: var(--font-titel); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6b4512; }
-.am-volgende svg { flex: none; width: 20px; height: 20px; color: #6b4512; }
-#top#top#top#top#top#top#top#top .am-volgende.am-vorige { padding: 8px 16px 8px 8px; }
-.am-volgende:active { background: rgba(90, 60, 25, .07); }
-.am-volgende:focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
-html:is(.donker, .lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .am-volgende { border-color: rgba(232, 181, 79, .45); color: #efe4cc !important; }
-html:is(.donker, .lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top .am-volgende :is(small, svg) { color: #e8b54f !important; }
 
 /* Bladeren (lib/bladeren.ts): de laag blijft staan, alleen de inhoud wisselt; geen opkomst van de laag zelf */
 .am-laag.is-blader:not(.is-sluitend) { animation: none; }

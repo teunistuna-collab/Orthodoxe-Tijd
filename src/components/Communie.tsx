@@ -79,7 +79,7 @@ function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
     <LeesWeergave titel={o.titel} ondertitel={o.wanneer} terug="#communie" deelPad={`communie/${o.id}`} className="cm-lees" slim>
       {o.bidbaar && (
         <p className="cm-bid">
-          <a className="oh-knop cm-bidknop" href={`#communie/${o.id}/bid/1`}>
+          <a className="k-knop" href={`#communie/${o.id}/bid/1`}>
             Bid stap voor stap
           </a>
         </p>
@@ -191,6 +191,7 @@ export default function Communie() {
           kaars={kaars}
           steekAan={() => setKaars(true)}
           beeld={adres.onderdeel.kant === 'biecht' ? 'biecht' : undefined}
+          titels={adres.onderdeel.delen.map((d) => d.titel)}
           stappen={adres.onderdeel.delen.map((d, i) => (
             <Fragment key={i}>
               <h1 className="gw-titel" tabIndex={-1}>

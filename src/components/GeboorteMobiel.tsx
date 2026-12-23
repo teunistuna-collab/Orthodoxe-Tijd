@@ -93,7 +93,7 @@ function Hoofd({ stappen, huidige, dagenTot, groet }: { stappen: GeboorteStap[];
             <p className="gm-tekst">{stap.short}</p>
             {dagenTot > 0 && <p className="gm-aftelregel">Nog {dagenTot} {dagenTot === 1 ? 'dag' : 'dagen'} tot de Geboorte</p>}
             <InfoRegels datum={vandaag} mode={mode} />
-            <a className="gm-knop" href={`#geboorte/${stap.key}`}>{meerOver(stap)} <ChevronRight aria-hidden="true" /></a>
+            <a className="k-knop is-breed gm-knop" href={`#geboorte/${stap.key}`}>{meerOver(stap)} <ChevronRight aria-hidden="true" /></a>
           </div>
         )}
         {stap && dagenTot <= 0 && aftel}
@@ -173,7 +173,7 @@ function Periode({ stap, stappen }: { stap: GeboorteStap; stappen: GeboorteStap[
         <h2 className="gm-sectie">Betekenis</h2>
         <p className="gm-tekst">{GEBOORTE_UITLEG[stap.key]}</p>
         <p className="gm-concept">{CONCEPT}</p>
-        <a className="gm-knop gm-knop-breed" href={`#geboorte/${stap.key}/lees`}>{meerOver(stap)} <ChevronRight aria-hidden="true" /></a>
+        <a className="k-knop is-breed gm-knop gm-knop-breed" href={`#geboorte/${stap.key}/lees`}>{meerOver(stap)} <ChevronRight aria-hidden="true" /></a>
         <h2 className="gm-sectie">Verder in de Geboortecyclus</h2>
         <ul className="gm-lijst gm-dagen">
           {verwant.map((s) => {

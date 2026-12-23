@@ -1,0 +1,111 @@
+/* De knoppenset van Orthodoxe Tijd (23-12-2026): donker hout, kaarslicht, goud. Zes soorten, alleen hier vastgelegd:
+     1. .k-blad       bladwijzer: verder en terug in een tekst (Bladwijzer in Knoppen.tsx, met de knopenrij .k-snoer)
+     2. .k-slot       slotkader, alleen voor Amen
+     3. .k-knop       gewone knop
+     4. .k-link       tekstlink
+     5. .k-onderwerp  onderwerpknop: filters en categorieën
+     6. .luister-knop luisterknop: de enige ovale knop
+   :not(#k#k…) verandert niets aan wat een regel raakt, maar geeft hem genoeg gewicht om boven de algemene knopregels in
+   index.css en donker.css (#top#top…) uit te komen. Zo hoeft geen enkele pagina een eigen knopstijl te hebben. */
+
+:root {
+  --k-vlak: #f4e4bf; --k-rand: #9a6d2c; --k-tekst: var(--color-ink); --k-goud: #6b4512; --k-lijn: #a77a35; --k-zacht: #5d4630;
+}
+html:is(.donker, .lees-nacht), .gw:is(.is-nacht, .is-kort), .k-donker {
+  --k-vlak: #2a170d; --k-rand: #b98a3a; --k-tekst: #f4ecda; --k-goud: #e8b54f; --k-lijn: rgba(232, 181, 79, .6); --k-zacht: #d8c8a8;
+}
+
+:is(.k-knop, .k-link, .k-onderwerp, .k-slot, .k-blad a, .luister-knop) { -webkit-tap-highlight-color: transparent; }
+:is(.k-knop, .k-link, .k-onderwerp, .k-slot, .k-blad a, .luister-knop):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):focus-visible { outline: 3px solid var(--k-goud) !important; outline-offset: 2px; }
+
+/* 1. Bladwijzer: een gouden lijn boven de balk, links de pijl terug, rechts "Hierna" met de titel. Met een knopenrij
+   (gebed in stappen) staan de pijl en de knopen in de bovenste rij en Hierna of Amen eronder: elke stap is even hoog,
+   dus op de laatste stap verspringt niets. */
+.k-blad { flex: none; display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; box-sizing: border-box; width: 100%; padding: 0 12px env(safe-area-inset-bottom); border-top: 1px solid var(--k-lijn); font-family: var(--font-lees); }
+.k-blad.is-stap { grid-template-rows: 48px 64px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+.k-blad a:not(.k-slot):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { color: var(--k-tekst) !important; text-decoration: none; }
+.k-blad .k-terug:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { grid-area: 1 / 1; display: grid; place-items: center; width: 48px; height: 48px; color: var(--k-goud) !important; }
+.k-blad svg { flex: none; width: 24px; height: 24px; stroke-width: 1.6; color: var(--k-goud); }
+.k-blad .k-verder:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; min-height: 64px; padding: 4px 0 4px 12px; text-align: right; }
+.k-blad:not(.is-stap) .k-verder { grid-column: 2 / 4; }
+.k-blad.is-stap :is(.k-verder, .k-slot) { grid-column: 1 / 4; }
+.k-blad.is-stap .k-verder:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { justify-self: end; max-width: 100%; }
+.k-verder > span { display: flex; flex-direction: column; min-width: 0; }
+.k-verder small { font-size: 15px; font-style: italic; line-height: 1.2; color: var(--k-zacht); }
+.k-verder b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 20px; font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
+.k-blad.is-stap .k-verder b { -webkit-line-clamp: 1; }
+.k-blad a:active { opacity: .6; }
+
+/* De knopen van een gebedssnoer: elk deel één knoop op de draad, het huidige deel groter. Bij veel delen schuiven ze dichter op elkaar. */
+.k-snoer { grid-area: 1 / 2; position: relative; display: flex; align-items: center; justify-content: center; justify-self: center; width: min(100%, var(--k-aantal) * 18px); height: 14px; }
+.k-snoer::before { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--k-lijn); }
+.k-snoer i { position: relative; flex: 1 1 0; display: grid; place-items: center; min-width: 0; }
+.k-snoer i::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--k-rand); }
+.k-snoer i.is-nu { flex: 0 0 18px; }
+.k-snoer i.is-nu::before { width: 13px; height: 13px; background: var(--k-goud); }
+
+/* 2. Slotkader: ingekeepte hoeken met een dubbele gouden lijn (de vorm van .m-kader, "De Kerk vandaag"), in wijnrood */
+.k-slot:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { position: relative; display: flex; align-items: center; justify-content: center; justify-self: center; box-sizing: border-box; width: min(100%, 340px); min-height: 56px; margin: 0 auto; padding: 0; border: 14px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Cpath d='M10.9 1H31.1A11 11 0 0 0 41 10.9V31.1A11 11 0 0 0 31.1 41H10.9A11 11 0 0 0 1 31.1V10.9A11 11 0 0 0 10.9 1Z' fill='%235c1d14' stroke='%23e8b54f' stroke-width='1.6'/%3E%3Cpath d='M14 5H28A15 15 0 0 0 37 14V28A15 15 0 0 0 28 37H14A15 15 0 0 0 5 28V14A15 15 0 0 0 14 5Z' fill='none' stroke='%23e8b54f' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 16 fill / 14px stretch; background: none; font-family: var(--font-lees); font-size: 26px; font-weight: 500; line-height: 28px; letter-spacing: .02em; text-decoration: none; color: #f6ead0 !important; }
+.k-slot svg { position: absolute; top: -23px; left: 50%; width: 20px; height: 20px; translate: -50% 0; }
+.k-slot:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):active { filter: brightness(1.2); }
+
+/* 3. Gewone knop */
+.k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 48px !important; max-width: 100%; padding: 8px 16px; border: 1px solid var(--k-rand) !important; border-radius: 6px !important; background: var(--k-vlak) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 18px; font-style: normal; font-weight: 500; line-height: 1.25; letter-spacing: normal; text-align: center; text-transform: none; text-decoration: none; color: var(--k-tekst) !important; cursor: pointer; }
+.k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).is-breed { display: flex; width: 100%; }
+.k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).is-midden { display: flex; width: fit-content; margin-inline: auto; }
+.k-knop svg { flex: none; width: 20px; height: 20px; color: var(--k-goud) !important; }
+.k-knop > span:has(> small) { display: flex; flex-direction: column; }
+.k-knop small { font-size: 15px; font-weight: 400; color: var(--k-zacht); }
+.k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[aria-pressed="true"] { border-color: var(--k-goud) !important; box-shadow: inset 0 0 0 1px var(--k-goud) !important; }
+.k-knop[aria-pressed="true"] .lucide-bookmark { fill: currentColor; }
+:is(.k-knop, .k-onderwerp):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):active { filter: brightness(1.15); }
+html:not(.donker) :is(.k-knop, .k-onderwerp):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):active { filter: brightness(.94); }
+.k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):disabled { opacity: .55; cursor: default; }
+
+/* 4. Tekstlink */
+.k-link:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px !important; max-width: 100%; padding: 4px 8px; border: 0 !important; background: none !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 17px; font-style: normal; font-weight: 500; line-height: 1.3; letter-spacing: normal; text-align: center; text-transform: none; text-decoration: underline; text-decoration-color: var(--k-lijn); text-decoration-thickness: 1px; text-underline-offset: 5px; color: var(--k-goud) !important; cursor: pointer; }
+.k-link:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).is-midden { display: flex; width: fit-content; margin-inline: auto; }
+.k-link svg { flex: none; width: 18px; height: 18px; color: inherit; }
+.k-link:active { opacity: .6; }
+
+/* 5. Onderwerpknop. Gekozen (aria-pressed of aria-current): wijnrood, felgouden rand en een vinkje */
+.k-onderwerpen { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-width: 0; min-height: 48px !important; margin: 0; padding: 4px 12px; border: 1px solid var(--k-rand) !important; border-radius: 4px !important; background: var(--k-vlak) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 16px; font-weight: 500; line-height: 1.2; letter-spacing: normal; text-align: center; text-transform: none; text-decoration: none; color: var(--k-tekst) !important; cursor: pointer; }
+.k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):is([aria-pressed="true"], [aria-current]) { border-color: #e8b54f !important; background: #5c1d14 !important; color: #f6ead0 !important; }
+.k-onderwerp:is([aria-pressed="true"], [aria-current])::before { content: '✓'; font-size: 14px; color: #e8b54f; }
+/* In een raster (maanden, categorieën) vult elke knop zijn vak */
+.k-raster { display: grid; grid-template-columns: repeat(var(--k-kolommen, 2), minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.k-raster .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { width: 100%; padding-inline: 4px; overflow-wrap: anywhere; }
+
+/* 6. Luisterknop (Speler.tsx) */
+.luister-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 8px auto 12px; padding: 0 16px; border: 1px solid var(--k-rand) !important; border-radius: 999px; background: var(--k-vlak) !important; font-family: var(--font-lees); font-size: 16px; color: var(--k-tekst) !important; cursor: pointer; }
+.luister-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) svg { width: 18px; height: 18px; color: var(--k-goud) !important; }
+
+/* Amen in een gebed met kaarsen: de kaarsen doven in 2 seconden (amenNaar in lib/bidstap.ts), daarna sluit het gebed */
+.gw.is-kort[data-dovend]::before { animation: none; opacity: 0 !important; transition: opacity 2s ease-in-out !important; }
+
+/* ---------- Waar de knoppen staan ---------- */
+.gw.gw-bid > .k-blad.is-stap { padding-top: 0; }
+.gd-steekaan:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin: 0 auto 8px; }
+.gd-plus:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-block: 4px 8px; }
+.ism-bewaar:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-top: 16px; }
+.bkm-onderwerpen { margin-bottom: 8px; }
+.bkm-sheet > .k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { clear: both; margin-bottom: 8px; }
+.k-knop.is-pop svg { animation: bkm-pop .22s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .k-knop.is-pop svg { animation: none; } }
+.hm-stap:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { padding: 0; }
+.vg-hl-maanden { --k-kolommen: 3; }
+.vg-hl-categorieen .k-raster { margin-top: 8px; }
+.pc-themas { margin: 12px 0 4px; }
+@media (min-width: 768px) { .vg-hl-maanden, .vg-hl-categorieen { --k-kolommen: 4; } }
+/* Psalter: de bladwijzer staat vast onderaan (boven de speler als die speelt); in een leestekst sluit hij de tekst af */
+.pm-lees > .k-blad { position: fixed; inset: auto 0 var(--speler-hoogte); z-index: 3; background: #f3e5c6 var(--perkament-beeld) center bottom / 100% auto; }
+html.lees-nacht .pm-lees > .k-blad { background: #1c120c; }
+.pm-lees-vlak > .k-slot:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-top: 32px; }
+.am-bladwijzers { margin-top: 16px; }
+.am-bladwijzers .k-blad { padding-inline: 0; }
+.ot-lezer .k-blad { max-width: 65ch; margin: 24px auto 0; }
+/* Psalter: de tabs Alle, Etmaal, Thema's en Favorieten; de gekozen tab in goud met een gouden streep */
+.pc-tab:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 0; min-height: 48px !important; margin: 0 0 -1px; padding: 8px 4px; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font-family: var(--font-lees) !important; font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--k-zacht) !important; cursor: pointer; }
+.pc-tab:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[aria-pressed="true"] { border-bottom-color: var(--k-goud) !important; color: var(--k-goud) !important; }
+.pc-tab:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):focus-visible { outline: 3px solid var(--k-goud) !important; outline-offset: -3px; }

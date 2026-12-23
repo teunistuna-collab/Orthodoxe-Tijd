@@ -1,6 +1,7 @@
+import { Bladwijzer, Slotkader } from './Knoppen';
 import { hashNu } from '../lib/adres';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { BookOpen, Bookmark, ChevronRight, Search, X } from 'lucide-react';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik, verzenVanStuk, zoekPsalmen, type Kathisma, type KathismaStap, type Psalm, type PsalmBlok, type PsalmTekst, type PsalmTeksten } from '../lib/psalmen';
 import DeelKnop from './DeelKnop';
@@ -426,6 +427,10 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
   const eindeStase = !!stap && (i === stappen.length - 1 || stappen[i + 1].deel !== stap.deel);
   const vorige = kathisma ? (i > 0 ? (stappen[i - 1].deel !== stap!.deel ? naStasePad(kathisma.k, stappen[i - 1].deel, kathisma.datum) : kathismaPad(kathisma.k, stappen[i - 1], kathisma.datum)) : kathismaPad(kathisma.k, undefined, kathisma.datum)) : vorigeMetTekst ? `#psalmen/${vorigeMetTekst.septuagintNumber}` : null;
   const volgende = kathisma ? (eindeStase ? naStasePad(kathisma.k, stap!.deel, kathisma.datum) : kathismaPad(kathisma.k, stappen[i + 1], kathisma.datum)) : volgendeMetTekst ? `#psalmen/${volgendeMetTekst.septuagintNumber}` : null;
+  // De titels in de bladwijzer
+  const naStase = (deel: number) => (deel === kathisma!.k.delen.length ? 'Slot' : 'Na de stase');
+  const vorigeTitel = kathisma ? (i === 0 ? `Kathisma ${kathisma.k.nr}` : stappen[i - 1].deel !== stap!.deel ? naStase(stappen[i - 1].deel) : stukNaam(stappen[i - 1])) : `Psalm ${vorigeMetTekst?.septuagintNumber}`;
+  const volgendeTitel = kathisma ? (eindeStase ? naStase(stap!.deel) : stukNaam(stappen[i + 1])) : `Psalm ${volgendeMetTekst?.septuagintNumber}`;
   // Kwam je vanuit Etmaal (een psalm van een gebedsuur), dan gaat Terug daarheen terug.
   const [herkomst] = useState(() => (vorigeAdres().startsWith('#etmaal') ? vorigeAdres() : null));
   const terug = kathisma ? kathismaPad(kathisma.k, undefined, kathisma.datum) : herkomst ?? '#psalmen';
@@ -455,19 +460,11 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
         )}
         {verzen && <PsalmMiniatuur />}
       </article>
-      <nav className="pm-blader" aria-label="Bladeren door de psalmen">
-        {vorige ? (
-          <a href={vorige} onClick={bladerKlik('vorige')}><ChevronLeft aria-hidden="true" /> {kathisma && i === 0 ? `Kathisma ${kathisma.k.nr}` : 'Vorige psalm'}</a>
-        ) : (
-          <span />
-        )}
-        <span className="pm-blader-nr">Psalm {nummer(psalm)}</span>
-        {volgende ? (
-          <a href={volgende} className="is-volgende" onClick={bladerKlik('volgende')}>{eindeStase ? 'Verder' : 'Volgende psalm'} <ChevronRight aria-hidden="true" /></a>
-        ) : (
-          <span />
-        )}
-      </nav>
+      <Bladwijzer
+        label="Bladeren door de psalmen"
+        vorige={vorige ? { href: vorige, titel: vorigeTitel, onClick: bladerKlik('vorige') } : null}
+        volgende={volgende ? { href: volgende, titel: volgendeTitel, onClick: bladerKlik('volgende') } : null}
+      />
     </Laag>
   );
 }
@@ -477,8 +474,10 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
 export function PsalterNaStase({ k, deel, datum }: { k: Kathisma; deel: number; datum: string | null }) {
   const stappen = kathismaStappen(k);
   const laatste = deel === k.delen.length;
-  const vorige = kathismaPad(k, stappen.filter((s) => s.deel === deel).pop(), datum);
-  const volgende = laatste ? kathismaPad(k, undefined, datum) : kathismaPad(k, stappen.find((s) => s.deel === deel + 1), datum);
+  const laatsteStuk = stappen.filter((s) => s.deel === deel).pop()!;
+  const eersteStuk = stappen.find((s) => s.deel === deel + 1);
+  const vorige = kathismaPad(k, laatsteStuk, datum);
+  const volgende = laatste ? kathismaPad(k, undefined, datum) : kathismaPad(k, eersteStuk, datum);
   const vlakRef = useRef<HTMLElement | null>(null);
   const richting = useBladerIn(vlakRef);
   const veeg = useVeegBlader(vlakRef, vorige, volgende);
@@ -496,11 +495,12 @@ export function PsalterNaStase({ k, deel, datum }: { k: Kathisma; deel: number; 
         </header>
         <HexaStrofen strofen={laatste ? SLOT_PSALMEN : NA_STASE} />
       </article>
-      <nav className="pm-blader" aria-label="Bladeren door het kathisma">
-        <a href={vorige} onClick={bladerKlik('vorige')}><ChevronLeft aria-hidden="true" /> Vorige psalm</a>
-        <span className="pm-blader-nr">Stasis {deel}</span>
-        <a href={volgende} className="is-volgende" onClick={bladerKlik('volgende')}>{laatste ? 'Einde kathisma' : `Stasis ${deel + 1}`} <ChevronRight aria-hidden="true" /></a>
-      </nav>
+      <Bladwijzer
+        label="Bladeren door het kathisma"
+        vorige={{ href: vorige, titel: stukNaam(laatsteStuk), onClick: bladerKlik('vorige') }}
+        volgende={laatste ? null : { href: volgende, titel: stukNaam(eersteStuk!), label: `Hierna, stasis ${deel + 1}`, onClick: bladerKlik('volgende') }}
+        amen={laatste ? { href: volgende, onClick: bladerKlik('volgende') } : undefined}
+      />
     </Laag>
   );
 }
@@ -537,6 +537,7 @@ export function PsalterGeheel({ k, teksten, laadFout, datum }: { k: Kathisma; te
           );
         })}
         <Sierlijn />
+        <Slotkader href={kathismaPad(k, undefined, datum)} />
       </article>
     </Laag>
   );

@@ -368,11 +368,11 @@ function PaschaInhoud({
             )}
             <div className="ot-pc-m-acties">
               {heeftRooster && (
-                <button type="button" className="ot-actie" onClick={openDagLezingen}>
+                <button type="button" className="k-knop ot-actie" onClick={openDagLezingen}>
                   Lees de lezingen <span aria-hidden="true">›</span>
                 </button>
               )}
-              <button type="button" className="ot-actie is-omlijnd" onClick={() => openDag(dag.ymd)}>
+              <button type="button" className="k-knop ot-actie is-omlijnd" onClick={() => openDag(dag.ymd)}>
                 Bekijk de dag
               </button>
             </div>

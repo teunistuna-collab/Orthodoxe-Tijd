@@ -108,10 +108,12 @@ function MomentBlok({ moment, onderdelen, wijzig, onWeg }: { moment: Moment; ond
         )}
       </div>
       {onderdelen.length > 0 && !bewerk && (
-        <a className="oh-knop gd-bidknop" href={`#gebedsregel/${moment}`}>
-          <b>Bid je {NAAM[moment].toLowerCase()}gebed</b>
+        <a className="k-knop is-breed" href={`#gebedsregel/${moment}`}>
           <span>
-            {onderdelen.length} {onderdelen.length === 1 ? 'gebed' : 'gebeden'}
+            Bid je {NAAM[moment].toLowerCase()}gebed
+            <small>
+              {onderdelen.length} {onderdelen.length === 1 ? 'gebed' : 'gebeden'}
+            </small>
           </span>
         </a>
       )}
@@ -240,8 +242,8 @@ export default function Gebedsregel() {
             <p className="gr-zin">Lukt het een dag niet, begin dan gewoon opnieuw.</p>
             <div className="gr-moment">
               <h2 className="ov-label">Korte regel van de H. Serafim</h2>
-              <a className="oh-knop gd-bidknop" href="#gebedsregel/kort">
-                <b>Bid de korte regel</b>
+              <a className="k-knop is-breed" href="#gebedsregel/kort">
+                Bid de korte regel
               </a>
               <ul className="oh-lijst">
                 {KORT.map((o, i) => (

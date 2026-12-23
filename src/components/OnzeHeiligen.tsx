@@ -63,7 +63,7 @@ export function OnzeHeiligenBlok({ onLees, alle }: { onLees: (h: OnzeHeilige) =>
       {lijst.length >= MAX_HEILIGEN ? (
         <p className="oh-leeg">{VOL}</p>
       ) : (
-        <button type="button" className="gd-plus oh-plus" onClick={() => setToevoegen(true)}>
+        <button type="button" className="k-link is-midden gd-plus oh-plus" onClick={() => setToevoegen(true)}>
           <span aria-hidden="true">+ </span>Heilige toevoegen
         </button>
       )}
@@ -94,7 +94,7 @@ function VoorWie({ heilige, onKlaar, onAnnuleer, knop = 'Toevoegen aan onze heil
         <input value={voor} onChange={(e) => setVoor(e.target.value)} maxLength={MAX_TEKST} placeholder={VOOR_WIE} autoComplete="off" />
       </label>
       <div className="gd-knoppen">
-        <button type="submit" className="oh-knop">{knop}</button>
+        <button type="submit" className="k-knop">{knop}</button>
         {onAnnuleer && <button type="button" className="oh-bewerk" onClick={onAnnuleer}>Annuleren</button>}
       </div>
     </form>
@@ -111,7 +111,7 @@ export function ToevoegenInLeesvenster({ heilige }: { heilige: Resultaat }) {
       ) : stap === 'voor' ? (
         <VoorWie heilige={heilige} onKlaar={() => setStap('klaar')} />
       ) : (
-        <button type="button" className="oh-knop" onClick={() => setStap('voor')}>Toevoegen aan onze heiligen</button>
+        <button type="button" className="k-knop" onClick={() => setStap('voor')}>Toevoegen aan onze heiligen</button>
       )}
     </section>
   );
@@ -169,7 +169,7 @@ function HeiligeFormulier({ h, onKlaar }: { h?: OnzeHeilige; onKlaar: (id?: stri
       </label>
       {fout && <p className="oh-fout" role="alert">{fout}</p>}
       <div className="gd-knoppen">
-        <button type="submit" className="oh-knop">{h ? 'Opslaan' : 'Toevoegen'}</button>
+        <button type="submit" className="k-knop">{h ? 'Opslaan' : 'Toevoegen'}</button>
         <button type="button" className="oh-bewerk" onClick={() => onKlaar()}>Annuleren</button>
       </div>
       {h && (
@@ -248,7 +248,7 @@ function Toevoegen({ alle, onToegevoegd }: { alle: Resultaat[]; onToegevoegd: (i
           ))}
         </ul>
       )}
-      <button type="button" className="hm-meer oh-zelf" onClick={() => setZelf(true)}>
+      <button type="button" className="k-link is-midden oh-zelf" onClick={() => setZelf(true)}>
         Staat je heilige er niet bij? Zelf invullen <ChevronRight aria-hidden="true" />
       </button>
     </div>

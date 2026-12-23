@@ -2,7 +2,7 @@ import { naarAdres } from '../lib/adres';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { bladerKlik } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
-import { sluitNaar, useStartVan } from '../lib/bidstap';
+import { amenNaar, sluitNaar, useStartVan } from '../lib/bidstap';
 import { ChevronRight, Headphones, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
@@ -22,6 +22,7 @@ import { useHexaPsalm } from '../lib/hexapsalm';
 import HexaStrofen from './HexaStrofen';
 import { heeftOpname, speel } from '../lib/speler';
 import { NA_STASE, SLOT_PSALMEN, alsGebed } from '../lib/psalmSlot';
+import { Bladwijzer } from './Knoppen';
 import { LuisterKnop } from './Speler';
 import { SIERKRUIS } from './symbolen';
 import './gebedsweg.css';
@@ -90,7 +91,7 @@ export default function Gebedsweg({ d, pad, terug, slim, extra }: { d: ServiceMa
     const i = stapIndex(n, stappen.length);
     if (i === null) return <Doorsturen adres={bidPad(slug)} />;
     // Kort sluit met Amen direct af (terug naar waar je vandaan kwam); het hele uur eindigt met de afsluiting
-    return <Stap key={weg} d={d} weg={weg} stap={stappen[i]} i={i} aantal={stappen.length} nacht={nacht} amen={weg === 'kort' ? terug : bidPad(slug, 'einde')} />;
+    return <Stap key={weg} d={d} weg={weg} stappen={stappen} i={i} nacht={nacht} amen={weg === 'kort' ? terug : bidPad(slug, 'einde')} />;
   }
   if (weg) return <Doorsturen adres={bidPad(slug)} />;
   return <UurBegin d={d} delen={delen} terug={terug} slim={slim} extra={extra} />;
@@ -213,13 +214,15 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
 }
 
 // 2. Bidden: één onderdeel, niets anders
-function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel, context }: { d: ServiceMapping; weg: string; stap: Onderdeel | KortStap | PsalmSlotStap; i: number; aantal: number; nacht: boolean; amen: string; basis?: string; titel?: string; context?: string }) {
+function Stap({ d, weg, stappen, i, nacht, amen, basis, titel, context }: { d: ServiceMapping; weg: string; stappen: Array<Onderdeel | KortStap | PsalmSlotStap>; i: number; nacht: boolean; amen: string; basis?: string; titel?: string; context?: string }) {
   useSchermAan(true);
   const lees = useLeesvoorkeur();
   // Bij een dienst (ochtend of avond) lopen de adressen via de dienst, het uur van de stap staat bovenin
   const slug = basis ?? slugVan(d);
   // Het donkere kaarslicht van Bid kort alleen bij een uur; Kort van een dienst is een gewone leesweergave
   const kortBeeld = weg === 'kort' && !basis;
+  const stap = stappen[i];
+  const aantal = stappen.length;
   const laatste = i === aantal - 1;
   // Vegen of Verder bladert door de stappen en vervangt het adres; × en Amen (Kort) vervagen en sluiten (lib/bidstap.ts)
   const begin = bidPad(slug);
@@ -244,24 +247,15 @@ function Stap({ d, weg, stap, i, aantal, nacht, amen, basis, titel, context }: {
       <BidVlak key={i} vorige={i > 0 ? bidPad(slug, weg, i) : undefined} volgende={laatste ? undefined : bidPad(slug, weg, i + 2)}>
         <StapInhoud stap={stap} d={d} laatste={laatste} />
       </BidVlak>
-      {/* Onderbalk (18-12-2026): links Vorige (zichtbaar naast het vegen; op stap 1 een lege plek, zodat Verder niet
-          verspringt), in het midden de teller, rechts Verder of op de laatste stap Amen, op dezelfde plek onder de duim */}
-      <div className="gw-voet gw-stapvoet">
-        {i > 0 ? <a className="gw-vorige" href={bidPad(slug, weg, i)} onClick={bladerKlik('vorige')}>Vorige</a> : <span aria-hidden="true" />}
-        {/* Amen op de laatste stap in het midden, de teller dan rechts (20-12-2026). Kort sluit af (vervagen), het hele uur
-            gaat door naar de afsluiting */}
-        {laatste ? (
-          <>
-            <a className="gw-verder is-amen" href={amen} onClick={kortBeeld ? sluitNaar(amen) : bladerKlik('volgende')}>Amen</a>
-            <span className="gw-teller">{i + 1} van {aantal}</span>
-          </>
-        ) : (
-          <>
-            <span className="gw-teller">{i + 1} van {aantal}</span>
-            <a className="gw-verder" href={bidPad(slug, weg, i + 2)} onClick={bladerKlik('volgende')}>Verder</a>
-          </>
-        )}
-      </div>
+      {/* Bladwijzer (knoppenset, 23-12-2026): de knopenrij, Hierna met de titel van de volgende stap, op de laatste stap
+          Amen. Kort sluit af (de kaarsen doven), het hele uur gaat door naar de afsluiting */}
+      <Bladwijzer
+        label="Bladeren door het gebed"
+        deel={{ nr: i + 1, aantal }}
+        vorige={i > 0 ? { href: bidPad(slug, weg, i), titel: stapTitel(stappen[i - 1]), onClick: bladerKlik('vorige') } : null}
+        volgende={laatste ? null : { href: bidPad(slug, weg, i + 2), titel: stapTitel(stappen[i + 1]), onClick: bladerKlik('volgende') }}
+        amen={laatste ? { href: amen, onClick: kortBeeld ? amenNaar(amen) : bladerKlik('volgende') } : undefined}
+      />
     </Laag>
   );
 }
@@ -307,6 +301,10 @@ export function Slotgebed({ delen = SLOTGEBED }: { delen?: { regels: string[]; h
     </>
   );
 }
+
+/** De naam van een stap in de bladwijzer */
+const stapTitel = (s: Onderdeel | KortStap | PsalmSlotStap) =>
+  s.soort === 'kernvers' ? s.kernvers.reference.replace('Psalm Kernvers:', 'Psalm') : s.soort === 'aanbidding' ? 'Aanbidding' : s.soort === 'slotgebed' ? 'Slotgebed' : s.soort === 'psalmslot' ? 'Na de psalmen' : s.titel;
 
 /** Eigen pagina na de drie psalmen van een klein uur */
 type PsalmSlotStap = { soort: 'psalmslot' };
@@ -416,8 +414,8 @@ function Afsluiting({ d, nacht, terug, titel }: { d: ServiceMapping; nacht: bool
       <span className="gw-kruis">{SIERKRUIS}</span>
       <Kernvers kernvers={d.kernvers} />
       {/* Derde en zesde uur samen (lib/gebedstijden.ts): verder met het Zesde uur */}
-      {samen && d.title === 'Derde Uur' && <a className="gw-verder" href={bidPad('zesde-uur', 'heel', 1)}>Verder met het Zesde uur</a>}
-      <a className="gw-verder" href={terug}>{terugTekst(terug)}</a>
+      {samen && d.title === 'Derde Uur' && <a className="k-knop" href={bidPad('zesde-uur', 'heel', 1)}>Verder met het Zesde uur</a>}
+      <a className="k-knop" href={terug}>{terugTekst(terug)}</a>
     </Laag>
   );
 }
@@ -452,7 +450,7 @@ export function Dienstweg({ sleutel, pad, terug, slim }: { sleutel: DienstSleute
     const stappen = (delenVan(bestand, vorm) ?? []).filter((o) => o.beschikbaar);
     const i = stapIndex(n, stappen.length);
     if (i === null) return <Doorsturen adres={bidPad(sleutel)} />;
-    return <Stap key={weg} d={d} basis={sleutel} titel={dienst.titel} context={vorm.naam} weg={weg} stap={stappen[i]} i={i} aantal={stappen.length} nacht={nacht} amen={bidPad(sleutel, 'einde')} />;
+    return <Stap key={weg} d={d} basis={sleutel} titel={dienst.titel} context={vorm.naam} weg={weg} stappen={stappen} i={i} nacht={nacht} amen={bidPad(sleutel, 'einde')} />;
   }
   if (weg) return <Doorsturen adres={bidPad(sleutel)} />;
   return <DienstBegin sleutel={sleutel} bestand={bestand} terug={terug} slim={slim} />;

@@ -28,8 +28,27 @@ const UIT = 300;
  *  Eerst vervagen en dan wisselen liet de pagina eronder even zien, waarna het doel er alsnog in sprong (stuiteren,
  *  10-12-2026). Bij minder beweging of na wegvegen vanaf de rand (.is-weg) meteen. */
 export const sluitNaar = (terug: string) => (e: MouseEvent<Element>) => {
+  if (gewoneKlik(e)) sluitLaag(e.currentTarget.closest<HTMLElement>('.am-laag'), terug);
+};
+
+const DOOF = 2000;
+/** Amen: branden er kaarsen in beeld (.is-aan), dan doven die eerst in 2 seconden (knoppen.css, data-dovend) en sluit het
+ *  gebed daarna zoals sluitNaar. Zonder kaarsen of bij minder beweging meteen. */
+export const amenNaar = (terug: string) => (e: MouseEvent<Element>) => {
   if (!gewoneKlik(e)) return;
   const laag = e.currentTarget.closest<HTMLElement>('.am-laag');
+  if (!laag?.classList.contains('is-aan') || rustig()) return sluitLaag(laag, terug);
+  if (laag.dataset.dovend) return; // tweede tik
+  laag.dataset.dovend = 'ja';
+  // Intussen zelf al weggegaan (×, terug of de vorige stap): dan niet meer sluiten
+  const hier = window.location.href;
+  window.setTimeout(() => {
+    delete laag.dataset.dovend;
+    if (laag.isConnected && window.location.href === hier) sluitLaag(laag, terug);
+  }, DOOF);
+};
+
+function sluitLaag(laag: HTMLElement | null, terug: string) {
   if (laag?.parentElement && !rustig() && !laag.classList.contains('is-weg')) {
     const spook = laag.cloneNode(true) as HTMLElement;
     spook.inert = true;
@@ -46,4 +65,4 @@ export const sluitNaar = (terug: string) => (e: MouseEvent<Element>) => {
   }
   if (vorigeAdres() === terug || vanTerug === terug) window.history.back();
   else naarAdres(terug, true);
-};
+}

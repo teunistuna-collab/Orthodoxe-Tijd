@@ -12,12 +12,6 @@
 .bkm-banner .am-sierlijn { margin: 8px auto 4px; }
 .bkm-banner .am-onder { font-size: 18px; }
 
-/* Filters: horizontaal scrollbaar */
-.bkm-filters { display: flex; gap: 8px; margin: 0 -8px 4px; padding: 0 8px 8px; overflow-x: auto; scrollbar-width: none; }
-.bkm-filters::-webkit-scrollbar { display: none; }
-#top#top#top#top#top#top#top#top .bkm-filters button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid rgba(138, 95, 44, .7); border-radius: 19px; background: rgba(250, 241, 222, .75); font-family: var(--font-lees); font-size: 15px; color: var(--inkt); white-space: nowrap; }
-#top#top#top#top#top#top#top#top .bkm-filters button[aria-pressed="true"] { border-color: #2c180f; background: #2c180f; color: #e0b95a; }
-
 /* De omslag (voorlopig een perkamentvlak met een boeksymbool), vaste verhouding 2 : 3 */
 .bkm-omslag { position: relative; display: grid; flex: none; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; border: 1px solid rgba(185, 148, 85, .6); border-radius: 3px; background: #eedcb8 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 4px #eedcb8, inset 0 0 0 5px rgba(172, 121, 47, .4), 0 2px 5px rgba(60, 35, 15, .18); color: #8a5f2c; }
 .bkm-omslag svg { width: 40%; height: auto; }
@@ -51,7 +45,7 @@
 .bkm-rij-tekst b { font-size: 18px; font-weight: 500; line-height: 1.25; }
 .bkm-samenvatting { display: -webkit-box; overflow: hidden; font-size: 14.5px; line-height: 1.35; color: #3b2a1a; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .bkm-rij .bkm-label { margin-top: 4px; }
-#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij, .bkm-filters button, .bkm-bewaar, .bkm-actie, .bkm-naar-lijst):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 
 /* Een boek */
 .bkm-detail > .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 5; background: linear-gradient(rgba(12, 6, 2, .7), rgba(12, 6, 2, 0)); }
@@ -61,36 +55,14 @@
 #top#top#top#top#top#top#top#top#top#top .bkm-titel { margin: 4px 4px 8px; font-family: var(--font-lees) !important; font-size: clamp(26px, 7.6vw, 32px); font-weight: 500; line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--inkt) !important; outline: none; }
 .bkm-labels { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 4px 12px; }
 .bkm-labels .bkm-label { margin: 0; font-size: 14px; }
-#top#top#top#top#top#top#top#top .bkm-bewaar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 0 0 8px; border: 1px solid rgba(185, 148, 85, .7); border-radius: 4px; background: rgba(255, 250, 236, .7); font-family: var(--font-lees); font-size: 17px; color: var(--inkt); }
-#top#top#top#top#top#top#top#top .bkm-bewaar.is-bewaard { background: rgba(222, 186, 120, .45); }
-.bkm-bewaar svg { width: 20px; height: 20px; color: #6a4a24; }
-.bkm-bewaar.is-bewaard svg { fill: #8a5f2c; }
 /* Een knop, geen balk: zo breed als de tekst, gecentreerd (box-sizing/marge herstellen tegen de regel voor icoonlinks) */
-#top#top#top#top#top#top#top#top .bkm-extern { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 0 24px; border-radius: 6px; text-decoration: none; }
-.bkm-extern svg { width: 20px; height: 20px; }
 #top#top#top#top#top#top#top#top#top#top .bkm-sectie { margin: 4px 4px 8px; font-family: var(--font-lees) !important; font-size: 22px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--inkt) !important; }
 
-/* Categorieën: een zachte rand alleen aan de kant waar de rij verder scrollt (data-links / data-rechts uit Filters) */
-.bkm-filters[data-rechts="true"] { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-.bkm-filters[data-links="true"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%); mask-image: linear-gradient(90deg, transparent, #000 15%); }
-.bkm-filters[data-links="true"][data-rechts="true"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-/* Reactie bij aanraken: de knop zakt meteen licht in, en de keuze gaat zacht over in plaats van te verspringen */
-#top#top#top#top#top#top#top#top .bkm-filters button { transition: transform .1s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease), color .15s var(--ease); }
-#top#top#top#top#top#top#top#top .bkm-filters button:active { transform: scale(.97); }
-/* Een gekozen knop schuift tot buiten de zachte rand (15 % van de rij), zodat hij scherp in beeld staat */
-.bkm-filters button { scroll-margin-inline: 56px; }
-@media (prefers-reduced-motion: reduce) {
-  #top#top#top#top#top#top#top#top .bkm-filters button { transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); }
-  #top#top#top#top#top#top#top#top .bkm-filters button:active { transform: none; }
-}
 /* Een boek: de auteur onder de titel, terug naar de lijst na bewaren */
 .bkm-door { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.3; color: var(--gedempt, #5d5040); }
 .bkm-detail .bkm-sectie + .fm-tekst { margin-bottom: 16px; }
-#top#top#top#top#top#top#top#top .bkm-naar-lijst { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; margin: -4px 0 8px; font-family: var(--font-lees); font-size: 16px; color: #4a3220 !important; text-decoration: underline; text-underline-offset: 3px; }
-.bkm-naar-lijst svg { width: 16px; height: 16px; }
 /* Lege lijst, geen resultaten, laadfout: een knop om verder te gaan */
 .bkm-leeg p { margin: 0 0 8px; }
-#top#top#top#top#top#top#top#top .bkm-actie { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: 1px solid rgba(138, 95, 44, .7); border-radius: 4px; background: rgba(255, 250, 236, .8); font-family: var(--font-lees); font-size: 17px; color: var(--inkt) !important; text-decoration: none; }
 /* Focus: goud op de donkere banner, en het zoekveld met één rand (niet ook om het invoerveld) */
 #top#top#top#top#top#top#top#top#top#top .hm .bkm-banner :is(a, button):focus-visible { outline-color: #e0b95a !important; }
 #top#top#top#top#top#top#top#top#top#top :is(.hm, .bkm-laag) .vg-hl-zoek input:focus-visible { outline: none !important; }
@@ -100,23 +72,18 @@
    niet gekozen ligt iets dieper in het perkament, de gekozen knop ligt er licht op met een fijne gouden rand. */
 html:not(.donker) :is(.bkm, .bkm-laag) { --inkt: #2b1d12; }
 #top#top#top#top#top#top#top#top .bkm-ingangen { display: block; gap: 0; margin: 24px 0 0; }
-#top#top#top#top#top#top#top#top#top .bkm-filters button { border-color: rgba(184, 145, 63, .5); background: rgba(185, 148, 85, .14); color: #5d4630; }
-#top#top#top#top#top#top#top#top#top .bkm-filters button[aria-pressed="true"] { border-color: rgba(184, 145, 63, .85); background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16); color: #2b1d12; }
 
 /* Microinteracties (17-12-2026) */
 /* 1. Meteen een zachte tint bij aanraken: kaarten, rijen en Bewaar */
-#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij, .bkm-bewaar) { -webkit-tap-highlight-color: transparent; transition: background-color .15s var(--ease); }
-#top#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij, .bkm-bewaar):active { background-color: rgba(90, 60, 25, .1); transition: none; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij, .bkm-bewaar):active { background-color: rgba(232, 181, 79, .14) !important; }
+#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij) { -webkit-tap-highlight-color: transparent; transition: background-color .15s var(--ease); }
+#top#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij):active { background-color: rgba(90, 60, 25, .1); transition: none; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij):active { background-color: rgba(232, 181, 79, .14) !important; }
 /* 2. Bewaren: het bladwijzertje vult zich met een kleine sprong */
-.bkm-bewaar svg { transition: fill .2s var(--ease); }
-.bkm-bewaar.is-pop svg { animation: bkm-pop .22s cubic-bezier(.2, .8, .2, 1); }
 @keyframes bkm-pop { 0% { transform: scale(1); } 45% { transform: scale(1.3); } 100% { transform: scale(1); } }
 /* 3. Omslagen verschijnen zacht zodra ze geladen zijn */
 .bkm-omslag img { opacity: 0; transition: opacity .25s var(--ease); }
 .bkm-omslag img.is-geladen { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .bkm-bewaar.is-pop svg { animation: none; }
   .bkm-omslag img { transition: none; }
 }
 
@@ -128,4 +95,3 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.bkm-kaart,
 .bkm-sheet > .bkm-omslag { float: left; width: 96px; margin: 4px 16px 8px 0; }
 .bkm-sheet .bkm-labels { margin: 0 0 8px; }
 .bkm-sheet .fm-tekst { margin: 0 0 16px; }
-.bkm-sheet .bkm-bewaar { clear: both; }

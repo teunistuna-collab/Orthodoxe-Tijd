@@ -124,7 +124,7 @@ function Hoofd({ cyclus }: { cyclus: Paascyclus }) {
               <p className="gm-bereik">{bereik(stap)}</p>
               <p className="gm-tekst">{stap.short}</p>
               <InfoRegels datum={vandaag} mode={mode} />
-              <a className="gm-knop" href={`#pascha/${stap.key}`}>Lees meer over deze periode <ChevronRight aria-hidden="true" /></a>
+              <a className="k-knop is-breed gm-knop" href={`#pascha/${stap.key}`}>Lees meer over deze periode <ChevronRight aria-hidden="true" /></a>
           </div>
         ) : (
           // Buiten de cyclus is de aftelling tot Pascha de enige kaart; de eerstvolgende periode is een rij (10-12-2026)
@@ -229,7 +229,7 @@ function Periode({ stap, cyclus }: { stap: Stap; cyclus: Paascyclus }) {
                 <p className="gm-concept">Tropaar van Pascha; eigen Nederlandse weergave (zie Bronnen).</p>
               </>
             )}
-            <a className="gm-knop gm-knop-breed" href="#pascha/lees/wat">Lees meer over Pascha <ChevronRight aria-hidden="true" /></a>
+            <a className="k-knop is-breed gm-knop gm-knop-breed" href="#pascha/lees/wat">Lees meer over Pascha <ChevronRight aria-hidden="true" /></a>
           </>
         ) : (
           <>
@@ -253,7 +253,7 @@ function Periode({ stap, cyclus }: { stap: Stap; cyclus: Paascyclus }) {
                 )}
               </>
             )}
-            <a className="gm-knop gm-knop-breed" href={`#pascha/${stap.key}/lees`}>Lees de volledige tekst <ChevronRight aria-hidden="true" /></a>
+            <a className="k-knop is-breed gm-knop gm-knop-breed" href={`#pascha/${stap.key}/lees`}>Lees de volledige tekst <ChevronRight aria-hidden="true" /></a>
           </>
         )}
         {/* De cyclus als een weg: de vorige en de volgende periode */}

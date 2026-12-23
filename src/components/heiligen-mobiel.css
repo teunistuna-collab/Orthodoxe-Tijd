@@ -25,8 +25,6 @@
 
 /* Datumbalk: vorige, de datum met kalenderknop (datumkiezer), volgende */
 .hm-dagnav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 8px; }
-#top#top#top#top#top#top#top#top .hm-stap { display: grid; place-items: center; height: 48px; padding: 0; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); color: #4a3220; }
-.hm-stap svg { width: 22px; height: 22px; stroke-width: 1.6; }
 .hm-datum { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); font-family: var(--font-lees); font-size: 17px; color: var(--inkt); cursor: pointer; }
 .hm-datum svg { flex: none; width: 22px; height: 22px; color: #6a4a24; stroke-width: 1.5; }
 #top#top#top main .hm-datum input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; opacity: 0; cursor: pointer; }
@@ -50,9 +48,7 @@
 .hm-ll .hm-beeld { background: #e9d3a8; }
 .hm-ll .hm-beeld img { object-position: 52% 50%; }
 .hm-ll .hm-tekst b { font-size: 23px; }
-#top#top#top#top#top#top#top#top .hm-meer { display: flex; align-items: center; gap: 4px; min-height: 48px; margin: 4px auto 0; padding: 0 8px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a5f2c; }
-.hm-meer svg { width: 18px; height: 18px; }
-#top#top#top#top#top#top#top#top :is(.hm-kaart, .hm-stap, .hm-meer, .hm-vandaag):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.hm-kaart, .hm-vandaag):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 /* Heiligen van de dag: alleen de naam */
 #top#top#top#top#top#top#top#top .hm-kaart.hm-naam { min-height: 56px; padding: 0 12px 0 16px; }
 .hm-naam .hm-tekst { padding: 8px 0; }
@@ -75,7 +71,6 @@
 #top#top#top#top#top#top#top#top .hm .hm-dag-meer { margin: 4px 0 0 4px; }
 
 /* Links in licht oranjebruin halen nu AA (≥ 4,5:1) */
-#top#top#top#top#top#top#top#top .hm-meer { color: #6e4a20; }
 
 /* Eén warme focusrand: diep goud, 3 px (ook op de donkere banner zichtbaar) */
 #top#top#top#top#top#top#top#top#top .hm :is(a, button, input, summary):focus-visible, #top#top#top#top#top#top#top#top#top .hm .hm-datum:focus-within, #top#top#top#top#top#top#top#top#top .hm .vg-hl-zoek:focus-within { outline: 3px solid #6b4512 !important; outline-offset: 2px; }
@@ -123,7 +118,6 @@
 .oh-datum select { width: 100%; }
 .oh-fout { margin: 0; font-family: var(--font-lees); font-size: 15px; color: #8a2a1a; }
 /* Ook in het leesvenster (buiten #top als dat in een eigen laag staat): daarom zonder en met voorvoegsel */
-.oh-knop, #top#top#top#top#top#top#top#top#top .oh-knop { min-height: 56px; padding: 0 16px; border: 1px solid #b99455; border-radius: 6px; background: #ead3a6 var(--perkament-beeld) center / cover; font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
 #top#top#top#top#top#top#top#top#top .oh-verwijder { display: block; min-height: 48px; margin: 24px auto 0; padding: 0 12px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a2a1a; text-decoration: underline; text-underline-offset: 3px; }
 #top#top#top#top#top#top#top#top#top :is(.oh, .oh-laag) :is(a, button, input, select):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 .oh-popup { margin-top: 16px; }
@@ -140,7 +134,6 @@
 #top#top#top#top#top#top#top#top#top#top #heiligen .hm-kop.is-midden .hm-label { display: flex; flex: 1; align-items: center; gap: 12px; }
 #heiligen .hm-kop.is-midden .hm-label::after { content: ""; flex: 1; height: 1px; background: rgba(172, 121, 47, .5); }
 #top#top#top#top#top#top#top#top #heiligen .hm-ll-lijst { margin-top: 24px; }
-#top#top#top#top#top#top#top#top #heiligen .vg-hl-maanden a { justify-content: center; padding: 0 8px; }
 /* Onze heiligen bovenaan de Heiligen-pagina: lege lijst als één korte, gecentreerde regel boven "+ Heilige toevoegen" (10-12-2026) */
 #heiligen .oh > .oh-leeg { margin-bottom: 0; text-align: center; }
 #top#top#top#top#top#top#top#top#top#top #heiligen .oh .oh-toevoegen { justify-content: flex-start; margin-inline: 0; padding-left: 4px; }
@@ -156,7 +149,7 @@
 .hm-dagwissel.is-l { animation: hm-van-links .22s cubic-bezier(.22, 1, .36, 1); }
 @media (prefers-reduced-motion: reduce) { .hm-dagwissel:is(.is-r, .is-l) { animation: hm-vervaag .15s var(--ease); } }
 /* Reactie bij het indrukken: de vakjes een lichte tint, de tekstlinks dimmen even */
-#top#top#top#top#top#top#top#top#top :is(.hm-stap, .hm-datum):active { background: rgba(235, 220, 190, .9); }
+#top#top#top#top#top#top#top#top#top .hm-datum:active { background: rgba(235, 220, 190, .9); }
 #top#top#top#top#top#top#top#top#top :is(.hm-vandaag, .fm-kop a):active { opacity: .55; }
 
 /* Toevoegen zoals Gedachtenis (10-12-2026): venster en knoppen uit gedachtenis.css; de nieuwe heilige licht even op */

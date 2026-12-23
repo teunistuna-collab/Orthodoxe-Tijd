@@ -82,7 +82,7 @@ function NaamFormulier({ lijst, naam, onKlaar, onToegevoegd }: { lijst: Lijst; n
       )}
       <div className="gd-knoppen">
         {/* Pas te kiezen als naam en groep er zijn: dan hoeft er achteraf geen foutmelding te komen */}
-        <button type="submit" className="oh-knop" disabled={!tekst.trim() || !groep}>
+        <button type="submit" className="k-knop" disabled={!tekst.trim() || !groep}>
           {naam ? 'Opslaan' : 'Toevoegen'}
         </button>
         {naam && (
@@ -184,6 +184,7 @@ function Bidscherm({ lijst, stap, namen, kaars, steekAan }: Bid & { namen: Naam[
       kaars={kaars}
       steekAan={steekAan}
       beeld="plank"
+      titels={['Aanbidding', GEBEDEN[lijst].titel, 'Waarlijk, het is waardig', 'Slotgebed']}
       stappen={[
         <Aanbidding key="1" />,
         <Fragment key="2">
@@ -258,14 +259,16 @@ export default function Gedachtenis() {
           ))}
         </div>
         {/* Bidden opent het gebedsscherm van deze lijst, met de namen hieronder op de puntjes */}
-        <a ref={rij} className="oh-knop gd-bidknop" href={`#gedachtenis/${lijst}`}>
-          <b>Bid {GEBEDEN[lijst].titel.toLowerCase()}</b>
-          <span>{aantal ? `Met ${aantal} ${aantal === 1 ? 'naam' : 'namen'}` : 'Nog zonder namen'}</span>
+        <a ref={rij} className="k-knop is-breed" href={`#gedachtenis/${lijst}`}>
+          <span>
+            Bid {GEBEDEN[lijst].titel.toLowerCase()}
+            <small>{aantal ? `Met ${aantal} ${aantal === 1 ? 'naam' : 'namen'}` : 'Nog zonder namen'}</small>
+          </span>
         </a>
         {namen.length >= MAX_NAMEN ? (
           <p className="oh-leeg">De lijst is vol ({MAX_NAMEN} namen).</p>
         ) : (
-          <button type="button" className="gd-plus" onClick={() => setToevoegen(true)}>
+          <button type="button" className="k-link is-midden gd-plus" onClick={() => setToevoegen(true)}>
             <span aria-hidden="true">+ </span>Naam toevoegen
           </button>
         )}

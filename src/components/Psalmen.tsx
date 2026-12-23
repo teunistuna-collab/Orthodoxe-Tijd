@@ -1,4 +1,5 @@
 import { hashNu } from '../lib/adres';
+import { Bladwijzer } from './Knoppen';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ToetsEvent } from 'react';
 import { tijdVan, useGebedstijden } from '../lib/gebedstijden';
 import { naamVanTitel } from '../lib/etmaal';
@@ -325,9 +326,9 @@ export default function Psalmen({ actief }: { actief: boolean }) {
             </div>
 
             {filter === 'themas' && (
-              <div className="ot-segmenten" role="group" aria-label="Thema">
+              <div className="k-onderwerpen pc-themas" role="group" aria-label="Thema">
                 {THEMAS.map((t) => (
-                  <button key={t.naam} type="button" aria-pressed={t === thema} onClick={() => setThema(t)}>
+                  <button key={t.naam} type="button" className="k-onderwerp" aria-pressed={t === thema} onClick={() => setThema(t)}>
                     {t.naam}
                   </button>
                 ))}
@@ -646,23 +647,18 @@ function Lezer({ nr, vers, tekst, laadFout, kathisma }: { nr: number; vers: numb
         {deelVerzen === null && <p className="ps-leeg">De afzonderlijke versgedeelten zijn nog niet beschikbaar; hieronder staat de volledige {psalm.title}.</p>}
         <PsalmLezer idVoorvoegsel="ps-lezer" psalm={psalm} tekst={leesTekst} laadFout={laadFout} ontwerp {...(k ? { zonderTekst: `${NIET_BESCHIKBAAR}.` } : {})} />
         {k && stap ? (
-          <nav className="ot-lezer-blader ot-lezer-blader-kt" aria-label={`Bladeren in kathisma ${k.nr}`}>
-            {i > 0 ? (
-              <a href={kathismaPad(k, stappen[i - 1], kathisma?.datum)}><ChevronLeft aria-hidden="true" /><span>Vorige<small>{blader(stappen[i - 1])}</small></span></a>
-            ) : (
-              <a href={kathismaPad(k, undefined, kathisma?.datum)}><ChevronLeft aria-hidden="true" /><span>Kathisma {k.nr}<small>Alle delen</small></span></a>
-            )}
-            {i < stappen.length - 1 ? (
-              <a href={kathismaPad(k, stappen[i + 1], kathisma?.datum)} className="is-volgende"><span>Volgende<small>{blader(stappen[i + 1])}</small></span><ChevronRight aria-hidden="true" /></a>
-            ) : (
-              <a href={kathismaPad(k, undefined, kathisma?.datum)} className="is-volgende"><span>Einde van kathisma {k.nr}<small>Terug naar de delen</small></span><ChevronRight aria-hidden="true" /></a>
-            )}
-          </nav>
+          <Bladwijzer
+            label={`Bladeren in kathisma ${k.nr}`}
+            vorige={i > 0 ? { href: kathismaPad(k, stappen[i - 1], kathisma?.datum), titel: blader(stappen[i - 1]) } : { href: kathismaPad(k, undefined, kathisma?.datum), titel: `Kathisma ${k.nr}` }}
+            volgende={i < stappen.length - 1 ? { href: kathismaPad(k, stappen[i + 1], kathisma?.datum), titel: blader(stappen[i + 1]), label: stappen[i + 1].deel !== stap.deel ? `Hierna, stasis ${stappen[i + 1].deel}` : undefined } : null}
+            amen={i === stappen.length - 1 ? { href: kathismaPad(k, undefined, kathisma?.datum) } : undefined}
+          />
         ) : (
-          <nav className="ot-lezer-blader" aria-label="Bladeren door de psalmen">
-            {nr > 1 ? <a href={`#psalmen/${nr - 1}`}><ChevronLeft aria-hidden="true" /><span>Vorige psalm</span></a> : <span />}
-            {nr < AANTAL ? <a href={`#psalmen/${nr + 1}`} className="is-volgende"><span>Volgende psalm</span><ChevronRight aria-hidden="true" /></a> : <span />}
-          </nav>
+          <Bladwijzer
+            label="Bladeren door de psalmen"
+            vorige={nr > 1 ? { href: `#psalmen/${nr - 1}`, titel: `Psalm ${nr - 1}` } : null}
+            volgende={nr < AANTAL ? { href: `#psalmen/${nr + 1}`, titel: `Psalm ${nr + 1}` } : null}
+          />
         )}
       </article>
     </section>

@@ -1,8 +1,9 @@
+import { Bladwijzer } from './Knoppen';
 import { hashNu } from '../lib/adres';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { bladerKlik, useVeegBlader } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
-import { sluitNaar, useStartVan } from '../lib/bidstap';
+import { amenNaar, sluitNaar, useStartVan } from '../lib/bidstap';
 import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
@@ -270,7 +271,7 @@ function Resultaten({ alle, q, zoek }: { alle: FeestItem[]; q: string; zoek: str
       {gevonden.length === 0 ? (
         <div className="vg-hl-leeg fm-leegblok">
           <p>Geen feest gevonden voor „{zoek.trim()}”. Probeer een deel van de naam.</p>
-          <a className="fm-actie" href="#feesten/groot">Bekijk de grote feesten</a>
+          <a className="k-knop" href="#feesten/groot">Bekijk de grote feesten</a>
         </div>
       ) : (
         <ul className="hm-lijst">{gevonden.map(({ f, datum }) => <Kaart key={f.id} f={f} onder={titels(f).onder ?? soortTekst(f)} klein={metJaar(datum, vandaag.getUTCFullYear())} />)}</ul>
@@ -318,7 +319,7 @@ function HjAlineas({ id, opnieuw }: { id: string; opnieuw: () => void }) {
   return (
     <>
       {tekst.map((p, i) => <p key={i} className={`fm-tekst${fout ? ' fm-leeg' : ''}`}>{p}</p>)}
-      {fout && <button type="button" className="fm-actie" onClick={opnieuw}>Opnieuw proberen</button>}
+      {fout && <button type="button" className="k-knop" onClick={opnieuw}>Opnieuw proberen</button>}
     </>
   );
 }
@@ -332,7 +333,7 @@ function Onbekend() {
         <Sierlijn />
         <div className="vg-hl-leeg fm-leegblok">
           <p>Dit feest staat niet (meer) in de lijst.</p>
-          <a className="fm-actie" href="#feesten/groot">Bekijk de grote feesten</a>
+          <a className="k-knop" href="#feesten/groot">Bekijk de grote feesten</a>
         </div>
       </div>
     </Laag>
@@ -375,10 +376,13 @@ function FeestBidden({ f, n }: { f: Feest; n?: string }) {
           <Jezusgebed />
         )}
       </BidVlak>
-      <div className="gw-voet">
-        <a className={i === 1 ? 'gw-verder is-amen' : 'gw-verder'} href={i === 1 ? feest : `${feest}/bid/2`} onClick={i === 1 ? sluitNaar(feest) : bladerKlik('volgende')}>{i === 1 ? 'Amen' : 'Verder'}</a>
-        <span className="gw-teller">{i + 1} van 2</span>
-      </div>
+      <Bladwijzer
+        label="Bladeren door het gebed"
+        deel={{ nr: i + 1, aantal: 2 }}
+        vorige={i === 1 ? { href: `${feest}/bid/1`, titel: 'Tropaar', onClick: bladerKlik('vorige') } : null}
+        volgende={i === 0 ? { href: `${feest}/bid/2`, titel: 'Jezusgebed', onClick: bladerKlik('volgende') } : null}
+        amen={i === 1 ? { href: feest, onClick: amenNaar(feest) } : undefined}
+      />
     </Laag>
   );
 }
@@ -469,9 +473,9 @@ function Detail({ item, terug }: { item: FeestItem; terug: string }) {
           </>
         )}
         <div className="fm-links">
-          {f.id === 'pascha' && <a className="gm-knop" href="#pascha">Naar de Paschacyclus <ChevronRight aria-hidden="true" /></a>}
-          {f.id === 'kerstmis' && <a className="gm-knop" href="#geboorte">Naar de Geboortecyclus <ChevronRight aria-hidden="true" /></a>}
-          <button type="button" className="gm-knop" onClick={() => openDag(ymd(datum))}>Bekijk deze dag in de kalender <ChevronRight aria-hidden="true" /></button>
+          {f.id === 'pascha' && <a className="k-knop is-breed gm-knop" href="#pascha">Naar de Paschacyclus <ChevronRight aria-hidden="true" /></a>}
+          {f.id === 'kerstmis' && <a className="k-knop is-breed gm-knop" href="#geboorte">Naar de Geboortecyclus <ChevronRight aria-hidden="true" /></a>}
+          <button type="button" className="k-knop is-breed gm-knop" onClick={() => openDag(ymd(datum))}>Bekijk deze dag in de kalender <ChevronRight aria-hidden="true" /></button>
         </div>
       </div>
     </Laag>

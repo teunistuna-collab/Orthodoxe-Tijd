@@ -285,7 +285,7 @@ Navigeren vanuit Kalender of Vandaag moet de relevante datum als routeparameter 
 2. **Origineel Sinaï-icoon:** bestand `Christ_Icon_Sinai_6th_century(5).jpg` (door gebruiker aangeleverd). Geen AI-gegenereerde Christus in productiebanner. Plaats als onveranderde laag, gecombineerd met niet-figuratieve kloosteromgeving en licht.
 3. **Geen nieuwe religieuze figuren genereren.** Ook niet op iconenoverzichten, in banners of als tijdelijk plaatje.
 4. **Donkerbruine bottom bar** met de actieve tab in een verlichte nis (22-12-2026); vijf onderscheiden sobere navigatiesymbolen. Geen goud-bronzen reliëf- of 3D-iconen.
-5. **Vaste kaartstijl:** verweerd perkament, zachte warme randen, rustige bruin/sepiakleurige 2D-symbolen, fijne typografie. Geen nieuwe knopvarianten.
+5. **Vaste kaartstijl:** verweerd perkament, zachte warme randen, rustige bruin/sepiakleurige 2D-symbolen, fijne typografie. Geen nieuwe knopvarianten. Eén knoppenset van zes soorten in `src/components/knoppen.css` en `Knoppen.tsx` (23-12-2026): bladwijzer, slotkader (Amen), gewone knop, tekstlink, onderwerpknop en luisterknop (de enige ovale).
 6. **Assetbestanden tekstvrij:** statische decoratieve afbeeldingen mogen geen bijbeltekst, datum, navigatielabel of andere inhoud bevatten; render die in React Native.
 7. **Niet automatisch alles uit gegenereerde mock-ups halen:** wanneer bronbestand of zuivere losstaande laag ontbreekt, rapporteer dit. Maak niet ongemerkt een nieuw icoon/portret.
 8. **Psalter** volgt de door gebruiker aangeleverde gedrukte pagina: warm papier, rood opschrift, klassieke tekst, versnummers rechts; historisch illustratiemateriaal uitsluitend als later authentiek aangeleverd.

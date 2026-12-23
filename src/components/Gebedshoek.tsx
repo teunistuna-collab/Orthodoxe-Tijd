@@ -1,14 +1,15 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
-import { sluitNaar, useStartVan } from '../lib/bidstap';
+import { amenNaar, sluitNaar, useStartVan } from '../lib/bidstap';
 import { useLeesvoorkeur, vergroot, verklein } from '../lib/leesvoorkeur';
 import { useSchermAan } from '../lib/schermAan';
+import { Bladwijzer } from './Knoppen';
 import { Laag } from './MobielLaag';
 import './gebedsweg.css';
 import './gedachtenis.css';
 
 // Het gedeelde gebedsscherm (Gedachtenis, Communie en biecht): de gebedshoek van de gebruiker als achtergrond, op stap 1
-// de kaarsen aansteken, per stap Verder met teller, A−/A+, × en op de laatste stap Amen. Zoals Bid kort: vegen of Verder
+// de kaarsen aansteken, per stap de bladwijzer (Knoppen.tsx), A−/A+, × en op de laatste stap Amen. Zoals Bid kort: vegen of Hierna
 // bladert (lib/bladeren.ts), × en Amen vervagen (lib/bidstap.ts).
 
 /** Het tekstvlak van een gebedsstap, per stap nieuw (key): alleen de tekst schuift in, de laag met het beeld blijft staan.
@@ -28,10 +29,12 @@ export function BidVlak({ vorige, volgende, children }: { vorige?: string; volge
   );
 }
 
-export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, terugLabel, kaars, steekAan, beeld }: {
+export function Gebedshoek({ context, label, stappen, titels, stap, stapAdres, terug, terugLabel, kaars, steekAan, beeld }: {
   context: string;
   label: string;
   stappen: ReactNode[];
+  /** De naam van elke stap, voor de bladwijzer */
+  titels: string[];
   stap: number;
   stapAdres: (n: number) => string;
   terug: string;
@@ -68,26 +71,19 @@ export function Gebedshoek({ context, label, stappen, stap, stapAdres, terug, te
       <BidVlak key={stap} vorige={stap > 1 ? stapAdres(stap - 1) : undefined} volgende={laatste ? undefined : stapAdres(stap + 1)}>
         {stappen[stap - 1]}
       </BidVlak>
-      <div className="gw-voet">
-        {/* Op het begin: de kaarsen in de gebedshoek aansteken (bij elk gebed opnieuw uit) */}
-        {stap === 1 && !kaars && beeld !== 'biecht' && (
-          <button type="button" className="gw-verder" onClick={steekAan}>
-            Steek de kaarsen aan
-          </button>
-        )}
-        {laatste ? (
-          <a className="gw-verder is-amen" href={terug} onClick={sluit}>
-            Amen
-          </a>
-        ) : (
-          <a className="gw-verder" href={stapAdres(stap + 1)} onClick={bladerKlik('volgende')}>
-            Verder
-          </a>
-        )}
-        <span className="gw-teller">
-          {stap} van {aantal}
-        </span>
-      </div>
+      {/* Op het begin: de kaarsen in de gebedshoek aansteken (bij elk gebed opnieuw uit) */}
+      {stap === 1 && !kaars && beeld !== 'biecht' && (
+        <button type="button" className="k-knop is-midden gd-steekaan" onClick={steekAan}>
+          Steek de kaarsen aan
+        </button>
+      )}
+      <Bladwijzer
+        label="Bladeren door het gebed"
+        deel={{ nr: stap, aantal }}
+        vorige={stap > 1 ? { href: stapAdres(stap - 1), titel: titels[stap - 2], onClick: bladerKlik('vorige') } : null}
+        volgende={laatste ? null : { href: stapAdres(stap + 1), titel: titels[stap], onClick: bladerKlik('volgende') }}
+        amen={laatste ? { href: terug, onClick: amenNaar(terug) } : undefined}
+      />
     </Laag>
   );
 }

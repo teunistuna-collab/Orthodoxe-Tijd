@@ -71,10 +71,7 @@
 /* Op smalle schermen iets kleiner, zodat elke halve regel op één regel past (langste ± 15,4 × de lettergrootte) */
 .gw-gebed.gw-aanbidding { font-size: min(20px, calc((100vw - 52px) / 15.8)); }
 #top#top#top#top#top#top#top#top#top .gw .pm-verzen { text-align: left; color: var(--gw-tekst); }
-.gw-voet { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); }
-#top#top#top#top#top#top#top#top#top .gw-verder { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 56px; padding: 0 24px; border: 1px solid var(--gw-accent); border-radius: 999px; font-family: var(--font-titel); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--gw-accent) !important; text-decoration: none; }
-#top#top#top#top#top#top#top#top#top .gw-verder:focus-visible, #top#top#top#top#top#top#top#top#top .gw-keuze:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
-.gw-teller { font-family: var(--font-lees); font-size: 14px; color: var(--gw-zacht); }
+#top#top#top#top#top#top#top#top#top .gw-keuze:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 
 /* Kort: dezelfde achtergrond als het pijlgebed op Vandaag (vandaag-mobiel.css, .vm2-bidden: alleen het Christusicoon), tekst licht en onderaan */
 .gw.is-kort { --gw-tekst: #f6ead2; --gw-zacht: #e0c48a; --gw-accent: #e0b95a; background: linear-gradient(rgba(21, 11, 6, .35), rgba(21, 11, 6, 0) 18%, rgba(21, 11, 6, 0) 42%, rgba(21, 11, 6, .82) 66%, rgba(21, 11, 6, .94)), url('/images/vandaag/christus-kaarslicht-1086.webp') center top / cover no-repeat, #150b06; }
@@ -177,33 +174,5 @@
 /* Indrukken: meteen een lichte vlek, zonder vertraging (17-12-2026) */
 #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(90, 60, 25, .08); transition: none; }
 html.donker #top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link:active { background: rgba(232, 181, 79, .1); }
-/* Onderbalk van een stap (18-12-2026): Vorige | teller | Verder op één regel. Vorige is een stille tekstknop (het vegen naar
-   rechts doet hetzelfde, maar is onzichtbaar); Verder een omlijnde knop; Amen op de laatste stap op dezelfde plek, gevuld.
-   Bij indrukken meteen een lichte tint en een fractie kleiner (zonder vertraging); bij minder beweging alleen de tint. */
-.gw-stapvoet { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); }
-.gw-stapvoet .gw-teller { justify-self: center; }
-#top#top#top#top#top#top#top#top#top .gw-stapvoet :is(a.gw-verder, .gw-vorige) { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; font-family: var(--font-lees); font-size: 18px; letter-spacing: normal; text-transform: none; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .16s var(--ease), background-color .16s var(--ease); }
-#top#top#top#top#top#top#top#top#top .gw-stapvoet a.gw-verder { justify-self: end; min-width: 132px; padding: 0 16px 0 22px; }
-.gw-stapvoet a.gw-verder:not(.is-amen)::after { content: "›"; font-size: 24px; line-height: 1; }
-#top#top#top#top#top#top#top#top#top .gw-stapvoet .gw-vorige { justify-self: start; min-width: 44px; margin-left: -8px; padding: 0 12px 0 8px; border-radius: 999px; color: var(--gw-zacht) !important; }
-.gw-stapvoet .gw-vorige::before { content: "‹"; font-size: 24px; line-height: 1; }
-/* Laatste stap: Amen in het midden, de teller rechts (20-12-2026) */
-#top#top#top#top#top#top#top#top#top .gw-stapvoet a.gw-verder.is-amen { justify-self: center; min-width: 0; }
-.gw-stapvoet .is-amen + .gw-teller { justify-self: end; }
-/* Amen overal gelijk (20-12-2026): gebedsuren, Gedachtenis, Communie en het feest. Gevuld, in de leesletter, in het midden */
-#top#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen { min-width: 0; min-height: 48px; padding: 0 22px; font-family: var(--font-lees); font-size: 18px; letter-spacing: normal; text-transform: none; text-decoration: none; background: var(--gw-accent); color: #f5e6c8 !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen, #top#top#top#top#top#top#top#top#top#top#top#top#top .gw.is-kort .gw-voet a.gw-verder.is-amen { border-color: #e0b95a; background: #e0b95a; color: #1d1009 !important; }
-#top#top#top#top#top#top#top#top#top .gw-stapvoet :is(a.gw-verder:not(.is-amen), .gw-vorige):active { background: color-mix(in srgb, var(--gw-accent) 14%, transparent); transform: scale(.97); transition: none; }
-#top#top#top#top#top#top#top#top#top#top .gw-voet a.gw-verder.is-amen:active { filter: brightness(.92); transform: scale(.97); transition: none; }
-#top#top#top#top#top#top#top#top#top .gw-stapvoet .gw-vorige:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
-/* Amen (18-12-2026): bij aankomst op de laatste stap groeit de knop zacht aan en straalt één keer een gouden kring uit, als
-   het licht van een kaars dat opvlamt; daarna stil. Geen herhaling, en bij minder beweging niets. */
-@keyframes gw-amen-in {
-  from { transform: scale(.94); box-shadow: 0 0 0 0 rgba(224, 185, 90, .55); }
-  60% { transform: scale(1); box-shadow: 0 0 0 12px rgba(224, 185, 90, 0); }
-  to { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 185, 90, 0); }
-}
-.gw-voet a.gw-verder.is-amen { animation: gw-amen-in .9s cubic-bezier(.22, 1, .36, 1) .25s backwards; }
-@media (prefers-reduced-motion: reduce) { #top#top#top#top#top#top#top#top#top .gw-stapvoet :is(a.gw-verder, .gw-vorige):active { transform: none; } .gw-voet a.gw-verder.is-amen { animation: none; } }
 /* Zachte overgang van de tekst naar de onderbalk: de onderste 24 px van het leesvlak vervagen, geen harde lijn */
 .gw-bid .gw-vlak { -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }

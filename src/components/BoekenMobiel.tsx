@@ -80,31 +80,16 @@ function Rij({ boek, filter }: { boek: Boek; filter?: string }) {
 }
 
 // De eerste knop toont op het overzicht de aanbevolen boeken, in de bibliotheek alle boeken
-// De zachte rand verschijnt alleen aan de kant waar nog knoppen buiten beeld staan (data-links / data-rechts), en een
-// gekozen knop die half buiten beeld valt schuift vanzelf helemaal in beeld (9-12-2026)
+// Eerst zes onderwerpen, met "Alle onderwerpen" de rest; een gekozen onderwerp blijft altijd in beeld (23-12-2026)
+const EERST = 6;
 function Filters({ filter, setFilter, eerste }: { filter: string; setFilter: (f: string) => void; eerste: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const randen = useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.dataset.links = String(el.scrollLeft > 4);
-    el.dataset.rechts = String(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
-  useEffect(() => {
-    randen();
-    window.addEventListener('resize', randen);
-    return () => window.removeEventListener('resize', randen);
-  }, [randen]);
-  const kies = (id: string, knop: HTMLButtonElement) => {
-    setFilter(id);
-    const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    knop.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: rustig ? 'auto' : 'smooth' });
-  };
+  const [alles, setAlles] = useState(false);
   return (
-    <div className="bkm-filters" role="group" aria-label="Categorie" ref={ref} onScroll={randen}>
-      {FILTERS.map((f) => (
-        <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={(e) => kies(f.id, e.currentTarget)}>{f.id === 'alle' ? eerste : f.label}</button>
+    <div className="k-onderwerpen bkm-onderwerpen" role="group" aria-label="Onderwerp">
+      {FILTERS.filter((f, i) => alles || i < EERST || f.id === filter).map((f) => (
+        <button key={f.id} type="button" className="k-onderwerp" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.id === 'alle' ? eerste : f.label}</button>
       ))}
+      <button type="button" className="k-link" aria-expanded={alles} onClick={() => setAlles(!alles)}>{alles ? 'Minder onderwerpen' : 'Alle onderwerpen'}</button>
     </div>
   );
 }
@@ -204,7 +189,7 @@ function Laden({ fout, opnieuw }: { fout: boolean; opnieuw: () => void }) {
   return fout ? (
     <div className="vg-hl-leeg bkm-leeg">
       <p>De boeken konden niet worden geladen.</p>
-      <button type="button" className="bkm-actie" onClick={opnieuw}>Opnieuw proberen</button>
+      <button type="button" className="k-knop" onClick={opnieuw}>Opnieuw proberen</button>
     </div>
   ) : (
     <p className="vg-hl-leeg">De boeken worden geladen…</p>
@@ -215,7 +200,7 @@ function GeenResultaat({ filter, wis }: { filter: string; wis: () => void }) {
   return (
     <div className="vg-hl-leeg bkm-leeg">
       <p>Geen boek gevonden. Probeer een ander woord{filter !== 'alle' ? ' of een andere categorie' : ''}.</p>
-      <button type="button" className="bkm-actie" onClick={wis}>Wis zoekopdracht</button>
+      <button type="button" className="k-knop" onClick={wis}>Wis zoekopdracht</button>
     </div>
   );
 }
@@ -269,16 +254,16 @@ function Detail({ boek, terug }: { boek: Boek; terug: string }) {
         <Omslag boek={boek} direct />
         {cats.length > 0 && <p className="bkm-labels">{cats.map((c) => <span key={c} className="bkm-label">{c}</span>)}</p>}
         <p className="fm-tekst">{boek.samenvatting}</p>
-        <button type="button" className={`bkm-bewaar${bewaard ? ' is-bewaard' : ''}${pop && bewaard ? ' is-pop' : ''}`} aria-pressed={bewaard} aria-label="Bewaar in mijn boekenlijst" onClick={() => {
+        <button type="button" className={`k-knop is-breed${pop && bewaard ? ' is-pop' : ''}`} aria-pressed={bewaard} aria-label="Bewaar in mijn boekenlijst" onClick={() => {
           setPop(!bewaard);
           wisselFavoriet(pad(boek));
         }}>
           <Bookmark aria-hidden="true" /> {bewaard ? 'Bewaard in mijn boekenlijst' : 'Bewaar in mijn boekenlijst'}
         </button>
-        {bewaard && terug !== '#boeken/lijst' && <a className="bkm-naar-lijst" href="#boeken/lijst">Naar mijn boekenlijst <ChevronRight aria-hidden="true" /></a>}
+        {bewaard && terug !== '#boeken/lijst' && <a className="k-link is-midden" href="#boeken/lijst">Naar mijn boekenlijst <ChevronRight aria-hidden="true" /></a>}
         {link && (
           <>
-            <a className="ism-opslaan bkm-extern" href={link.url} target="_blank" rel="noopener noreferrer" aria-describedby="bkm-extern-uitleg">
+            <a className="k-link is-midden" href={link.url} target="_blank" rel="noopener noreferrer" aria-describedby="bkm-extern-uitleg">
               <ExternalLink aria-hidden="true" /> {link.knop}
             </a>
             <p id="bkm-extern-uitleg" className="ism-klein ism-midden">Je verlaat Orthodoxe Tijd en gaat naar de website van {link.naam} (opent in een nieuw venster).</p>
@@ -298,7 +283,7 @@ function Onbekend() {
         <Sierlijn />
         <div className="vg-hl-leeg bkm-leeg">
           <p>Dit boek staat niet (meer) in de bibliotheek.</p>
-          <a className="bkm-actie" href="#boeken/alle">Naar de hele bibliotheek</a>
+          <a className="k-knop" href="#boeken/alle">Naar de hele bibliotheek</a>
         </div>
       </div>
     </Laag>
@@ -339,7 +324,7 @@ export default function BoekenMobiel() {
           leeg={
             <>
               <p>Je hebt nog geen boeken bewaard. Open een boek en tik op ‘Bewaar in mijn boekenlijst’.</p>
-              <a className="bkm-actie" href="#boeken/alle">Naar de hele bibliotheek</a>
+              <a className="k-knop" href="#boeken/alle">Naar de hele bibliotheek</a>
             </>
           }
         />

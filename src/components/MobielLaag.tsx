@@ -7,6 +7,7 @@ import type { PopupInhoud } from '../lib/cyclusTeksten';
 import DeelKnop from './DeelKnop';
 import { huidigAdres, vorigeAdres } from '../lib/vorigAdres';
 import { markeerTerug } from '../lib/navigatie';
+import { Bladwijzer } from './Knoppen';
 import { bladerNaar, netGebladerd, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import Leesbediening from './Leesbediening';
 import { useBegrippen } from './Begrippen';
@@ -393,19 +394,17 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         {onder && <p className="am-lees-onder">{onder}</p>}
         <div className="lees-tekst">{children}</div>
         <Sierlijn />
-        {/* Doorlezen naar het volgende hoofdstuk van de verdieping, zonder eerst terug te gaan (11-12-2026) */}
-        {volgende && [volgende].flat().map((v) => (
-          <a key={v.href} className="am-volgende" href={v.href} onClick={blader('volgende', v)}>
-            <span><small>{v.label ?? 'Volgende'}</small>{v.titel}</span>
-            <ChevronRight aria-hidden="true" />
-          </a>
-        ))}
-        {/* Terug naar het vorige hoofdstuk (12-12-2026): ook zonder geschiedenisstap, met de beweging van Terug */}
-        {vorige && (
-          <a className="am-volgende am-vorige" href={vorige.href} onClick={blader('vorige', vorige)}>
-            <ChevronLeft aria-hidden="true" />
-            <span><small>{vorige.label ?? 'Vorige'}</small>{vorige.titel}</span>
-          </a>
+        {/* Doorlezen naar het volgende hoofdstuk van de verdieping (11-12-2026) en terug naar het vorige, als bladwijzer
+            (Knoppen.tsx, 23-12-2026). Zijn er twee volgende, dan staan ze onder elkaar; terug hoort bij de laatste. */}
+        {(volgende || vorige) && (
+          <div className="am-bladwijzers">
+            {[volgende ?? []].flat().slice(0, -1).map((v) => <Bladwijzer key={v.href} label={v.titel} volgende={{ ...v, onClick: blader('volgende', v) }} />)}
+            <Bladwijzer
+              label="Bladeren door de hoofdstukken"
+              vorige={vorige && { ...vorige, onClick: blader('vorige', vorige) }}
+              volgende={[volgende ?? []].flat().slice(-1).map((v) => ({ ...v, onClick: blader('volgende', v) }))[0]}
+            />
+          </div>
         )}
       </article>
     </Laag>

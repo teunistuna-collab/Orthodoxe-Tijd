@@ -1,9 +1,9 @@
 /* Gedachtenislijst (#gedachtenis, spec 2026-12-08). Formuliervelden, knoppen en rijen komen uit heiligen-mobiel.css
    (.oh-*); #top-voorvoegsel: de knop- en tekstopmaak van index.css en ontwerp.css zijn zeer specifiek. */
 .gd-papier { text-align: left; }
-/* Keuze tussen de twee lijsten: naast elkaar, in de stijl van de dagkiezer op Heiligen (.hm-datum, .hm-stap): rechthoekig,
+/* Keuze tussen de twee lijsten: naast elkaar, in de stijl van de dagkiezer op Heiligen (.hm-datum): rechthoekig,
    licht perkament met gouden rand; de gekozen met een donkerder rand en een warme vulling */
-/* Keuze als de themaknoppen van het Psalter (psalter-mobiel.css .pm-alle-pagina .ot-segmenten): ronde lichte chips, de
+/* Keuze: ronde lichte chips, de
    gekozen chip donker met goud */
 .gd-lijstkeuze { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
 /* Wissel tussen twee lijsten (levenden/ontslapenen, communie/biecht) als één gesegmenteerde keuze (9-12-2026): één balk
@@ -13,9 +13,6 @@
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { flex: none; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #8a6a3a; border-radius: 20px; background: rgba(250, 241, 222, .75); box-shadow: none; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; line-height: 1.2; color: var(--inkt); }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { border-color: #2c180f; background: #2c180f; color: #e0b95a; }
 /* Bidden als knop (gedrukt papier, zoals "Bid stap voor stap"), met het aantal namen eronder */
-#top#top#top#top#top#top#top#top#top .gd-bidknop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 100%; min-height: 64px; padding: 8px 16px; text-align: center; text-decoration: none; }
-.gd-bidknop b { font-weight: 500; }
-.gd-bidknop span { font-size: 15px; color: #5d4630; }
 .gd-groep h3 { margin: 16px 4px 4px; font-family: var(--font-lees); font-size: 16px; font-weight: 600; color: #5d4630; }
 .gd-naam { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 8px 4px 8px 12px; font-family: var(--font-lees); overflow-wrap: anywhere; }
 .gd-naam b { font-size: 18px; font-weight: 500; color: var(--inkt); }
@@ -41,10 +38,6 @@
 /* Het gebed met de namen: zelfde letter als de andere stappen (gw-gebed), maar gecentreerd zoals die */
 #top#top#top#top#top#top#top#top#top .gd-bid .gw-gebed { overflow-wrap: anywhere; text-align: center; }
 
-/* "Steek de kaarsen aan" is een knop met de opmaak van Verder; een algemene knopregel zet knoppen op 44px */
-#top#top#top#top#top#top#top#top#top#top#top#top .gd-bid button.gw-verder { min-height: 56px !important; }
-/* "+ Naam toevoegen" onder de bidknop: een stille tekstknop in diep goud */
-#top#top#top#top#top#top#top#top#top .gd-plus { display: block; min-height: 48px; margin: 4px auto 8px; padding: 0 16px; border: 0; background: none; box-shadow: none; font-family: var(--font-lees); font-size: 17px; color: #6b4512; text-decoration: underline; text-decoration-color: rgba(125, 82, 24, .4); text-underline-offset: 4px; cursor: pointer; }
 /* Het venster voor een nieuwe naam (ToevoegVenster): klein perkament in het midden; de pagina erachter zacht en wazig */
 .gd-venster { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(172, 121, 47, .7); border-radius: 12px; background: #f3e2bd var(--perkament-beeld) center / cover; box-shadow: 0 24px 48px rgba(27, 13, 9, .35); color: #2b1d12; }
 .gd-venster-binnen { position: relative; padding: 24px 16px 16px; }
@@ -53,10 +46,8 @@
 #top#top#top#top#top#top#top#top#top .gd-venster-sluit { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 48px; min-height: 48px; height: 48px; padding: 0; border: 1px solid rgba(172, 121, 47, .5); border-radius: 50%; background: rgba(250, 241, 222, .8); box-shadow: none; color: #5d4630; }
 .gd-venster-sluit svg { width: 20px; height: 20px; }
 .gd-venster .oh-form { text-align: left; }
-#top#top#top#top#top#top#top#top#top .gd-venster .gd-knoppen .oh-knop { width: 100%; text-align: center; justify-content: center; }
 /* Groep kiezen in het formulier: dezelfde keuzeknoppen, iets dichter op elkaar; Toevoegen is pas te kiezen met naam en groep */
 .gd-groepkeuze { margin: 4px 0 0; }
-#top#top#top#top#top#top#top#top#top .gd .oh-form .oh-knop:disabled { opacity: .5; cursor: default; }
 /* Openen en sluiten (9-12-2026): het venster groeit uit "+ Naam toevoegen" (transform-origin zet ToevoegVenster) en gaat
    langs dezelfde weg terug; de achtergrond dimt en wordt wazig in hetzelfde tempo. @starting-style geeft de beginstand,
    overlay/display allow-discrete houden het venster zichtbaar tijdens het sluiten (waar de browser dat kent). */

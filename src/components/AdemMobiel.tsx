@@ -73,10 +73,8 @@ function Begin({ laatste }: { laatste: string }) {
           <Sierlijn />
           <h1 className="am-titel">Adem</h1>
           <p className="am-onder">Het Jezusgebed</p>
-          <a className="am-begin" href={`#adem/bidden/${laatste}`}>
-            <span className="am-begin-symbool">{HANDEN}</span>
-            <span>Begin met bidden</span>
-            <span className="am-begin-pijl" aria-hidden="true">›</span>
+          <a className="k-knop k-donker am-begin" href={`#adem/bidden/${laatste}`}>
+            {HANDEN}Begin met bidden
           </a>
         </div>
       </div>
@@ -197,14 +195,14 @@ function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
               </button>
             ))}
           </div>
-          <div className="am-knoppen">
+          <div className="am-knoppen k-donker">
             {!kaarsKnopWeg && (
-              <button ref={kaarsKnop} type="button" className="am-start am-kaarsknop" onClick={steekAan} disabled={kaars}>Kaars aansteken</button>
+              <button ref={kaarsKnop} type="button" className="k-knop am-kaarsknop" onClick={steekAan} disabled={kaars}>Kaars aansteken</button>
             )}
-            <button type="button" className="am-start" aria-pressed={actief} onClick={wisselAdem}>
+            <button type="button" className="k-knop" aria-pressed={actief} onClick={wisselAdem}>
               Ademhulp
             </button>
-            <a className="am-start" href={`#adem/vormen/${vorm.id}`} aria-label={`Andere vorm. Nu: ${vorm.titel}`}>
+            <a className="k-knop" href={`#adem/vormen/${vorm.id}`} aria-label={`Andere vorm. Nu: ${vorm.titel}`}>
               Andere vorm
             </a>
           </div>

@@ -100,7 +100,7 @@ function Melding({ terug, titel = 'Dit gebed wordt binnenkort toegevoegd' }: { t
     <div className="gbm-melding">
       <span className="gbm-melding-kruis" aria-hidden="true">{SIERKRUIS}</span>
       <p className="gbm-melding-titel">{titel}</p>
-      {terug && <a className="gm-knop gbm-terug" href={terug}>Terug naar gebeden</a>}
+      {terug && <a className="k-knop is-breed gm-knop gbm-terug" href={terug}>Terug naar gebeden</a>}
     </div>
   );
 }

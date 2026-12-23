@@ -197,7 +197,7 @@ export default function Heiligen() {
                 <h3>{datum(md)}{md === vandaagMd && <span className="hm-vandaag-merk"> · vandaag</span>}</h3>
                 <ul>{(kort ? items.slice(0, 3) : items).map((h) => rijKnop(h))}</ul>
                 {kort && (
-                  <button type="button" className="hm-meer hm-dag-meer" onClick={() => setOpenDagen((d) => [...d, md])}>
+                  <button type="button" className="k-link is-midden hm-dag-meer" onClick={() => setOpenDagen((d) => [...d, md])}>
                     Nog {items.length - 3} heiligen op deze dag <ChevronRight aria-hidden="true" />
                   </button>
                 )}
@@ -276,7 +276,7 @@ export default function Heiligen() {
                   {verschuiving !== 0 && <button type="button" className="hm-vandaag" onClick={() => naarDag(0)}>Vandaag <ChevronRight aria-hidden="true" /></button>}
                 </div>
                 <div className="hm-dagnav">
-                  <button type="button" className="hm-stap" aria-label="Vorige dag" onClick={() => naarDag(verschuiving - 1)}><ChevronLeft aria-hidden="true" /></button>
+                  <button type="button" className="k-knop hm-stap" aria-label="Vorige dag" onClick={() => naarDag(verschuiving - 1)}><ChevronLeft aria-hidden="true" /></button>
                   <label className="hm-datum">
                     <span aria-live="polite">{hoofdletter(formatLangDitJaar(dagDatum, vandaag))}</span>
                     <CalendarDays aria-hidden="true" />
@@ -287,7 +287,7 @@ export default function Heiligen() {
                       onChange={(e) => e.target.value && naarDag(daysBetween(vandaag, parseYmd(e.target.value)))}
                     />
                   </label>
-                  <button type="button" className="hm-stap" aria-label="Volgende dag" onClick={() => naarDag(verschuiving + 1)}><ChevronRight aria-hidden="true" /></button>
+                  <button type="button" className="k-knop hm-stap" aria-label="Volgende dag" onClick={() => naarDag(verschuiving + 1)}><ChevronRight aria-hidden="true" /></button>
                 </div>
                 <p className="kerk-regel">{kerkRegel(dagDatum, mode)}</p>
                 <div key={verschuiving} ref={dagRef} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>
@@ -299,7 +299,7 @@ export default function Heiligen() {
                   <ul className="ov-lijst">{(alleVanDag ? vanDag : vanDag.slice(0, 5)).map(heiligeKaart)}</ul>
                 )}
                 {vanDag.length > 5 && !alleVanDag && (
-                  <button type="button" className="hm-meer" onClick={() => setAlleVanDag(true)}>
+                  <button type="button" className="k-link is-midden" onClick={() => setAlleVanDag(true)}>
                     Nog {vanDag.length - 5} heiligen van deze dag <ChevronRight aria-hidden="true" />
                   </button>
                 )}
@@ -320,10 +320,10 @@ export default function Heiligen() {
 
                 <h2 className="hm-label hm-lijnlabel">Alle heiligen per maand</h2>
                 <nav aria-label="Heiligen per maand">
-                  <ul className="vg-hl-maanden">
+                  <ul className="k-raster vg-hl-maanden">
                     {MAANDEN.map((m, i) => (
                       <li key={m}>
-                        <a href={`#heiligen/${i + 1}`} className={i + 1 === huidigeMaand ? 'is-nu' : undefined} aria-current={i + 1 === huidigeMaand ? 'date' : undefined}>
+                        <a href={`#heiligen/${i + 1}`} className="k-onderwerp" aria-current={i + 1 === huidigeMaand ? 'date' : undefined}>
                           <span>{hoofdletter(m)}</span>
                         </a>
                       </li>
@@ -333,10 +333,10 @@ export default function Heiligen() {
 
                 <nav className="vg-hl-categorieen" aria-labelledby="hm-cat-kop">
                   <h2 id="hm-cat-kop" className="hm-label hm-lijnlabel">Naar categorie</h2>
-                  <ul>
+                  <ul className="k-raster">
                     {CATEGORIE_MOBIEL.map((c) => (
                       <li key={c.id}>
-                        <a href={`#heiligen/categorie-${c.id}`}>{c.label}</a>
+                        <a className="k-onderwerp" href={`#heiligen/categorie-${c.id}`}>{c.label}</a>
                       </li>
                     ))}
                   </ul>
@@ -362,13 +362,12 @@ export default function Heiligen() {
                 )}
 
                 <nav aria-label="Heiligen per maand">
-                  <ul className="vg-hl-maanden">
+                  <ul className="k-raster vg-hl-maanden">
                     {MAANDEN.map((m, i) => (
                       <li key={m}>
-                        <a href={`#heiligen/${i + 1}`} className={i + 1 === huidigeMaand ? 'is-nu' : undefined} aria-current={i + 1 === huidigeMaand ? 'date' : undefined}>
+                        <a href={`#heiligen/${i + 1}`} className="k-onderwerp" aria-current={i + 1 === huidigeMaand ? 'date' : undefined}>
                           <span>{hoofdletter(m)}</span>
-                          <ChevronRight aria-hidden="true" />
-                        </a>
+                          </a>
                       </li>
                     ))}
                   </ul>
@@ -381,17 +380,17 @@ export default function Heiligen() {
                   <h2 id="vg-hl-ll-kop">Heiligen van de Lage Landen</h2>
                   <p className="vg-hl-ll-namen">Willibrord, Servatius, Bavo</p>
                   <p>Heilige mannen en vrouwen die in onze streken hebben geleefd.</p>
-                  <a className="vg-knop" href="#heiligen/lage-landen">
+                  <a className="k-knop vg-knop" href="#heiligen/lage-landen">
                     <span>Lees over hun leven</span> <ChevronRight aria-hidden="true" />
                   </a>
                 </section>
 
                 <nav className="vg-hl-categorieen" aria-labelledby="vg-hl-cat-kop">
                   <h2 id="vg-hl-cat-kop" className="vg-label">Naar categorie</h2>
-                  <ul>
+                  <ul className="k-raster">
                     {CATEGORIE_LIJST.map((c) => (
                       <li key={c.id}>
-                        <a href={`#heiligen/categorie-${c.id}`}>{c.label}</a>
+                        <a className="k-onderwerp" href={`#heiligen/categorie-${c.id}`}>{c.label}</a>
                       </li>
                     ))}
                   </ul>
