@@ -10,11 +10,14 @@ export interface GebedRegel {
 }
 export interface GebedGroep {
   regels: GebedRegel[];
-  /** Begint met een rode letter; niet bij een korte regel als "Heer, ontferm u (12x)" */
+  /** Begint bij een psalm of ode met een rode letter; niet bij een korte regel als "Heer, ontferm u (12x)" */
   initiaal: boolean;
   /** "driemaal": de groep staat in de bron zo vaak achter elkaar en wordt één keer getoond */
   herhaal?: string;
 }
+
+/** Rode beginletters zijn alleen voor psalmen en oden, niet voor gebeden (23-12-2026) */
+export const isPsalmOfOde = (titel: string) => /^(psalm|ode)\b/i.test(titel);
 
 const MAAL: Record<number, string> = { 2: 'tweemaal', 3: 'driemaal' };
 

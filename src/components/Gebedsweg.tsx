@@ -22,6 +22,7 @@ import { Kop, Laag, Sierlijn } from './MobielLaag';
 import { PsalmMiniatuur, Verzen } from './PsalterMobiel';
 import { useHexaPsalm } from '../lib/hexapsalm';
 import HexaStrofen from './HexaStrofen';
+import { isPsalmOfOde } from '../lib/gebedsvorm';
 import { heeftOpname, speel } from '../lib/speler';
 import { NA_STASE, SLOT_PSALMEN, alsGebed } from '../lib/psalmSlot';
 import { Bladwijzer } from './Knoppen';
@@ -306,7 +307,7 @@ function StapInhoud({ stap, d, laatste }: { stap: Onderdeel | KortStap | PsalmSl
     <>
       <h1 className="gw-titel" tabIndex={-1}>{stap.titel}</h1>
       <Sierlijn />
-      <Gebedstekst tekst={tekst} ruim={stap.soort === 'gebed' && stap.id === 'begingebeden'} />
+      <Gebedstekst tekst={tekst} initialen={isPsalmOfOde(stap.titel)} ruim={stap.soort === 'gebed' && stap.id === 'begingebeden'} />
     </>
   );
 }
@@ -337,7 +338,7 @@ function HexapsalmStap({ nr, d }: { nr: number; d: ServiceMapping }) {
       ) : (
         <>
           {psalm.voor && <HexaStrofen strofen={psalm.voor} />}
-          <HexaStrofen strofen={psalm.strofen} />
+          <HexaStrofen strofen={psalm.strofen} initialen />
         </>
       )}
     </>

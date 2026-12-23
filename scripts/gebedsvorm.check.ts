@@ -6,7 +6,7 @@ import { ONDERDELEN } from '../src/lib/communie';
 import { GEBEDEN } from '../src/lib/gebeden';
 import { SLOTGEBED } from '../src/lib/gebedsweg';
 import { LIJSTEN, WAARLIJK, brontekst } from '../src/lib/gedachtenis';
-import { gebedsvorm, type GebedGroep } from '../src/lib/gebedsvorm';
+import { gebedsvorm, isPsalmOfOde, type GebedGroep } from '../src/lib/gebedsvorm';
 
 const woorden = (s: string) => s.split(/\s+/).filter(Boolean).join(' ');
 const KEER: Record<string, number> = { tweemaal: 2, driemaal: 3 };
@@ -47,6 +47,10 @@ const begin = GEBEDEN.find((g) => g.id === 'begingebeden')!.tekst;
 assert.deepEqual(gebedsvorm(begin).filter((g) => g.herhaal).map((g) => [g.regels[0].tekst, g.regels.length, g.herhaal]), [['Heilige God, heilige Sterke, heilige Onsterfelijke,', 2, 'driemaal']]);
 assert.equal(gebedsvorm(begin, true).length, gebedsvorm(begin).length + 2);
 assert.deepEqual(gebedsvorm(begin).filter((g) => !g.initiaal).map((g) => g.regels[0].tekst), ['Heer, ontferm u. (3x)', 'Heer, ontferm u (12x)']);
+
+// Rode beginletters: alleen psalmen en oden
+assert.ok(['Psalm 22', 'Ode 9', 'Ode 9a: Magnificat'].every(isPsalmOfOde));
+assert.ok(!GEBEDEN.some((g) => isPsalmOfOde(g.titel)) && !isPsalmOfOde('Voorbeden'));
 
 // Voorbeden: elke bede met haar antwoord één groep
 const voorbeden = gebedsvorm(teksten.find(([n]) => n.startsWith('vespers') && n.endsWith('Voorbeden'))![1]);

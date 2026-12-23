@@ -12,6 +12,7 @@ import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './meer-mobiel.css';
 import './gebedsweg.css';
+import { isPsalmOfOde } from '../lib/gebedsvorm';
 import './gedachtenis.css';
 import './communie.css';
 
@@ -22,8 +23,8 @@ import './communie.css';
 /** Tekst letterlijk, in alinea's en regels; aanwijzingen tussen haakjes klein en rood (gw-rubriek) */
 // Een psalm (opschrift gezet): opschrift gedempt cursief, versnummers klein in de kantlijn, "diapsalma" gedempt. De tekst
 // zelf blijft letterlijk (12-12-2026).
-function GebedTekst({ tekst, opschrift }: { tekst: string; opschrift?: number }) {
-  if (opschrift == null) return <Gebedstekst tekst={tekst} alleHaakjes />;
+function GebedTekst({ titel, tekst, opschrift }: { titel: string; tekst: string; opschrift?: number }) {
+  if (opschrift == null) return <Gebedstekst tekst={tekst} initialen={isPsalmOfOde(titel)} alleHaakjes />;
   return (
     <>
       {alineas(tekst).map((regels, i) => (
@@ -70,7 +71,7 @@ function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
     return (
       <LeesWeergave titel={d.titel} ondertitel={o.titel} terug="#communie" deelPad={`communie/${o.id}/${deel + 1}`} className="cm-lees" slim
         volgende={v && { href: `#communie/${o.id}/${deel + 2}`, titel: v.titel }}>
-        <GebedTekst tekst={d.tekst} opschrift={d.opschrift} />
+        <GebedTekst titel={d.titel} tekst={d.tekst} opschrift={d.opschrift} />
         {d.opschrift != null && <PsalmMiniatuur />}
         <Bron />
       </LeesWeergave>
@@ -88,7 +89,7 @@ function Leesvenster({ o, deel }: { o: Onderdeel; deel?: number }) {
       {o.delen.map((d, i) => (
         <section key={i} className="cm-deel">
           <h2>{d.titel}</h2>
-          <GebedTekst tekst={d.tekst} opschrift={d.opschrift} />
+          <GebedTekst titel={d.titel} tekst={d.tekst} opschrift={d.opschrift} />
           {d.opschrift != null && <PsalmMiniatuur />}
         </section>
       ))}
@@ -199,7 +200,7 @@ export default function Communie() {
                 {d.titel}
               </h1>
               <Sierlijn />
-              <GebedTekst tekst={i === adres.onderdeel.delen.length - 1 ? zonderAmen(d.tekst) : d.tekst} />
+              <GebedTekst titel={d.titel} tekst={i === adres.onderdeel.delen.length - 1 ? zonderAmen(d.tekst) : d.tekst} />
             </Fragment>
           ))}
         />
