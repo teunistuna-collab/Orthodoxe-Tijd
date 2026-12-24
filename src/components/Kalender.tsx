@@ -57,7 +57,7 @@ function Regel({ titel, symbool, onClick, children }: { titel: string; symbool: 
 // Mobiel (mock-up 02_kalender, rechtertelefoon): een lage banner, de maand op perkament (ook de dagen van de buurmaanden,
 // lichter) en de gekozen dag direct eronder als één kaart met vier regels: heiligen en feesten, vasten, schriftlezingen
 // en het kerkelijk ritme. Dezelfde gegevens, state en vensters als de webweergave.
-function MRegel({ titel, beeld, onClick, href, children }: { titel: string; beeld: ReactNode; onClick?: () => void; href?: string; children: ReactNode }) {
+function MRegel({ titel, beeld, onClick, href, niveau, children }: { titel: string; /** Rangorde zoals op Vandaag */ niveau?: 'is-kern' | 'is-lezingen' | 'is-achtergrond'; beeld: ReactNode; onClick?: () => void; href?: string; children: ReactNode }) {
   const inhoud = (
     <>
       <span className="km-regel-beeld" aria-hidden="true">{beeld}</span>
@@ -69,7 +69,7 @@ function MRegel({ titel, beeld, onClick, href, children }: { titel: string; beel
     </>
   );
   return (
-    <li>
+    <li className={niveau}>
       {href ? (
         <a className="km-regel" href={href}>{inhoud}</a>
       ) : (
@@ -240,6 +240,7 @@ export default function Kalender() {
         if (top > window.innerHeight - 260) window.scrollTo({ top: window.scrollY + top - 96, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       });
     };
+    const inMaand = cellen.filter((c) => c.maand === cur.m);
     const feesten = geselecteerd.feesten;
     const eerste = heiligenVanDag[0];
     const cyclus = actieveCyclus(geselecteerd.civil, mode);
@@ -270,16 +271,6 @@ export default function Kalender() {
             <h2 aria-live="polite">{hoofdletter(MAANDEN[cur.m - 1])} {cur.y}</h2>
             <button type="button" onClick={() => blader('r')} aria-label="Volgende maand"><ChevronRight aria-hidden="true" /></button>
           </div>
-          {/* Vaste regel onder de maand: in de huidige maand de datum van vandaag, anders "Naar vandaag". Zo verspringt het
-              raster niet meer als je een andere maand opent (10-12-2026). */}
-          {isHuidigeMaand ? (
-            // De datum van vandaag staat al in de dagkop eronder (11-12-2026); de lege regel houdt het raster op zijn plek
-            <span className="km-tekstknop km-naar-vandaag km-vandaag-regel" aria-hidden="true" />
-          ) : (
-            <button type="button" className="km-tekstknop km-naar-vandaag" onClick={naarVandaag}>
-              Naar vandaag ›
-            </button>
-          )}
           <div className="km-raster met-kiezer" ref={rasterRef} {...veegRaster} onTouchCancel={veegRaster.onTouchEnd}>
             <span className="km-kiezer" ref={kiezerRef} aria-hidden="true" />
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
@@ -297,7 +288,7 @@ export default function Kalender() {
               return stukken.map(({ c0, c1, t }) => {
                 const begin = vastentijd(cellen[r * 7 + c0 - 1]) !== t && r * 7 + c0 > 0;
                 const eind = vastentijd(cellen[r * 7 + c1 + 1]) !== t && r * 7 + c1 < cellen.length - 1;
-                return <span key={`${r}-${c0}`} className={`km-band${begin ? ' is-begin' : ''}${eind ? ' is-eind' : ''}`} style={{ gridRow: r + 2, gridColumn: `${c0 + 1} / ${c1 + 2}` }} aria-hidden="true" />;
+                return <span key={`${r}-${c0}`} className={`km-band${begin ? ' is-begin' : ''}${eind ? ' is-eind' : ''}${r === 0 && !begin ? ' is-boven' : ''}${r === cellen.length / 7 - 1 && !eind ? ' is-onder' : ''}`} style={{ gridRow: r + 2, gridColumn: `${c0 + 1} / ${c1 + 2}` }} aria-hidden="true" />;
               });
             })}
             {cellen.map((c, i) => {
@@ -329,13 +320,20 @@ export default function Kalender() {
               );
             })}
           </div>
-          {/* Korte uitleg van de belangrijkste tekens, direct onder het raster; de volledige legenda klapt uit */}
+          {/* Onder het raster, zodat het raster bij het bladeren op zijn plek blijft */}
+          {!isHuidigeMaand && (
+            <button type="button" className="km-tekstknop km-naar-vandaag" onClick={naarVandaag}>
+              Naar vandaag ›
+            </button>
+          )}
+          {/* Alleen de tekens die in deze maand voorkomen; de volledige legenda klapt uit */}
           <div className="km-sleutel">
             <ul aria-label="Tekens in de kalender">
-              <li><span className="km-teken" aria-hidden="true">{TEKEN.ander}</span> Feest</li>
-              <li><span className="km-teken is-groot" aria-hidden="true">{TEKEN.groot}</span> Groot feest</li>
-              <li><VastenSymbool groep="olie" className="km-vastenteken" /> Vastendag</li>
-              <li><span className="km-band-staal" aria-hidden="true" /> Vastentijd</li>
+              {inMaand.some((c) => c.feesten[0] && !c.feesten[0].groot && c.feesten[0].soort !== 'pascha') && <li><span className="km-teken" aria-hidden="true">{TEKEN.ander}</span> Feest</li>}
+              {inMaand.some((c) => c.feesten[0]?.groot && c.feesten[0].soort !== 'pascha') && <li><span className="km-teken is-groot" aria-hidden="true">{TEKEN.groot}</span> Groot feest</li>}
+              {inMaand.some((c) => c.feesten[0]?.soort === 'pascha') && <li><span className="km-teken is-groot" aria-hidden="true">{TEKEN.pascha}</span> Pascha</li>}
+              {inMaand.some((c) => vastenGroep(c.vasten.niveau) && !vastentijd(c)) && <li><VastenSymbool groep="olie" className="km-vastenteken" /> Vastendag</li>}
+              {inMaand.some((c) => vastentijd(c)) && <li><span className="km-band-staal" aria-hidden="true" /> Vastentijd</li>}
             </ul>
             <button type="button" className="km-tekstknop km-legenda-knop" aria-expanded={legendaOpen} onClick={() => setLegendaOpen((o) => !o)}>
               Alle tekens <ChevronDown className={legendaOpen ? 'is-open' : undefined} aria-hidden="true" />
@@ -351,7 +349,6 @@ export default function Kalender() {
               ))}
               <li><span className="km-staal is-vandaag" aria-hidden="true" /> Vandaag</li>
               <li><span className="km-staal is-gekozen" aria-hidden="true" /> Geselecteerd</li>
-              <li><span className="km-staal is-feestcel" aria-hidden="true" /> Pascha en grote feesten</li>
               <li><span className="km-nr-staal" aria-hidden="true">7</span> Zondag</li>
             </ul>
           )}
@@ -363,6 +360,7 @@ export default function Kalender() {
           <p className="km-kerkdatum">{kerkRegelTekst}</p>
           <ul className="km-regels" aria-labelledby="km-dag-datum">
             <MRegel
+              niveau="is-kern"
               titel="Heiligen en feesten"
               // Dezelfde iconen als op Vandaag bij dezelfde onderwerpen (11-12-2026)
               beeld={<img src={`${ICONEN}/feesten-en-heiligen.webp`} alt="" width={160} height={160} decoding="async" />}
@@ -383,7 +381,7 @@ export default function Kalender() {
             >
               <span>{geselecteerd.vasten.label.replace(' — ', ' · ')}{geselecteerd.vasten.periode && !geselecteerd.vasten.label.includes(geselecteerd.vasten.periode) ? ` · ${geselecteerd.vasten.periode}` : ''}</span>
             </MRegel>
-            <MRegel titel="Schriftlezingen" beeld={<img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />} onClick={() => openDagLezingen(geselecteerd.ymd)}>
+            <MRegel niveau="is-lezingen" titel="Schriftlezingen" beeld={<img src={`${ICONEN}/schriftlezingen-van-vandaag.webp`} alt="" width={160} height={160} decoding="async" />} onClick={() => openDagLezingen(geselecteerd.ymd)}>
               {lezingen.length ? (
                 <>
                   {lezingenEerst.slice(0, 2).map((l, i) => {
@@ -397,12 +395,12 @@ export default function Kalender() {
               )}
             </MRegel>
             {cyclus === 'pascha' ? (
-              <MRegel titel="Het kerkelijk ritme" beeld={<img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />} onClick={() => openDagPascha(geselecteerd.ymd)}>
+              <MRegel niveau="is-achtergrond" titel="Het kerkelijk ritme" beeld={<img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />} onClick={() => openDagPascha(geselecteerd.ymd)}>
                 <span>De Paschacyclus</span>
                 <small>Deze dag in de Paschacyclus</small>
               </MRegel>
             ) : (
-              <MRegel titel="Het kerkelijk ritme" beeld={<img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />} href={cyclus === 'geboorte' ? '#geboorte' : '#jaar'}>
+              <MRegel niveau="is-achtergrond" titel="Het kerkelijk ritme" beeld={<img src={`${ICONEN}/het-kerkelijk-jaar.webp`} alt="" width={160} height={160} decoding="async" />} href={cyclus === 'geboorte' ? '#geboorte' : '#jaar'}>
                 <span>{cyclus === 'geboorte' ? 'De Geboortecyclus' : 'Het kerkelijk jaar'}</span>
                 <small>{cyclus === 'geboorte' ? (geboortePeriode ?? 'Naar de Geboortecyclus') : 'Naar het kerkelijk jaar'}</small>
               </MRegel>

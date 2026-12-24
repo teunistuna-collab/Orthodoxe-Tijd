@@ -23,7 +23,7 @@
 #top#top#top#top#top#top#top#top#top#top .km-maandnav h2 { margin: 0; font-family: var(--font-lees) !important; font-size: clamp(25px, 7vw, 29px); font-weight: 500; line-height: 1.1; letter-spacing: 0; text-transform: none; color: #2b1a0e !important; }
 
 /* Raster: zeven gelijke kolommen, geen vakjes */
-.km-raster { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 0; touch-action: pan-y; }
+.km-raster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 0; touch-action: pan-y; }
 .km-weekdag { padding: 4px 0 4px; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-align: center; text-transform: uppercase; color: #4a3220; }
 #top#top#top#top#top#top#top#top .km-cel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 auto; padding: 0; border: 0; border-radius: 50%; background: none; color: #2b1a0e; font-family: var(--font-lees); }
 .km-nr { font-size: 17px; line-height: 1; font-variant-numeric: lining-nums; }
@@ -76,10 +76,8 @@
 
 /* ---------- Kritiek 30-10-2026: liturgische kleur, feesten, gekozen dag en afwerking ---------- */
 /* Tikvlak van 44 px; de ronde markering (gekozen dag, vandaag, feest) is een binnenring van 36 px */
-#top#top#top#top#top#top#top#top#top .km-cel { width: 48px; height: 48px; border-radius: 0; background: none !important; box-shadow: none !important; isolation: isolate; }
+#top#top#top#top#top#top#top#top#top .km-cel { width: min(48px, 100%); height: 48px; border-radius: 0; background: none !important; box-shadow: none !important; isolation: isolate; }
 .km-cel::before { content: ""; position: absolute; top: 50%; left: 50%; z-index: -1; width: 36px; height: 36px; border-radius: 50%; transform: translate(-50%, -50%); }
-/* Pascha en de twaalf grote feesten: zacht goud gevuld, rood cijfer */
-.km-cel.is-feest::before { background: rgba(224, 185, 90, .38); box-shadow: inset 0 0 0 1px rgba(172, 121, 47, .5); }
 .km-cel.is-feest .km-nr { color: #850d17; font-weight: 600; }
 /* Zondag: wijnrode cijfers */
 .km-cel.is-zondag .km-nr { color: #7d1f25; }
@@ -103,7 +101,6 @@
 .km-legenda-knop svg { width: 16px; height: 16px; transition: transform .2s; }
 .km-legenda-knop svg.is-open { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .km-legenda-knop svg { transition: none; } }
-.km-staal.is-feestcel { background: rgba(224, 185, 90, .5); box-shadow: inset 0 0 0 1px rgba(172, 121, 47, .6); }
 .km-nr-staal { width: 12px; font-family: var(--font-lees); font-size: 14px; font-weight: 600; text-align: center; color: #7d1f25; }
 
 /* Leesbaarder: juliaanse datum, de kleine tekstknoppen en onderregels */
@@ -149,7 +146,7 @@
 /* Dagomschrijving gelijk aan "De liturgische dag" op Vandaag (9-12-2026): geen tegeltjes om de iconen meer, open rijen met
    dunne lijnen. Zelfde maten als .vm2-rij: icoonkolom 50px (beeld 46px), 16px tussenruimte, 16px boven en onder; de titel
    als klein kapitaallabel en de inhoud eronder in de leesletter. */
-#top#top#top#top#top#top#top#top#top .km-regel { display: grid; grid-template-columns: 50px minmax(0, 1fr) 20px; align-items: center; column-gap: 16px; min-height: 64px; padding: 16px 8px; }
+#top#top#top#top#top#top#top#top#top .km-regel { display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; align-items: center; column-gap: 16px; min-height: 64px; padding: 16px 8px; }
 #top#top#top#top#top#top#top#top#top .km-regel:active { background: rgba(90, 60, 25, .07); }
 #top#top#top#top#top#top#top#top#top .km-regel-beeld { justify-self: center; width: 46px; height: 46px; overflow: visible; border: 0; border-radius: 0; background: none; }
 #top#top#top#top#top#top#top#top#top .km-regel-beeld img { max-width: 46px; max-height: 46px; }
@@ -158,11 +155,8 @@
 #top#top#top#top#top#top#top#top#top .km-regel-tekst span { font-size: 17px; font-weight: 500; line-height: 1.3; color: var(--inkt, #2b1a0e); overflow-wrap: break-word; }
 #top#top#top#top#top#top#top#top#top .km-pijl { justify-self: end; width: 20px; height: 20px; }
 
-/* Regel onder de maand (10-12-2026): even hoog als "Naar vandaag", zodat het raster niet verspringt; in de huidige maand
-   rustig de datum van vandaag. Dagen reageren meteen bij indrukken met een zachte cirkel. */
+/* "Naar vandaag" onder het raster. Dagen reageren meteen bij indrukken met een zachte cirkel */
 #top#top#top#top#top#top#top#top#top .km-naar-vandaag { display: flex; align-items: center; justify-content: center; min-height: 48px; }
-#top#top#top#top#top#top#top#top#top .km-vandaag-regel { margin-bottom: 0; color: #5d4a38; cursor: default; }
-html.donker #top#top#top#top#top#top#top#top#top .km-vandaag-regel { color: #c9b896; }
 .km-cel:not(.is-gekozen):active::before { background: rgba(138, 90, 43, .16); }
 html.donker .km-cel:not(.is-gekozen):active::before { background: rgba(232, 181, 79, .16); }
 
@@ -171,20 +165,19 @@ html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top .km-dag :is(.km-s
 html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top .km-dag .km-dagtitel { font-size: 22px; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top .km-dag .km-dagtitel { font-size: 22px; }
 
-/* Vastentijd als band (21-12-2026): een heel zachte, iets donkerdere perkamentstrook met goudkleurige haarlijnen achter
-   de dagen van de vier grote vasten, doorlopend van dag tot dag; afgerond waar de vasten begint of eindigt, recht waar
-   hij doorloopt naar de vorige of volgende week. De cellen liggen erboven (z-index 1). */
 .km-raster > .km-cel { z-index: 1; }
-.km-band { align-self: center; height: 32px; margin: 0 -4px; background: rgba(140, 95, 45, .07); box-shadow: inset 0 1px 0 rgba(176, 126, 37, .28), inset 0 -1px 0 rgba(176, 126, 37, .28); pointer-events: none; }
-.km-band.is-begin { margin-left: 4px; border-top-left-radius: 16px; border-bottom-left-radius: 16px; box-shadow: inset 1px 1px 0 rgba(176, 126, 37, .28), inset 0 -1px 0 rgba(176, 126, 37, .28); }
-.km-band.is-eind { margin-right: 4px; border-top-right-radius: 16px; border-bottom-right-radius: 16px; box-shadow: inset -1px 1px 0 rgba(176, 126, 37, .28), inset 0 -1px 0 rgba(176, 126, 37, .28); }
-.km-band.is-begin.is-eind { box-shadow: inset 0 0 0 1px rgba(176, 126, 37, .28); }
-.km-band-staal { display: inline-block; width: 18px; height: 8px; margin-right: 2px; border-radius: 4px; background: rgba(140, 95, 45, .1); box-shadow: inset 0 0 0 1px rgba(176, 126, 37, .4); vertical-align: middle; }
-html.donker .km-band { background: rgba(232, 181, 79, .05); --lijn: rgba(232, 181, 79, .22); box-shadow: inset 0 1px 0 var(--lijn), inset 0 -1px 0 var(--lijn); }
-html.donker .km-band.is-begin { box-shadow: inset 1px 1px 0 var(--lijn), inset 0 -1px 0 var(--lijn); }
-html.donker .km-band.is-eind { box-shadow: inset -1px 1px 0 var(--lijn), inset 0 -1px 0 var(--lijn); }
-html.donker .km-band.is-begin.is-eind { box-shadow: inset 0 0 0 1px var(--lijn); }
-html.donker .km-band-staal { background: rgba(232, 181, 79, .08); box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .4); }
+/* Vastentijd (24-12-2026): één zacht, doorlopend vlak achter de dagen, zonder lijnen; het loopt van week tot week door en is
+   alleen aan het begin en het eind van de vasten afgerond, met een fijn gouden boogje. De cellen liggen erboven. */
+.km-band { margin: 0 -8px; background: rgba(190, 135, 45, .15); pointer-events: none; }
+.km-band.is-begin { margin-left: 0; border-top-left-radius: 24px; border-bottom-left-radius: 24px; box-shadow: inset 2px 0 0 rgba(176, 126, 37, .6); }
+.km-band.is-eind { margin-right: 0; border-top-right-radius: 24px; border-bottom-right-radius: 24px; box-shadow: inset -2px 0 0 rgba(176, 126, 37, .6); }
+.km-band.is-begin.is-eind { box-shadow: inset 2px 0 0 rgba(176, 126, 37, .6), inset -2px 0 0 rgba(176, 126, 37, .6); }
+.km-band-staal { display: inline-block; width: 18px; height: 12px; margin-right: 2px; border-radius: 6px; background: rgba(190, 135, 45, .34); vertical-align: middle; }
+/* Loopt de vasten door voorbij het raster, dan vervloeit het vlak daar */
+.km-band.is-boven { mask-image: linear-gradient(transparent, #000 24px); }
+.km-band.is-onder { mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
+html.donker .km-band { background: rgba(232, 181, 79, .13); }
+html.donker .km-band-staal { background: rgba(232, 181, 79, .28); }
 
 /* Meeglijdend rondje (21-12-2026): één rondje voor de gekozen dag dat naar de nieuwe dag schuift (Kalender.tsx zet de
    plek). Het ligt boven de vastenband en onder de cijfers; de cel zelf tekent bij de gekozen dag geen vulling meer. */
@@ -195,3 +188,18 @@ html.donker .km-band-staal { background: rgba(232, 181, 79, .08); box-shadow: in
 /* De cijfers wisselen van kleur terwijl het rondje aankomt */
 .km-raster.met-kiezer .km-nr { transition: color .18s var(--ease) .12s; }
 @media (prefers-reduced-motion: reduce) { .km-kiezer, .km-raster.met-kiezer .km-nr { transition: none !important; } }
+
+/* Cijfers op één lijn, midden in het rondje; het teken staat eronder en duwt het cijfer niet meer omhoog (24-12-2026) */
+.km-tekens { position: absolute; bottom: 4px; left: 0; right: 0; justify-content: center; margin: 0; }
+/* Alle tekens naast de korte sleutel, op dezelfde regel */
+.km-sleutel { flex-wrap: nowrap; }
+.km-sleutel ul { flex: 1; min-width: 0; }
+.km-sleutel li, #top#top#top#top#top#top#top#top .km-sleutel .km-legenda-knop { white-space: nowrap; }
+
+/* Rangorde van de dag, zoals op Vandaag (24-12-2026): feest en lezingen zijn de kern, het kerkelijk ritme is rustiger */
+#top#top#top#top#top#top#top#top#top .is-kern :is(.km-regel-beeld, .km-regel-beeld img) { width: 52px; height: 52px; max-width: 52px; max-height: 52px; }
+#top#top#top#top#top#top#top#top#top .is-kern .km-regel-tekst span { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.2; }
+#top#top#top#top#top#top#top#top#top .is-lezingen .km-regel-tekst span { font-size: 21px; }
+#top#top#top#top#top#top#top#top#top .is-achtergrond .km-regel { min-height: 48px; padding-block: 8px; }
+#top#top#top#top#top#top#top#top#top .is-achtergrond :is(.km-regel-beeld, .km-regel-beeld img) { width: 36px; height: 36px; }
+.km-regels > .is-achtergrond { margin-top: 8px; padding-top: 16px; }
