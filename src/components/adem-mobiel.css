@@ -11,7 +11,6 @@
 .am-merk { margin: 0; font-family: var(--font-titel); font-size: min(14px, 3.8vw); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--am-goud, #e0b765); }
 #top#top#top#top#top#top#top#top#top#top .am-titel { margin: 8px 0 0; font-family: var(--font-lees) !important; font-size: 44px; font-weight: 400; line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--am-ivoor) !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
 .am-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 20px; line-height: 1.2; color: var(--am-ivoor); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 12px rgba(0, 0, 0, .7); }
-.am-gebed { max-width: 13em; margin: 24px auto 0; font-family: var(--font-lees); font-size: 27px; line-height: 1.25; color: var(--am-ivoor); text-shadow: 0 2px 10px rgba(0, 0, 0, .75); }
 
 /* Sierlijn: dunne lijnen met een klein kruis */
 .am-sierlijn { display: flex; align-items: center; justify-content: center; gap: 8px; width: min(150px, 46%); margin: 8px auto 0; color: rgba(224, 183, 101, .85); }
@@ -68,7 +67,6 @@
 #top#top#top#top#top#top#top#top .am-kop.is-licht :is(.am-terug, .am-knopje) { color: var(--inkt) !important; }
 .am-lees-vlak { width: 100%; max-width: 34em; margin: 0 auto; padding: 24px 24px 48px; text-align: left; }
 .am-tegel-groot { display: flex; width: 64px; height: 64px; margin: 8px auto 0; }
-.am-nr { margin: 12px 0 0; font-family: var(--font-lees); font-size: 22px; text-align: center; color: var(--inkt); }
 #top#top#top#top#top#top#top#top#top#top .am-lees-titel { margin: 4px 0 0; font-family: var(--font-lees) !important; font-size: 29px; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-align: center; text-transform: none; color: var(--inkt) !important; outline: none; }
 .am-lees-onder { margin: 16px 0 0; font-family: var(--font-lees); font-size: 19px; line-height: 1.45; text-align: center; color: var(--inkt); }
 .am-lees-citaat { margin: 16px 0 0; font-family: var(--font-lees); font-size: 18px; font-style: italic; line-height: 1.45; text-align: center; color: var(--gedempt); }
@@ -106,13 +104,11 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top#top .am-laag .lees-
 #top#top#top#top#top#top#top#top#top#top .am-held .am-titel { font-size: 42px; } /* 42 zoals de andere pagina's met een grote banner (10-12-2026) */
 .am-held-onder { display: flex; flex-direction: column; align-items: center; margin-top: auto; } /* onderaan de banner */
 .am-held-onder .am-sierlijn { margin: 0 auto; }
-.am-held-onder .am-gebed { margin: 12px auto 0; font-size: 24px; text-shadow: 0 1px 4px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .8); }
 .am-begin { width: min(80%, 300px); }
 .am-held-onder .am-begin { margin-top: 16px; }
 .am-held:before { background: linear-gradient(rgba(10, 5, 2, .6), rgba(10, 5, 2, .2) 24%, rgba(10, 5, 2, .15) 48%, rgba(10, 5, 2, .65) 70%, rgba(10, 5, 2, .88)); }
 /* Gebedsweergave: welke vorm, en de knop voor de vormkeuze als woord */
 .am-bid-vorm { margin: 0 0 8px; font-family: var(--font-titel); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--am-goud, #e0b765); }
-#top#top#top#top#top#top#top#top#top .am-vormknop { width: auto; padding: 0 12px; border: 1px solid rgba(224, 183, 101, .55); border-radius: 6px; font-size: 16px; text-decoration: none; }
 .am-sec { opacity: .75; font-size: .9em; }
 /* Geen zijwaartse marge van de algemene regel voor icoonlinks: anders scrolt het venster opzij */
 #top#top#top#top#top#top#top#top#top .am-laag .am-kop :is(.am-terug, .am-knopje) { margin: 0; }

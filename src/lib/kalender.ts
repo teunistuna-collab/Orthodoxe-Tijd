@@ -119,8 +119,6 @@ export function formatKerkLang(civil: Date, mode: Mode): string {
   const k = kerkDatum(civil, mode);
   return `${WEEKDAGEN[civil.getUTCDay()]} ${k.getUTCDate()} ${MAANDEN[k.getUTCMonth()]} ${k.getUTCFullYear()}`;
 }
-/** Naam van de kalendertraditie, zoals in Instellingen. */
-export const KALENDER_NAAM: Record<Mode, string> = { oud: 'juliaanse kalender', nieuw: 'gregoriaanse kalender' };
 
 /** De twee kalenders met hun uitleg: Instellingen (mobiel) en het welkomstvenster (KalenderUitleg.tsx). */
 export const KALENDER_KEUZES: Array<{ id: Mode; naam: string; uitleg: string }> = [
@@ -290,11 +288,4 @@ export function maandRooster(jaar: number, maand: number, mode: Mode, vandaagYmd
   const out: DagInfo[] = [];
   for (let i = 0; i < 42; i++) out.push(dagInfo(addDays(start, i), mode, vandaagYmd));
   return out;
-}
-
-/** Eerstvolgende Pascha vanaf een datum. */
-export function volgendePascha(vanaf: Date): Date {
-  const y = vanaf.getUTCFullYear();
-  const p = orthodoxPascha(y);
-  return p.getTime() >= vanaf.getTime() ? p : orthodoxPascha(y + 1);
 }

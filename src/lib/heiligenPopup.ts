@@ -1,6 +1,5 @@
 import type { Heilige } from './heiligen';
-import { formatMd, parseYmd } from './kalender';
-import { heiligeIcoon, lageLandenTekst } from './heiligenIconen';
+import { parseYmd } from './kalender';
 import { maakVelden, maakVraag, pas, type Velden } from './zoekwoorden';
 
 // Gedeeld door Vandaag, Kalender, de Heiligen-pagina en de pop-up "Heiligen van de dag". Eén bron: lib/heiligen.ts
@@ -74,24 +73,6 @@ export function eersteHeilige(lijst: Heilige[] | undefined): Heilige | undefined
 /** "H." ervoor, behalve als de naam al met een aanduiding begint ("Profeet …", "Eerbiedwaardige …", "HH. …"). */
 export function heiligeTitel(naam: string): string {
   return /^(h\.|hh\.|heilige|profe|apostel|martela|grootmartela|priestermartela|nieuwe|eerbiedwaardige|rechtvaardige|maagd|zalige|synaxis|gedachtenis|overbrenging|vinding|ontslaping|alle |belijder|dwaas|\d)/i.test(naam) ? naam : `H. ${naam}`;
-}
-
-/** Inhoud van de leespop-up van één heilige. tekst = de volledige brontekst uit het Heiligenjaar (of null zolang die laadt).
- *  Bij een Heilige van de Lage Landen eerst de eigen levensbeschrijving, daarna (als dezelfde persoon in het
- *  Heiligenjaar staat) de tekst uit het Heiligenjaar. */
-export function popupContent(h: Resultaat | null, tekst: string[] | null) {
-  if (!h) return null;
-  const laden = ['De tekst wordt geladen…'];
-  const eigen = h.nl ? lageLandenTekst(h) ?? (h.kort ? [h.kort] : null) : null;
-  const icoon = heiligeIcoon(h);
-  return {
-    title: h.naam,
-    eyebrow: h.nl ? 'Heilige van de Lage Landen' : undefined,
-    image: icoon ? { src: icoon.src, alt: icoon.alt } : undefined,
-    subtitle: `${formatMd(h.md)}${h.titel && h.titel !== h.naam ? ` · ${h.titel}` : ''}`,
-    paragraphs: eigen ?? (h.nl && !h.heiligenjaar ? [] : tekst ?? laden),
-    ...(eigen && h.heiligenjaar ? { sections: [{ heading: 'Uit het Heiligenjaar', paragraphs: tekst ?? laden }] } : {}),
-  };
 }
 
 // Een heilige en het feest van de dag zijn dezelfde gedachtenis als een kenmerkend woord van de naam in beide staat

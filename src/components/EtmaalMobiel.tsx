@@ -215,8 +215,6 @@ function Dienst({ d }: { d: ServiceMapping }) {
           <ChevronRight className="am-pijl" aria-hidden="true" />
         </a>
       </div>
-      {/* Onderbanner per uur (aangeleverd 30-10-2026) staat voorlopig uit (15-12-2026); beelden staan in /images/etmaal/onder/:
-          <img className="em-klooster" src={`/images/etmaal/onder/${slug}.webp`} alt="" width={900} height={507} decoding="async" /> */}
     </Laag>
   );
 }

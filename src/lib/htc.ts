@@ -1,6 +1,6 @@
 /**
  * Menologion & lezingen naar holytrinityorthodox.com (HTC), gesleuteld op Juliaanse maand-dag.
- * Data: /data/dagen.json (heiligen + lezingsverwijzingen) en /data/lezingen-MM.json (volledige teksten).
+ * Data: /data/dagen.json (heiligen + lezingsverwijzingen).
  */
 
 export interface HtcLezingRef {
@@ -14,18 +14,6 @@ export interface HtcDag {
   r: HtcLezingRef[];
 }
 export type HtcData = Record<string, HtcDag>;
-
-export interface Vers {
-  num: string;
-  text: string;
-}
-export interface HtcLezing {
-  ref: string;
-  tag: string;
-  url: string;
-  verses: Vers[];
-}
-export type LezingenMaand = Record<string, HtcLezing[]>;
 
 let dagenCache: Promise<HtcData> | null = null;
 export function laadDagen(): Promise<HtcData> {
@@ -44,7 +32,7 @@ export function laadDagen(): Promise<HtcData> {
 /**
  * Kerkjaren (juliaans) met een leesrooster in /data/<jaar>/ (ophalen met scripts/htc-rooster.mjs, controleren met
  * npm run check:leesrooster). Het juliaanse jaar J loopt van 14 januari J t/m 13 januari J+1.
- * Daarnaast dekt het oorspronkelijke bestand (dagen.json, lezingen-MM.json) nog 1–13 januari 2026 (kerkjaar 2025).
+ * Daarnaast dekt het oorspronkelijke bestand (dagen.json) nog 1–13 januari 2026 (kerkjaar 2025).
  */
 export const ROOSTER_JAREN = Array.from({ length: 2035 - 2026 + 1 }, (_, i) => 2026 + i);
 const LAATSTE_JAAR = ROOSTER_JAREN[ROOSTER_JAREN.length - 1];
@@ -100,21 +88,6 @@ export function roosterMelding(ymd: string): string {
   return 'Geen lezingen gevonden voor deze dag.';
 }
 
-const lezingenCache = new Map<string, Promise<LezingenMaand>>();
-/** Volledige teksten van één juliaanse maand in een kerkjaar (juliaans jaar). */
-export function laadLezingen(julMaand: number, julJaar: number): Promise<LezingenMaand> {
-  const sleutel = `${julJaar}-${julMaand}`;
-  const c = lezingenCache.get(sleutel);
-  if (c) return c;
-  const maand = String(julMaand).padStart(2, '0');
-  const p = fetch(julJaar === OUD_JAAR ? `/data/lezingen-${maand}.json` : `/data/${julJaar}/lezingen-${maand}.json`).then((r) => {
-    if (!r.ok) throw new Error('lezingen ontbreken');
-    return r.json() as Promise<LezingenMaand>;
-  });
-  p.catch(() => lezingenCache.delete(sleutel));
-  lezingenCache.set(sleutel, p);
-  return p;
-}
 
 /* ------------------------------------------------------------------ */
 /* Vertaling van bijbelboeken en lezingslabels                          */
@@ -224,14 +197,6 @@ export function nbv21Url(ref: string): string | null {
   if (van && tot && !kruistHoofdstuk) return `${base}.${hoofdstuk}.${van}-${tot}`;
   if (van) return `${base}.${hoofdstuk}.${van}`;
   return `${base}.${hoofdstuk}`;
-}
-
-/** Deeplink voor een Nederlandse verwijzing ("Johannes 1:14", "Galaten 5:22–23"): via de boeknaam terug naar de Engelse vorm. */
-export function nbv21UrlNl(refNl: string): string | null {
-  const boek = BOEKEN.find(([, nl]) => refNl.startsWith(`${nl} `));
-  if (!boek) return null;
-  const engels = boek[0].source.replace(/^\^|\\b|\?/g, '');
-  return nbv21Url(`${engels}${refNl.slice(boek[1].length).replace(/–/g, '-')}`);
 }
 
 export type LezingSoort = 'evangelie' | 'apostel' | 'oud';

@@ -25,7 +25,6 @@
 .fm-kop { margin-top: 24px; }
 #top#top#top#top#top#top#top#top .fm-kop a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-family: var(--font-lees); font-size: 15px; color: #6a4a24 !important; text-decoration: none; }
 .fm-kop a svg { width: 16px; height: 16px; }
-.fm-aantal { margin: 0 4px; font-family: var(--font-lees); font-size: 15px; color: var(--gedempt); }
 
 /* Lagen: zoekresultaten, grote feesten, een feest */
 .fm-laag { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; }

@@ -6,18 +6,6 @@ import type { DagInfo } from './kalender';
 // afstand tot het orthodoxe Pascha (orthodoxPascha); er is hier geen eigen paasberekening.
 export type LiturgischeKleur = 'goud' | 'rood' | 'wit' | 'groen' | 'blauw' | 'paars' | 'donkerpaars';
 
-// css: de variabele uit index.css (Bouw 86) die de kalender én de legenda gebruiken; gewone dagen hebben geen kleuraccent.
-// betekenis: de gebruikelijke symbolische uitleg, kort.
-export const LITURGISCHE_KLEUREN: Record<LiturgischeKleur, { hex: string; css: string; naam: string; uitleg: string; betekenis: string }> = {
-  goud: { hex: '#b0914f', css: '', naam: 'goud', uitleg: 'gewone dagen', betekenis: 'Christus de Koning; de zondagen en de gewone dagen' },
-  rood: { hex: '#a32d2d', css: 'var(--lit-rood)', naam: 'rood', uitleg: 'Pascha, martelaren', betekenis: 'De vreugde van de Verrijzenis en het bloed van de martelaren' },
-  wit: { hex: '#a8adb3', css: 'var(--lit-wit)', naam: 'wit', uitleg: 'Geboorte, Theofanie, Hemelvaart', betekenis: 'Het ongeschapen licht van God' }, // hex zilver: wit valt weg op de crème achtergrond
-  groen: { hex: '#1b7a43', css: 'var(--lit-groen)', naam: 'groen', uitleg: 'Palmzondag, Pinksteren', betekenis: 'Het leven en de Heilige Geest' },
-  blauw: { hex: '#1a5276', css: 'var(--lit-blauw)', naam: 'blauw', uitleg: 'feesten van de Moeder Gods', betekenis: 'De zuiverheid van de Moeder Gods' },
-  paars: { hex: '#5c2d91', css: 'var(--lit-paars)', naam: 'paars', uitleg: 'kruisfeesten, zondagen in de Vasten', betekenis: 'Het Kruis en het lijden van Christus' },
-  donkerpaars: { hex: '#321454', css: 'var(--lit-donker)', naam: 'donker', uitleg: 'Vasten, Goede Week', betekenis: 'Inkeer en boete' },
-};
-
 // Vaste feesten op kerkelijke datum (sleutel zoals mdKey: "M-D"), met hun naam voor de uitleg.
 const VASTE: Record<string, [LiturgischeKleur, string]> = {
   '1-1': ['wit', 'Besnijdenis van de Heer'],
@@ -77,6 +65,3 @@ export function kleurVanDeDag(d: DagInfo): KleurVanDeDag {
   if (o >= -48 && o <= -9) return d.isZondag ? { kleur: 'paars', reden: 'Zondag in de Grote Vasten' } : { kleur: 'donkerpaars', reden: 'Grote Vasten' };
   return { kleur: 'goud', reden: d.isZondag ? 'Zondag' : 'Gewone dag' };
 }
-
-/** Alleen de kleur (kalender). */
-export const liturgischeKleur = (d: DagInfo): LiturgischeKleur => kleurVanDeDag(d).kleur;

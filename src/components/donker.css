@@ -13,7 +13,6 @@
 .donker-knop.is-hoek.is-zoek { left: auto; right: 34px; }
 .donker-knop.is-zoek svg { width: 24px; height: 24px; }
 /* Meer: de kop is het referentiepunt (zoals de banners op de andere pagina's) */
-.mm-kop:has(> .donker-knop) { position: relative; }
 .vg-balk-rechts { display: inline-flex; align-items: center; }
 
 /* Vandaag op mobiel: "Orthodoxe Tijd" in het midden en het vergrootglas rechts (vandaag-mobiel.css). Naast het merk is op
@@ -40,7 +39,7 @@ html.donker ::selection { background: rgba(217, 181, 108, .35); color: inherit; 
    boven het papier liggen iets lichter (screen met #2a1f17), 15-12-2026 ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .min-h-screen::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vg-papier::before, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .em-papier::before { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
 /* (een pseudo-element mag niet in :is(), dus apart) */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-pijlgebed::before { background-color: #2a1f17 !important; background-blend-mode: screen !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart { background-color: #2a1f17 !important; background-blend-mode: screen !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2-kaart { border-color: rgba(214, 163, 64, .55) !important; }
 
 /* ---------- Onderbalk, focus (overal) ---------- */
@@ -91,7 +90,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .em-nu { background
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-rij, .am-tegel, .am-vorm, .em-kaart, .gw-keuze, .em-kathisma) { background: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gw-keuze.is-hoofd { border-color: #e8b54f !important; box-shadow: none; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .am-vorm.is-gekozen { background: rgba(217, 181, 108, .14) !important; border-color: #e8b54f !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .em-dienst .is-nu, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .is-nu.em-rij { background: rgba(217, 181, 108, .14) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .em-dienst .is-nu { background: rgba(217, 181, 108, .14) !important; }
 
 /* ---------- Lagen en leesweergaven: tekst ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.m-kader-titel, .gw-keuze b, .psl-hoofd, .em-kaart b, .am-rij b, .am-vorm b, .am-tegel b) { color: #efe4cc !important; }
@@ -233,7 +232,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-regel:active { 
 /* Bidden: paneel van het huidige gebedsuur in donker (9-12-2026), zelfde warmbruin als de kaarten. */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu { background: #2a1f17 var(--perkament-beeld) center / cover !important; background-blend-mode: screen !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .vm2-kaart { background: none !important; border-color: transparent !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top #bidden .bd-nu .bd-ander { border-top-color: rgba(214, 163, 64, .3) !important; }
 
 /* Vasten: de namen staan op de lichte rand van het tegelbeeld; bij toegestane tegels (heldere beelden) donkere inkt, net als in licht */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vt-tegel.is-toegestaan .vt-naam { color: #2b1a0e !important; }

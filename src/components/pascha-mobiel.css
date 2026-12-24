@@ -6,7 +6,6 @@
 .pm2-banner img { object-position: 50% 22%; }
 /* Iconen van de dag (staand): het beeld vult de banner met de kern van de icoon in beeld */
 .pm2-banner.is-icoon img { object-position: 50% 30%; }
-.pm2-label { margin: 0 0 4px; font-size: 14px; letter-spacing: .14em; color: #5d4630; }
 #top#top#top#top#top#top#top#top#top#top .pm2-sectie { margin: 16px 4px 4px; font-family: var(--font-titel) !important; font-size: 14px; font-weight: 600; letter-spacing: .16em; text-align: left; text-transform: uppercase; color: #6a4a24 !important; }
 .pm2-laag .gm-laag-papier > .pm2-sectie:first-of-type { margin-top: 4px; }
 
@@ -18,10 +17,6 @@
 .pm2-hymne { margin: 4px 0 0; padding: 0 8px; font-family: var(--font-lees); font-size: 18px; font-style: italic; line-height: 1.5; text-align: center; color: #3b2a1a; }
 
 /* Meer over Pascha: compacte links */
-.pm2-meer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
-#top#top#top#top#top#top#top#top .pm2-meer a { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 8px 8px 8px; border: 1px solid rgba(185, 148, 85, .55); border-radius: 5px; background: rgba(250, 241, 222, .7); font-family: var(--font-lees); font-size: 16px; line-height: 1.2; color: var(--inkt) !important; text-align: left; text-decoration: none; }
-.pm2-meer a > span:nth-child(2) { flex: 1; }
-.pm2-meer .em-kaart-kruis { width: 18px; height: 18px; }
 
 /* Sfeer per periode */
 /* Voorbereidende zondagen: rustig en warm (de basis) */
@@ -59,7 +54,6 @@
 
 /* Labels en bijtekst halen ook op de donkere plekken van het perkament de norm */
 .pm2 .am-label, .pm2-laag .am-label { color: #5e3f1c; }
-.pm2 .gm-voet { font-size: 15px; color: #594834; }
 .pm2-laag .gm-tekst, .pm2-laag .gm-laag-onder, .pm2 .gm-tekst { color: #4f4030; }
 
 /* Eén warme focusrand: diep goud op perkament, kaarsgoud op de donkere banner (ook de aftelkaart) */

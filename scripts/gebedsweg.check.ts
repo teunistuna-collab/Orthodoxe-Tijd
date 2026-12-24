@@ -1,7 +1,7 @@
 // Controle van de gebedsweg (lib/gebedsweg.ts): volgorde, beschikbaarheid, aangeleverde bestanden, adressen.
 // Draaien: npm run check:gebedsweg
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { serviceConfig, slugVan } from '../src/lib/etmaal';
 import { heeftOpname } from '../src/lib/speler';
 import { AANBIDDING, bidPad, gebedTitel, heelUurLabel, isAvonduur, luisterLijst, isZonOfFeestdag, kortVan, leesUurBestand, onderdelenVan, opnamesVan, metPsalmenSlot, psalmSlotStap, stapIndex } from '../src/lib/gebedsweg';
@@ -82,9 +82,6 @@ assert.equal(gebedTitel(uur('Derde Uur')), 'Het gebed van het Derde uur');
 
 // Avond- en nachturen
 assert.deepEqual(serviceConfig.filter(isAvonduur).map((d) => d.title), ['Vespers', 'Completen', 'Middernachtdienst', 'Metten']);
-
-// Elk uur heeft een onderbeeld voor de banner
-for (const d of serviceConfig) assert.ok(existsSync(`public/images/etmaal/onder/${slugVan(d)}.webp`), slugVan(d));
 
 // Polyeleos: een onderdeel met "alleen": "zon-en-feestdag" staat er alleen op zon- en feestdagen
 const metPoly = leesUurBestand({ onderdelen: [{ psalm: 102 }, { psalm: 134, alleen: 'zon-en-feestdag' }, { psalm: 148 }] });

@@ -91,8 +91,6 @@
 #top#top#top#top#top#top#top#top#top .km-cel.is-gekozen { color: #fbf1dc; }
 .km-cel.is-gekozen .km-nr { color: #fbf1dc !important; }
 /* Liturgische kleur: een dun streepje onder het cijfer (het teken blijft, kleur is nooit het enige signaal) */
-.km-lit { position: absolute; left: 50%; bottom: 5px; width: 14px; height: 2.5px; border-radius: 2px; background: var(--lit); transform: translateX(-50%); }
-.km-cel.is-gekozen .km-lit { box-shadow: 0 0 0 1px #fbf1dc; }
 .km-tekens { margin-top: 4px; }
 /* Dagen buiten de maand: leesbaarder */
 #top#top#top#top#top#top#top#top .km-cel.is-buiten { opacity: .8; }
@@ -107,8 +105,6 @@
 @media (prefers-reduced-motion: reduce) { .km-legenda-knop svg { transition: none; } }
 .km-staal.is-feestcel { background: rgba(224, 185, 90, .5); box-shadow: inset 0 0 0 1px rgba(172, 121, 47, .6); }
 .km-nr-staal { width: 12px; font-family: var(--font-lees); font-size: 14px; font-weight: 600; text-align: center; color: #7d1f25; }
-.km-lijn-staal { flex: none; width: 14px; height: 3px; border-radius: 2px; }
-.km-legenda .km-legenda-kleur { grid-column: 1 / -1; font-size: 15px; }
 
 /* Leesbaarder: juliaanse datum, de kleine tekstknoppen en onderregels */
 .km-kerkdatum { color: #5d4630; }
@@ -121,7 +117,6 @@
   #top#top#top#top#top#top .pk-kop:has(> .pk-datum:empty) .pk-sluit { color: #3b2314 !important; }
 }
 /* Wit valt weg op perkament: een fijne rand om streepje en staal */
-.km-lit, .km-lijn-staal { box-shadow: 0 0 0 .75px rgba(90, 60, 30, .45); }
 
 /* Korte tekensleutel direct onder het maandraster (14-11-2026); "Alle tekens" klapt de volledige legenda uit */
 .km-sleutel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 8px 8px 0; }

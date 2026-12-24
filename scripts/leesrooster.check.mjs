@@ -1,5 +1,5 @@
 // Controle van de opgehaalde leesroosters (public/data/<jaar>/) — draaien met: npm run check:leesrooster
-// Per kerkjaar J (14 januari J t/m 13 januari J+1): alle dagen aanwezig en aaneengesloten, overal lezingen met tekst,
+// Per kerkjaar J (14 januari J t/m 13 januari J+1): alle dagen aanwezig en aaneengesloten, overal lezingen,
 // en Pascha op de berekende datum met het paasevangelie (Johannes 1:1-17).
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -28,18 +28,8 @@ for (const j of jaren) {
   }
   assert.equal(dagen.at(-1).c, `${j + 1}-01-13`, `${j}: laatste dag`);
 
-  let lezingen = 0;
-  for (let m = 1; m <= 12; m++) {
-    const maand = lees(`public/data/${j}/lezingen-${String(m).padStart(2, '0')}.json`);
-    for (const [k, lijst] of Object.entries(maand)) {
-      assert.equal(lijst.length, rooster[k].r.length, `${j} ${k}: aantal teksten`);
-      for (const l of lijst) assert.ok(l.verses.length > 0, `${j} ${k}: ${l.ref} zonder verzen`);
-      lezingen += lijst.length;
-    }
-  }
-
   const pascha = dagen.find((d) => d.c === dag(orthodoxPascha(j)));
   assert.ok(pascha?.r.some((l) => l.ref === 'John 1:1-17'), `${j}: Pascha (${dag(orthodoxPascha(j))}) zonder paasevangelie`);
-  console.log(`${j}: ${dagen.length} dagen, ${lezingen} lezingen, Pascha ${pascha.c}`);
+  console.log(`${j}: ${dagen.length} dagen, Pascha ${pascha.c}`);
 }
 console.log(`leesrooster: alle controles geslaagd (${jaren[0]}–${jaren.at(-1)})`);

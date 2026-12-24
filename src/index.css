@@ -92,14 +92,6 @@ section[id] {
   color: #221210;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
 .thin-scroll::-webkit-scrollbar {
   height: 6px;
   width: 6px;
@@ -140,9 +132,6 @@ section[id] {
     opacity: 1;
     transform: translateY(0);
   }
-}
-.rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (max-width: 1023.98px) {
@@ -429,7 +418,6 @@ header>nav>div{justify-content:space-between!important}
 /* Remove duplicate page-identification bar: hero is the page title. */.exact-content{padding-top:0!important}
 
 /* Year selector: stronger liturgical control. */
-#vasten .v17-year-selector{border:1px solid #b88628!important;background:#211109!important;padding:4px!important;box-shadow:inset 0 0 0 2px rgba(201,162,39,.22)}#vasten .v17-year-selector button{min-width:72px;padding:8px 16px!important;font-family:var(--font-display);font-size:14px!important;color:#e9d8b5!important}#vasten .v17-year-selector button.bg-wine{background:#6b2926!important;color:#f5e5bd!important;box-shadow:inset 0 0 0 1px #c99a38}
 
 /* Weekly fasting information: warmer, framed, no pastel/dashboard feel. */
 #vasten .v15-fasting-panel{border:2px solid #a97720!important;background:linear-gradient(145deg,#2d180f,#190b08)!important;color:#f0dfbf!important}.v15-fasting-panel *{opacity:1!important}.v15-fasting-panel li span{color:#eadcc2!important}.v15-fasting-panel h4{color:#efcf82!important}
@@ -449,9 +437,6 @@ header>nav>div{justify-content:space-between!important}
 #vasten .v15-fasting-panel h4{color:#efc96e!important;font-size:23px!important}.v15-fasting-panel li button{color:#f3e5cb!important}.v15-fasting-panel li span{color:#d9c6a4!important}.v15-fasting-panel .rounded-full{color:#f0d8b2!important}
 
 /* Year navigation: not a modern pill; works indefinitely backward/forward. */
-#vasten .v17-year-selector{border:2px solid #a97720!important;border-radius:3px!important;background:linear-gradient(145deg,#2b160e,#160a07)!important;padding:4px 8px!important;box-shadow:inset 0 0 0 3px #211109,inset 0 0 0 4px rgba(201,162,57,.45)!important;color:#f1dfbd!important;gap:4px!important}
-#vasten .v17-year-selector .v17-year-arrow{min-width:34px!important;padding:4px!important;color:#e4b750!important;background:transparent!important;font-size:25px!important;line-height:1!important}
-#vasten .v17-year-current{padding:8px 12px;background:#6a2925;color:#f6e5bc;font-weight:800;letter-spacing:.08em}.v17-year-next{padding:8px 8px;color:#d9c6a5}.v17-year-divider{color:#b9862d;font-size:14px}
 
 /* Cycle bar: restore round medallions. No diamonds or boxed connector glyphs. */
 .v15-cycle-timeline .timeline-medallion{border-radius:50%!important;transform:none!important;width:72px!important;height:72px!important;border:2px solid #b88628!important;background:radial-gradient(circle at 50% 38%,#321a10,#160a07 72%)!important;box-shadow:inset 0 0 0 4px #211109,inset 0 0 0 5px rgba(196,147,50,.5)!important}
@@ -532,7 +517,6 @@ header>nav>div{justify-content:space-between!important}
 
 /* Bouw 23 — tijdlijn en jaarkiezer stonden op perkament met crème tekst */
 .exact-content .v15-cycle-timeline .timeline-title{color:#5a3523!important;opacity:1!important}
-.exact-content .v17-year-next{color:#6b4512}
 
 /* Bouw 24 — één knopstijl voor alle actieknoppen (referentie: de gebedskaarten).
    Lichte vlakken: gouddiepe pil; donkere vlakken: goudlichte pil. Hover: gouden vulling.
@@ -661,8 +645,6 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 #top#top .exact-modal-close svg{width:24px!important;height:24px!important;stroke-width:1.8!important}
 
 /* Bouw 44 — portret van een heilige van de Lage Landen (alleen in de pop-up) */
-.heilige-portret{display:block;border-radius:50%;object-fit:cover;background:#f3eee5;aspect-ratio:1/1}
-.heilige-portret-groot{width:150px;height:150px;margin:0 auto 16px;box-shadow:0 8px 20px rgba(58,33,16,.25)}
 /* Icoon in een venster (Icoon van de dag, Geboortecyclus): het hele icoon, staand of liggend, niet bijgesneden */
 .exact-popup-icoon{display:block;width:auto;max-width:min(100%,340px);height:auto;max-height:440px;margin:0 auto 16px;border-radius:3px;box-shadow:0 8px 20px rgba(58,33,16,.25)}
 
@@ -690,7 +672,6 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 }
 @media(max-width: 1023.98px){
   #top#top main :is(button,select,summary,.btn-pill,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:48px!important}
-  #top#top main .v17-year-arrow{flex:0 0 44px!important;min-width:44px!important}
   /* Niet de Terug-knop: die heeft ook tekst, en de negatieve marge zette het pijltje op pagina's 12 px verder naar links dan in de lagen (10-12-2026) */
   #top#top main a:has(>svg:only-child):not(.am-terug){padding:16px 12px;margin:-16px -12px;box-sizing:content-box}
 }
@@ -814,16 +795,6 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 #top#top#top :is(.exact-popup-subtitle){font-size:14px!important}
 
 /* Bouw 63 — MobileListRow (ui.tsx): compacte liturgische lijstregel voor mobiel (feesten, weekdagen) */
-#top#top#top .mlr{display:flex!important;width:100%;min-height:56px;align-items:center!important;justify-content:flex-start!important;gap:12px;padding:8px 8px;border:0;border-bottom:1px solid rgba(169,119,32,.25);border-radius:0;background:transparent;text-align:left;color:#2b1d12;box-shadow:none;transform:none}
-#top#top .mlr:hover,#top#top .mlr:focus-visible{background:rgba(201,162,39,.09)}
-#top#top .mlr-links{display:flex;flex:0 0 50px;flex-direction:column;align-items:center;gap:1px;font-family:var(--font-display);line-height:1.05;color:#2b1a0e}
-#top#top .mlr-links b{font-size:22px;font-weight:600}
-#top#top .mlr-links small{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b4512}
-#top#top .mlr-icoon{display:grid;flex:0 0 auto;place-items:center}
-#top#top .mlr-tekst{display:flex;min-width:0;flex:1;flex-direction:column;gap:4px}
-#top#top .mlr-titel{font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.25;color:#2b1d12;text-transform:none;letter-spacing:0}
-#top#top .mlr-onder{font-size:15px;line-height:1.35;color:#6b4a2e}
-#top#top .mlr-pijl{flex:0 0 auto;font-family:var(--font-display);font-size:24px;line-height:1;color:#a87825}
 
 /* Vasten vandaag: voedingsstatus op mobiel in één compacte rij van zes */
 /* kop van de vastentabel: op mobiel een knop om in/uit te klappen, op desktop gewoon een kop */
@@ -1032,9 +1003,6 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 #top#top#top .leesbediening button:focus-visible{outline:none}
 #top#top#top .leesbediening button:focus-visible:before{box-shadow:0 0 0 2px #fbf5e7,0 0 0 4px #b88628}
 .leesbediening svg{width:18px;height:18px;stroke-width:1.6}
-.lb-a{font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1}
-.lb-a sup{top:-.55em;margin-left:1px;font-size:11px;font-weight:700}
-.lb-a-klein{font-size:15px}
 
 /* A+ / A−: alleen de leestekst zelf, niet titels, tabs, knoppen of metadata */
 .lees-vlak :is(.lees-tekst,.etmaal-pdf,.exact-popup-prose,.exact-popup-highlight,.exact-popup-sectie){zoom:var(--lees-schaal)}
@@ -1094,18 +1062,6 @@ html{scrollbar-color:rgba(138,90,30,.55) transparent}
 /* Bouw 80 — Vandaag leeft mee: liturgische kleur rond het medaillon, een flakkerende kaars; gebedssnoer op Adem.
    Beweging alleen waar het iets betekent (kaarsvlam, knoop gebeden) en uit bij "minder beweging". */
 @keyframes vm-vlam{0%,100%{opacity:.72;transform:scale(1)}17%{opacity:.96;transform:scale(1.07) translateY(-1px)}33%{opacity:.66;transform:scale(.96)}51%{opacity:.9;transform:scale(1.04)}69%{opacity:.76;transform:scale(.99) translateY(1px)}84%{opacity:.94;transform:scale(1.06)}}
-
-.snoer-telling{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.snoer-telling b{font-family:var(--font-display);font-size:58px;font-weight:600;line-height:1;color:#2b1d12;font-variant-numeric:lining-nums tabular-nums}
-.snoer-telling small{margin-top:4px;font-family:var(--font-body);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#6b5540}
-.snoer-telling em{margin-top:8px;font-family:var(--font-display);font-size:16px;font-style:italic;color:#2b1a0e}
-.snoer-bediening{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;margin-top:24px}
-.snoer-keuze{display:inline-flex;padding:4px;border:1px solid rgba(184,134,40,.55);border-radius:999px;background:rgba(255,251,240,.6)}
-#top#top#top .snoer-keuze button{min-width:52px;min-height:48px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-family:var(--font-display);font-size:17px;font-weight:600;color:#4a2b1d;cursor:pointer}
-#top#top#top .snoer-keuze button[aria-pressed=true]{background:#5a1716;color:#f6ead2}
-.snoer-acties{display:flex;gap:8px}
-#top#top#top .snoer-acties button{min-height:48px;padding:0 16px;border:1px solid rgba(176,126,37,.55);border-radius:999px;background:#fbf6ea;font-family:var(--font-display);font-size:16px;font-weight:600;color:#4a2b1d;cursor:pointer}
-#top#top#top .snoer-acties button:disabled{opacity:.45;cursor:default}
 
 /* Bouw 81 — tijd en beweging: aftellen naar het volgende grote feest (Vandaag), één rustige overgang, leesvoortgang.
    Het ene vaste moment: een pop-up schuift zacht omhoog, de gouden lijnen in de kop tekenen zich uit en het ✣ bloeit op.
@@ -1246,7 +1202,6 @@ html{scrollbar-color:rgba(138,90,30,.55) transparent}
 
 /* Bouw 95 — dagvenster in de vaste stijl: vasten, feesten, heilige en lezingen als losse kaarten (Bouw 92), koppen met een gouden lijn */
 .dag-blok{padding:16px 16px}
-.dag-lezing{min-height:56px;padding:8px 12px 8px 16px;font:inherit;cursor:pointer}
 .dag-kop{display:flex;flex:1;align-items:center;gap:8px}
 #top#top#top#top .dag-kop{color:var(--ot-ink)!important}
 .dag-kop:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ot-rand),transparent)}
@@ -1334,17 +1289,6 @@ details[open]::details-content{height:auto}
 /* Bouw 109 — Feesten, De grote feesten (tot 1024px) en Vasten, Deze week (mobiel): elk feest een duidelijke knop in de kaartstijl van de andere rijen (Bouw 92)
    in plaats van een lijst met alleen scheidingslijnen. Datum links, titel, vast/beweeglijk, pijl. */
 /* alleen op de breedtes waar de lijst hoort te staan (Feesten tot 1024px, Vasten tot 768px); daarboven de tegels */
-#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr{position:relative;min-height:60px;padding:8px 12px 8px 8px;border:1px solid var(--ot-rand);border-radius:4px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--ot-ivory) 25%,var(--color-paper)),color-mix(in srgb,var(--ot-ivory) 80%,var(--color-paper)));
-  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--ot-ivory) 45%,var(--color-paper)),inset 0 0 0 5px color-mix(in srgb,var(--ot-gold) 32%,transparent),0 8px 18px color-mix(in srgb,var(--ot-bark) 7%,transparent);
-  transition:border-color .18s,box-shadow .18s}
-#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr:is(:hover,:focus-visible,:active){border-color:var(--color-gold-deep);outline:none;
-  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--ot-ivory) 45%,var(--color-paper)),inset 0 0 0 5px color-mix(in srgb,var(--ot-gold) 50%,transparent),0 14px 26px color-mix(in srgb,var(--ot-bark) 13%,transparent)}
-#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr:before,#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr:after{content:"";position:absolute;width:12px;height:12px;background:var(--hoeksier) no-repeat center/contain;opacity:.8;pointer-events:none}
-#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr:before{left:3px;top:3px}
-#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr:after{right:3px;bottom:3px;transform:rotate(180deg)}
-#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr-links{padding-right:8px;border-right:1px solid var(--ot-rand)}
-#top#top#top#top :is(.feest-rijen,.week-rijen) .mlr-pijl{color:var(--color-gold-deep)}
 
 /* Bouw 110 — Vasten, vragen onder "Het vasten is een school": dezelfde kaartstijl als de andere knoppen (Bouw 92), compacter */
 #top#top#top#top .vasten-faq{position:relative;border:1px solid var(--ot-rand);border-radius:4px;
@@ -1440,7 +1384,6 @@ details[open]::details-content{height:auto}
    c. Heiligen naar categorie: titels alleen op de woordgrens afbreken (zachte afbreekstreep in Heiligen.tsx), niet midden in het woord. */
 @media(min-width:1024px) and (pointer:coarse){
   #top#top main :is(button,select,summary,.btn-pill,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:48px!important}
-  #top#top main .v17-year-arrow{flex:0 0 44px!important;min-width:44px!important}
 }
 
 /* Bouw 119 — testrapport P3
@@ -1565,10 +1508,6 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
 /* lange venstertitels (twee regels) lopen onder het kruis door in plaats van eroverheen; iets kleinere titel in vensters */
 /* Bouw 143 — Ademcyclus, gebedssnoer: de witte pillen (33/50/100, Eén terug, Opnieuw) in de gedrukte perkamentstijl */
 #top#top#top#top#top#top :is(.snoer-acties button,.snoer-keuze){background:var(--knop-vlak)!important;border:2px solid transparent!important;border-image:url(/images/ui/knop-rand.png) 60 / 15px stretch!important;border-radius:0!important;box-shadow:0 3px 8px rgba(80,45,15,.1)!important;color:var(--color-ink)!important}
-#top#top#top#top#top#top .snoer-acties button{font-family:var(--font-titel)!important;font-weight:500!important;letter-spacing:.06em}
-
-#top#top#top#top#top#top .snoer-keuze button{border-radius:0!important;background:transparent!important;color:var(--color-ink)!important;font-family:var(--font-titel)!important}
-#top#top#top#top#top#top .snoer-keuze button[aria-pressed="true"]{background:color-mix(in srgb,var(--color-gold) 45%,transparent)!important;font-weight:600!important}
 /* Bouw 144 — overige knoppen op alle pagina's in de gedrukte perkamentstijl: kalenderpijlen en -keuzes, "Vandaag",
    maand-, dag- en categorieknoppen van Heiligen en Feesten, de tekstknoppen bij Heiligen en Oud/Nieuw op Vandaag (mobiel).
    Geselecteerd = een goudwas over het perkament (geen donkere vulling meer). */
@@ -1824,7 +1763,6 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 #top#top#top#top .exact-popup-prose + .synax-tekening{margin-top:24px}
 @media(max-width:640px){#top#top#top#top .synax-blok{padding:12px 16px 16px}#top#top#top#top#top .synax-blok button,#top#top#top#top#top .synax-bladeren button{font-size:16px!important}}
 /* Vasten: de weekdagen tonen weer een symbool, nu de aangeleverde medaillons (geen eigen cirkel eromheen) */
-#top#top#top#top#top .mlr .mlr-icoon{display:flex!important;background:none!important;border:0!important;box-shadow:none!important}
 /* Vasten: de vier grote vasten op mobiel gecentreerd, titel op één regel, sierlijn eronder */
 #top#top#top#top .is-niet img{filter:saturate(.75)}
 /* leesvensters op het web: ongeveer 900 px breed (zoals de referentie), sierbalk niet breder dan 640 px */
@@ -1993,33 +1931,10 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 /* waar zijn we nu */
 /* de grote bewegingen */
 /* de twee cycli */
-#top#top#top#top#top#top#top#top .jr-link{margin-top:4px;font-family:var(--font-titel);font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ot-titel)}
 
 /* Bouw 174 — Jaar: de zes tijden van het kerkelijk jaar in het kader van de grote bewegingen (ronde medaillons, naam,
    beweeglijk, korte tekst). Vasten: "De vier grote vasten" in hetzelfde kader (dubbele lijn, kolommen met beeld). */
 /* Vasten: het kader van de vier grote vasten */
-#top#top#top#top#top#top#top#top .vs-kader{padding:16px 16px 12px}
-#top#top#top#top#top#top#top#top .vs-vasten{margin:16px 0 0}
-#top#top#top#top#top#top#top#top .vs-vast{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-items:start;padding:12px 4px;cursor:pointer}
-#top#top#top#top#top#top#top#top .vs-vast+.vs-vast{border-top:1px solid rgba(154,106,31,.3)}
-#top#top#top#top#top#top#top#top .vs-vast img{grid-row:1/5;width:96px;height:auto}
-#top#top#top#top#top#top#top#top .vs-vast>:not(img){grid-column:2}
-#top#top#top#top#top#top#top#top .vs-vast-naam{margin:0;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.2;color:var(--ot-titel)!important}
-#top#top#top#top#top#top#top#top .vs-vast-data{margin:4px 0 0;font-family:var(--font-display);font-size:15px;line-height:1.3;color:var(--color-gold-deep)!important}
-#top#top#top#top#top#top#top#top .vs-vast-tekst{margin:8px 0 0;font-family:var(--font-display);font-size:16px;line-height:1.45;color:var(--ot-tekst)!important}
-#top#top#top#top#top#top#top#top .vs-vast .jr-link{justify-self:start;display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
-@media(hover:hover){#top#top#top#top#top#top#top#top .vs-vast:hover{background:rgba(122,31,26,.045)}}
-#top#top#top#top#top#top#top#top .vs-vast:focus-visible{outline:2px solid var(--color-gold-deep);outline-offset:-2px}
-@media(min-width:900px){
-  #top#top#top#top#top#top#top#top .vs-kader{padding:24px 24px 16px}
-  #top#top#top#top#top#top#top#top .vs-vasten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
-  #top#top#top#top#top#top#top#top .vs-vast{display:flex;flex-direction:column;align-items:center;padding:4px 16px 8px;text-align:center}
-  #top#top#top#top#top#top#top#top .vs-vast+.vs-vast{border-top:0;border-left:1px solid rgba(154,106,31,.4)}
-  #top#top#top#top#top#top#top#top .vs-vast img{width:100%;max-width:240px}
-  #top#top#top#top#top#top#top#top .vs-vast-naam{margin-top:8px;font-size:24px;font-weight:600}
-  #top#top#top#top#top#top#top#top .vs-vast .jr-link{justify-self:auto;margin-top:auto}
-}
-#top#top#top#top#top#top#top#top .vlak.jr-vak.vs-kader{border:1px solid rgba(154,106,31,.55)!important;background:rgba(251,246,233,.3)!important;box-shadow:inset 0 0 0 4px rgba(242,230,201,.6),inset 0 0 0 5px rgba(154,106,31,.28)!important}
 /* Jaar: de zes tijden zonder medaillon, als registerregels (mobiel) en kolommen (web) */
 /* Jaar: geen sierlijn in de opening */
 #top#top#top#top#top#top#top#top .exact-content>section#jaar .opening-sierlijn{display:none!important}
@@ -2136,26 +2051,10 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 #top#top#top#top#top#top#top#top .ad-tempo button{min-height:40px;min-width:88px;padding:0 16px;border:1px solid rgba(154,106,31,.6);border-radius:0;background:rgba(251,246,233,.5);font-family:var(--font-display);font-size:16px;color:var(--ot-chocolade);cursor:pointer}
 #top#top#top#top#top#top#top#top .ad-tempo button[aria-pressed=true]{border-color:#5a1716;background:#5a1716;color:var(--ot-ivoor)}
 /* het gebedssnoer */
-#top#top#top#top#top#top#top#top .snoer.ad-paneel{max-width:none}
-#top#top#top#top#top#top#top#top .snoer-beeld{position:relative;display:block;width:min(240px,64%);margin:16px auto 0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-#top#top#top#top#top#top#top#top .snoer-beeld img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
-#top#top#top#top#top#top#top#top .snoer-beeld:active img{transform:scale(.992)}
-#top#top#top#top#top#top#top#top .snoer-beeld:focus-visible{outline:2px solid var(--color-gold-deep);outline-offset:6px}
-#top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling{position:absolute;inset:auto;left:50%;top:37.2%;display:flex;width:52%;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%);pointer-events:none}
-#top#top#top#top#top#top#top#top .snoer-boog{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-#top#top#top#top#top#top#top#top .snoer-boog circle{fill:none;stroke:rgba(154,106,31,.22);stroke-width:1.2}
-#top#top#top#top#top#top#top#top .snoer-boog .is-voortgang{stroke:var(--ot-antiekgoud);stroke-width:2;stroke-linecap:round;transition:stroke-dashoffset .35s var(--ease)}
-#top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling b{position:relative;font-size:clamp(40px,5vw,60px);color:var(--ot-chocolade)}
-#top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling small{position:relative;font-family:var(--font-titel);font-size:15px;font-weight:600;letter-spacing:.16em;color:var(--ot-tekst)}
-#top#top#top#top#top#top#top#top .snoer-beeld .snoer-telling em{position:relative;margin-top:4px;font-size:14px;color:var(--ot-titel)}
-#top#top#top#top#top#top#top#top .snoer .snoer-bediening{flex-direction:column;gap:8px;margin-top:16px}
-#top#top#top#top#top#top#top#top .snoer-uitleg{margin:12px 0 0;font-family:var(--font-display);font-size:15px;line-height:1.4;color:var(--ot-tekst)}
-@media(prefers-reduced-motion:reduce){#top#top#top#top#top#top#top#top .snoer-boog .is-voortgang{transition:none}#top#top#top#top#top#top#top#top .snoer-beeld:active img{transform:none}}
 @media(min-width:900px){
   #top#top#top#top#top#top#top#top .ad-paneel{padding:24px 24px 24px}
   #top#top#top#top#top#top#top#top .ad-icoon{width:210px;margin:40px auto 32px}
   #top#top#top#top#top#top#top#top .ad-ring-1{inset:-14px}#top#top#top#top#top#top#top#top .ad-ring-2{inset:-28px}#top#top#top#top#top#top#top#top .ad-ring-3{inset:-42px}
-  #top#top#top#top#top#top#top#top .snoer-beeld{width:min(290px,70%)}
 }
 /* verdieping: op het web vier kolommen, op mobiel uitklapbare regels */
 #top#top#top#top#top#top#top#top .ad-verdieping{max-width:1240px;margin:24px auto 0;border-top:1px solid rgba(154,106,31,.45)}
@@ -2178,10 +2077,8 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
   #top#top#top#top#top#top#top#top .ad-onderdeel-inhoud p{font-size:16px}
 }
 /* Adem: beide vakken dezelfde ondergrond; op het web een iets groter icoon en snoer zodat de vakken gevuld zijn */
-#top#top#top#top#top#top#top#top#top .snoer.ad-paneel.jr-vak{background:rgba(251,246,233,.3)!important;box-shadow:inset 0 0 0 4px rgba(242,230,201,.6),inset 0 0 0 5px rgba(154,106,31,.28)!important}
 @media(min-width:900px){
   #top#top#top#top#top#top#top#top#top .ad-icoon{width:240px;margin:48px auto 40px}
-  #top#top#top#top#top#top#top#top#top .snoer-beeld{width:min(320px,72%)}
 }
 @media(min-width:900px){#top#top#top#top#top#top#top#top#top .ad-paneel{justify-content:center}#top#top#top#top#top#top#top#top#top .ad-paneel>:last-child{margin-bottom:auto}}
 /* Adem: hoekornamenten in de twee vakken */
@@ -2190,17 +2087,8 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 /* Bouw 182 — het gebedssnoer tastbaar (Gebedssnoer.tsx): het beeld draait een fractie om het midden van de ring bij elke
    knoop (Web Animations, 340 ms); een kleine goudbruine markering bij de huidige knoop; het getal wisselt rustig; bij een
    volle ronde licht het snoer één keer zacht op. Het beeld zelf blijft onveranderd. */
-#top#top#top#top#top#top#top#top .snoer-getal{position:relative;display:grid;place-items:center}
-#top#top#top#top#top#top#top#top .snoer-getal b{grid-area:1/1}
-#top#top#top#top#top#top#top#top .snoer-getal .is-oud{animation:snoer-getal-uit .26s var(--ease) forwards}
-#top#top#top#top#top#top#top#top .snoer-getal .is-nieuw{animation:snoer-getal-in .28s var(--ease) both}
 @keyframes snoer-getal-uit{to{opacity:0;transform:translateY(-10px)}}
 @keyframes snoer-getal-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#top#top#top#top#top#top#top#top .snoer-beeld{touch-action:pan-y}
-@media(prefers-reduced-motion:reduce){
-  #top#top#top#top#top#top#top#top .snoer-getal .is-oud{display:none}
-  #top#top#top#top#top#top#top#top .snoer-getal .is-nieuw{animation:none}
-}
 
 /* Bouw 185 — Vandaag mobiel volgens het aangeleverde ontwerp: de dienst van nu met bordeaux titel, een bordeaux "Nu"-label
    met gouden rand en kleine sierpuntjes, en een gouden lijn om de regel. */
@@ -2210,10 +2098,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 
 /* Bouw 186 — gebedssnoer met de lichttechniek van "Interactive prayer rope.html" (Gebedssnoer.tsx): één SVG met het beeld
    drie keer; de gloed volgt de omtrek van het touw. Nieuwe knopen komen rustig op. */
-#top#top#top#top#top#top#top#top .snoer-svg{display:block;width:100%;height:auto;overflow:visible}
-#top#top#top#top#top#top#top#top .snoer-masker circle{animation:snoer-licht-in .35s var(--ease) both}
 @keyframes snoer-licht-in{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){#top#top#top#top#top#top#top#top .snoer-masker circle{animation:none}}
 
 /* Bouw 188 — Adem: "Adem mee" en het gekozen tempo in de stijl van "vandaag" in de kalender (licht vlak, bordeaux en gouden binnenlijn, ruitje) */
 #top#top#top#top#top#top#top#top#top :is(.ad-start,.ad-tempo button[aria-pressed=true]){border:0;background:rgba(251,246,233,.45);box-shadow:inset 0 0 0 2px var(--ot-titel),inset 0 0 0 4px rgba(218,175,55,.7);color:var(--ot-chocolade)}
@@ -2222,11 +2107,7 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 #top#top#top#top#top#top#top#top#top .ad-tempo button[aria-pressed=true]::before{content:"◆";font-size:9px;color:var(--ot-titel)}
 
 /* Bouw 189 — Gebedssnoer: knoppen als in de ademcyclus (Bouw 188). Acties = "Adem mee"; 33/50/100 = de tempoknoppen. */
-#top#top#top#top#top#top#top#top#top#top .snoer-keuze{display:flex!important;gap:8px;padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important}
-#top#top#top#top#top#top#top#top#top#top .snoer-keuze button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:64px;padding:0 16px;border:1px solid rgba(154,106,31,.6)!important;background:rgba(251,246,233,.5)!important;font-family:var(--font-display)!important;font-size:16px;font-weight:400!important;color:var(--ot-chocolade)!important}
 #top#top#top#top#top#top#top#top#top#top :is(.snoer-acties button,.snoer-keuze button[aria-pressed=true]){border:0!important;border-image:none!important;border-radius:0!important;background:rgba(251,246,233,.45)!important;box-shadow:inset 0 0 0 2px var(--ot-titel),inset 0 0 0 4px rgba(218,175,55,.7)!important;color:var(--ot-chocolade)!important}
-#top#top#top#top#top#top#top#top#top#top .snoer-keuze button[aria-pressed=true]::before{content:"◆";font-size:9px;color:var(--ot-titel)}
-#top#top#top#top#top#top#top#top#top#top .snoer-acties button{padding:0 16px;text-transform:uppercase;letter-spacing:.12em!important;font-size:14px;font-weight:600!important}
 
 /* Bouw 190 — audit H1–H4.
    H1 Vandaag (web): de twee hoofdkaarten als flexrij, zodat de tekst de volle breedte krijgt (op tablet kwam die in de smalle icoonkolom). */

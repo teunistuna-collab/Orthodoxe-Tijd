@@ -45,13 +45,8 @@
 .hm-tekst span { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 .hm-tekst small { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
 .hm-pijl { flex: none; width: 22px; height: 22px; color: #4a3220; }
-.hm-ll .hm-beeld { background: #e9d3a8; }
-.hm-ll .hm-beeld img { object-position: 52% 50%; }
-.hm-ll .hm-tekst b { font-size: 23px; }
 #top#top#top#top#top#top#top#top :is(.hm-kaart, .hm-vandaag):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 /* Heiligen van de dag: alleen de naam */
-#top#top#top#top#top#top#top#top .hm-kaart.hm-naam { min-height: 56px; padding: 0 12px 0 16px; }
-.hm-naam .hm-tekst { padding: 8px 0; }
 
 /* ---------- Kritiek 29-10-2026: lange lijsten, zoeken, leesvenster en afwerking (alleen mobiel) ---------- */
 /* Lijsten (maand, Lage Landen, categorie, zoeken): rijen in de kaartstijl van het overzicht, met ademruimte */
@@ -90,9 +85,6 @@
 #top#top#top#top#top#top#top#top section.vg.hm { overflow: clip; }
 
 /* Heiligen van de dag (mock-up 15): beeld of kruiskader, naam, onderscheidende regel en herdenking */
-#top#top#top#top#top#top#top#top .hm-kaart.hm-dagkaart { min-height: 104px; }
-.hm-dagkaart .hm-onder { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hm-kader .hm-kruis { width: 100%; height: auto; max-width: 46px; }
 
 /* Onze heiligen (OnzeHeiligen.tsx): het blok bovenaan, toevoegen en bewerken; rijen, velden en knoppen in de stijl van
    de rest van Heiligen (perkament, goudbruine lijnen) */
@@ -105,10 +97,6 @@
 .oh-open span { font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
 #top#top#top#top#top#top#top#top#top .oh-bewerk { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-family: var(--font-lees); font-size: 15px; color: #6b4512 !important; text-decoration: underline; text-underline-offset: 3px; }
 .oh-leeg { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gedempt); }
-.oh-laag { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; }
-.oh-papier { padding: 8px 16px 32px; text-align: left; }
-#top#top#top#top#top#top#top#top#top .oh-titel { margin: 8px 0 4px; font-family: var(--font-lees) !important; font-size: 28px; font-weight: 400 !important; letter-spacing: normal; text-align: center; text-transform: none; color: var(--inkt); }
-.oh-titel:focus { outline: none; }
 .oh-uitleg { margin: 0 0 12px; font-family: var(--font-lees); font-size: 16px; text-align: center; color: #5d4630; }
 .oh-form { display: grid; gap: 16px; margin-top: 8px; }
 .oh-veld { display: grid; gap: 4px; font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
@@ -125,7 +113,6 @@
 /* Sectiekop gecentreerd, zonder onderregel (Heiligen van de dag, Onze heiligen) */
 .hm-kop.is-midden { justify-content: center; text-align: center; }
 .oh > .oh-leeg { text-align: center; }
-#top#top#top#top#top#top#top#top#top .oh .oh-toevoegen { display: flex; justify-content: center; margin-inline: auto; }
 /* Heiligen (9-12-2026): alle kopjes links met de fijne gouden lijn, zoals Ontdek en Meer ("Heiligen van de dag" en
    "Onze heiligen" stonden gecentreerd zonder lijn); de rij Heiligen der Lage Landen zonder eigen kopje; het maandenraster
    zonder pijltjes, met de naam in het midden zoals de categorieknoppen. */
@@ -136,7 +123,6 @@
 #top#top#top#top#top#top#top#top #heiligen .hm-ll-lijst { margin-top: 24px; }
 /* Onze heiligen bovenaan de Heiligen-pagina: lege lijst als één korte, gecentreerde regel boven "+ Heilige toevoegen" (10-12-2026) */
 #heiligen .oh > .oh-leeg { margin-bottom: 0; text-align: center; }
-#top#top#top#top#top#top#top#top#top#top #heiligen .oh .oh-toevoegen { justify-content: flex-start; margin-inline: 0; padding-left: 4px; }
 
 /* Beweging (10-12-2026). Bladeren door de dagen (Heiligen en Feesten), met de knoppen of door te vegen (lib/bladeren.ts):
    de lijst van de nieuwe dag schuift 24px in vanuit de richting van de stap, zoals Week en Pascha; bij minder beweging
