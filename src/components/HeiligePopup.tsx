@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import Modal from './Modal';
 import { useApp } from '../lib/context';
 import { useMobiel } from '../lib/desktop';
-import { civilVanKerkdatum, formatDag, formatKort, formatMd } from '../lib/kalender';
+import { addDays, formatDag, formatKort, formatMd, kerkDatum, mdKey, parseYmd, volgendeKerkdatum, ymd } from '../lib/kalender';
 import { lageLandenTekst } from '../lib/heiligenIconen';
-import type { Resultaat } from '../lib/heiligenPopup';
+import { vermeldingenVanDag, type Resultaat } from '../lib/heiligenPopup';
 import { useHeiligenjaarTekeningen, useHeiligenjaarTekst, type Tekening } from '../lib/heiligenjaarTekst';
 import { ToevoegenInLeesvenster } from './OnzeHeiligen';
 
@@ -22,12 +22,6 @@ function TekeningBeeld({ t, eerste }: { t: Tekening; eerste?: boolean }) {
       <img src={t.src} alt={t.alt} decoding="async" loading={eerste ? 'eager' : 'lazy'} />
     </figure>
   );
-}
-
-function sorteerMd(a: string, b: string) {
-  const [am, ad] = a.split('-').map(Number);
-  const [bm, bd] = b.split('-').map(Number);
-  return am - bm || ad - bd;
 }
 
 function label(h: Resultaat) {
@@ -49,8 +43,10 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
     setActief(heilige);
   }
 
+  // De burgerlijke dag: die van de pagina waar hij geopend is, anders (Heiligen, Zoeken) de eerstvolgende keer
+  const civil = useMemo(() => (!actief ? vandaag : actief.ymd ? parseYmd(actief.ymd) : volgendeKerkdatum(actief.md, vandaag, mode)), [actief, vandaag, mode]);
   // Alle vermeldingen van de dag van de actieve heilige (zelfde volgorde als de bron; Lage Landen erachter).
-  const dag = useMemo(() => (actief && heiligen ? (heiligen.HEILIGEN[actief.md] ?? []).map((h) => ({ ...h, md: actief.md, bron: h.nl ? 'nl' : 'hj' }) as Resultaat) : []), [actief, heiligen]);
+  const dag = useMemo(() => (actief && heiligen ? vermeldingenVanDag(actief.md, heiligen.HEILIGEN, ymd(civil)) : []), [actief, heiligen, civil]);
   const vandeDag = dag.filter((h) => h.type !== 'feast');
   const feesten = dag.filter((h) => h.type === 'feast' && h.id !== actief?.id);
   const plek = actief ? vandeDag.findIndex((h) => h.id === actief.id) : -1;
@@ -58,14 +54,12 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
   const volgendeH = plek >= 0 && plek < vandeDag.length - 1 ? vandeDag[plek + 1] : null;
 
   // Vorige/volgende kerkelijke dag: de eerste heilige van die dag.
-  const dagen = useMemo(() => (heiligen ? Object.keys(heiligen.HEILIGEN).sort(sorteerMd) : []), [heiligen]);
   const naarDag = (stap: number) => {
     if (!actief || !heiligen) return;
-    const i = dagen.indexOf(actief.md);
-    const md = dagen[(i + stap + dagen.length) % dagen.length];
-    const lijst = heiligen.HEILIGEN[md] ?? [];
+    const d = addDays(civil, stap);
+    const lijst = vermeldingenVanDag(mdKey(kerkDatum(d, mode)), heiligen.HEILIGEN, ymd(d));
     const h = lijst.find((x) => x.type === 'saint') ?? lijst[0];
-    if (h) setActief({ ...h, md, bron: h.nl ? 'nl' : 'hj' });
+    if (h) setActief(h);
   };
 
   const hjId = actief ? (actief.nl ? actief.heiligenjaar : actief.id) : undefined;
@@ -82,7 +76,7 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
       lezen
       kopNav
       // Mobiel: in de bovenbalk de gewone datum (zoals op de pagina's), de kerkelijke datum bij de oude kalender in het label
-      kopDatum={mobiel ? formatDag(civilVanKerkdatum(actief.md, vandaag.getUTCFullYear(), mode)) : mode === 'oud' ? `Jul. ${formatMd(actief.md)} · Greg. ${formatKort(civilVanKerkdatum(actief.md, vandaag.getUTCFullYear(), mode))}` : formatMd(actief.md)}
+      kopDatum={mobiel ? formatDag(civil) : mode === 'oud' ? `Jul. ${formatMd(actief.md)} · Greg. ${formatKort(civil)}` : formatMd(actief.md)}
       onVorige={() => naarDag(-1)}
       onVolgende={() => naarDag(1)}
       vorigeLabel="Vorige dag"

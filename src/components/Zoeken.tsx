@@ -2,7 +2,7 @@ import { hashNu } from '../lib/adres';
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
-import type { Resultaat } from '../lib/heiligenPopup';
+import { metZondagdatum, type Resultaat } from '../lib/heiligenPopup';
 import HeiligePopup from './HeiligePopup';
 import { FEEST_HEILIGENJAAR } from '../lib/feestHeiligenjaar';
 import { laadVermelding } from '../lib/heiligenjaarTekst';
@@ -69,7 +69,7 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
     };
   }, [open, onClose]);
 
-  const index = useMemo(() => (open ? bouwIndex(heiligen?.ALLE_HEILIGEN ?? []) : null), [open, heiligen]);
+  const index = useMemo(() => (open ? bouwIndex(metZondagdatum(heiligen?.ALLE_HEILIGEN ?? [], vandaag, mode)) : null), [open, heiligen, vandaag, mode]);
   // Uitgesteld, zodat het typen op een langzame telefoon niet hapert; Enter wacht op de resultaten bij de invoer (zie onKeyDown)
   const gezocht = useDeferredValue(invoer);
   const groepen = useMemo(() => (index ? zoek(gezocht, index, vandaag, mode) : []), [index, gezocht, vandaag, mode]);

@@ -8,7 +8,7 @@ import { useApp } from '../lib/context';
 import { naamVan, serviceConfig, slugVan, type ServiceMapping } from '../lib/etmaal';
 import { GEBEDEN } from '../lib/gebeden';
 import { AANBIDDING, DIENSTEN, SLOTGEBED, bidPad, zonderAmen, laadDienst, uurVan, type DienstBestand, type DienstSleutel, type DienstVorm, gebedTitel, heelUurLabel, isAvonduur, isZonOfFeestdag, kortVan, laadUurBestand, onderdelenVan, opnamesVan, stapIndex, type KortStap, type Onderdeel, type UurBestand, metPsalmenSlot, psalmSlotStap } from '../lib/gebedsweg';
-import { heiligeTitel, zelfdeGedachtenis } from '../lib/heiligenPopup';
+import { heiligeTitel, heiligenVanDag, zelfdeGedachtenis } from '../lib/heiligenPopup';
 import { useGebedstijden, useLiturgischeDatum } from '../lib/gebedstijden';
 import { useGekozenVorm } from '../lib/jezusgebed';
 import { dagInfo, formatDag, hoofdletter } from '../lib/kalender';
@@ -118,7 +118,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
   const slug = slugVan(d);
   // Zelfde afleiding als de kaart "Feesten & heiligen" op Vandaag
   const hoofdFeest = dag.feesten[0];
-  const lijst = heiligen?.HEILIGEN[dag.kerkKey]?.filter((h) => h.type === 'saint') ?? [];
+  const lijst = heiligenVanDag(dag.kerkKey, heiligen?.HEILIGEN, dag.ymd).filter((h) => h.type === 'saint');
   const heilige = lijst.find((h) => !(hoofdFeest && zelfdeGedachtenis(h.naam, hoofdFeest.naam)));
   const meer = lijst.length - 1;
   const gedachtenis = hoofdFeest

@@ -10,7 +10,7 @@ import { addDays, kerkRegel, dagInfo, formatDag, hoofdletter, parseYmd, ymd } fr
 import { slugVan } from '../lib/etmaal';
 import { useDienstNu, useLiturgischeDatum } from '../lib/gebedstijden';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, type HtcLezingRef } from '../lib/htc';
-import { heiligeTitel, zelfdeGedachtenis, type Resultaat } from '../lib/heiligenPopup';
+import { heiligeTitel, heiligenVanDag, zelfdeGedachtenis, type Resultaat } from '../lib/heiligenPopup';
 import HeiligePopup from './HeiligePopup';
 import { vastenGroep } from '../lib/vasten';
 import { dagThema, feestIcoonVanDag, feestVoorDag } from '../lib/feestdagen';
@@ -69,7 +69,8 @@ export default function Vandaag() {
   const lezingen = rooster?.[kerkDag.ymd]?.filter(isPaascyclus);
   const hoofdFeest = kerkDag.feesten[0];
   // De eerste echte heilige van de dag (geen voorfeest, "Zaterdag vóór …" of icoon) die niet al het feest van de dag is.
-  const heilige = heiligen?.HEILIGEN[kerkDag.kerkKey]?.find((h) => h.type === 'saint' && !(hoofdFeest && zelfdeGedachtenis(h.naam, hoofdFeest.naam)));
+  const dagHeiligen = heiligenVanDag(kerkDag.kerkKey, heiligen?.HEILIGEN, kerkDag.ymd);
+  const heilige = dagHeiligen.find((h) => h.type === 'saint' && !(hoofdFeest && zelfdeGedachtenis(h.naam, hoofdFeest.naam)));
   // Feestdagen (lib/feestdagen.ts): tijdens Pascha en de Geboorte van Christus vervangt het feesticoon het Christusicoon
   // in de kop, met de begroeting en een feestlink eronder. Bij een dagwisseling of andere kalenderkeuze opnieuw bepaald.
   const feest = useMemo(() => feestVoorDag(vandaag, mode), [vandaag, mode]);
@@ -112,7 +113,7 @@ export default function Vandaag() {
   // De kerkelijke datum met hetzelfde label als op Kalender (lib/kalender.ts kerkRegel)
   const kerkDatumTekst = kerkRegel(dag.civil, mode);
   const heiligenRegel = heilige ? heiligeTitel(heilige.naam) : heiligen ? 'Bekijk de heiligen van vandaag' : 'Heiligen worden geladen…';
-  const aantalHeiligen = heiligen?.HEILIGEN[kerkDag.kerkKey]?.filter((h) => h.type === 'saint').length ?? 0;
+  const aantalHeiligen = dagHeiligen.filter((h) => h.type === 'saint').length;
   const feestLabel = hoofdFeest && (hoofdFeest.groot || hoofdFeest.soort === 'pascha' || (hoofdFeest.rang ?? 0) >= 4) ? 'Feest van vandaag' : 'Gedachtenis van vandaag';
   const groep = vastenGroep(dag.vasten.niveau);
   const betekenis = useMemo(() => actieveCyclus(dag.civil, mode) !== null, [dag, mode]);

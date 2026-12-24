@@ -6,7 +6,7 @@ import { useApp } from '../lib/context';
 import { addDays, formatLangDitJaar, kerkRegel, civilVanKerkdatum, daysBetween, formatDag, formatMd, hoofdletter, kerkDatum, MAANDEN, parseYmd, ymd } from '../lib/kalender';
 import NaarBoven from './NaarBoven';
 import HeiligePopup from './HeiligePopup';
-import { heiligeTitel, omschrijving, tekstVoorIndeling, zoekHeiligen, type Resultaat } from '../lib/heiligenPopup';
+import { heiligeTitel, metZondagdatum, omschrijving, tekstVoorIndeling, zoekHeiligen, type Resultaat } from '../lib/heiligenPopup';
 import { heiligeIcoon } from '../lib/heiligenIconen';
 import { CATEGORIEEN, categorieenVan } from '../lib/heiligenSoort';
 import { usePaginaOpen } from '../lib/paginaOpen';
@@ -49,7 +49,7 @@ export default function Heiligen() {
   const [zoek, setZoek] = useState('');
   const [geselecteerde, setGeselecteerde] = useState<Resultaat | null>(null);
   // Alleen heiligen; feesten en andere gedachtenissen horen bij de dag (Kalender, Vandaag).
-  const alle = useMemo<Resultaat[]>(() => (heiligen?.ALLE_HEILIGEN ?? []).filter((h) => h.type === 'saint').map((h) => ({ ...h, bron: h.nl ? 'nl' : 'hj' })), [heiligen]);
+  const alle = useMemo<Resultaat[]>(() => metZondagdatum(heiligen?.ALLE_HEILIGEN ?? [], vandaag, mode).filter((h) => h.type === 'saint').map((h) => ({ ...h, bron: h.nl ? 'nl' : 'hj' })), [heiligen, vandaag, mode]);
 
   // Alleen januari t/m december; een ander getal (een oude of verkeerde link) toont gewoon het overzicht.
   const maandNr = /^\d+$/.test(onderdeel) ? Number(onderdeel) : 0;

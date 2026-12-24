@@ -33,7 +33,7 @@ const lees = (pad: string, kop: string, info: Record<string, PopupInhoud>) => Ob
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const kerkdatum = (md: string) => `${md.split('-')[1]} ${MAANDEN[Number(md.split('-')[0]) - 1]}`;
 const heiligen = ALLE_HEILIGEN.filter((h) => h.type === 'saint');
-const heiligeRegel = (h: (typeof heiligen)[number]) => `${kerkdatum(h.md)}: ${h.naam}`;
+const heiligeRegel = (h: (typeof heiligen)[number]) => `${h.zondagTussen ? `zondag tussen ${h.zondagTussen.map(kerkdatum).join(' en ')}` : kerkdatum(h.md)}: ${h.naam}`;
 
 type Onderdeel = { titel?: string; tekst?: string | null; psalm?: number; hexapsalm?: number };
 const uurTekst = (slug: string) =>

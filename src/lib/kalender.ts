@@ -91,6 +91,14 @@ export function civilVanKerkdatum(md: string, jaar: number, mode: Mode): Date {
   return mode === 'oud' ? juliaansNaarCivil(jaar, m, d) : utc(jaar, m, d);
 }
 
+/** De eerstvolgende burgerlijke dag (vanaf vandaag) van een vaste kerkelijke datum ("11-07"). */
+export function volgendeKerkdatum(md: string, vandaag: Date, mode: Mode): Date {
+  // Oude kalender: 19 t/m 31 december vallen in januari van het volgende burgerlijke jaar, dus begin een jaar eerder
+  const j = vandaag.getUTCFullYear();
+  const keren = [j - 1, j, j + 1].map((jaar) => civilVanKerkdatum(md, jaar, mode));
+  return keren.find((d) => d.getTime() >= vandaag.getTime()) ?? keren[2];
+}
+
 /** Orthodox Pascha (Meeus' Juliaanse algoritme), teruggegeven als burgerlijke (Gregoriaanse) datum, voor elke eeuw. */
 export function orthodoxPascha(jaar: number): Date {
   const a = jaar % 4;

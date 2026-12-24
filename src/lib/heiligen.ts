@@ -29,12 +29,24 @@ export interface Heilige {
   heiligenjaar?: string;
   /** Twijfelgeval uit de import (zie source/heiligenjaar/IMPORTRAPPORT.md). */
   needsReview?: boolean;
+  /** Geen vaste dag: de zondag tussen deze twee kerkelijke dagen (tonen via vermeldingenVanDag in lib/heiligenPopup.ts). */
+  zondagTussen?: [string, string];
   /** Oude naam van het veld voor de Lage Landen-koppeling met iconen en teksten (lib/heiligenIconen.ts). */
   ruwNaam?: string;
 }
 
 type JaarVermelding = { id: string; title: string; names?: string[]; opening?: string; type: Soort; needsReview?: boolean };
 const DAGEN = (JAAR as { importVersion: number; days: Record<string, JaarVermelding[]> }).days;
+
+// Het Heiligenjaar zet deze zondagen in het bestand van de eerste dag waarop ze kunnen vallen; ze horen op de zondag in die
+// periode (24-12-2026). De periodes staan zo in de brontekst; de naam alleen waar de bron geen duidelijke titel heeft.
+const ZONDAGEN: Record<string, { tussen: [string, string]; naam?: string }> = {
+  'hj-0713-1': { tussen: ['7-13', '7-19'], naam: 'Vaders van de eerste zes oecumenische concilies' },
+  'hj-1011-1': { tussen: ['10-11', '10-17'], naam: 'Vaders van het zevende oecumenische concilie' },
+  'hj-1211-1': { tussen: ['12-11', '12-17'], naam: 'Zondag van de voorvaders' },
+  'hj-1218-1': { tussen: ['12-18', '12-24'], naam: 'Zondag voor Kerst, zondag van de vaders' },
+  'hj-1226-2': { tussen: ['12-26', '12-31'] },
+};
 
 // Heiligenjaar-vermeldingen die al als Heilige van de Lage Landen in de lijst staan (zelfde persoon): niet dubbel tonen.
 const ALS_LAGE_LANDEN = new Set(LAGE_LANDEN.flatMap((h) => (h.heiligenjaar ? [h.heiligenjaar] : [])));
@@ -46,7 +58,7 @@ export const HEILIGEN: Record<string, Heilige[]> = {};
 for (const [md, lijst] of Object.entries(DAGEN)) {
   HEILIGEN[md] = lijst
     .filter((v) => !ALS_LAGE_LANDEN.has(v.id))
-    .map((v) => ({ id: v.id, naam: v.title, titel: '', kort: '', type: v.type, ...(v.names ? { namen: v.names } : {}), ...(v.opening ? { opening: v.opening } : {}), ...(v.needsReview ? { needsReview: true } : {}) }));
+    .map((v) => ({ id: v.id, naam: ZONDAGEN[v.id]?.naam ?? v.title, titel: '', kort: '', type: v.type, ...(ZONDAGEN[v.id] ? { zondagTussen: ZONDAGEN[v.id].tussen } : {}), ...(v.names ? { namen: v.names } : {}), ...(v.opening ? { opening: v.opening } : {}), ...(v.needsReview ? { needsReview: true } : {}) }));
 }
 for (const h of LAGE_LANDEN) {
   const gekoppeld = h.heiligenjaar ? DAGEN[h.md]?.find((v) => v.id === h.heiligenjaar) : undefined;

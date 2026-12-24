@@ -3,7 +3,7 @@ import { naamVan, serviceConfig, slugVan } from './etmaal';
 import { GEBEDEN, GEBEDEN_ZICHTBAAR, VRIJ, type Gebed } from './gebeden';
 import { BEWEEGLIJKE_FEESTEN, DERTIEN, OVERIGE_VASTE, type Feest } from './feesten';
 import type { HeiligeMetDatum } from './heiligen';
-import { addDays, civilVanKerkdatum, formatDag, formatLang, kerkDatum, MAANDEN, MAANDEN_KORT, orthodoxPascha, utc, ymd, type Mode } from './kalender';
+import { addDays, volgendeKerkdatum, formatDag, formatLang, kerkDatum, MAANDEN, MAANDEN_KORT, orthodoxPascha, utc, ymd, type Mode } from './kalender';
 import { vastenPeriodes, volgendeFeestDatum } from './overzicht';
 import { heiligeVelden, omschrijving, type Resultaat } from './heiligenPopup';
 import { PSALMEN, zoekPsalmen } from './psalmen';
@@ -174,13 +174,6 @@ export function leesDatum(invoer: string, vandaag: Date): { label: string; datum
  *  ("Kerkelijk 7 november · vrijdag 20 november 2026"); gregoriaans vallen ze samen en staat er één datum. */
 export function datumRegel(civil: Date, mode: Mode): string {
   return mode === 'oud' ? `Kerkelijk ${formatDag(kerkDatum(civil, mode))} · ${formatLang(civil)}` : formatLang(civil);
-}
-
-/** De eerstvolgende burgerlijke dag (vanaf vandaag) van een vaste kerkelijke datum ("11-07"). */
-export function volgendeKerkdatum(md: string, vandaag: Date, mode: Mode): Date {
-  const j = vandaag.getUTCFullYear();
-  const d = civilVanKerkdatum(md, j, mode);
-  return d.getTime() >= vandaag.getTime() ? d : civilVanKerkdatum(md, j + 1, mode);
 }
 
 /** Het adres van een pagina; "geboortevasten" is de lopende of eerstvolgende Geboortevasten op Vasten. */

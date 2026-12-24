@@ -6,7 +6,8 @@ import { LAGE_LANDEN } from '../src/lib/lageLanden';
 import { FEEST_HEILIGENJAAR } from '../src/lib/feestHeiligenjaar';
 import { DERTIEN, OVERIGE_VASTE } from '../src/lib/feesten';
 import { categorieenVan } from '../src/lib/heiligenSoort';
-import { feestenUitHeiligenjaar, heiligeTitel, heiligenVanDag } from '../src/lib/heiligenPopup';
+import { feestenUitHeiligenjaar, heiligeTitel, heiligenVanDag, metZondagdatum } from '../src/lib/heiligenPopup';
+import { addDays, kerkDatum, mdKey, utc, volgendeKerkdatum, ymd } from '../src/lib/kalender';
 
 // Alle 366 kerkelijke dagen, ook 29 februari.
 const DAGEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31].flatMap((n, m) => Array.from({ length: n }, (_, d) => `${m + 1}-${d + 1}`));
@@ -48,6 +49,29 @@ assert.equal(feestenUitHeiligenjaar('1-1', HEILIGEN, '2027-01-14')[0].naam, 'Bes
 // 29 februari: in een jaar zonder 29 februari op 28 februari (zo staat het in de bron).
 assert.ok(heiligenVanDag('2-28', HEILIGEN, '2027-03-13').some((h) => h.naam === 'Johannes Cassianus'), 'geen schrikkeljaar');
 assert.ok(!heiligenVanDag('2-28', HEILIGEN, '2028-03-12').some((h) => h.naam === 'Johannes Cassianus'), 'schrikkeljaar');
+
+// Vermeldingen op een zondag (24-12-2026): elk kerkelijk jaar precies één keer en op zondag, in beide kalenders; nooit op de
+// vaste brondatum. Alleen de zondag na Kerst valt op maandag 26 december als Kerst zelf op zondag valt.
+const ZONDAG_IDS = ['hj-0713-1', 'hj-1011-1', 'hj-1211-1', 'hj-1218-1', 'hj-1226-2'];
+const opDag = (d: Date, mode: 'oud' | 'nieuw') => heiligenVanDag(mdKey(kerkDatum(d, mode)), HEILIGEN, ymd(d));
+for (const mode of ['oud', 'nieuw'] as const) {
+  const keren: Record<string, string[]> = {};
+  for (let d = utc(2026, 3, 1); d < utc(2038, 3, 1); d = addDays(d, 1)) {
+    for (const h of opDag(d, mode)) {
+      if (!ZONDAG_IDS.includes(h.id)) continue;
+      assert.ok(d.getUTCDay() === 0 || (h.id === 'hj-1226-2' && d.getUTCDay() === 1 && h.md === '12-26'), `${h.id} op ${ymd(d)}`);
+      (keren[h.id] ??= []).push(ymd(d));
+    }
+  }
+  for (const id of ZONDAG_IDS) assert.equal(keren[id]?.length, 12, `${id} (${mode}): ${keren[id]}`);
+}
+assert.ok(!opDag(utc(2026, 12, 24), 'oud').some((h) => h.id === 'hj-1211-1'));
+assert.equal(opDag(utc(2026, 12, 27), 'oud')[0].naam, 'Zondag van de voorvaders');
+assert.equal(opDag(utc(2027, 1, 3), 'oud')[0].naam, 'Zondag voor Kerst, zondag van de vaders');
+assert.equal(metZondagdatum(ALLE_HEILIGEN, utc(2026, 12, 24), 'oud').find((h) => h.id === 'hj-1211-1')?.md, '12-14');
+assert.equal(ymd(volgendeKerkdatum('12-21', utc(2027, 1, 1), 'oud')), '2027-01-03');
+// Een nieuwe import met nog zo'n vermelding ("De zondag tussen …", "Zondag na …") moet in ZONDAGEN (lib/heiligen.ts)
+for (const h of ALLE_HEILIGEN) assert.ok(h.zondagTussen || !/^(op )?(de )?zondag (tussen|na|voor|die valt)/i.test(h.opening ?? ''), `${h.id} hoort op een zondag`);
 
 // Categorieën uit het begin van de brontekst.
 const cat = (id: string) => categorieenVan(`${ALLE_HEILIGEN.find((h) => h.id === id)?.opening ?? ''}`);

@@ -218,7 +218,7 @@ export default function Kalender() {
 
   const celLabel = (c: DagInfo) => {
     const feest = c.feesten[0];
-    const heilige = eersteHeilige(heiligen?.HEILIGEN[c.kerkKey]);
+    const heilige = eersteHeilige(dagHeiligen(c.kerkKey, heiligen?.HEILIGEN, c.ymd));
     return [
       `${hoofdletter(formatLang(c.civil))}${c.isVandaag ? ' (vandaag)' : ''}`,
       feest ? feest.naam : heilige ? heiligeTitel(heilige.naam) : '',
