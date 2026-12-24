@@ -84,7 +84,7 @@ function Beeld({ id, direct }: { id: string; direct?: boolean }) {
 function DatumRij({ f, datum, onder }: { f: Feest; datum: Date; onder?: string }) {
   return (
     <li>
-      <a className="fm-rij" href={`#feesten/${f.id}`}>
+      <a className={`fm-rij${f.groot || f.soort === 'pascha' ? ' is-groot' : ''}`} href={`#feesten/${f.id}`}>
         <span className="fm-rij-datum" aria-hidden="true">
           <b>{String(datum.getUTCDate()).padStart(2, '0')}</b>
           <small>{MAANDEN_KORT[datum.getUTCMonth()]}</small>

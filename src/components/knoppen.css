@@ -71,8 +71,10 @@ html:not(.donker) :is(.k-knop, .k-onderwerp):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#
 /* 5. Onderwerpknop. Gekozen (aria-pressed of aria-current): wijnrood, felgouden rand en een vinkje */
 .k-onderwerpen { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-width: 0; min-height: 48px !important; margin: 0; padding: 4px 12px; border: 1px solid var(--k-rand) !important; border-radius: 4px !important; background: var(--k-vlak) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 16px; font-weight: 500; line-height: 1.2; letter-spacing: normal; text-align: center; text-transform: none; text-decoration: none; color: var(--k-tekst) !important; cursor: pointer; }
-.k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):is([aria-pressed="true"], [aria-current]) { border-color: #e8b54f !important; background: #5c1d14 !important; color: #f6ead0 !important; }
-.k-onderwerp:is([aria-pressed="true"], [aria-current])::before { content: '✓'; font-size: 14px; color: #e8b54f; }
+/* Gekozen: dezelfde kleuren als de gekozen dag in de kalender (24-12-2026) */
+.k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):is([aria-pressed="true"], [aria-current]) { border-color: #8a5a2b !important; background: #8a5a2b !important; color: #fbf1dc !important; }
+html.donker .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):is([aria-pressed="true"], [aria-current]) { border-color: #e8b54f !important; background: #e8b54f !important; color: #1b130d !important; }
+.k-onderwerp:is([aria-pressed="true"], [aria-current])::before { content: '✓'; font-size: 14px; color: inherit; }
 /* In een raster (maanden, categorieën) vult elke knop zijn vak */
 .k-raster { display: grid; grid-template-columns: repeat(var(--k-kolommen, 2), minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .k-raster .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { width: 100%; padding-inline: 4px; font-size: min(16px, 4.4vw); overflow-wrap: anywhere; }

@@ -18,6 +18,8 @@
 
 /* Labels */
 .hm-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 4px 8px; }
+.hm-kop > :is(h2, a) { text-align: left; }
+.hm-kop > a { flex: none; white-space: nowrap; }
 .hm-kop > span { font-family: var(--font-lees); font-size: 14px; color: var(--gedempt); text-align: right; }
 #top#top#top#top#top#top#top#top#top#top .hm-label { margin: 0; font-family: var(--font-titel) !important; font-size: 14px; font-weight: 500; letter-spacing: .14em; line-height: 1.2; text-transform: uppercase; color: #3b2a1a !important; }
 #top#top#top#top#top#top#top#top#top#top .hm-lijnlabel { display: flex; align-items: center; gap: 12px; margin: 24px 4px 8px; }

@@ -259,7 +259,7 @@ export default function Heiligen() {
                   {verschuiving !== 0 && <button type="button" className="hm-vandaag" onClick={() => naarDag(0)}>Vandaag <ChevronRight aria-hidden="true" /></button>}
                 </div>
                 <div className="hm-dagnav">
-                  <button type="button" className="k-knop hm-stap" aria-label="Vorige dag" onClick={() => naarDag(verschuiving - 1)}><ChevronLeft aria-hidden="true" /></button>
+                  <button type="button" className="hm-stap" aria-label="Vorige dag" onClick={() => naarDag(verschuiving - 1)}><ChevronLeft aria-hidden="true" /></button>
                   <label className="hm-datum">
                     <span aria-live="polite">{hoofdletter(formatLangDitJaar(dagDatum, vandaag))}</span>
                     <CalendarDays aria-hidden="true" />
@@ -270,7 +270,7 @@ export default function Heiligen() {
                       onChange={(e) => e.target.value && naarDag(daysBetween(vandaag, parseYmd(e.target.value)))}
                     />
                   </label>
-                  <button type="button" className="k-knop hm-stap" aria-label="Volgende dag" onClick={() => naarDag(verschuiving + 1)}><ChevronRight aria-hidden="true" /></button>
+                  <button type="button" className="hm-stap" aria-label="Volgende dag" onClick={() => naarDag(verschuiving + 1)}><ChevronRight aria-hidden="true" /></button>
                 </div>
                 <p className="kerk-regel">{kerkRegel(dagDatum, mode)}</p>
                 <div key={verschuiving} ref={dagRef} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>

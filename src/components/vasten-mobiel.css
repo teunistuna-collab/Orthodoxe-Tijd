@@ -20,7 +20,7 @@
 .vsm-label:after { content: ""; flex: 1; height: 1px; background: rgba(172, 121, 47, .5); }
 
 /* Kaarten */
-.vsm-kaart { display: block; width: 100%; margin: 0; border: 1px solid rgba(185, 148, 85, .65); border-radius: 6px; background: rgba(250, 241, 222, .7); box-shadow: inset 0 0 0 2px rgba(255, 250, 238, .4), 0 2px 6px rgba(60, 35, 15, .18); color: #2b1a0e; text-align: left; }
+.vsm-kaart { display: block; width: 100%; margin: 0; color: #2b1a0e; text-align: left; }
 .vsm-regel { padding: 12px 16px 4px; }
 .vsm-tekst { display: block; margin: 8px 0 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.4; color: #5d4a38; }
 /* Losse beschrijving onder een kop: dezelfde maat en kleur als de inleidingen elders (10-12-2026) */
@@ -86,7 +86,7 @@ p.vsm-tekst { font-size: 17px; line-height: 1.45; color: var(--gedempt); }
 .vsm-week li + li { border-top: 1px solid rgba(185, 148, 85, .35); }
 #top#top#top#top#top#top#top#top#top .vsm-weekdag { display: grid; grid-template-columns: 74px 22px minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-height: 48px; margin: 0; padding: 8px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--font-lees); color: #2b1d12; text-align: left; -webkit-tap-highlight-color: transparent; }
 .vsm-weekdag:active { background: rgba(90, 60, 25, .07); }
-#top#top#top#top#top#top#top#top#top .vsm-weekdag.is-gekozen { background: #fbf4e4; box-shadow: inset 0 0 0 1px rgba(184, 145, 63, .85); }
+#top#top#top#top#top#top#top#top#top .vsm-weekdag.is-gekozen { border-radius: 0 4px 4px 0; background: linear-gradient(90deg, rgba(214, 160, 62, .34), rgba(214, 160, 62, .06)); box-shadow: inset 3px 0 0 #b07e25; }
 .vsm-weekdatum { font-size: 15px; color: #5d4630; }
 .vsm-weeksymbool { display: grid; place-items: center; color: #6b4512; }
 .vsm-symbool { width: 18px; height: 18px; }
@@ -133,3 +133,10 @@ p.vsm-tekst { font-size: 17px; line-height: 1.45; color: var(--gedempt); }
 /* "Wat mag ik vandaag eten?" als vaste kop boven de tegels (11-12-2026), in de stijl van de uitklapregels eronder */
 #top#top#top#top#top#top#top#top .vsm-eten-kop { margin: 16px 0 8px; padding-top: 16px; border-top: 1px solid rgba(172, 121, 47, .45); font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 1.25; color: #2b1a0e; }
 html.donker #top#top#top#top#top#top#top#top#top .vsm-eten-kop { color: #efe4cc; border-top-color: rgba(232, 181, 79, .3); }
+
+/* Open op het perkament (24-12-2026): geen vlakken meer om de dag, de week en de lijsten, alleen dunne lijnen */
+.vsm-regel { padding: 8px 8px 0; }
+.vsm-kaart:is(.vsm-week, .vsm-lijst) { border-block: 1px solid rgba(172, 121, 47, .35); }
+#top#top#top#top#top#top#top#top#top#top .vsm-label:not(:first-child) { margin-top: 32px; }
+#top#top#top#top#top#top#top#top .vsm-lijst .vsm-rij { padding-inline: 8px; }
+html.donker .vsm-kaart:is(.vsm-week, .vsm-lijst), html.donker .vsm-kaart > li + li { border-color: rgba(232, 181, 79, .3); }
