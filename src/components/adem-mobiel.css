@@ -214,3 +214,6 @@ html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background
 
 /* Bladeren (lib/bladeren.ts): de laag blijft staan, alleen de inhoud wisselt; geen opkomst van de laag zelf */
 .am-laag.is-blader:not(.is-sluitend) { animation: none; }
+
+/* Terug op een donker vlak, leesbaar op het beeld van een feest en van de deelschermen van Instellingen (24-12-2026); het tikvlak blijft 48px, het vlak zelf is 40px */
+#top#top#top#top#top#top#top#top#top#top :is(.fm-detail, .ism-laag) > .am-kop .am-terug { padding-inline: 8px 12px; border-block: 4px solid transparent; border-radius: 8px; background: rgba(24, 12, 5, .72) padding-box; }

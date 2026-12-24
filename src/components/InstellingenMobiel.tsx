@@ -71,7 +71,7 @@ function Regel({ href, symbool, titel, onder, waarde, slot }: { href?: string; s
 function Scherm({ titel, onder, label, beeld = '50% 50%', children }: { titel: string; onder: string; label: string; beeld?: string; children: ReactNode }) {
   return (
     <Laag className="em-laag ism-laag" label={label}>
-      <Kop terug="#instellingen" merk slim />
+      <Kop terug="#instellingen" merk={false} slim />
       <div className="ism-beeld" style={{ backgroundPosition: beeld }} aria-hidden="true" />
       <div className="ism-laag-papier">
         <h1 className="ism-titel" tabIndex={-1}>{titel}</h1>
