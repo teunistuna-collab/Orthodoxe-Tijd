@@ -3,7 +3,7 @@ import { useLayoutEffect, useMemo, useRef, useSyncExternalStore, type ReactNode 
 import { geboorteToon } from '../lib/feestdagen';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { datumMetKerk, bereikLang, daysBetween, formatLang, hoofdletter, kerkDatum, kerkRegel, kortBereik, type Mode } from '../lib/kalender';
+import { datumMetKerk, bereikLang, daysBetween, hoofdletter, kerkDatum, kortBereik, type Mode } from '../lib/kalender';
 import { geboorteBannerTitel, geboortecyclusVoor, type GeboorteKey, type GeboorteStap } from '../lib/geboortecyclus';
 import { BRON_CONCEPT, GEBOORTE_DAGICONEN, GEBOORTE_GEBRUIKEN, GEBOORTE_UITLEG, GEBOORTE_VERDIEPING, GEBOORTE_WEETJES, GEBOORTE_ZONDAGICOON, KERKVADER_PER_PERIODE, KERKVADERS, type GeboorteInfoKey } from '../lib/geboorteInhoud';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
@@ -88,12 +88,10 @@ function Hoofd({ stappen, huidige, dagenTot, groet }: { stappen: GeboorteStap[];
           <div className="gm-kaart gm-vandaag nis">
             <NisLijst />
             <h2 className="gm-kaart-titel">Vandaag in de Geboortecyclus</h2>
-            <p className="gm-datumregel">{hoofdletter(formatLang(vandaag))}</p>
-            <p className="kerk-regel">{kerkRegel(vandaag, mode)}</p>
             <p className="gm-periode">{stap.label}</p>
-            <p className="gm-bereik">{bereik(stap)}</p>
-            <p className="gm-tekst">{stap.short}</p>
             {dagenTot > 0 && <p className="gm-aftelregel">Nog {dagenTot} {dagenTot === 1 ? 'dag' : 'dagen'} tot de Geboorte</p>}
+            <p className="gm-tekst">{bereik(stap)} · {stap.short}</p>
+            <p className="gm-datumregel">{hoofdletter(datumMetKerk(vandaag, mode))}</p>
             <InfoRegels datum={vandaag} mode={mode} />
             <a className="k-knop is-breed gm-knop" href={`#geboorte/${stap.key}`}>{meerOver(stap)} <ChevronRight aria-hidden="true" /></a>
           </div>

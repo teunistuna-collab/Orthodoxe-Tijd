@@ -9,7 +9,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from 'lucide-react
 import { useApp } from '../lib/context';
 import { bidBeeld, icoonVan } from '../lib/bidbeelden';
 import type { Feest } from '../lib/feesten';
-import { addDays, dagInfo, daysBetween, formatDag, formatLang, formatLangDitJaar, formatKerkLang, hoofdletter, julianKey, kerkDatum, kerkRegel, MAANDEN_KORT, parseYmd, ymd } from '../lib/kalender';
+import { addDays, dagInfo, datumMetKerk, daysBetween, formatDag, formatLang, formatLangDitJaar, hoofdletter, julianKey, kerkDatum, kerkRegel, MAANDEN_KORT, parseYmd, ymd } from '../lib/kalender';
 import { stapIndex } from '../lib/gebedsweg';
 import { roosterMelding, vertaalRef, vertaalTag } from '../lib/htc';
 import { useSchermAan } from '../lib/schermAan';
@@ -419,7 +419,7 @@ function Detail({ item, terug }: { item: FeestItem; terug: string }) {
   const icoon = icoonVan(f.id);
   return (
     <Laag className="em-laag fm-laag fm-detail" label={t.titel}>
-      <Kop terug={terug} merk slim />
+      <Kop terug={terug} merk={false} slim />
       <div className={`fm-icoon${icoon ? '' : ' is-leeg'}`}>
         {icoon ? <img src={icoon} alt={`Ikoon: ${t.titel}`} decoding="async" /> : <span className="hm-kader"><KRUIS /></span>}
       </div>
@@ -435,7 +435,7 @@ function Detail({ item, terug }: { item: FeestItem; terug: string }) {
               ? `Eerstvolgend: ${formatLang(datum)}`
               : f.offset !== undefined
                 ? `Beweeglijk, met de datum van Pascha; eerstvolgend: ${formatLang(datum)}`
-                : `Eerstvolgend: ${(f.md ? formatKerkLang(datum, mode) : formatLang(datum))}`}
+                : `Eerstvolgend: ${f.md ? datumMetKerk(datum, mode) : formatLang(datum)}`}
           </span>
         </p>
         {/* De toelichting is de betekenis; de langere tekst uit het Heiligenjaar volgt apart na de liturgie */}

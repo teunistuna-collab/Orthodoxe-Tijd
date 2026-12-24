@@ -28,7 +28,6 @@
 
 /* Vandaag in de Geboortecyclus */
 .gm-vandaag { text-align: left; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .gm-vandaag .kerk-regel { text-align: left; }
 #top#top#top#top#top#top#top#top#top#top .gm-kaart-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--gm-inkt) !important; }
 .gm-datumregel { margin: 4px 0 8px; font-family: var(--font-lees); font-size: 17px; color: var(--gm-gedempt); }
 .gm-periode { margin: 0; font-family: var(--font-lees); font-size: 30px; line-height: 1.1; color: var(--gm-rood); }
@@ -137,3 +136,11 @@ html.donker #top#top#top#top#top#top#top#top#top .gm-rij:active { background-col
 /* Vastenbeeld zoals op Vandaag (11-12-2026) */
 #top#top#top#top#top#top .gm-info-teken .vasten-beeld { display: block; width: 40px; height: 40px; object-fit: contain; }
 
+/* Kaart van vandaag (24-12-2026): eerst de periode en de aftelling, de rest klein eronder */
+#top#top#top#top#top#top#top#top#top#top .gm-vandaag .gm-kaart-titel { font-size: 16px; line-height: 1.3; color: #6b4512 !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gm-vandaag .gm-kaart-titel { color: #e8b54f !important; }
+.gm.gm.gm .gm-vandaag .gm-periode { margin-top: 4px; font-family: var(--font-display); font-weight: 600; color: var(--gm-inkt) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gm-vandaag .gm-periode { color: #f4ecda !important; }
+.gm-vandaag .gm-aftelregel { margin-top: 4px; font-size: 20px; font-style: normal; }
+.gm-vandaag .gm-tekst { margin-top: 16px; font-size: 16px; }
+.gm-vandaag .gm-datumregel { margin: 4px 0 0; font-size: 16px; }

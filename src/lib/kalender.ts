@@ -121,12 +121,6 @@ export function formatLangDitJaar(d: Date, vandaag: Date): string {
   const lang = formatLang(d);
   return d.getUTCFullYear() === vandaag.getUTCFullYear() ? lang.slice(0, lang.lastIndexOf(' ')) : lang;
 }
-/** Volledige kerkelijke datum van een burgerlijke dag: de weekdag van die dag zelf (een juliaanse datum als Date heeft
- *  een verkeerde weekdag), met dag, maand en jaar volgens de gekozen kalender. */
-export function formatKerkLang(civil: Date, mode: Mode): string {
-  const k = kerkDatum(civil, mode);
-  return `${WEEKDAGEN[civil.getUTCDay()]} ${k.getUTCDate()} ${MAANDEN[k.getUTCMonth()]} ${k.getUTCFullYear()}`;
-}
 
 /** De twee kalenders met hun uitleg: Instellingen (mobiel) en het welkomstvenster (KalenderUitleg.tsx). */
 export const KALENDER_KEUZES: Array<{ id: Mode; naam: string; uitleg: string }> = [
