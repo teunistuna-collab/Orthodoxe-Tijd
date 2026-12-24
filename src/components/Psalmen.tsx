@@ -303,10 +303,6 @@ export default function Psalmen({ actief }: { actief: boolean }) {
           {lijstMobiel && !zoekt && (
             <>
               <VerderLezen laatst={laatst} />
-              {/* Mobiel: eerst zoeken en "Begin met lezen", daarna de inleiding (14-11-2026); web: onderaan, zoals het was */}
-              <p className="ot-ps-intro pm-intro">
-                {INTRO} {INTRO_VERVOLG}
-              </p>
               <PsalterVandaag />
               <a className="pm-alle pm-naar-kathismas" href="#psalmen/kathisma">
                 De twintig kathisma’s <ChevronRight aria-hidden="true" />
@@ -414,6 +410,12 @@ export default function Psalmen({ actief }: { actief: boolean }) {
                     return rij(p, verzen ? `Vers ${verzen}` : p.liturgicalUses.length ? `Etmaal · ${p.liturgicalUses.map((g) => naamVanTitel(g.dienst)).join(', ')}` : undefined);
                   })}
             </div>
+          )}
+          {/* Mobiel: de inleiding onder de lijst, zodat de psalmen eerder in beeld komen (24-12-2026) */}
+          {lijstMobiel && !zoekt && (
+            <p className="ot-ps-intro pm-intro">
+              {INTRO} {INTRO_VERVOLG}
+            </p>
           )}
           </>
           )}

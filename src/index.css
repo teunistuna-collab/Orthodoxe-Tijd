@@ -1764,8 +1764,10 @@ html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 /* Tekening uit het Heiligenjaar (12-12-2026): de eerste boven de tekst, zoals in het boek, klein genoeg dat de eerste regels
    zichtbaar blijven; verdere tekeningen onder de tekst. Wit valt weg in het perkament (multiply). */
 #top#top#top#top .synax-tekening{margin:4px auto 24px;display:flex;justify-content:center}
+.exact-popup-reading.synax{z-index:auto} /* anders valt het wit van de tekening niet weg in het perkament */
 #top#top#top#top .synax-tekening img{display:block;max-width:min(100%,320px);max-height:min(30vh,300px);width:auto;height:auto;mix-blend-mode:multiply}
 #top#top#top#top .exact-popup-prose + .synax-tekening{margin-top:24px}
+html:is(.donker,.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#top .synax-tekening img{mix-blend-mode:normal;border-radius:4px;filter:sepia(.45) brightness(.82)!important}
 @media(max-width:640px){#top#top#top#top .synax-blok{padding:12px 16px 16px}#top#top#top#top#top .synax-blok button,#top#top#top#top#top .synax-bladeren button{font-size:16px!important}}
 /* Vasten: de weekdagen tonen weer een symbool, nu de aangeleverde medaillons (geen eigen cirkel eromheen) */
 /* Vasten: de vier grote vasten op mobiel gecentreerd, titel op één regel, sierlijn eronder */
@@ -2424,13 +2426,13 @@ html:not(.donker) :is(.am-lees, .gw-bid:not(.is-nacht, .is-kort)) { background-i
 /* Eén stijl voor mobiel (10-12-2026, review visuele consistentie). De regels stonden verspreid over de paginabestanden
    met vier maten, twee gewichten en zeven bruintinten; #top×13 omdat ze tot #top×12 hoog gezet waren.
    - Bidden: paginatitel 36 px zoals de andere pagina's met een kleine banner (ontwerp.css zette 38).
-   - Sectiekoppen in Cinzel-kapitalen: 13 px/600, spatiëring .14em, antiek bruin (5,1:1 op perkament). Het rood van
-     Psalter (.pm-kop) en het goud van de Pijlgebedkaart op Vandaag (.vm2-gebedlabel) blijven. De kleur alleen in het lichte ontwerp: donker en de
+   - Sectiekoppen in Cinzel-kapitalen: 13 px/600, spatiëring .14em, antiek bruin (5,1:1 op perkament). Het goud van
+     de Pijlgebedkaart op Vandaag (.vm2-gebedlabel) blijft. De kleur alleen in het lichte ontwerp: donker en de
      avondweergave van de leeslagen houden hun eigen kleur. !important omdat de paginabestanden kleur en maat zo zetten. */
 @media (max-width: 767.98px) {
   #top#top#top#top#top#top#top#top#top#top#top#top#top .bd-titel { font-size: 36px; }
   #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vm2-gebedlabel, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label) { font-size: 14px !important; font-weight: 600 !important; letter-spacing: .14em !important; }
-  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label):not(.pm-kop) { color: #6b4512 !important; }
+  html:not(.donker):not(.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#top :is(h2, h3):is(.am-label, .vm2-label, .vg-label, .vsm-label, .hm-label, .ism-label, .ov-label, .gw-label) { color: #6b4512 !important; }
 }
 
 /* Leesbaarheid (11-12-2026, review contrast licht en donker; norm 4,5:1 voor tekst tot 17pt):

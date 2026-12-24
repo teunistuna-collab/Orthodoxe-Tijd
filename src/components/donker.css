@@ -138,14 +138,15 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-label, .oh-
 
 /* ---------- Instellingen (.ism) ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-papier, .ism-laag-papier) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-lijst, .ism-kaart, .ism-grootte) { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-grootte { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-tijd { background: #2a1f17 !important; border-color: rgba(214, 163, 64, .65) !important; color: #efe4cc !important; color-scheme: dark; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-schakel { background: rgba(23, 17, 13, .8) !important; border-color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-schakel::after { background: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-regel[aria-checked="true"] > .ism-schakel { background: #6b5124 !important; border-color: #e6c072 !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-regel[aria-checked="true"] > .ism-schakel::after { background: #f3e2b8 !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen { background: rgba(217, 181, 108, .14) !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen { background: rgba(232, 181, 79, .16) !important; box-shadow: inset 0 0 0 1px rgba(232, 181, 79, .6) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-keuzes .ism-regel.is-gekozen { background: linear-gradient(90deg, rgba(232, 181, 79, .26), rgba(232, 181, 79, .04)) !important; box-shadow: inset 3px 0 0 #e8b54f !important; }
+html.donker .ism-lijst, html.donker .ism-lijst > li + li { border-color: rgba(232, 181, 79, .3); }
+html.donker .ism-waarschuwing { border-color: rgba(229, 138, 124, .6); }
 html.donker .ism-vink { color: #e8b54f; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .ism-hersteld { color: #a9c48f; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-label, .ism-veldlabel, .ism-hoe summary) { color: #e8b54f !important; }
