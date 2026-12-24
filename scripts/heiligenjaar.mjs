@@ -1,5 +1,8 @@
 // Import van het Heiligenjaar (source/heiligenjaar/heiligen/heiligenMMDD.htm) naar gestructureerde data voor de site.
-// Draaien met: node scripts/heiligenjaar.mjs        (schrijft de data en source/heiligenjaar/IMPORTRAPPORT.md)
+// LET OP: de import is eenmalig gedaan. Daarna zijn de teksten in public/data/heiligenjaar en
+// src/lib/heiligenjaar.index.json met de hand verbeterd (spelling, losse letters, l/I); die bestanden zijn nu leidend.
+// Het script stopt daarom als ze al bestaan. Met --overschrijf gaan alle verbeteringen verloren.
+// Draaien met: node scripts/heiligenjaar.mjs --overschrijf        (schrijft de data en source/heiligenjaar/IMPORTRAPPORT.md)
 //
 // Uitgangspunten:
 // - De bronbestanden worden alleen gelezen, nooit aangepast. De bestandsnaam bepaalt de kerkelijke datum (MMDD).
@@ -21,6 +24,11 @@
 //   hoort bij dat blok; een afbeelding vóór het eerste blok bij de dag.
 // Deterministisch: dezelfde bron geeft dezelfde uitvoer. Geen netwerk, geen AI.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+
+if (existsSync('src/lib/heiligenjaar.index.json') && !process.argv.includes('--overschrijf')) {
+  console.error('Gestopt: de heiligenteksten bestaan al en bevatten verbeteringen die niet in de bron staan. Pas public/data/heiligenjaar en src/lib/heiligenjaar.index.json rechtstreeks aan. Alles opnieuw inlezen en de verbeteringen verliezen: --overschrijf');
+  process.exit(1);
+}
 
 const BRON = 'source/heiligenjaar/heiligen';
 const IMPORT_VERSIE = 1;
