@@ -4,6 +4,7 @@ import { dagInfo, type Mode } from '../lib/kalender';
 import { vastenGroep } from '../lib/vasten';
 import { SIERKRUIS } from './symbolen';
 import { Sierlijn } from './MobielLaag';
+import { NisLijst } from './Nis';
 import './etmaal-mobiel.css';
 import './geboorte-mobiel.css';
 
@@ -24,10 +25,11 @@ export function AftelKaart({ label, dagen, onder, voet, groet, href, className =
   className?: string;
 }) {
   const feest = dagen <= 0 && !!groet?.length;
-  // Kaartvorm (.m-kader, index.css): kader met ingebogen hoeken, titel, cursieve onderregel, sierlijn en het label als onderstreepte
+  // Kaartvorm (.m-kader, index.css): in de gouden lijst van nis.css, titel, cursieve onderregel, sierlijn en het label als onderstreepte
   // tekst onderaan.
   return (
-    <a className={`m-kader gm-aftel${feest ? ' is-feest' : ''} ${className}`} href={href}>
+    <a className={`m-kader nis gm-aftel${feest ? ' is-feest' : ''} ${className}`} href={href}>
+      <NisLijst />
       {feest ? (
         <b className="m-kader-titel gm-groet">
           {groet!.map((r, i) => (

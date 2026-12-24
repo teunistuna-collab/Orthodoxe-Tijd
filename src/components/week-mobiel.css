@@ -13,7 +13,7 @@
 .wm-dag-beeld img { object-position: 50% 30%; }
 .wm-dagweergave .em-dienst-tekst { text-align: center; }
 .wm-dagweergave .am-sierlijn { margin-inline: auto; }
-.wm-tekst { position: relative; z-index: 3; margin-top: -16px; padding: 16px 24px 40px; border-radius: 16px 16px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); text-align: left; }
+.wm-tekst { position: relative; z-index: 3; margin-top: 0; padding: 16px 24px 40px; border-radius: 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw); text-align: left; }
 .wm-tekst section + section { margin-top: 8px; }
 .wm-tekst .am-sierlijn { margin: 16px auto 16px; color: rgba(172, 121, 47, .75); }
 #top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { margin: 0 0 8px; font-family: var(--font-titel) !important; font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a4a24 !important; }
@@ -47,7 +47,7 @@
 
 /* Avondweergave in de dagweergave: donker vlak, ivoren tekst, gouden labels en lijnen */
 html.lees-nacht .wm-dagweergave { background: var(--nacht-vlak, #17110d); }
-html.lees-nacht #top#top#top#top#top#top#top#top .wm-tekst { background: var(--nacht-vlak, #17110d); box-shadow: 0 -2px 10px rgba(0, 0, 0, .5); }
+html.lees-nacht #top#top#top#top#top#top#top#top .wm-tekst { background: var(--nacht-vlak, #17110d); border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw); }
 html.lees-nacht #top#top#top#top#top#top#top#top .wm-tekst p { color: #e9dcc0; }
 html.lees-nacht #top#top#top#top#top#top#top#top#top#top#top .wm-tekst h2.am-label { color: #e0b765 !important; }
 html.lees-nacht .wm-tekst .am-sierlijn { color: rgba(224, 183, 101, .7); }

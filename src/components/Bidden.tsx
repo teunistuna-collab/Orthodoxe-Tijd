@@ -8,6 +8,7 @@ import { useDienstNu, useGebedstijden } from '../lib/gebedstijden';
 import { communieTitel, heeftInhoud } from '../lib/communie';
 import { GEBEDEN_ZICHTBAAR } from '../lib/gebeden';
 import { Sierlijn } from './MobielLaag';
+import { NisLijst } from './Nis';
 import { UrenKeuze } from './EtmaalMobiel';
 import './bidden.css';
 import DonkerKnop from './DonkerKnop';
@@ -88,7 +89,8 @@ export default function Bidden() {
       <nav className="bd-kaarten is-lijst" aria-label="Ingangen om te bidden">
         {/* Het huidige gebedsuur als eigen kaart, dezelfde als op Vandaag (VandaagMobiel, .vm2-kaart): naam, korte uitleg en
             het kernvers; de hele kaart opent het gebed van dit uur */}
-        <section className="bd-nu vm2">
+        <section className="bd-nu vm2 nis">
+          <NisLijst />
           <a className="vm2-kaart vm2-uur" href={`#etmaal/${slugVan(uur)}/bid`}>
             <span className="vm2-tekst">
               <h2 className="vm2-label">Huidige gebedsuur</h2>

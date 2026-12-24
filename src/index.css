@@ -673,7 +673,7 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 @media(max-width: 1023.98px){
   #top#top main :is(button,select,summary,.btn-pill,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:48px!important}
   /* Niet de Terug-knop: die heeft ook tekst, en de negatieve marge zette het pijltje op pagina's 12 px verder naar links dan in de lagen (10-12-2026) */
-  #top#top main a:has(>svg:only-child):not(.am-terug){padding:16px 12px;margin:-16px -12px;box-sizing:content-box}
+  #top#top main a:has(>svg:only-child):not(.am-terug,.k-knop){padding:16px 12px;margin:-16px -12px;box-sizing:content-box}
 }
 @media(max-width:700px){
   #top#top .v15-cycle-timeline .timeline-label{font-size:14px!important;letter-spacing:.08em!important}
@@ -980,6 +980,11 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 /* Bouw 73 — gouden hoekversiering (public/images/ui/hoeksier.webp) in plaats van het teken ❦, overal hetzelfde.
    De tekening is voor de hoek linksboven; de bestaande spiegelingen (scaleX(-1), rotate(180deg)) blijven gelden. */
 :root{--hoeksier:url(/images/ui/hoeksier.webp)}
+/* Een blad lost zonder rand op in de banner erboven (24-12-2026), zoals op Vandaag: schaduwen in de kleur van het blad zelf (met een spreiding, zodat ook de zijkanten vol zijn),
+   van warm bruin naar perkament, en binnenin hetzelfde bruin dat uitdooft vóór de eerste tekst. --blad-naad: een rand van 1px in
+   de overgangskleur, die de haarlijn dekt als de bovenkant op een halve pixel valt. */
+:root{--blad-naad:#cdab7b;--blad-schaduw:inset 0 26px 20px -20px rgba(150,92,40,.5),0 -6px 16px 10px #cdab7b,0 -16px 28px 14px rgba(128,76,34,.6)}
+html:is(.donker,.lees-nacht){--blad-naad:#4b2a13;--blad-schaduw:inset 0 26px 20px -20px rgba(170,108,54,.2),0 -6px 16px 10px #4b2a13}
 .hoeksier{display:block;width:34px;height:34px;background:var(--hoeksier) no-repeat center/contain;opacity:.85;pointer-events:none}
 #top#top#top .exact-modal-vlak:before,#top#top#top .exact-modal-vlak:after{content:'';width:34px;height:34px;background:var(--hoeksier) no-repeat center/contain;font-size:0;opacity:.85}
 #top#top#top .exact-modal-vlak:before,#top#top#top .exact-modal-vlak:after{opacity:.7}

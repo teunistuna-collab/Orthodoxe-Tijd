@@ -8,6 +8,7 @@ import { PAASCYCLUS } from '../lib/feesten';
 import { PASCHA_DAGICONEN, PERIODE_POPUPS, STAP_INHOUD } from '../lib/paascyclusTeksten';
 import { PASCHA_INFO } from '../lib/cyclusTeksten';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
+import { NisLijst } from './Nis';
 import { AftelKaart, InfoRegels, Rij } from './CyclusMobiel';
 import { SIERKRUIS } from './symbolen';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
@@ -116,7 +117,8 @@ function Hoofd({ cyclus }: { cyclus: Paascyclus }) {
         {/* Binnen de cyclus: de periode van vandaag met de kleur en het vasten van vandaag. Daarbuiten (het grootste deel van
             het jaar) eerlijk de eerstvolgende periode, zonder de gegevens van vandaag erbij (die horen niet bij die periode). */}
         {stap ? (
-          <div className="gm-kaart gm-vandaag">
+          <div className="gm-kaart gm-vandaag nis">
+            <NisLijst />
               <h2 className="gm-kaart-titel">Vandaag in de Paschacyclus</h2>
               <p className="gm-datumregel">{hoofdletter(formatLang(vandaag))}</p>
               <p className="kerk-regel">{kerkRegel(vandaag, mode)}</p>

@@ -8,6 +8,7 @@ import { geboorteBannerTitel, geboortecyclusVoor, type GeboorteKey, type Geboort
 import { BRON_CONCEPT, GEBOORTE_DAGICONEN, GEBOORTE_GEBRUIKEN, GEBOORTE_UITLEG, GEBOORTE_VERDIEPING, GEBOORTE_WEETJES, GEBOORTE_ZONDAGICOON, KERKVADER_PER_PERIODE, KERKVADERS, type GeboorteInfoKey } from '../lib/geboorteInhoud';
 import type { PopupInhoud } from '../lib/cyclusTeksten';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
+import { NisLijst } from './Nis';
 import { AftelKaart, InfoRegels, Rij } from './CyclusMobiel';
 import { SIERKRUIS } from './symbolen';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
@@ -84,7 +85,8 @@ function Hoofd({ stappen, huidige, dagenTot, groet }: { stappen: GeboorteStap[];
         {!stap && aftel}
 
         {stap && (
-          <div className="gm-kaart gm-vandaag">
+          <div className="gm-kaart gm-vandaag nis">
+            <NisLijst />
             <h2 className="gm-kaart-titel">Vandaag in de Geboortecyclus</h2>
             <p className="gm-datumregel">{hoofdletter(formatLang(vandaag))}</p>
             <p className="kerk-regel">{kerkRegel(vandaag, mode)}</p>

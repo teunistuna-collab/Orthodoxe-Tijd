@@ -19,6 +19,7 @@ import { PSALMEN, laadPsalmTeksten, type PsalmTeksten } from '../lib/psalmen';
 import { useSchermAan } from '../lib/schermAan';
 import { Gebedsregels } from './AdemMobiel';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
+import { NisLijst } from './Nis';
 import { PsalmMiniatuur, Verzen } from './PsalterMobiel';
 import { useHexaPsalm } from '../lib/hexapsalm';
 import HexaStrofen from './HexaStrofen';
@@ -149,7 +150,8 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
       </div>
       <div className="gw-papier">
         {/* Kaartvorm van het pijlgebed op Vandaag (.m-kader), maar compact en ingetogen: wie hier komt, komt om te bidden */}
-        <section className="gw-kerk m-kader" aria-label={vanafVespers ? 'De Kerk vanaf de vespers' : 'De Kerk vandaag'}>
+        <section className="gw-kerk m-kader nis" aria-label={vanafVespers ? 'De Kerk vanaf de vespers' : 'De Kerk vandaag'}>
+          <NisLijst />
           <p className="gw-label">{vanafVespers ? 'De Kerk vanaf de vespers' : 'De Kerk vandaag'}</p>
           <b className="m-kader-titel">{hoofdletter(dag.weekdagNaam)} {formatDag(mode === 'oud' ? dag.kerk : dag.civil)}</b>
           {gedachtenis && <span className="m-kader-onder">{gedachtenis}</span>}

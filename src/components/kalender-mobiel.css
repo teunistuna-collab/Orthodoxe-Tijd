@@ -71,7 +71,7 @@
    Maand en dag worden gescheiden door een fijne lijn. */
 .km { margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: calc(var(--nav-ruimte, 64px) + 16px + var(--speler-hoogte, 0px)); /* ruimte boven de zwevende onderbalk (--nav-ruimte), waar de pagina onder doorloopt */ background: #f3e4c6 var(--perkament-beeld) center top / 100% auto; }
 .km-maand, .km-dag { margin-left: 0; margin-right: 0; border-left: 0; border-right: 0; box-shadow: none; }
-.km-maand { border-radius: 16px 16px 0 0; border-bottom: 0; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+.km-maand { margin-top: 0; border-radius: 0; border-width: 0; border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw); clip-path: inset(-64px 0 0); /* de overloop alleen boven, niet onder de maand */ }
 .km-dag { margin-top: 12px; border-radius: 0; border-bottom: 0; border-top: 1px solid rgba(172, 121, 47, .45); background: none; }
 
 /* ---------- Kritiek 30-10-2026: liturgische kleur, feesten, gekozen dag en afwerking ---------- */

@@ -1,0 +1,26 @@
+/* De gebedsnis (24-12-2026): een lijst van verweerd goud met een donkerrode binnenlijn, bovenaan een boog met het kruis
+   (.nis-boog, over een uitsparing in de lijst). Van boven valt er
+   warm licht in, als van het lampje in de nis; het vlak van de boog heeft de kleur van het midden van die gloed.
+   Gebruikt op Vandaag (gebedspaneel), Bidden (huidige gebedsuur), Geboorte en Pascha (vandaag in de cyclus, aftelling)
+   en bij het bidden van een uur (De Kerk vandaag). */
+.nis { --nis-licht: rgba(255, 232, 170, .7); --nis-rood: #8f2a20; --nis-gloed: radial-gradient(110% 75% at 50% 0, var(--nis-licht), rgba(255, 226, 160, .3) 50%, rgba(170, 112, 40, .14)); }
+html.donker .nis { --nis-licht: rgba(196, 108, 36, .26); --nis-rood: #a5382b; --nis-gloed: radial-gradient(110% 75% at 50% 0, var(--nis-licht), rgba(128, 62, 20, .22) 50%, rgba(34, 14, 6, .5)); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .nis { position: relative; margin-top: 24px; padding: 16px 8px; overflow: visible; border: 0; border-radius: 16px; background: var(--nis-gloed) !important; box-shadow: 0 8px 24px rgba(40, 18, 6, .3); }
+.nis-lijst { position: absolute; inset: 0; pointer-events: none; -webkit-mask: linear-gradient(90deg, #000 calc(50% - 61.5px), transparent 0 calc(50% + 61.5px), #000 0) 0 0 / 100% 16px no-repeat, linear-gradient(#000 0 0) 0 16px / 100% 100% no-repeat; mask: linear-gradient(90deg, #000 calc(50% - 61.5px), transparent 0 calc(50% + 61.5px), #000 0) 0 0 / 100% 16px no-repeat, linear-gradient(#000 0 0) 0 16px / 100% 100% no-repeat; }
+.nis-lijst::before { content: ''; position: absolute; inset: 0; border: 5px solid transparent; border-radius: 16px; background: linear-gradient(180deg, #c8963c, #d9ab52 18%, #a8752a 46%, #cf9f48 64%, #7d5218) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box; mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box; }
+.nis-lijst::after { content: ''; position: absolute; inset: 7px; border: 1px solid var(--nis-rood); border-radius: 9px; }
+.nis-boog { position: absolute; top: -30px; left: 50%; translate: -50% 0; pointer-events: none; }
+.nis-boog-vlak { fill: var(--nis-licht); }
+:is(.nis-boog-goud, .nis-boog-rood) { fill: none; }
+.nis-boog-goud { stroke-width: 5; }
+.nis-boog-rood { stroke: var(--nis-rood); stroke-width: 1; }
+html.donker .nis-boog image { filter: sepia(1) saturate(2.2) brightness(2.3); }
+/* Als eerste op een blad: de boog reikt tot in de overloop van de banner, dicht onder de ondertitel */
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top #bidden .nis, #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .gm-papier > .nis:first-child { margin-top: 8px; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .gm-vandaag.nis { padding: 24px; }
+/* De aftelkaart en De Kerk vandaag (.m-kader, index.css): de lijst vervangt de ingebogen hoeken */
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .m-kader.nis { margin-bottom: 16px; padding: 24px; border-image: none; filter: none; }
+html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .m-kader.nis .m-kader-onder { font-size: 16px; color: #4a3826; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .m-kader.nis::before, #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .m-kader.nis::after { content: none; }
+html:not(.donker) #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .m-kader.nis .am-sierlijn { color: rgba(150, 104, 40, .85); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .gw-kerk.nis { top: 0; margin: 8px 0 16px; padding: 16px 24px; }

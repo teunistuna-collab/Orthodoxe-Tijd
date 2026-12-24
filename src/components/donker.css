@@ -185,9 +185,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .hm-rij-meta { colo
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak, html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lees-vlak :is(img, .leesbediening) { filter: none !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.am-lees, .am-lees-vlak, .pm-lees, .wm-tekst, .exact-modal-paper) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; color: #efe4cc; }
 
-/* Vandaag (mobiel): het donkere perkament valt weg tegen de donkere foto; een dunne gouden rand bovenaan laat de afgeronde hoeken zien */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier::before { box-shadow: inset 0 1px 0 rgba(217, 181, 108, .45), 0 -2px 12px rgba(0, 0, 0, .55); }
-
 /* Woordenlijst: aantikbare begrippen en de uitklap */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bg-woord { text-decoration-color: rgba(217, 181, 108, .85); }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .bg-uitklap { border-left-color: #c9a052; background: rgba(217, 181, 108, .1); color: #e6dac2 !important; }

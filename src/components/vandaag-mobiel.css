@@ -33,7 +33,7 @@
   #vandaag .vg-sierboog { display: none; }
   #vandaag .vg-kop-achter { -webkit-mask: none; mask: none; }
   #vandaag .vg-papier.vm2-papier { background: none; }
-  #vandaag .vg-papier.vm2-papier:before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; box-shadow: 0 -2px 10px rgba(10, 5, 2, .35); }
+  #vandaag .vg-papier.vm2-papier:before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw); }
 }
 
 /* Merk bovenin de banner: gecentreerd, zonder kruis, in dezelfde stijl als op de andere mobiele pagina's (.am-merk);
@@ -357,31 +357,19 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-al
      schuift daarvoor 24 px omlaag (de gespiegelde banner loopt eronder door) */
   #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-kerkdatum { translate: 0 30px; }
   #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier { margin-top: 16px; padding-top: 16px; }
-  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { box-shadow: 0 -6px 18px rgba(20, 10, 4, .35); }
-  /* Achter de afgeronde hoeken van het blad loopt de banner gespiegeld 32 px door; anders verschijnt daar het lichte perkament
-     van .vg met een rechte lijn op de onderrand van de banner */
-  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-achter::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 32px; background: url('/images/vandaag/christus-nis.webp') center bottom / 100% auto no-repeat; transform: scaleY(-1); pointer-events: none; }
-  html.donker #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { border-top: 1px solid rgba(214, 165, 64, .45); }
+  /* Het blad lost zonder rand op in de steen van de nis (24-12-2026): rechte bovenkant met een verloop, zonder schaduw of lijn.
+     Het warme licht van het lampje loopt bovenaan het blad door */
+  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { top: -16px; border-radius: 0; box-shadow: none; background-image: linear-gradient(rgba(150, 92, 40, .5), rgba(170, 112, 52, .22) 40px, rgba(190, 135, 70, 0) 160px), var(--perkament-beeld); background-size: 100% 160px, 100% auto; background-repeat: no-repeat, repeat; -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .35) 32px, rgba(0, 0, 0, .8) 68px, #000 104px, #000 calc(100% - 96px), transparent); mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .35) 32px, rgba(0, 0, 0, .8) 68px, #000 104px, #000 calc(100% - 96px), transparent); }
+  html.donker #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { background-image: radial-gradient(90% 100% at 50% 0, rgba(190, 122, 62, .5), rgba(150, 86, 38, .24) 45%, rgba(110, 58, 24, 0)), linear-gradient(rgba(140, 88, 46, .4), rgba(120, 70, 34, 0)), var(--perkament-beeld); background-size: 100% 280px, 100% 120px, 100% auto; background-repeat: no-repeat, no-repeat, repeat; }
+  /* Achter dat verloop loopt de steen onder de nis gespiegeld door. Het beeld is verticaal uitgerekt, zodat alleen de effen
+     steen van de onderrand te zien is en niet nog een keer de nis */
+  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-achter::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 120px; background: url('/images/vandaag/christus-nis.webp') center bottom / 100% 1600px no-repeat; transform: scaleY(-1); pointer-events: none; }
 }
 
-/* De gebedsnis (24-12-2026): een lijst van verweerd goud met een donkerrode binnenlijn, bovenaan een boog met het kruis
-   (.vm2-boog, over een uitsparing in de lijst). Van boven valt er
-   warm licht in, als van het lampje in de nis; het vlak van de boog heeft de kleur van het midden van die gloed. */
-.vm2 { --nis-licht: rgba(255, 232, 170, .7); --nis-rood: #8f2a20; --nis-gloed: radial-gradient(110% 75% at 50% 0, var(--nis-licht), rgba(255, 226, 160, .3) 50%, rgba(170, 112, 40, .14)); }
-html.donker .vm2 { --nis-licht: rgba(196, 108, 36, .42); --nis-rood: #a5382b; --nis-gloed: radial-gradient(110% 75% at 50% 0, var(--nis-licht), rgba(128, 62, 20, .34) 50%, rgba(34, 14, 6, .5)); }
-#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden, html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { margin-top: 24px; padding: 16px 8px; overflow: visible; border: 0; border-radius: 16px; background: var(--nis-gloed); box-shadow: 0 8px 24px rgba(40, 18, 6, .3); }
-.vm2-lijst { position: absolute; inset: 0; pointer-events: none; -webkit-mask: linear-gradient(90deg, #000 calc(50% - 61.5px), transparent 0 calc(50% + 61.5px), #000 0) 0 0 / 100% 16px no-repeat, linear-gradient(#000 0 0) 0 16px / 100% 100% no-repeat; mask: linear-gradient(90deg, #000 calc(50% - 61.5px), transparent 0 calc(50% + 61.5px), #000 0) 0 0 / 100% 16px no-repeat, linear-gradient(#000 0 0) 0 16px / 100% 100% no-repeat; }
-.vm2-lijst::before { content: ''; position: absolute; inset: 0; border: 5px solid transparent; border-radius: 16px; background: linear-gradient(180deg, #c8963c, #d9ab52 18%, #a8752a 46%, #cf9f48 64%, #7d5218) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box; mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box; }
-.vm2-lijst::after { content: ''; position: absolute; inset: 7px; border: 1px solid var(--nis-rood); border-radius: 9px; }
-.vm2-boog { position: absolute; top: -30px; left: 50%; translate: -50% 0; pointer-events: none; }
-.vm2-boog-vlak { fill: var(--nis-licht); }
-:is(.vm2-boog-goud, .vm2-boog-rood) { fill: none; }
-.vm2-boog-goud { stroke-width: 5; }
-.vm2-boog-rood { stroke: var(--nis-rood); stroke-width: 1; }
+/* De gouden lijst van het gebedspaneel staat in nis.css; hier alleen de lijnen tussen de rijen */
 .vm2-gebeden > .am-sierlijn { width: min(200px, 60%); margin: 0 auto; color: var(--gp-rand) !important; }
 html:not(.donker) .vm2-gebeden { --gp-lijn: rgba(150, 104, 40, .5); }
 html.donker .vm2-gebeden { --gp-rand: rgba(232, 181, 79, .75); }
-html.donker .vm2-boog image { filter: sepia(1) saturate(2.2) brightness(2.3); }
 
 /* Gedachtenis als één rustige regel en meer lucht onder het paneel (24-12-2026) */
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { margin-bottom: 16px; }
