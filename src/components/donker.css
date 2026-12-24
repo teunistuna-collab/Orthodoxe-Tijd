@@ -128,11 +128,11 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pm-raster a { back
 
 /* ---------- Lagen boven de onderbalk: Feesten, Heiligen, Onze heiligen, Vasten, Gebeden, Boeken ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.em-laag:not(.vm2-bidden), .mm-kaart) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek, .hm-datum, .hm-kaart, .fm-kaart, .bkm-kaart, .bkm-rij, .gbm-melding, .mm-kaart) { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek, .hm-datum, .hm-kaart, .fm-kaart, .bkm-rij, .gbm-melding, .mm-kaart) { background-color: rgba(62, 32, 12, .42) !important; border-color: rgba(214, 163, 64, .55) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-beeld, .bkm-label) { background-color: rgba(217, 181, 108, .1) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek) input { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek) input::placeholder { color: rgba(205, 189, 156, .75) !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart b, .hm-rij b, .bkm-kaart b, .bkm-rij b, .vsm-kaart b, .vsm-kaart h2, .vsm-kaart h3) { color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart b, .hm-rij b, .bkm-rij b, .vsm-kaart b, .vsm-kaart h2, .vsm-kaart h3) { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart span, .hm-rij span, .vsm-tekst, .vsm-vandaag, .vsm-weekdatum, .vg-hl-leeg, .bkm-auteur) { color: #cdbd9c !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-label, .oh-bewerk, .oh-zelf, .vsm-dag, .vsm-periode, .vsm-datum, .bkm-label) { color: #e8b54f !important; }
 

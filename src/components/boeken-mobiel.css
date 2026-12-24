@@ -21,17 +21,6 @@
 #top#top#top#top#top#top#top#top#top#top .bkm-omslag.is-tijdelijk { border: 0; border-radius: 0; background: none; box-shadow: none; } /* geen kader om het boek */
 .bkm-omslag.is-tijdelijk img { inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; filter: drop-shadow(0 3px 4px rgba(40, 20, 5, .35)); }
 
-/* Aanbevolen: drie kaarten naast elkaar */
-.bkm-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-/* Smalle schermen: twee kolommen, zodat de titels leesbaar blijven (14-11-2026) */
-@media (max-width: 479.98px) { .bkm-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
-#top#top#top#top#top#top#top#top .bkm-kaart { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(250, 241, 222, .75); box-shadow: 0 2px 6px rgba(60, 35, 15, .16); color: var(--inkt) !important; text-align: left; text-decoration: none; }
-.bkm-kaart .bkm-omslag { width: 100%; border: 0; border-bottom: 1px solid rgba(185, 148, 85, .5); border-radius: 0; }
-/* Compacter (7-12-2026): vierkant in plaats van 2:3, het hele boek blijft zichtbaar */
-.bkm-kaart .bkm-omslag { aspect-ratio: 1 / 1; }
-.bkm-kaart .bkm-omslag img { inset: 8px 0; height: calc(100% - 16px); object-fit: contain; }
-.bkm-kaart-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 8px 8px 8px; font-family: var(--font-lees); }
-.bkm-kaart-tekst b { font-size: 16px; font-weight: 500; line-height: 1.2; }
 .bkm-auteur { font-size: 15px; line-height: 1.35; color: var(--gedempt, #5d4a38); }
 .bkm-label { align-self: flex-start; margin-top: auto; padding: 4px 8px; border-radius: 10px; background: rgba(222, 186, 120, .4); font-family: var(--font-lees); font-size: 14px; line-height: 1.3; color: #4a3220; }
 .bkm-ingangen { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
@@ -44,14 +33,8 @@
 .bkm-rij-tekst b { font-size: 18px; font-weight: 500; line-height: 1.25; }
 .bkm-samenvatting { display: -webkit-box; overflow: hidden; font-size: 15px; line-height: 1.35; color: #3b2a1a; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .bkm-rij .bkm-label { margin-top: 4px; }
-#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
+#top#top#top#top#top#top#top#top .bkm-rij:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 
-/* Een boek */
-.bkm-labels { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 4px 12px; }
-.bkm-labels .bkm-label { margin: 0; font-size: 14px; }
-/* Een knop, geen balk: zo breed als de tekst, gecentreerd (box-sizing/marge herstellen tegen de regel voor icoonlinks) */
-
-/* Een boek: de auteur onder de titel, terug naar de lijst na bewaren */
 /* Lege lijst, geen resultaten, laadfout: een knop om verder te gaan */
 .bkm-leeg p { margin: 0 0 8px; }
 /* Focus: goud op de donkere banner, en het zoekveld met één rand (niet ook om het invoerveld) */
@@ -65,10 +48,10 @@ html:not(.donker) :is(.bkm, .bkm-laag) { --inkt: #2b1d12; }
 #top#top#top#top#top#top#top#top .bkm-ingangen { display: block; gap: 0; margin: 24px 0 0; }
 
 /* Microinteracties (17-12-2026) */
-/* 1. Meteen een zachte tint bij aanraken: kaarten, rijen en Bewaar */
-#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij) { -webkit-tap-highlight-color: transparent; transition: background-color .15s var(--ease); }
-#top#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij):active { background-color: rgba(90, 60, 25, .1); transition: none; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.bkm-kaart, .bkm-rij):active { background-color: rgba(232, 181, 79, .14) !important; }
+/* 1. Meteen een zachte tint bij aanraken van een rij */
+#top#top#top#top#top#top#top#top .bkm-rij { -webkit-tap-highlight-color: transparent; transition: background-color .15s var(--ease); }
+#top#top#top#top#top#top#top#top#top .bkm-rij:active { background-color: rgba(90, 60, 25, .1); transition: none; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .bkm-rij:active { background-color: rgba(232, 181, 79, .14) !important; }
 /* 2. Bewaren: het bladwijzertje vult zich met een kleine sprong */
 @keyframes bkm-pop { 0% { transform: scale(1); } 45% { transform: scale(1.3); } 100% { transform: scale(1); } }
 /* 3. Omslagen verschijnen zacht zodra ze geladen zijn */
@@ -77,12 +60,3 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.bkm-kaart,
 @media (prefers-reduced-motion: reduce) {
   .bkm-omslag img { transition: none; }
 }
-
-/* Een boek als sheet (17-12-2026): zo hoog als de inhoud, de omslag klein links met de tekst eromheen */
-@media (max-width: 767.98px) {
-  #top#top#top#top#top#top#top#top#top#top#top#top#top .exact-modal-frame.pk:has(.bkm-sheet) { align-self: flex-end; height: auto; }
-}
-.bkm-sheet::after { content: ""; display: table; clear: both; }
-.bkm-sheet > .bkm-omslag { float: left; width: 96px; margin: 4px 16px 8px 0; }
-.bkm-sheet .bkm-labels { margin: 0 0 8px; }
-.bkm-sheet .fm-tekst { margin: 0 0 16px; }

@@ -1,10 +1,10 @@
 import { hashNu } from '../lib/adres';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { BookOpen, Bookmark, ChevronRight, ExternalLink, Search, X } from 'lucide-react';
-import { AANBEVOLEN, FILTERS, OMSLAGEN_AAN, laadBoeken, onderwerpen, tijdelijkeOmslag, veiligeLink, zoekBoeken, type Boek } from '../lib/boeken';
-import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
+import { BookOpen, ChevronRight, Search, X } from 'lucide-react';
+import { FILTERS, OMSLAGEN_AAN, PLANKEN, boekOmslag, laadBoeken, onderwerpen, tijdelijkeOmslag, zoekBoeken, type Boek } from '../lib/boeken';
+import { useFavorieten } from '../lib/favorieten';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
-import Modal from './Modal';
+import Boekvenster from './Boekvenster';
 import { vervangAdres, vorigeAdres } from '../lib/vorigAdres';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
@@ -12,9 +12,10 @@ import './feesten-mobiel.css';
 import './meer-mobiel.css';
 import './instellingen-mobiel.css';
 import './boeken-mobiel.css';
+import './boekenkast.css';
 
 // De boekenbibliotheek op mobiel (mock-up boeken), met een eigen adres per scherm: #boeken (overzicht met zoeken,
-// filters en aanbevolen boeken), #boeken/alle (de hele catalogus), #boeken/lijst (Mijn boekenlijst) en #boeken/<slug>
+// filters en de boekenkast), #boeken/alle (de hele catalogus), #boeken/lijst (Mijn boekenlijst) en #boeken/<slug>
 // (een boek). Gegevens: lib/boeken.ts. Bewaren: dezelfde favorieten als psalmen en gebeden (lib/favorieten.ts, op dit
 // toestel), met de sleutel "boeken/<slug>". Omslagen: voorlopig een vaste plek in perkament (Omslag), zie OMSLAGEN_AAN.
 
@@ -28,13 +29,13 @@ const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURICompone
 
 /** De omslag in vaste verhouding 2 : 3. Zolang de echte omslagen uit staan: de tijdelijke afbeelding van de categorie
  *  (lib/boeken.ts), anders een rustig perkamentvlak met een boeksymbool. */
-function Omslag({ boek, groot, direct }: { boek: Boek; groot?: boolean; direct?: boolean }) {
+function Omslag({ boek }: { boek: Boek }) {
   const echt = (OMSLAGEN_AAN || boek.omslag?.startsWith('/')) && boek.omslag;
   const src = echt ? boek.omslag : tijdelijkeOmslag(boek);
   return (
-    <span className={`bkm-omslag${groot ? ' is-groot' : ''}${src && !echt ? ' is-tijdelijk' : ''}`} aria-hidden="true">
+    <span className={`bkm-omslag${src && !echt ? ' is-tijdelijk' : ''}`} data-omslag={boek.slug} aria-hidden="true">
       {/* Zacht verschijnen zodra de omslag geladen is (boeken-mobiel.css) */}
-      {src ? <img src={src} alt="" loading={direct ? undefined : 'lazy'} decoding="async" onLoad={(e) => e.currentTarget.classList.add('is-geladen')} /> : <BookOpen strokeWidth={1.1} />}
+      {src ? <img src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => e.currentTarget.classList.add('is-geladen')} /> : <BookOpen strokeWidth={1.1} />}
     </span>
   );
 }
@@ -45,19 +46,26 @@ const labelVan = (boek: Boek, filter?: string) => {
   return cat && boek.categorieen.includes(cat) ? cat : onderwerpen(boek)[0];
 };
 
-function Kaart({ boek }: { boek: Boek }) {
-  const label = labelVan(boek);
+// De boekenkast: vier planken met drie boeken (24-12-2026). "Alle 11" toont alle boeken over dat onderwerp, net als de knop bovenaan.
+function Kast({ boeken, kies }: { boeken: Boek[]; kies: (filter: string) => void }) {
   return (
-    <li>
-      <a className="bkm-kaart" href={`#${pad(boek)}`}>
-        <Omslag boek={boek} direct />
-        <span className="bkm-kaart-tekst">
-          <b>{boek.titel}</b>
-          <span className="bkm-auteur">{boek.auteur}</span>
-          {label && <span className="bkm-label">{label}</span>}
-        </span>
-      </a>
-    </li>
+    <div className="bkk">
+      <div className="bkk-hout bkk-kroon" aria-hidden="true" />
+      {PLANKEN.map(({ naam, filter, boeken: slugs }) => (
+        <section key={naam} className="bkk-plank" aria-label={naam}>
+          <div className="bkk-kop">
+            <h2>{naam}</h2>
+            {filter && <button type="button" className="bkk-alle" aria-label={`Alle boeken: ${naam}`} onClick={() => kies(filter)}>Alle {zoekBoeken(boeken, '', filter).length} <ChevronRight aria-hidden="true" /></button>}
+          </div>
+          <ul className="bkk-rij">
+            {slugs.map((s) => boeken.find((b) => b.slug === s)).filter((b) => b !== undefined).map((b) => (
+              <li key={b.slug}><a className="bkk-boek" data-omslag={b.slug} href={`#${pad(b)}`} aria-label={`${b.titel}, ${b.auteur}`}><img src={boekOmslag(b)} alt="" decoding="async" /></a></li>
+            ))}
+          </ul>
+          <div className="bkk-hout" aria-hidden="true" />
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -126,7 +134,11 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
     setFilter('alle');
   };
   const gefilterd = boeken && (zoek.trim() || filter !== 'alle') ? zoekBoeken(boeken, zoek, filter) : null;
-  const aanbevolen = (boeken ?? []).filter((b) => AANBEVOLEN.includes(b.slug)).sort((a, b) => AANBEVOLEN.indexOf(a.slug) - AANBEVOLEN.indexOf(b.slug));
+  const zoekRef = useRef<HTMLDivElement>(null);
+  const kies = (f: string) => {
+    setFilter(f);
+    zoekRef.current?.scrollIntoView({ block: 'start' });
+  };
   return (
     <section id="boeken" className="am hm bkm">
       <div className="em-banner vg-ontdek-banner bkm-banner">
@@ -138,7 +150,7 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
           <p className="am-onder">Een kleine Orthodoxe bibliotheek</p>
         </div>
       </div>
-      <div className="vg-papier hm-papier">
+      <div ref={zoekRef} className="vg-papier hm-papier">
         <Zoekveld zoek={zoek} setZoek={setZoek} />
         <Filters filter={filter} setFilter={setFilter} eerste="Aanbevolen" />
         {/* Een schermlezer hoort alleen het aantal, niet de hele lijst */}
@@ -154,13 +166,7 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
             {gefilterd.length ? <ul className="bkm-lijst">{gefilterd.map((b) => <Rij key={b.slug} boek={b} filter={filter} />)}</ul> : <GeenResultaat filter={filter} wis={wis} />}
           </section>
         ) : (
-          <>
-            {/* Geen "Alles bekijken" meer: "De hele bibliotheek" hieronder is de ene ingang naar alle boeken (9-12-2026) */}
-            <div className="hm-kop fm-kop">
-              <h2 className="hm-label">Aanbevolen boeken</h2>
-            </div>
-            <ul className="bkm-raster">{aanbevolen.map((b) => <Kaart key={b.slug} boek={b} />)}</ul>
-          </>
+          <Kast boeken={boeken} kies={kies} />
         )}
         {/* De ingangen blijven, ook tijdens zoeken of filteren */}
         {boeken && (
@@ -235,43 +241,12 @@ function Lijst({ titel, onder, boeken, leeg, zoeken }: { titel: string; onder: s
   );
 }
 
-// 3. Een boek: een sheet over de lijst (17-12-2026), zodat zoekopdracht, filter en plek eronder blijven staan.
-// Het adres blijft #boeken/<boek>, dus delen en een gedeelde link werken; sluiten gaat terug naar de lijst.
-function Detail({ boek, terug }: { boek: Boek; terug: string }) {
-  const bewaard = useFavorieten().includes(pad(boek));
-  // Alleen na een tik op Bewaar een kleine sprong van het bladwijzertje, niet bij het openen van een bewaard boek
-  const [pop, setPop] = useState(false);
-  const link = veiligeLink(boek);
-  const cats = onderwerpen(boek);
-  // Kwam je van de lijst, dan de stap(pen) terug (ook die van de sheet zelf); anders (gedeelde link) de lijst op dit adres
-  const sluit = () => {
-    if (vorigeAdres() === terug) history.go((history.state as { otPopup?: boolean } | null)?.otPopup ? -2 : -1);
-    else vervangAdres(terug);
-  };
-  return (
-    <Modal open onClose={sluit} kopDatum="Boek" title={boek.titel} ondertitel={boek.auteur} centerTitle maxWidth="max-w-2xl">
-      <div className="bkm-sheet">
-        <Omslag boek={boek} direct />
-        {cats.length > 0 && <p className="bkm-labels">{cats.map((c) => <span key={c} className="bkm-label">{c}</span>)}</p>}
-        <p className="fm-tekst">{boek.samenvatting}</p>
-        <button type="button" className={`k-knop is-breed${pop && bewaard ? ' is-pop' : ''}`} aria-pressed={bewaard} aria-label="Bewaar in mijn boekenlijst" onClick={() => {
-          setPop(!bewaard);
-          wisselFavoriet(pad(boek));
-        }}>
-          <Bookmark aria-hidden="true" /> {bewaard ? 'Bewaard in mijn boekenlijst' : 'Bewaar in mijn boekenlijst'}
-        </button>
-        {bewaard && terug !== '#boeken/lijst' && <a className="k-link is-midden" href="#boeken/lijst">Naar mijn boekenlijst <ChevronRight aria-hidden="true" /></a>}
-        {link && (
-          <>
-            <a className="k-link is-midden" href={link.url} target="_blank" rel="noopener noreferrer" aria-describedby="bkm-extern-uitleg">
-              <ExternalLink aria-hidden="true" /> {link.knop}
-            </a>
-            <p id="bkm-extern-uitleg" className="ism-klein ism-midden">Je verlaat Orthodoxe Tijd en gaat naar de website van {link.naam} (opent in een nieuw venster).</p>
-          </>
-        )}
-      </div>
-    </Modal>
-  );
+// 3. Een boek (Boekvenster.tsx) ligt over de lijst, zodat zoekopdracht, filter en plek eronder blijven staan. Het adres blijft
+// #boeken/<boek>, dus delen en een gedeelde link werken. Kwam je van de lijst, dan bij sluiten de stap(pen) terug (ook die van
+// het venster zelf); anders (gedeelde link) de lijst op dit adres.
+function sluitBoek(terug: string) {
+  if (vorigeAdres() === terug) history.go((history.state as { otPopup?: boolean } | null)?.otPopup ? -2 : -1);
+  else vervangAdres(terug);
 }
 
 function Onbekend() {
@@ -329,7 +304,7 @@ export default function BoekenMobiel() {
           }
         />
       )}
-      {boek && <Detail boek={boek} terug={herkomst ? `#boeken/${herkomst}` : '#boeken'} />}
+      {boek && <Boekvenster key={boek.slug} boek={boek} sleutel={pad(boek)} bewaard={favorieten.includes(pad(boek))} naarLijst={herkomst !== 'lijst'} onSluit={() => sluitBoek(herkomst ? `#boeken/${herkomst}` : '#boeken')} />}
       {!lijstScherm && boeken && !boek && <Onbekend />}
     </>
   );

@@ -78,8 +78,16 @@ export const FILTERS: Array<{ id: string; label: string; categorie?: string }> =
 const GEEN_ONDERWERP = new Set(['Iveron boeken', 'Partneruitgeverijen', 'Abdij Bethlehem']);
 export const onderwerpen = (b: Boek) => b.categorieen.filter((c) => !GEEN_ONDERWERP.has(c));
 
-/** Aanbevolen boeken (aanpasbaar): slugs uit de catalogus. */
-export const AANBEVOLEN = ['orthodox-psalter', 'een-inleiding-tot-de-oosters-orthodoxe-theologie', 'zoals-in-de-schriften-staat', 'psalmen-van-de-vroege-kerk'];
+/** De planken van de boekenkast (aanpasbaar): slugs uit de catalogus, drie per plank. */
+export const PLANKEN: Array<{ naam: string; filter?: string; boeken: string[] }> = [
+  { naam: 'Aanbevolen', boeken: ['orthodox-psalter', 'een-inleiding-tot-de-oosters-orthodoxe-theologie', 'zoals-in-de-schriften-staat'] },
+  { naam: 'Gebed', filter: 'gebed', boeken: ['akathist-van-dankzegging-aan-de-heilige-drie-eenheid', 'bidden-met-ikonen', 'catechetisch-woord-over-het-gebed-van-het-hart'] },
+  { naam: 'Geestelijk leven', filter: 'geestelijk', boeken: ['adviezen-voor-het-geestelijk-leven', 'brieven-van-een-monnik-priestermonnik-johannes-alekseev', 'de-geestelijke-ladder'] },
+  { naam: 'Heiligen', filter: 'heiligen', boeken: ['de-heilige-porfirios-van-kafsokalivia-en-zijn-geestelijk-kind-vader-daniel-gouvalis', 'de-heilige-silouan-de-athoniet', 'serafim-van-sarov'] },
+];
+
+/** De omslag, of zolang die er niet is het tijdelijke beeld van de categorie. */
+export const boekOmslag = (b: Boek) => ((OMSLAGEN_AAN || b.omslag?.startsWith('/')) && b.omslag) || (tijdelijkeOmslag(b) ?? undefined);
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 /** Zoeken op titel, auteur, categorie en samenvatting, binnen een filter. */

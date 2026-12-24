@@ -92,7 +92,6 @@ html.donker .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):is([aria-presse
 .gd-plus:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-block: 4px 8px; }
 .ism-bewaar:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-top: 16px; }
 .bkm-onderwerpen { margin-bottom: 8px; }
-.bkm-sheet > .k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { clear: both; margin-bottom: 8px; }
 .k-knop.is-pop svg { animation: bkm-pop .22s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .k-knop.is-pop svg { animation: none; } }
 .hm-stap:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { padding: 0; }
