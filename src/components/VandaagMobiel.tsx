@@ -245,11 +245,20 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
         </Kaart>
         {/* Gedachtenis (10-12-2026): de eigen namen van levenden en ontslapenen; op zaterdag de ontslapenen voorop */}
         {/* Op een gedenkdag (3e, 9e, 40e dag, jaardag, zielenzaterdag; spec 2026-12-15) opent de rij het gebed voor de ontslapenen */}
-        <a className="vm2-gebedrij" href={gedachtenis.gedenk ? '#gedachtenis/ontslapenen' : '#gedachtenis'}>
+        {/* Op andere dagen één rustige regel (24-12-2026), zodat pijlgebed en gebedsuur voorop staan */}
+        <a className={`vm2-gebedrij${gedachtenis.gedenk ? '' : ' is-rustig'}`} href={gedachtenis.gedenk ? '#gedachtenis/ontslapenen' : '#gedachtenis'}>
           <span className="vm2-gebedtekst">
-            <h2 className="vm2-gebedlabel">Gedachtenis</h2>
-            <b className="vm2-gebedtitel">{gedachtenis.gedenk?.titel ?? (gedachtenis.zaterdag ? 'Gedenk wie ons zijn voorgegaan' : 'Bid voor wie je liefhebt')}</b>
-            <span className="vm2-gebedonder">{gedachtenis.gedenk?.onder ?? (namenRegel || 'Schrijf de namen op van wie je wilt gedenken')}</span>
+            <h2 className={gedachtenis.gedenk ? 'vm2-gebedlabel' : 'sr-only'}>Gedachtenis</h2>
+            {gedachtenis.gedenk ? (
+              <>
+                <b className="vm2-gebedtitel">{gedachtenis.gedenk.titel}</b>
+                <span className="vm2-gebedonder">{gedachtenis.gedenk.onder}</span>
+              </>
+            ) : (
+              <span className="vm2-gebedonder">
+                {gedachtenis.zaterdag ? `Gedenk ${namenRegel || 'wie ons zijn voorgegaan'}` : `Bid voor ${namenRegel || 'wie je liefhebt'}`}
+              </span>
+            )}
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </a>

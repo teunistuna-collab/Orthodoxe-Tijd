@@ -1,3 +1,4 @@
+import Kaarsgloed from './Kaarsgloed';
 import { hashNu } from '../lib/adres';
 import { useSyncExternalStore } from 'react';
 import { ChevronRight } from 'lucide-react';
@@ -73,6 +74,7 @@ export default function Bidden() {
           decoding="async"
           loading={open ? 'eager' : 'lazy'}
         />
+        <Kaarsgloed />
         <p className="am-merk">Orthodoxe Tijd</p>
         <DonkerKnop className="is-hoek" />
         <ZoekKnop />

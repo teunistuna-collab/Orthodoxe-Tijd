@@ -451,6 +451,10 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-ge
   background: rgba(72, 38, 14, .45);
   box-shadow: inset 0 0 0 3px rgba(20, 10, 4, .35), inset 0 0 0 4px rgba(214, 165, 64, .45), 0 4px 16px rgba(0, 0, 0, .4);
 }
+/* Gedachtenis als één rustige regel en meer lucht onder het paneel (24-12-2026) */
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebeden { margin-bottom: 16px; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij.is-rustig { min-height: 56px; padding-block: 12px; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-gebedrij.is-rustig .vm2-gebedonder { font-size: 18px; font-weight: 500; color: var(--gp-inkt) !important; }
 
 /* Verantwoording onderaan Vandaag (17-12-2026): één rustige regel naar Bronnen */
 #top#top#top#top#top#top#top#top #vandaag .vm2-verantwoording { display: block; margin: 24px 16px 8px; padding: 12px 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; line-height: 1.4; text-align: center; color: var(--gedempt, #5d5040); text-decoration: underline; text-decoration-color: rgba(138, 95, 44, .4); text-underline-offset: 3px; }
@@ -465,5 +469,16 @@ html.donker #top#top#top#top#top#top#top#top#top #vandaag .vm2-verantwoording { 
     #vandaag .vg-kop-achter { animation: vg-schemer linear both; animation-timeline: scroll(root); animation-range: 0 240px; }
   }
 }
+/* Dezelfde diepte op alle andere banners (24-12-2026): alleen het beeld schuift trager mee, titel en knoppen niet. Een pagina
+   volgt de scroll van het venster, een laag (.am-laag) die van zichzelf; daarvoor krijgt de banner overflow: clip, want met
+   hidden is hij zelf het dichtstbijzijnde scrollvlak. */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+    #top#top#top :is(.em-banner, .bd-banner, .gm-banner, .km-banner, .pm-banner, .gw-banner) { overflow: clip; }
+    #top :is(.em-banner, .bd-banner, .gm-banner, .km-banner, .pm-banner, .gw-banner) > :is(img, .kaarsgloed) { animation: banner-diepte linear both; animation-timeline: scroll(root); animation-range: 0 360px; }
+    #top .am-laag :is(.em-banner, .bd-banner, .gm-banner, .km-banner, .pm-banner, .gw-banner) > :is(img, .kaarsgloed) { animation-timeline: scroll(); }
+  }
+}
+@keyframes banner-diepte { to { translate: 0 108px; } }
 @keyframes vg-diepte { to { translate: 0 72px; } }
 @keyframes vg-schemer { to { filter: brightness(.7); } }

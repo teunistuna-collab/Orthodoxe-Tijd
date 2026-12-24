@@ -14,6 +14,8 @@ const VLAMMEN: Record<string, [number, number, number][]> = {
   'psalmen-banner': [[13, 43, 4.5], [83.6, 26, 3]],
   // Vandaag mobiel (21-12-2026): de olielamp onder het Christusicoon in de nis
   'christus-nis': [[50, 86.9, 5.5]],
+  // Bidden mobiel (24-12-2026): de kaars links
+  bidden: [[21, 39.5, 4]],
   'cycli-banner': [[1.25, 44, 3], [5.5, 60, 3], [9.4, 79, 3], [96, 26, 2.6]],
 };
 
@@ -35,7 +37,8 @@ export default function Kaarsgloed() {
       const vlammen = VLAMMEN[naam];
       if (!img || !vlammen || !img.naturalWidth || !img.getBoundingClientRect().width) return setPlekken([]);
       // De echte beeldbox binnen het img-vak (object-fit: cover + object-position)
-      const v = vak.getBoundingClientRect();
+      // Vanaf de laag zelf: die schuift bij het scrollen even ver mee als het beeld (vandaag-mobiel.css)
+      const v = laag.getBoundingClientRect();
       const b = img.getBoundingClientRect();
       const schaal = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight);
       const w = img.naturalWidth * schaal;
