@@ -227,7 +227,21 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
       {/* Gebedspaneel (9-12-2026, herontworpen 14-12-2026 zonder aparte actieregels: de pijl is de actie): pijlgebed en huidig gebedsuur samen direct onder de Christusicoon, in één paneel met
           een oudgouden omlijsting en afgeschuinde hoeken. Twee gelijkwaardige rijen op dezelfde assen (tekst, pijl; de
           ronde beelden zijn weg sinds 9-12-2026); elke rij is als geheel één link. */}
+      {/* De gebedsnis (24-12-2026): een gouden lijst met een boog en het kruis, als de nis van Christus erboven */}
       <div className="vm2-gebeden">
+        <span className="vm2-lijst" aria-hidden="true" />
+        <svg className="vm2-boog" viewBox="0 0 124 44" width={124} height={44} aria-hidden="true">
+          <defs>
+            <linearGradient id="vm2-boog-goud" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#f6dc94" />
+              <stop offset="1" stopColor="#c8963c" />
+            </linearGradient>
+          </defs>
+          <path className="vm2-boog-vlak" d="M8 30C32 30 36 3.5 62 3.5S92 30 116 30Z" />
+          <path className="vm2-boog-goud" d="M0 32.5H8C34 32.5 36 3.5 62 3.5S90 32.5 116 32.5H124" stroke="url(#vm2-boog-goud)" />
+          <path className="vm2-boog-rood" d="M0 37.5H8C38 37.5 40 9 62 9S86 37.5 116 37.5H124" />
+          <image href="/images/ui/sierkruis.webp" x="51" y="13" width="22" height="22" />
+        </svg>
         <a className="vm2-gebedrij" href="#vandaag/pijlgebed">
           <span className="vm2-gebedtekst">
             <h2 className="vm2-gebedlabel">Pijlgebed</h2>
@@ -235,6 +249,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           </span>
           <ChevronRight className="vm2-gebedpijl" aria-hidden="true" />
         </a>
+        <Sierlijn />
         <Kaart className="vm2-gebedrij" href={uur.href} onClick={uur.open}>
           <span className="vm2-gebedtekst">
             <h2 className="vm2-gebedlabel">Huidige gebedsuur</h2>
