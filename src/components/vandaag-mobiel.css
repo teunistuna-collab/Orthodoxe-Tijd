@@ -266,6 +266,7 @@ html.donker .vm2 { --gp-spoor: rgba(232, 181, 79, .22); }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 0; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode .vm2-cyclustitel { font-size: 26px; font-weight: 500; line-height: 1.2; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode-regel { font-family: var(--font-display); font-size: 17px; font-style: italic; line-height: 1.3; color: var(--gp-zacht); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top .vm2-periode-nog { grid-column: 1 / -1; margin-top: -4px; font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--gp-inkt); }
 .vm2-periode-balk { grid-column: 1 / -1; overflow: hidden; height: 6px; border-radius: 3px; background: var(--gp-spoor); }
 .vm2-periode-balk i { display: block; height: 100%; border-radius: inherit; background: var(--gp-goud); }
 
@@ -387,6 +388,9 @@ html.donker #top#top#top#top#top#top#top#top#top #vandaag .vm2-verantwoording { 
   @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
     #vandaag .vg-kop { animation: vg-diepte linear both; animation-timeline: scroll(root); animation-range: 0 240px; }
     #vandaag .vg-kop-achter { animation: vg-schemer linear both; animation-timeline: scroll(root); animation-range: 0 240px; }
+    /* De datums doven uit voordat het gebedskader eroverheen schuift; anders schijnen ze door de letters heen */
+    html:not(.stille-opening) #vandaag .vg-kop-foto :is(.vg-datum, .vg-kop-kerkdatum) { animation: vg-doof linear both; animation-timeline: scroll(root); animation-range: 40px 104px; }
+    html:not(.stille-opening) #vandaag .vg-kop-foto .vg-kop-kerkdatum { animation-range: 0 40px; }
   }
 }
 /* Dezelfde diepte op alle andere banners (24-12-2026): alleen het beeld schuift trager mee, titel en knoppen niet. Een pagina
@@ -400,5 +404,6 @@ html.donker #top#top#top#top#top#top#top#top#top #vandaag .vm2-verantwoording { 
   }
 }
 @keyframes banner-diepte { to { translate: 0 108px; } }
+@keyframes vg-doof { to { opacity: 0; } }
 @keyframes vg-diepte { to { translate: 0 72px; } }
 @keyframes vg-schemer { to { filter: brightness(.7); } }

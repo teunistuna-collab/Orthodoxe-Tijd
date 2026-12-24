@@ -12,7 +12,7 @@ import { hashNu } from './adres';
 
 const OPEN = ['', '#', '#vandaag', '#vandaag/'];
 const DUUR = 4000; // tot ook de onderbalk staat (Vandaag.css)
-const DUUR_ZOOM = 6600; // met uitzoomen (html.met-zoom in Vandaag.css)
+const DUUR_ZOOM = 6200; // met uitzoomen (html.met-zoom in Vandaag.css)
 const LANDING = 5150; // uitzoomen klaar: de echte banner neemt het over
 // Het kader van het ikoon in christus-nis.webp (nieuw beeld 20-12-2026), als deel van het beeld (links, boven, rechts, onder)
 const KADER = [0.321, 0.222, 0.672, 0.889];
@@ -44,17 +44,30 @@ function maakZoom(beeld: HTMLImageElement | null) {
   const laag = document.createElement('div');
   laag.className = 'stille-zoom';
   laag.setAttribute('aria-hidden', 'true');
-  const kopie = document.createElement('img');
-  kopie.src = beeld.currentSrc || beeld.src;
-  kopie.alt = '';
+  const kopie = document.createElement('div');
+  const foto = document.createElement('img');
+  foto.src = beeld.currentSrc || beeld.src;
+  foto.alt = '';
+  kopie.append(foto);
+  // Het daglicht (Daglicht.tsx) zoomt mee, anders verkleurt de hele banner pas na de landing (24-12-2026)
+  const licht = beeld.closest('.vg-kop-achter')?.querySelector<HTMLElement>('.daglicht');
+  if (licht) {
+    const l = licht.getBoundingClientRect();
+    const dubbel = licht.cloneNode(true) as HTMLElement;
+    Object.assign(dubbel.style, { inset: 'auto', left: l.left - x + 'px', top: l.top - y + 'px', width: l.width + 'px', height: l.height + 'px', overflow: 'visible' });
+    kopie.append(dubbel);
+  }
   Object.assign(kopie.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  // Onder de banner loopt de steen gespiegeld door (Vandaag.css), anders schijnt het donkere zoomvlak door de rand van het blad
+  const rand = b.bottom - y;
+  kopie.style.setProperty('--rand', rand + 'px');
   // Eindstand is de bannerplek; begin: het kadermidden in het schermmidden, s keer zo groot
   const ty = innerHeight / 2 - s * cy + (s - 1) * y;
   kopie.style.transform = `translate(${innerWidth / 2 - s * cx + (s - 1) * x}px, ${ty}px) scale(${s})`;
   laag.append(kopie);
   // Het perkament glijdt mee met de onderrand van het beeld (beide lineair in dezelfde voortgang), zodat er onder het
   // ikoon geen bruin vlak verschijnt. Daarom staat de laag in #vandaag (onder .vg-papier, z-index 3) en niet in body.
-  document.documentElement.style.setProperty('--stil-glij', ty + (s - 1) * h + 'px');
+  document.documentElement.style.setProperty('--stil-glij', ty + (s - 1) * rand + 'px');
   (document.getElementById('vandaag') ?? document.body).append(laag);
   return laag;
 }
@@ -76,6 +89,14 @@ export function stilleOpening() {
       const slik = (c: Event) => { c.preventDefault(); c.stopPropagation(); };
       window.addEventListener('click', slik, { capture: true, once: true });
       setTimeout(() => window.removeEventListener('click', slik, { capture: true }), 600);
+    }
+    // Transities die al lopen of nog wachten, houden hun oude duur: sla de wachttijd over en rond ze af in 0,3 s
+    for (const t of document.getAnimations()) {
+      if (!(t instanceof CSSTransition) || !t.effect) continue;
+      const { delay = 0, endTime } = t.effect.getComputedTiming();
+      const nu = Math.max(Number(t.currentTime ?? 0), delay);
+      t.currentTime = nu;
+      t.playbackRate = Math.max(1, (Number(endTime) - nu) / 300);
     }
     introWeg();
     html.classList.add('is-ontmoet', 'is-klaar', 'is-geland');

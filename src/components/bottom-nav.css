@@ -29,7 +29,6 @@
     mask-image: linear-gradient(to bottom, transparent, #000 32px);
     pointer-events: none;
   }
-  html.stille-opening:not(.is-klaar) .bottom-nav-waas { visibility: hidden; }
   .bottom-nav ul {
     position: relative; /* zonder z-index: de nis ligt tussen de balk en de knoppen */
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;

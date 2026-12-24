@@ -2,7 +2,7 @@ import { hashNu } from '../lib/adres';
 import { samenvoegen } from '../lib/gedachtenis';
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { daysBetween, formatKort, type DagInfo } from '../lib/kalender';
+import { daysBetween, formatKort, hoofdletter, type DagInfo } from '../lib/kalender';
 import type { HtcLezingRef } from '../lib/htc';
 import { roosterMelding, vertaalRef } from '../lib/htc';
 import type { VastenGroep } from '../lib/vasten';
@@ -110,6 +110,9 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
   const bidden = usePijlgebedOpen();
   const duur = cyclus ? daysBetween(cyclus.van, cyclus.tot) + 1 : 0;
   const dagNr = cyclus ? Math.min(duur, Math.max(1, daysBetween(cyclus.van, dag.civil) + 1)) : 0;
+  // In een vasten telt het tot het feest ("nog 14 dagen tot de Geboorte van Christus"), anders tot het einde van de periode
+  const rest = duur - dagNr;
+  const nog = cyclus?.voortgang?.split(' · ')[1] ?? (rest > 0 ? `nog ${rest} ${rest === 1 ? 'dag' : 'dagen'}` : 'laatste dag');
   const aftelRegel = aftelling.dagen > 0 ? `Nog ${aftelling.dagen} ${aftelling.dagen === 1 ? 'dag' : 'dagen'} tot ${aftelling.cyclus === 'pascha' ? 'Pascha' : 'de Geboorte'}` : (aftelling.groet?.[0] ?? aftelling.label);
   // De rijen na het vasten: vanaf de vespers in een eigen lijst onder de tussenregel "Vanaf de vespers: …" (die zo geen
   // lijstitem is); anders gewoon in dezelfde lijst
@@ -281,7 +284,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
       {/* Periode, De liturgische dag en De betekenis van vandaag: elk een eigen vlak (.vm2-gloed) waar in donker een zachte
           goudgloed over valt, als kaarslicht van linksboven (vandaag-mobiel.css) */}
       {/* De actuele kerkelijke periode (9-12-2026): één keer op de pagina, zonder kader (het goud is voor het gebedspaneel).
-          Opschrift, titel, datumbereik met "Dag n van m" en een dunne voortgangslijn als de periode meer dan één dag duurt. */}
+          Opschrift, titel, datumbereik met "Dag n van m" en een dunne voortgangslijn met wat er nog rest als de periode meer dan één dag duurt. */}
       {cyclus && (
         <div className="vm2-gloed">
         <a className="vm2-periode" href={cyclus.href}>
@@ -299,6 +302,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
               <i style={{ width: `${(dagNr / duur) * 100}%` }} />
             </span>
           )}
+          {duur > 1 && <span className="vm2-periode-nog">{hoofdletter(nog)}</span>}
         </a>
         </div>
       )}
