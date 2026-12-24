@@ -197,7 +197,7 @@
 /* De liturgische dag als lijst (13-11-2026): icoon links, tekst, pijl rechts; dunne lijnen ertussen, geen kaarten */
 .vm2-rijen { margin: 0 0 8px; padding: 0; list-style: none; }
 .vm2-rijen li + li { border-top: 1px solid rgba(185, 148, 85, .45); }
-#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij { display: grid; grid-template-columns: 50px minmax(0, 1fr) 20px; align-items: center; column-gap: 16px; min-height: 64px; margin: 0; padding: 16px 8px 16px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij { display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; align-items: center; column-gap: 16px; min-height: 64px; margin: 0; padding: 16px 8px 16px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij:active { background: rgba(90, 60, 25, .07); }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-icoon { width: 46px; height: 46px; }
 #top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij .vm2-icoon img { max-width: 46px; max-height: 46px; }
@@ -344,6 +344,20 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-al
   #top#top#top#top#top#top #vandaag .vg-papier::before { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent); }
   #top#top#top#top#top#top #vandaag .vg-onderbanner { -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .45) 28%, #000 56%); mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .45) 28%, #000 56%); }
 }
+/* Rangorde (24-12-2026): feest en lezingen zijn de kern van de dag; psalter en kerkelijk jaar vormen samen een rustig slot,
+   kleiner en zonder lijn ertussen. De tekstkleuren blijven gelijk (contrast) */
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij.is-kern .vm2-icoon { width: 52px; height: 52px; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij.is-kern .vm2-icoon img { max-width: 52px; max-height: 52px; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij.is-kern .vm2-tekst b { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.2; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij-lezingen .vm2-lezing { flex-wrap: nowrap; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-rij-lezingen .vm2-lezing b { min-width: 0; font-size: 21px; white-space: normal; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .is-achtergrond .vm2-rij { min-height: 48px; padding-block: 8px; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .is-achtergrond .vm2-icoon { width: 36px; height: 36px; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .is-achtergrond .vm2-icoon img { max-width: 36px; max-height: 36px; }
+#top#top#top#top#top#top#top#top#top#top .vm2 .is-achtergrond .vm2-tekst b { font-size: 17px; }
+.vm2-rijen li:not(.is-achtergrond) + .is-achtergrond { margin-top: 8px; padding-top: 16px; }
+.vm2-rijen .is-achtergrond + .is-achtergrond { border-top: 0; }
+
 /* Zondag: de rij Goddelijke Liturgie met de kelk als rond beeld (11-12-2026) */
 #top .vm2-icoon-rond img { width: 48px; max-width: none; height: 48px; max-height: none; border: 1px solid rgba(184, 145, 63, .6); border-radius: 50%; object-fit: cover; }
 
@@ -354,10 +368,11 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .vm2 .vm2-lezing-al
    blijft. In donker een fijne gouden lijn langs de bovenrand, anders verdwijnt de bocht tegen de nis. */
 @media (max-width: 767.98px) {
   #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-christus { margin-bottom: -20px; }
-  /* Nieuwe banner (20-12-2026): de kerkelijke datum onder het kaarsje op de rand van de nis in plaats van ervoor; het blad
-     schuift daarvoor 24 px omlaag (de gespiegelde banner loopt eronder door) */
-  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto .vg-kop-kerkdatum { translate: 0 30px; }
-  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier { margin-top: 16px; padding-top: 16px; }
+  /* Beide datums onder het ikoon en het lampje, op de steen (24-12-2026). Het beeld groeit met de schermbreedte mee, de kop
+     iets minder: boven 375 px schuiven de datums en het blad dat verschil extra omlaag (de gespiegelde steen loopt eronder door) */
+  #vandaag { --datum-extra: max(0px, (100vw - 375px) * .3); }
+  #top#top#top#top#top#top#top#top #vandaag .vg-kop-foto :is(.vg-datum, .vg-kop-kerkdatum) { translate: 0 calc(58px + var(--datum-extra)); }
+  #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier { margin-top: calc(32px + var(--datum-extra)); padding-top: 16px; }
   /* Het blad lost zonder rand op in de steen van de nis (24-12-2026): rechte bovenkant met een verloop, zonder schaduw of lijn.
      Het warme licht van het lampje loopt bovenaan het blad door */
   #top#top#top#top#top#top#top#top #vandaag .vg-papier.vm2-papier:before { top: -16px; border-radius: 0; box-shadow: none; background-image: linear-gradient(rgba(150, 92, 40, .5), rgba(170, 112, 52, .22) 40px, rgba(190, 135, 70, 0) 160px), var(--perkament-beeld); background-size: 100% 160px, 100% auto; background-repeat: no-repeat, repeat; -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .35) 32px, rgba(0, 0, 0, .8) 68px, #000 104px, #000 calc(100% - 96px), transparent); mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .35) 32px, rgba(0, 0, 0, .8) 68px, #000 104px, #000 calc(100% - 96px), transparent); }

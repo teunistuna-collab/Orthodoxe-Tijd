@@ -119,14 +119,14 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
   const liturgischeRijen = (
     <>
       <li>
-        <Kaart className="vm2-rij" href="#heiligen" onClick={feest.open}>
+        <Kaart className="vm2-rij is-kern" href="#heiligen" onClick={feest.open}>
           <span className="vm2-icoon" aria-hidden="true">
             <img src={`${ICONEN}/feesten-en-heiligen.webp`} alt="" width={160} height={160} decoding="async" />
           </span>
           <span className="vm2-tekst">
             <h2 className="vm2-label">{feest.label}</h2>
             {/* Zonder "H." (het label zegt al "heiligen") en hooguit drie namen; alle namen staan bij de heiligen van de dag */}
-            <b>{feest.naam.replace(/^HH?\. /, '').split(', ').slice(0, 3).join(', ')}</b>
+            <b>{hoofdletter(feest.naam.replace(/^HH?\. /, '').split(', ').slice(0, 3).join(', '))}</b>
             {feest.meer > 0 && <span>en nog {feest.meer} {feest.meer === 1 ? 'heilige' : 'heiligen'}</span>}
           </span>
           <ChevronRight className="vm2-pijl" aria-hidden="true" />
@@ -193,7 +193,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           </Kaart>
         </li>
       )}
-      <li>
+      <li className="is-achtergrond">
         {/* Psalter vandaag (10-12-2026): de kathisma's van de Metten en de Vespers; een tik opent het eerste kathisma */}
         <Kaart className="vm2-rij" href={psalter.href}>
           <span className="vm2-icoon" aria-hidden="true">
@@ -207,7 +207,7 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
           <ChevronRight className="vm2-pijl" aria-hidden="true" />
         </Kaart>
       </li>
-      <li>
+      <li className="is-achtergrond">
         {/* Het kerkelijk jaar: de periode, met de toon en de aftelling op één regel */}
         <Kaart className="vm2-rij" {...ritme}>
           <span className="vm2-icoon" aria-hidden="true">
@@ -217,8 +217,8 @@ export default function VandaagMobiel({ dag, kerkDag, kerkLabel, pijlgebed, uur,
             <h2 className="vm2-label">Het kerkelijk jaar</h2>
             <b>{kerkDag.seizoen}</b>
             {/* Het thema van de weekdag (10-12-2026), zoals op het web */}
-            <span>{weekthema}</span>
-            {(kerkDag.toon || !cyclus) && <span>{[kerkDag.toon ? `Toon ${kerkDag.toon}` : '', cyclus ? '' : aftelRegel].filter(Boolean).join(' · ')}</span>}
+            <span>{[weekthema, kerkDag.toon ? `Toon ${kerkDag.toon}` : ''].filter(Boolean).join(' · ')}</span>
+            {!cyclus && <span>{aftelRegel}</span>}
           </span>
           <ChevronRight className="vm2-pijl" aria-hidden="true" />
         </Kaart>
