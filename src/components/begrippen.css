@@ -9,7 +9,7 @@
 
 /* De pagina Woordenlijst (#woordenlijst) */
 .wl-papier .fm-zoek { margin: 4px 0 8px; }
-#top#top#top#top#top#top .wl-letter { margin: 16px 4px 2px; font-family: var(--font-titel); font-size: 15px; font-weight: 600; letter-spacing: .12em; color: #6b4512; scroll-margin-top: 16px; }
+#top#top#top#top#top#top .wl-letter { margin: 16px 4px 2px; font-family: var(--font-titel); font-size: 16px; font-weight: 600; letter-spacing: .12em; color: #6b4512; scroll-margin-top: 16px; }
 .wl-leeg { margin: 18px 4px; font-style: italic; text-align: center; }
 .wl-zie { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(185, 148, 85, .45); }
 #top#top#top#top#top#top .wl-zie h3 { margin: 0 0 6px; font-family: var(--font-titel); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #6b4512; }

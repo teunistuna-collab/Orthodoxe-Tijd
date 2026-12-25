@@ -12,7 +12,7 @@
 .iv > img { position: absolute; display: block; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .iv-titel { position: absolute; inset: auto 0 0; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); text-align: center; pointer-events: none; }
 .iv-titel :is(b, span) { display: block; transition: opacity .2s; }
-.iv-titel b { font-size: 20px; font-weight: 500; line-height: 1.2; }
+.iv-titel b { font-size: 21px; font-weight: 500; line-height: 1.2; }
 .iv-titel span { margin-top: 4px; font-size: 16px; font-style: italic; }
 .iv.is-ingezoomd .iv-titel :is(b, span) { opacity: 0; }
 .iv-dicht { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 48px; height: 48px; padding: 0; cursor: pointer; }

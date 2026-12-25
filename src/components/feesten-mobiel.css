@@ -8,7 +8,7 @@
 .fm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
 .fm-banner .am-merk { font-size: min(14px, 3.8vw); }
 .fm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 16px; }
-.fm-banner .em-titel { font-size: 40px; }
+.fm-banner .em-titel { font-size: 42px; }
 .fm-banner .am-sierlijn { margin: 8px auto 4px; }
 .fm-banner .am-onder { font-size: 18px; }
 
@@ -23,14 +23,14 @@
 .fm-kaart .hm-beeld { width: 30%; max-width: 116px; min-height: 96px; }
 .fm-kaart .hm-beeld img { object-position: 50% 28%; }
 .fm-kop { margin-top: 24px; }
-#top#top#top#top#top#top#top#top .fm-kop a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-family: var(--font-lees); font-size: 15px; color: #6a4a24 !important; text-decoration: none; }
+#top#top#top#top#top#top#top#top .fm-kop a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-family: var(--font-lees); font-size: 16px; color: #6a4a24 !important; text-decoration: none; }
 .fm-kop a svg { width: 16px; height: 16px; }
 
 /* Lagen: zoekresultaten, grote feesten, een feest */
 .fm-laag { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; }
 .fm-laag > .am-kop { background: #1d1009; }
 .fm-laag-papier { padding: 16px 12px 32px; text-align: left; }
-#top#top#top#top#top#top#top#top#top#top .fm-titel { margin: 4px 4px 0; font-family: var(--font-lees) !important; font-size: clamp(28px, 8vw, 34px); font-weight: 500; line-height: 1.12; letter-spacing: 0; text-align: center; text-transform: none; color: var(--inkt) !important; outline: none; }
+#top#top#top#top#top#top#top#top#top#top .fm-titel { margin: 4px 4px 0; font-family: var(--font-lees) !important; font-size: 26px; font-weight: 500; line-height: 1.12; letter-spacing: 0; text-align: center; text-transform: none; color: var(--inkt) !important; outline: none; }
 .fm-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 18px; line-height: 1.3; text-align: center; color: var(--gedempt); }
 .fm-laag .am-sierlijn { margin: 8px auto 12px; color: rgba(172, 121, 47, .75); }
 
@@ -45,13 +45,13 @@
 .fm-datum svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: #6a4a24; stroke-width: 1.5; }
 .fm-tekst { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: var(--inkt); }
 .fm-leeg { font-style: italic; color: var(--gedempt); }
-.fm-klein { margin: 0 4px 4px; font-family: var(--font-titel); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #6a4a24; }
+.fm-klein { margin: 0 4px 4px; font-family: var(--font-titel); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: #6a4a24; }
 .fm-troparion { margin: 0 4px 12px; padding: 0 0 0 12px; border-left: 2px solid rgba(172, 121, 47, .6); font-family: var(--font-lees); font-size: 18px; font-style: italic; line-height: 1.5; color: #3b2a1a; }
 .fm-links { display: grid; gap: 8px; margin-top: 16px; }
 #top#top#top#top#top#top#top#top .fm-links .gm-knop { margin: 0; }
 
 /* Datum onder een kaart, de soort van het feest, lege staten met een vervolg */
-.fm-kaart .fm-klein-datum { font-family: var(--font-lees); font-size: 15px; line-height: 1.3; color: var(--gedempt, #5d5040); }
+.fm-kaart .fm-klein-datum { font-family: var(--font-lees); font-size: 16px; line-height: 1.3; color: var(--gedempt, #5d5040); }
 .fm-soort { margin: 4px 0 0; font-family: var(--font-lees); font-size: 16px; font-style: italic; text-align: center; color: #6a4a24; }
 .fm-leegblok p { margin: 0 0 8px; }
 /* Een feest zonder icoon: een rustig, kleiner vlak */
@@ -74,7 +74,7 @@
 .fm-lezingen li { border-bottom: 1px solid rgba(172, 121, 47, .4); }
 #top#top#top#top#top#top#top#top#top .fm-lezing { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; margin: 0; padding: 8px 8px 8px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-align: left; -webkit-tap-highlight-color: transparent; }
 .fm-lezing:active { background: rgba(90, 60, 25, .07); }
-.fm-lezing small { display: block; font-family: var(--font-titel); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: #7a6248; }
+.fm-lezing small { display: block; font-family: var(--font-titel); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: #7a6248; }
 .fm-lezing b { display: block; font-family: var(--font-lees); font-size: 18px; font-weight: 500; }
 .fm-lezing svg { flex: none; width: 20px; height: 20px; color: #6b4512; }
 
@@ -89,14 +89,14 @@
 .fm-rij:active { background: rgba(90, 60, 25, .07); }
 #top#top#top#top#top#top#top#top .fm-rij:focus-visible { outline: 3px solid #6b4512; outline-offset: -3px; }
 .fm-rij-datum { display: flex; flex-direction: column; align-items: center; line-height: 1; color: #3b2314; }
-.fm-rij-datum b { font-family: var(--font-lees); font-size: 27px; font-weight: 500; font-variant-numeric: lining-nums; }
-.fm-rij-datum small { margin-top: 4px; font-family: var(--font-titel); font-size: 15px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4a3220; }
+.fm-rij-datum b { font-family: var(--font-lees); font-size: 26px; font-weight: 500; font-variant-numeric: lining-nums; }
+.fm-rij-datum small { margin-top: 4px; font-family: var(--font-titel); font-size: 16px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4a3220; }
 .fm-rij-tekst { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.fm-rij-tekst b { font-family: var(--font-lees); font-size: 20px; font-weight: 500; line-height: 1.22; overflow-wrap: break-word; hyphens: auto; color: #2b1d12; }
-.fm-rij-tekst > span:not(.sr-only) { font-family: var(--font-lees); font-size: 15.5px; font-style: italic; line-height: 1.3; color: #5d4630; }
+.fm-rij-tekst b { font-family: var(--font-lees); font-size: 21px; font-weight: 500; line-height: 1.22; overflow-wrap: break-word; hyphens: auto; color: #2b1d12; }
+.fm-rij-tekst > span:not(.sr-only) { font-family: var(--font-lees); font-size: 16px; font-style: italic; line-height: 1.3; color: #5d4630; }
 .fm-rij-pijl { justify-self: end; width: 18px; height: 18px; color: #4a3220; }
 
 /* Pascha en de twaalf grote feesten (24-12-2026): sierletter en rode datum, zoals het rode cijfer in de kalender */
-#top#top#top#top#top#top#top#top .fm-rij.is-groot .fm-rij-tekst b { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.2; }
+#top#top#top#top#top#top#top#top .fm-rij.is-groot .fm-rij-tekst b { font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.2; }
 .fm-rij.is-groot .fm-rij-datum :is(b, small) { color: #850d17; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .fm-rij.is-groot .fm-rij-datum :is(b, small) { color: #e58a7c !important; }

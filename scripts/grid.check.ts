@@ -48,6 +48,18 @@ const BEWUST = [
 ];
 const over = fouten.filter((f) => !BEWUST.some((b) => b.test(f)));
 assert.deepEqual(over, [], `Buiten het 8px-grid:\n${over.join('\n')}`);
+// Lettermaten (25-12-2026): zeven vaste maten voor tekst; kleiner dan 13px zijn alleen tekens (kruisjes in de kalender) en
+// boven 42px sierletters. Tekens die met font-size op maat staan, tellen niet mee.
+const LADDER = [14, 16, 18, 21, 26, 36, 42];
+const TEKEN = /ot-rij-teken|gw-bid \.am-terug|vg-ingang-icoon|wl-bel/;
+const maten: string[] = [];
+for (const f of readdirSync('src/components').filter((b) => b.endsWith('.css'))) {
+  for (const [, selector, blok] of readFileSync(`src/components/${f}`, 'utf8').matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+    const px = parseFloat(blok.match(/(?:^|[;\s])font-size:\s*([\d.]+)px/)?.[1] ?? '14');
+    if (px >= 13 && px <= 42 && !LADDER.includes(px) && !TEKEN.test(selector)) maten.push(`${f}: ${selector.trim().slice(-60)} ${px}px`);
+  }
+}
+assert.deepEqual(maten, [], `Lettermaat buiten de ladder (${LADDER.join(', ')}):\n${maten.join('\n')}`);
 // De controle zelf: een afwijkende waarde wordt herkend
 assert.equal(opGrid(10), false);
 assert.equal(opGrid(24), true);

@@ -31,8 +31,8 @@ html:is(.donker, .lees-nacht), .gw:is(.is-nacht, .is-kort), .k-donker {
 .k-blad.is-stap :is(.k-verder, .k-slot) { grid-column: 1 / 4; }
 .k-blad.is-stap .k-verder:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { justify-self: end; max-width: 100%; }
 .k-verder > span { display: flex; flex-direction: column; min-width: 0; }
-.k-verder small { font-size: 15px; font-style: italic; line-height: 1.2; color: var(--k-zacht); }
-.k-verder b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 20px; font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
+.k-verder small { font-size: 16px; font-style: italic; line-height: 1.2; color: var(--k-zacht); }
+.k-verder b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 21px; font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
 .k-blad.is-stap .k-verder b { -webkit-line-clamp: 1; }
 .k-blad a:active { opacity: .6; }
 
@@ -55,7 +55,7 @@ html:is(.donker, .lees-nacht), .gw:is(.is-nacht, .is-kort), .k-donker {
 .k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).is-midden { display: flex; width: fit-content; margin-inline: auto; }
 .k-knop svg { flex: none; width: 20px; height: 20px; color: var(--k-goud) !important; }
 .k-knop > span:has(> small) { display: flex; flex-direction: column; }
-.k-knop small { font-size: 15px; font-weight: 400; color: var(--k-zacht); }
+.k-knop small { font-size: 16px; font-weight: 400; color: var(--k-zacht); }
 .k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[aria-pressed="true"] { border-color: var(--k-goud) !important; box-shadow: inset 0 0 0 1px var(--k-goud) !important; }
 .k-knop[aria-pressed="true"] .lucide-bookmark { fill: currentColor; }
 :is(.k-knop, .k-onderwerp):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):active { filter: brightness(1.15); }
@@ -63,7 +63,7 @@ html:not(.donker) :is(.k-knop, .k-onderwerp):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#
 .k-knop:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):disabled { opacity: .55; cursor: default; }
 
 /* 4. Tekstlink */
-.k-link:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px !important; max-width: 100%; padding: 4px 8px; border: 0 !important; background: none !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 17px; font-style: normal; font-weight: 500; line-height: 1.3; letter-spacing: normal; text-align: center; text-transform: none; text-decoration: underline; text-decoration-color: var(--k-lijn); text-decoration-thickness: 1px; text-underline-offset: 5px; color: var(--k-goud) !important; cursor: pointer; }
+.k-link:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px !important; max-width: 100%; padding: 4px 8px; border: 0 !important; background: none !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 18px; font-style: normal; font-weight: 500; line-height: 1.3; letter-spacing: normal; text-align: center; text-transform: none; text-decoration: underline; text-decoration-color: var(--k-lijn); text-decoration-thickness: 1px; text-underline-offset: 5px; color: var(--k-goud) !important; cursor: pointer; }
 .k-link:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).is-midden { display: flex; width: fit-content; margin-inline: auto; }
 .k-link svg { flex: none; width: 18px; height: 18px; color: inherit; }
 .k-link:active { opacity: .6; }
@@ -107,6 +107,6 @@ html.lees-nacht .pm-lees > .k-blad { background: #1c120c; }
 .am-bladwijzers .k-blad { padding-inline: 0; }
 .ot-lezer .k-blad { max-width: 65ch; margin: 24px auto 0; }
 /* Psalter: de tabs Alle, Etmaal, Thema's en Favorieten; de gekozen tab in goud met een gouden streep */
-.pc-tab:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 0; min-height: 48px !important; margin: 0 0 -1px; padding: 8px 4px; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font-family: var(--font-lees) !important; font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--k-zacht) !important; cursor: pointer; }
+.pc-tab:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 0; min-height: 48px !important; margin: 0 0 -1px; padding: 8px 4px; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font-family: var(--font-lees) !important; font-size: 18px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--k-zacht) !important; cursor: pointer; }
 .pc-tab:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[aria-pressed="true"] { border-bottom-color: var(--k-goud) !important; color: var(--k-goud) !important; }
 .pc-tab:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):focus-visible { outline: 3px solid var(--k-goud) !important; outline-offset: -3px; }

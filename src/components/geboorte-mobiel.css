@@ -12,8 +12,8 @@
 .gm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
 .gm-banner .am-merk, .gm-periodelaag > .am-kop .am-merk { font-size: min(14px, 3.8vw); }
 .gm-titels { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 16px; }
-.gm-titels .em-titel { font-size: 44px; }
-.gm-titels .am-onder { font-size: 19px; }
+.gm-titels .em-titel { font-size: 42px; }
+.gm-titels .am-onder { font-size: 18px; }
 .gm-titels .am-sierlijn { margin: 8px auto 0; }
 
 /* Perkament met afgeronde overgang */
@@ -24,15 +24,15 @@
 .gm-ornament { display: flex; justify-content: center; width: 26px; height: 26px; margin: 0 auto 4px; color: var(--gm-goud); }
 .gm-ornament svg { width: 100%; height: 100%; }
 .gm-kaart .am-label { margin: 0; font-size: 14px; letter-spacing: .14em; }
-.gm-groet { margin: 4px 0; font-family: var(--font-lees); font-size: 28px; line-height: 1.2; color: var(--gm-rood); }
+.gm-groet { margin: 4px 0; font-family: var(--font-lees); font-size: 26px; line-height: 1.2; color: var(--gm-rood); }
 
 /* Vandaag in de Geboortecyclus */
 .gm-vandaag { text-align: left; }
-#top#top#top#top#top#top#top#top#top#top .gm-kaart-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--gm-inkt) !important; }
-.gm-datumregel { margin: 4px 0 8px; font-family: var(--font-lees); font-size: 17px; color: var(--gm-gedempt); }
-.gm-periode { margin: 0; font-family: var(--font-lees); font-size: 30px; line-height: 1.1; color: var(--gm-rood); }
-.gm-bereik { margin: 4px 0 0; font-family: var(--font-lees); font-size: 19px; color: var(--gm-inkt); }
-.gm-tekst { margin: 8px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gm-gedempt); text-align: left; }
+#top#top#top#top#top#top#top#top#top#top .gm-kaart-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--gm-inkt) !important; }
+.gm-datumregel { margin: 4px 0 8px; font-family: var(--font-lees); font-size: 18px; color: var(--gm-gedempt); }
+.gm-periode { margin: 0; font-family: var(--font-lees); font-size: 26px; line-height: 1.1; color: var(--gm-rood); }
+.gm-bereik { margin: 4px 0 0; font-family: var(--font-lees); font-size: 18px; color: var(--gm-inkt); }
+.gm-tekst { margin: 8px 0 0; font-family: var(--font-lees); font-size: 18px; line-height: 1.45; color: var(--gm-gedempt); text-align: left; }
 .gm-midden { text-align: center; }
 
 /* Informatieregels */
@@ -40,8 +40,8 @@
 .gm-info li { display: flex; align-items: center; gap: 16px; padding: 8px 0; border-top: 1px solid rgba(172, 121, 47, .28); }
 .gm-info-teken { display: grid; flex: none; place-items: center; width: 40px; height: 40px; color: var(--gm-goud); }
 .gm-info-teken svg { width: 26px; height: 26px; }
-.gm-info b { display: block; font-family: var(--font-lees); font-size: 17px; font-weight: 500; line-height: 1.2; }
-.gm-info b + span { display: block; font-family: var(--font-lees); font-size: 15px; line-height: 1.3; color: var(--gm-gedempt); }
+.gm-info b { display: block; font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 1.2; }
+.gm-info b + span { display: block; font-family: var(--font-lees); font-size: 16px; line-height: 1.3; color: var(--gm-gedempt); }
 
 /* Knoppen */
 #top#top#top#top#top#top#top#top .gm-knop { margin: 8px 0 0; }
@@ -49,8 +49,8 @@
 
 /* De lijsten: geen ronde iconen, rustige regels met datum eronder */
 .gm-rij-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; font-family: var(--font-lees); }
-.gm-rij-tekst b { font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--gm-inkt); }
-.gm-rij-tekst span { font-size: 15px; line-height: 1.3; color: var(--gm-gedempt); }
+.gm-rij-tekst b { font-size: 18px; font-weight: 500; line-height: 1.2; color: var(--gm-inkt); }
+.gm-rij-tekst span { font-size: 16px; line-height: 1.3; color: var(--gm-gedempt); }
 #top#top#top#top#top#top#top#top#top#top .gm-kop { margin: 24px 4px 8px; font-size: 14px; letter-spacing: .16em; text-align: left; }
 .gm-lijst { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(172, 121, 47, .35); text-align: left; }
 .gm-lijst li { border-bottom: 1px solid rgba(172, 121, 47, .35); }
@@ -65,15 +65,15 @@
 .gm-periodelaag > .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
 .gm-laag-papier { position: relative; z-index: 3; padding: 16px 16px 32px; }
 .gm-periodelaag .gm-laag-papier { margin-top: 0; border-radius: 0; background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw); }
-#top#top#top#top#top#top#top#top#top#top .gm-laag-titel { margin: 0; font-family: var(--font-lees) !important; font-size: clamp(28px, 8vw, 34px); font-weight: 500; line-height: 1.12; letter-spacing: 0; text-transform: none; color: var(--gm-inkt) !important; outline: none; }
-.gm-laag-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 19px; color: var(--gm-gedempt); }
+#top#top#top#top#top#top#top#top#top#top .gm-laag-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 26px; font-weight: 500; line-height: 1.12; letter-spacing: 0; text-transform: none; color: var(--gm-inkt) !important; outline: none; }
+.gm-laag-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 18px; color: var(--gm-gedempt); }
 .gm-laag .am-sierlijn { margin: 8px auto 8px; color: rgba(172, 121, 47, .75); }
 .gm-dagen { margin-top: 8px; }
-#top#top#top#top#top#top#top#top#top#top .gm-sectie { margin: 16px 4px 4px; font-family: var(--font-lees) !important; font-size: 22px; font-weight: 500; letter-spacing: 0; text-align: left; text-transform: none; color: var(--gm-inkt) !important; }
-.gm-concept { margin: 8px 0 0; font-family: var(--font-lees); font-size: 15px; font-style: italic; color: var(--gm-gedempt); text-align: left; }
+#top#top#top#top#top#top#top#top#top#top .gm-sectie { margin: 16px 4px 4px; font-family: var(--font-lees) !important; font-size: 21px; font-weight: 500; letter-spacing: 0; text-align: left; text-transform: none; color: var(--gm-inkt) !important; }
+.gm-concept { margin: 8px 0 0; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: var(--gm-gedempt); text-align: left; }
 
 /* Hoogfeest: de Geboorte van Christus */
-.gm-feestgroet { margin: 4px 0 8px; font-family: var(--font-lees); font-size: clamp(26px, 7.4vw, 31px); line-height: 1.2; color: var(--gm-rood); }
+.gm-feestgroet { margin: 4px 0 8px; font-family: var(--font-lees); font-size: 26px; line-height: 1.2; color: var(--gm-rood); }
 
 #top#top#top#top#top#top#top#top :is(.gm-rij, .gm-aftel):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 .gm-lees-icoon { display: block; width: min(70%, 260px); height: auto; margin: 8px auto 8px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; box-shadow: 0 4px 12px rgba(60, 35, 15, .25); }
@@ -82,7 +82,7 @@
 .gm-papier { padding-bottom: 16px; border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw); }
 /* Aftelling als kaart zoals het actuele gebedsuur op Etmaal (.em-nu) */
 #top#top#top#top#top#top#top#top .gm-aftel { margin-bottom: 12px; text-align: left; }
-.gm-aftel .gm-groet { margin: 0; font-size: 22px; }
+.gm-aftel .gm-groet { margin: 0; font-size: 21px; }
 
 /* Gedeelde aftelkaart (CyclusMobiel.tsx): voetregel en de feestgroet met een zachte gouden gloed */
 .gm-aftel .gm-groet > span { display: block; }
@@ -92,7 +92,7 @@
 /* Lijstregel met een korte datum links (Paschacyclus) */
 #top#top#top#top#top#top#top#top .gm-rij.met-datum { gap: 16px; padding-left: 8px; }
 .gm-rij.met-datum:before { display: none; }
-.gm-rij-datum { flex: none; width: 96px; font-family: var(--font-lees); font-size: 15px; line-height: 1.25; color: #3b2a1a; }
+.gm-rij-datum { flex: none; width: 96px; font-family: var(--font-lees); font-size: 16px; line-height: 1.25; color: #3b2a1a; }
 .gm-rij.met-datum .gm-rij-tekst { padding-left: 16px; border-left: 1px solid rgba(172, 121, 47, .35); }
 .gm-rij.met-datum.is-nu:after { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: var(--gm-goud, #a97720); }
 
@@ -126,7 +126,7 @@ html.donker #top#top#top#top#top#top#top#top#top .gm-rij:active { background-col
 
 /* Beoordeling 10-12-2026 (Geboorte; bladeren ook Pascha) */
 /* In de cyclus: de aftelling als regel in de kaart van vandaag */
-.gm-aftelregel { margin: 8px 0 0; font-family: var(--font-lees); font-size: 17px; font-style: italic; color: var(--gm-inkt); }
+.gm-aftelregel { margin: 8px 0 0; font-family: var(--font-lees); font-size: 18px; font-style: italic; color: var(--gm-inkt); }
 /* Bladeren tussen de perioden: de laag blijft staan, alleen de periode schuift in (lib/bladeren.ts) */
 .am-laag:is(.gm-periodelaag, .gm-lees).is-blader:not(.is-sluitend) { animation: none; }
 :is(.gm-veeg, .gm-lees .am-lees-vlak) { touch-action: pan-y pinch-zoom; }
@@ -138,6 +138,6 @@ html.donker #top#top#top#top#top#top#top#top#top .gm-rij:active { background-col
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gm-vandaag .gm-kaart-titel { color: #e8b54f !important; }
 .gm.gm.gm .gm-vandaag .gm-periode { margin-top: 4px; font-family: var(--font-display); font-weight: 600; color: var(--gm-inkt) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .gm-vandaag .gm-periode { color: #f4ecda !important; }
-.gm-vandaag .gm-aftelregel { margin-top: 4px; font-size: 20px; font-style: normal; }
+.gm-vandaag .gm-aftelregel { margin-top: 4px; font-size: 21px; font-style: normal; }
 .gm-vandaag .gm-tekst { margin-top: 16px; font-size: 16px; }
 .gm-vandaag .gm-datumregel { margin: 4px 0 0; font-size: 16px; }

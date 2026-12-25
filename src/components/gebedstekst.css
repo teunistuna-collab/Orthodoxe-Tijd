@@ -3,7 +3,7 @@
 :root { --gebed-regel: 1.45; }
 .gt { --gt-goud: #855818; --gt-rood: #8f2a20; font-family: var(--font-lees); font-size: 18px; line-height: var(--gebed-regel); text-align: left; overflow-wrap: break-word; }
 html:is(.donker, .lees-nacht) .gt, .gw.is-nacht .gt { --gt-goud: #e8b54f; --gt-rood: #d0685a; }
-.gw .gt { font-size: 20px; }
+.gw .gt { font-size: 21px; }
 .gw.is-kort .gt { --gt-goud: #e8b54f; --gt-rood: #ea9382; }
 /* Meer ruimte tussen het sierlijntje onder de titel en de eerste regel */
 /* (bij een psalm met opname staat de luisterknop ertussen) */

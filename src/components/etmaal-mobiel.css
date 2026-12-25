@@ -19,7 +19,7 @@
 .em-kop { margin: 8px 8px 4px !important; }
 .em-lijst { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(172, 121, 47, .3); }
 .em-lijst li { border-bottom: 1px solid rgba(172, 121, 47, .3); }
-#top#top#top#top#top#top#top#top .em-lijst a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 8px 0 16px; border-radius: 4px; font-family: var(--font-lees); font-size: 17px; color: var(--inkt) !important; text-decoration: none; }
+#top#top#top#top#top#top#top#top .em-lijst a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 8px 0 16px; border-radius: 4px; font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; text-decoration: none; }
 #top#top#top#top#top#top#top#top .em-lijst a.is-nu { background: rgba(222, 186, 120, .45); font-weight: 500; }
 /* Etmaal, Week en Jaar: het uur, de dag of het seizoen van nu in de zachte keuzestijl (10-12-2026) */
 #top#top#top#top#top#top#top#top#top :is(#etmaal, #gebedsuren, #week, #jaar, #liturgie) .em-lijst a.is-nu { border-radius: 0 4px 4px 0; background: linear-gradient(90deg, rgba(214, 160, 62, .34), rgba(214, 160, 62, .06)); box-shadow: inset 3px 0 0 #b07e25; }
@@ -36,20 +36,20 @@
 .em-dienst-beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .em-dienst-beeld:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(10, 5, 2, .55), rgba(10, 5, 2, .1) 25%, rgba(10, 5, 2, .35) 55%, rgba(20, 10, 5, .92)); }
 .em-dienst-tekst { position: relative; z-index: 2; width: 100%; padding: 0 24px 24px; }
-.em-dienst-onder { max-width: 22em; margin: 8px auto 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.4; color: var(--am-ivoor, #f6ead2); }
+.em-dienst-onder { max-width: 22em; margin: 8px auto 0; font-family: var(--font-lees); font-size: 18px; line-height: 1.4; color: var(--am-ivoor, #f6ead2); }
 .em-kaarten { position: relative; z-index: 2; display: grid; gap: 8px; padding: 12px 8px; background: #f3e5c6 var(--perkament-beeld) center top / 100% auto; }
 #top#top#top#top#top#top#top#top .em-kaart { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 8px 8px 8px 12px; border: 1px solid rgba(185, 148, 85, .45); border-radius: 5px; background: rgba(255, 250, 238, .55); color: var(--inkt) !important; text-align: left; text-decoration: none; }
 .em-kaart-kruis { display: inline-flex; flex: none; width: 32px; height: 32px; color: var(--goud-pijl); }
 .em-kaart-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; }
-.em-kaart-tekst b { font-family: var(--font-lees); font-size: 20px; font-weight: 400; line-height: 1.2; }
-.em-kaart-tekst span { font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt); }
+.em-kaart-tekst b { font-family: var(--font-lees); font-size: 21px; font-weight: 400; line-height: 1.2; }
+.em-kaart-tekst span { font-family: var(--font-lees); font-size: 16px; line-height: 1.35; color: var(--gedempt); }
 
 /* 3. Over dit moment */
 .em-ornament { display: flex; width: 36px; height: 36px; margin: 4px auto 8px; color: var(--goud-pijl); }
 .em-kernvers span { display: block; }
-.em-kernvers cite { display: block; margin-top: 8px; font-family: var(--font-titel); font-size: 15px; font-style: normal; letter-spacing: .1em; color: var(--goud-pijl); }
+.em-kernvers cite { display: block; margin-top: 8px; font-family: var(--font-titel); font-size: 16px; font-style: normal; letter-spacing: .1em; color: var(--goud-pijl); }
 .am-tabel-wrap { overflow-x: auto; margin-top: 16px; }
-.am-tabel { width: 100%; border-collapse: collapse; font-family: var(--font-lees); font-size: 15.5px; }
+.am-tabel { width: 100%; border-collapse: collapse; font-family: var(--font-lees); font-size: 16px; }
 .am-tabel :is(th, td) { padding: 8px 8px; border-bottom: 1px solid rgba(172, 121, 47, .3); text-align: left; vertical-align: top; }
 .am-tabel th { font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--goud-pijl); }
 
@@ -59,7 +59,7 @@
 .em-laag :is(.em-nu, .em-kaart, .em-psalm):focus-visible, .em-lijst a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Leesweergave van Etmaal: ondertitel direct onder de titel (mock-up scherm 3); de titel staat sinds 10-12-2026 in alle leeslagen in inkt (adem-mobiel.css) */
-.am-lees-ondertitel { margin: 4px 0 0; font-family: var(--font-lees); font-size: 19px; text-align: center; color: var(--gedempt); }
+.am-lees-ondertitel { margin: 4px 0 0; font-family: var(--font-lees); font-size: 18px; text-align: center; color: var(--gedempt); }
 
 /* De diensttekst (DienstTekst.tsx) in de leesweergave */
 #top#top#top#top#top#top#top#top#top .em-dienst-pdf .etmaal-pdf p { margin: 0 !important; font-family: var(--font-lees); font-size: 18px; line-height: 1.6; color: var(--inkt); }
@@ -76,7 +76,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top#top .em-dienst-pdf .etmaal-pdf 
 /* ---------- Kritiek 30-10-2026: tijden, leesweergave, avondweergave en afwerking ---------- */
 /* De tijd van elke dienst in het overzicht en onder de titel */
 .em-lijst a > span { flex: 1; }
-.em-dienst-tijd { margin: 8px 0 0; font-family: var(--font-titel); font-size: 15px; letter-spacing: .16em; color: #ecc97e; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.em-dienst-tijd { margin: 8px 0 0; font-family: var(--font-titel); font-size: 16px; letter-spacing: .16em; color: #ecc97e; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 
 /* Leesweergave: de kopbalk blijft bovenaan staan; sinds 10-12-2026 voor alle leeslagen (adem-mobiel.css, .am-lees > .am-kop) */
 
@@ -122,7 +122,7 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .em-bid { backg
 #top#top#top#top#top#top#top#top .em-kaart.em-over { min-height: 64px; padding: 8px 8px 8px 12px; background: rgba(255, 250, 238, .35); }
 .em-over .em-kaart-kruis { width: 20px; height: 20px; opacity: .8; }
 .em-over .em-kaart-tekst b { font-size: 18px; }
-.em-over .em-kaart-tekst span { font-size: 15px; }
+.em-over .em-kaart-tekst span { font-size: 16px; }
 /* ---------- Beoordeling 10-12-2026 ---------- */
 /* Lijnen tussen de rijen gelijk aan Vandaag, Adem en het Psalter (ook Week en Jaar gebruiken .em-lijst) */
 .em-lijst { --em-lijn: rgba(185, 148, 85, .45); border-top-color: var(--em-lijn); }
@@ -174,7 +174,7 @@ html.donker #top#top#top#top#top#top .lm-lees .bg-gezang { color: #e8c37a; }
    tegen de rafelige rand, en kopjes duidelijk groter dan de tekst (24 px tegen 18 px) met meer ruimte erboven */
 #top#top#top#top#top#top#top#top#top#top .em-lees :is(p, li) { hyphens: auto; -webkit-hyphens: auto; }
 #top#top#top#top#top#top#top#top#top#top#top .em-lees .am-lees-vlak p + p { margin-top: 18px; }
-#top#top#top#top#top#top#top#top#top#top#top .em-lees .am-lees-vlak h2 { margin: 32px 0 4px; font-size: 24px; line-height: 1.25; }
+#top#top#top#top#top#top#top#top#top#top#top .em-lees .am-lees-vlak h2 { margin: 32px 0 4px; font-size: 26px; line-height: 1.25; }
 
 /* Smalle banner op de lijstpagina's onder een hoofdpagina (De Paschacyclus, de Geboortecyclus, De grote feesten,
    21-12-2026): het beeld van de hoofdpagina, lager, met het perkament er afgerond overheen zoals bij een periode. */

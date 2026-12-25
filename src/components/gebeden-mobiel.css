@@ -24,8 +24,8 @@
 .gbm-melding { margin: 16px 8px 8px; padding: 24px 16px 16px; border: 1px solid rgba(185, 148, 85, .55); border-radius: 6px; background: rgba(250, 241, 222, .6); text-align: center; }
 .gbm-melding-kruis { display: inline-flex; width: 30px; height: 30px; color: #8a5f2c; }
 .gbm-melding-kruis svg { width: 100%; height: 100%; }
-.gbm-melding p { margin: 8px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gedempt, #5d4a38); }
-.gbm-melding .gbm-melding-titel { margin-top: 8px; font-size: 22px; line-height: 1.25; color: var(--inkt); }
+.gbm-melding p { margin: 8px 0 0; font-family: var(--font-lees); font-size: 18px; line-height: 1.45; color: var(--gedempt, #5d4a38); }
+.gbm-melding .gbm-melding-titel { margin-top: 8px; font-size: 21px; line-height: 1.25; color: var(--inkt); }
 #top#top#top#top#top#top#top#top .gbm-terug { display: inline-flex; margin-top: 16px; }
 .gbm-gebedstekst { white-space: pre-line; }
 
@@ -38,7 +38,7 @@ html.lees-nacht #top#top#top#top#top#top#top#top .gbm-lees .gbm-melding p { colo
 html.lees-nacht #top#top#top#top#top#top#top#top .gbm-lees .gbm-melding .gbm-melding-titel { color: #f3e6c8 !important; }
 html.lees-nacht #top#top#top#top#top#top#top#top .gbm-lees .gbm-terug { border-color: rgba(201, 162, 98, .5); background: rgba(40, 22, 10, .7); color: #f3e6c8 !important; }
 #top#top#top#top#top#top#top#top .gbm-kaart { text-align: left; }
-#top#top#top#top#top#top#top#top .gbm-melding .gbm-melding-titel { font-size: 22px; line-height: 1.25; }
+#top#top#top#top#top#top#top#top .gbm-melding .gbm-melding-titel { font-size: 21px; line-height: 1.25; }
 /* Lege gebedspagina: wat je intussen al kunt bidden */
 
 

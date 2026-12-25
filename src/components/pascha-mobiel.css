@@ -15,7 +15,7 @@
 .pm2-banner.is-hoogfeest { height: min(100vw, 430px); }
 .pm2-banner.is-hoogfeest:before { background: linear-gradient(rgba(12, 6, 2, .45), rgba(12, 6, 2, 0) 30%, rgba(40, 22, 6, .15) 55%, rgba(30, 16, 5, .78)); }
 .pm2-banner.is-hoogfeest:after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(70% 50% at 50% 70%, rgba(255, 226, 160, .28), transparent 70%); pointer-events: none; }
-.pm2-groet { position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; padding: 0 16px; font-family: var(--font-lees); font-size: clamp(27px, 7.6vw, 33px); line-height: 1.25; text-align: center; color: #fbf1dc; text-shadow: 0 2px 14px rgba(0, 0, 0, .7), 0 0 24px rgba(232, 176, 82, .45); }
+.pm2-groet { position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; padding: 0 16px; font-family: var(--font-lees); font-size: 26px; line-height: 1.25; text-align: center; color: #fbf1dc; text-shadow: 0 2px 14px rgba(0, 0, 0, .7), 0 0 24px rgba(232, 176, 82, .45); }
 .pm2-hymne { margin: 4px 0 0; padding: 0 8px; font-family: var(--font-lees); font-size: 18px; font-style: italic; line-height: 1.5; text-align: center; color: #3b2a1a; }
 
 /* Meer over Pascha: compacte links */

@@ -77,14 +77,14 @@
 .vg-sierboog { position: absolute !important; left: 0; bottom: 0; width: 100%; height: var(--boog); pointer-events: none; }
 
 .vg-balk { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
-.vg-merk { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: .01em; color: #ecc97e !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.vg-merk { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: .01em; color: #ecc97e !important; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
 .vg-merk img { width: 22px; height: auto; }
 .vg-zoek { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-right: -8px; border: 0; border-radius: 50%; background: none; color: var(--am-ivoor, #f4e6c8); cursor: pointer; } /* ivoor, zoals het maantje ernaast */
 .vg-zoek svg { width: 24px; height: 24px; stroke-width: 1.6; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); }
 
 .vg-christus { width: clamp(220px, 62cqw, 280px); height: auto; margin-top: 4px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); }
 /* Feesticoon (Pascha, Geboorte): in exact dezelfde box als het Christusicoon (640 : 633), helemaal zichtbaar, zonder filter */
-.vg-datum { margin-top: 16px !important; font-family: var(--font-titel); font-size: clamp(19px, 5.4cqw, 26px); font-weight: 500; line-height: 1.2; letter-spacing: .14em; color: #f3dca6 !important; text-transform: uppercase; color: #ecd39b; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.vg-datum { margin-top: 16px !important; font-family: var(--font-titel); font-size: 21px; font-weight: 500; line-height: 1.2; letter-spacing: .14em; color: #f3dca6 !important; text-transform: uppercase; color: #ecd39b; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 /* Verdieping: de titel in EB Garamond; overschrijft de algemene koppenregel (index.css: alle h1 in Cinzel). */
 #top#top#top#top#top#top#top .vg-titel { font-family: var(--font-lees) !important; }
 .vg-titel { margin-top: 4px !important; font-size: clamp(44px, 12.4cqw, 60px); font-weight: 500; line-height: 1; letter-spacing: .005em; color: var(--ivoor); text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
@@ -121,7 +121,7 @@
 .vg-bron { margin-top: 4px !important; font-size: var(--t-klein); color: var(--gedempt); }
 .vg-bron a { text-decoration: underline !important; text-decoration-color: rgba(172, 121, 47, .45) !important; text-underline-offset: 3px; }
 /* Primaire knop: gedrukt perkament met een fijne goudrand (overal gelijk; Etmaal, Heiligen, de kathismaknoppen) */
-.vg-knop { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 12px; padding: 8px 24px; border: 1px solid rgba(167, 118, 52, .4); border-radius: 7px; background: rgba(255, 250, 238, .55); box-shadow: none; font-family: var(--font-lees); font-size: 19px; color: var(--inkt) !important; text-decoration: none; cursor: pointer; }
+.vg-knop { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 12px; padding: 8px 24px; border: 1px solid rgba(167, 118, 52, .4); border-radius: 7px; background: rgba(255, 250, 238, .55); box-shadow: none; font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; text-decoration: none; cursor: pointer; }
 .vg-knop > [aria-hidden] { color: var(--goud-pijl); }
 @media (hover: hover) { .vg-knop:hover { background: rgba(255, 248, 229, .9); border-color: var(--kaartrand); } }
 .vg-knop:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -129,9 +129,9 @@
 /* D. Lezingen, heiligen, vasten */
 .vg-lezingen { display: grid; grid-template-columns: 36px 1fr; gap: 0 12px; margin-top: 16px; padding: 8px 0 8px; border-top: 1px solid var(--lijn); border-bottom: 1px solid var(--lijn); }
 .vg-boek { width: 40px; height: 40px; margin-top: 4px; color: var(--goud); stroke-width: 1.2; }
-.vg-rij { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; font: inherit; font-size: 17px; color: var(--inkt); text-align: left; cursor: pointer; }
+.vg-rij { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; font: inherit; font-size: 18px; color: var(--inkt); text-align: left; cursor: pointer; }
 .vg-rij svg { flex: none; width: 18px; height: 18px; color: var(--goud-pijl); stroke-width: 1.8; }
-.vg-rij-kop { font-size: 17px; font-weight: 500; }
+.vg-rij-kop { font-size: 18px; font-weight: 500; }
 /* De lezingen zelf als de subtekst bij Weekcyclus (.vg-waarde). */
 .vg-lezingen li .vg-rij { font-size: var(--t-klein); color: var(--gedempt); }
 /* Lezingregels: zelfde klikhoogte (44 px) als de andere rijen; de hele breedte is aanklikbaar. */
@@ -155,7 +155,7 @@
 
 /* Overige daginformatie */
 .vg-meer details { border-bottom: 1px solid var(--lijn-zacht); }
-.vg-meer summary { display: flex !important; width: 100%; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-height: 48px; padding: 12px 24px 8px 0; position: relative; cursor: pointer; list-style: none; font-size: 17px; }
+.vg-meer summary { display: flex !important; width: 100%; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-height: 48px; padding: 12px 24px 8px 0; position: relative; cursor: pointer; list-style: none; font-size: 18px; }
 .vg-meer summary::-webkit-details-marker { display: none; }
 .vg-meer summary > span:first-child { font-weight: 500; color: var(--inkt); }
 .vg-meer summary svg { position: absolute; right: 2px; top: 13px; width: 18px; height: 18px; color: var(--goud-pijl); transition: transform .2s; }
@@ -215,7 +215,7 @@
   #vandaag .vg-sectiekop-lees { font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--inkt); }
   #vandaag :is(.vg-uur, .vg-vf, .vg-lezingen-sectie) { margin-top: 32px; }
   /* Korte cyclusinformatie: dezelfde letter als de naam van het gebedsuur, iets donkerder voor het perkament */
-  #vandaag .vg-cyclusregel, #vandaag .vg-uurnaam { font-size: 17px; font-weight: 400; line-height: 1.35; color: #463b2e; }
+  #vandaag .vg-cyclusregel, #vandaag .vg-uurnaam { font-size: 18px; font-weight: 400; line-height: 1.35; color: #463b2e; }
   #vandaag .vg-cyclus-link span { color: #463b2e; }
   #vandaag :is(.vg-sub, .vg-bron, .vg-leeg) { color: #4f4336; }
   /* Gebedsuur: vers links met zijmarge, de knop gecentreerd en rustiger */
@@ -235,15 +235,15 @@
   #vandaag :is(.vg-lamp-teken, .vg-kal-teken) { display: none; }
   #vandaag .vg-icoon-m { display: block; height: auto; }
   /* Eén lijn voor alle iconen (30 px) en alle tekst ernaast (16 px verder) */
-  #vandaag :is(.vg-uur, .vg-vf) > .vg-sectiekop-lees { grid-template-columns: 30px minmax(0, 1fr); gap: 0 16px; font-size: 20px; font-weight: 600; }
+  #vandaag :is(.vg-uur, .vg-vf) > .vg-sectiekop-lees { grid-template-columns: 30px minmax(0, 1fr); gap: 0 16px; font-size: 21px; font-weight: 600; }
   #vandaag .vg-sectiekop-lees > .vg-icoon-m { width: 32px; justify-self: center; }
   #vandaag .vg-vf > .vg-sectiekop-lees > .vg-icoon-m { width: 28px; }
   /* Gebedsuur: sierlijntje, de dienst groot, het vers en de psalm gecentreerd, "Open het gebed" eronder */
   #vandaag .vg-uur-sier { display: block; width: 120px; height: auto; margin: 16px auto 8px; }
   #vandaag .vg-uur > .vg-uurnaam { margin-top: 0 !important; color: var(--inkt); }
-  #vandaag .vg-uur .vg-kernvers { margin: 8px auto 0 !important; padding: 0; border: 0; max-width: none; text-align: center; font-size: 19px; color: var(--inkt); }
+  #vandaag .vg-uur .vg-kernvers { margin: 8px auto 0 !important; padding: 0; border: 0; max-width: none; text-align: center; font-size: 18px; color: var(--inkt); }
   #vandaag .vg-uur .vg-bron { margin: 8px 0 0 !important; padding: 0; text-align: center; }
-  #vandaag .vg-uur .vg-knop { margin-top: 16px !important; font-size: 19px; }
+  #vandaag .vg-uur .vg-knop { margin-top: 16px !important; font-size: 18px; }
   /* Scheiding tussen de onderdelen: gouden lijn met een ornament */
   #vandaag .vg-scheiding { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; color: var(--goud-pijl); }
   #vandaag .vg-scheiding::before, #vandaag .vg-scheiding::after { content: ""; flex: 1; border-top: 1px solid rgba(172, 121, 47, .75); }
@@ -253,12 +253,12 @@
   #vandaag .vg-cyclus { grid-template-columns: 30px minmax(0, 1fr); gap: 0 16px; }
   #vandaag .vg-cyclus-link { min-height: 56px; padding: 8px 4px; }
   #vandaag .vg-cyclus-link span { font-size: 18px; line-height: 1.3; color: var(--inkt); }
-  #vandaag .vg-cyclus-week span { font-size: 19px; font-weight: 600; }
+  #vandaag .vg-cyclus-week span { font-size: 18px; font-weight: 600; }
   /* Feest, heiligen en vasten: icoon | titel en tekst | pijl rechts */
   #vandaag .vg-vf .vg-ingang { grid-template-columns: 30px minmax(0, 1fr) 18px; gap: 0 16px; align-items: center; padding: 16px 4px; }
-  #vandaag .vg-vf .vg-ingang h3 { font-size: 20px; font-weight: 600; }
+  #vandaag .vg-vf .vg-ingang h3 { font-size: 21px; font-weight: 600; }
   #vandaag .vg-vf .vg-ingang h3 svg { display: none; }
-  #vandaag .vg-vf .vg-sub { font-size: 17px; }
+  #vandaag .vg-vf .vg-sub { font-size: 18px; }
   #vandaag .vg-ingang-pijl { display: block; width: 18px; height: 18px; color: var(--goud-pijl); stroke-width: 1.8; }
   #vandaag .vg-ingang-icoon { align-self: start; padding-top: 4px; }
   #vandaag .vg-ingang-icoon:has(.vg-icoon-m) .kruis-teken, #vandaag .met-icoon-m .vg-vis { display: none; }
@@ -287,7 +287,7 @@
 .bv .bv-kop { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; margin: 0 0 8px !important; text-align: center; }
 .bv .bv-kop::before, .bv .bv-kop::after { content: ""; flex: none; width: 22px; border-top: 1px solid rgba(172, 121, 47, .7); }
 .bv-direct { display: grid; gap: 0; border-top: 1px solid rgba(172, 121, 47, .55); }
-.bv-fase { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 4px; border-bottom: 1px solid var(--lijn-zacht); font-family: var(--font-lees); font-size: 17px; color: var(--inkt) !important; text-decoration: none !important; }
+.bv-fase { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 4px; border-bottom: 1px solid var(--lijn-zacht); font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; text-decoration: none !important; }
 .bv-fase-label { font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--goud-pijl); }
 .bv-fase-naam { display: inline-block; } /* naam en periode samen naar de volgende regel; past het niet, dan breekt het binnenin af */
 .bv-fase-bereik { color: var(--gedempt); white-space: nowrap; } /* "· 28 nov – 6 jan" nooit midden in de datums */
@@ -303,7 +303,7 @@
 .bv-icoon-rond { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 1.5px var(--papyrus), 0 0 0 2.5px var(--goud); }
 .bv-rij-tekst { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
 .bv-rij-tekst b { font-family: var(--font-lees); font-size: 18px; font-weight: 600; line-height: 1.2; }
-.bv-rij-tekst small { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt); }
+.bv-rij-tekst small { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-lees); font-size: 16px; line-height: 1.35; color: var(--gedempt); }
 .bv-meer { font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--goud-pijl); }
 /* Pascha: op de breedte van de kolom, onder "Vandaag binnen deze periode" */
 :is(#pascha, #geboorte) .bv { margin-top: 24px; }
@@ -350,7 +350,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-verd-pijl { flex: none; width: 18px; height: 18px; color: var(--goud-pijl); stroke-width: 1.8; }
 .vg-verd-scheiding { display: flex; align-items: center; gap: 12px; margin: 4px 0 !important; color: var(--goud); }
 .vg-verd-scheiding:before, .vg-verd-scheiding:after { content: ""; flex: 1; height: 1px; background: var(--lijn); }
-@media (max-width: 370px) { .vg-verd-tekst b { font-size: 23px; } .vg-verd-tekst span { font-size: 16px; } }
+@media (max-width: 370px) { .vg-verd-tekst b { font-size: 21px; } .vg-verd-tekst span { font-size: 16px; } }
 
 /* ---------- Cycli (#cycli, Cycli.tsx): ritmewiel in de kop, titel en vijf omlijste ingangen op papyrus ---------- */
 /* Cycli (alleen mobiel): de zonnewijzer-banner (3 : 1) begint onder de balk met merk en zoekknop */
@@ -412,19 +412,19 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-hl-ll h2 { font-size: var(--t-kaart); font-weight: 500; line-height: 1.15; color: var(--inkt); }
 .vg-hl-ll-namen { margin-top: 4px !important; font-size: 18px; color: var(--gedempt); }
 .vg-hl-ll p:not(.vg-hl-ll-namen) { margin-top: 8px !important; font-size: var(--t-klein); line-height: 1.4; color: var(--inkt); }
-.vg-hl-ll .vg-knop { max-width: none; margin-top: 16px; font-size: 17px; }
+.vg-hl-ll .vg-knop { max-width: none; margin-top: 16px; font-size: 18px; }
 .vg-hl-ll .vg-knop svg { width: 18px; height: 18px; }
 .vg-hl-categorieen { margin-top: 24px; }
 .vg-hl-terug { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; margin-top: 4px; font-size: 16px; color: var(--gedempt) !important; }
 .vg-hl-terug svg { width: 18px; height: 18px; }
-.vg-hl-kop { font-size: 30px; font-weight: 500; line-height: 1.1; color: var(--inkt); }
+.vg-hl-kop { font-size: 26px; font-weight: 500; line-height: 1.1; color: var(--inkt); }
 .vg-hl-uitleg { margin: 4px 0 8px !important; font-size: 16px; color: var(--gedempt); }
-.vg-hl-leeg { margin: 12px 0 !important; font-size: 17px; font-style: italic; line-height: 1.4; color: var(--gedempt); }
+.vg-hl-leeg { margin: 12px 0 !important; font-size: 18px; font-style: italic; line-height: 1.4; color: var(--gedempt); }
 .vg-hl-dagen > li { padding: 8px 0 4px; border-top: 1px solid var(--lijn-zacht); }
 .vg-hl-dagen h3 { margin: 0; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bordeaux-diep); }
 .vg-hl-rij { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; background: none; font: inherit; text-align: left; color: var(--inkt); cursor: pointer; }
 .vg-hl-rij b { display: block; font-size: 18px; font-weight: 500; line-height: 1.25; }
-.vg-hl-rij b + span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.3; color: var(--gedempt); }
+.vg-hl-rij b + span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.3; color: var(--gedempt); }
 .vg-hl-rij svg { flex: none; width: 18px; height: 18px; color: var(--goud-pijl); stroke-width: 1.8; }
 
 /* ---------- Jouw voorkeuren (#instellingen, Instellingen.tsx) ---------- */
@@ -436,7 +436,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-vk-vak p { margin-top: 4px !important; font-size: var(--t-klein); line-height: 1.35; color: var(--gedempt); }
 .vg-vk-veld { display: block; margin-top: 12px; }
 #top#top#top main .vg-vk-veld textarea { display: block; width: 100%; min-height: 64px; padding: 12px 16px; border: 1px solid rgba(172, 121, 47, .55) !important; border-radius: 4px; background: rgba(255, 249, 235, .6) !important; font: inherit; font-size: 18px; line-height: 1.35; color: var(--inkt); resize: vertical; }
-.vg-vk-voet { display: flex; align-items: center; gap: 8px; font-size: 15px !important; color: var(--gedempt) !important; }
+.vg-vk-voet { display: flex; align-items: center; gap: 8px; font-size: 16px !important; color: var(--gedempt) !important; }
 .vg-vk-voet svg { width: 16px; height: 16px; }
 .vg-vk-teller { margin-left: auto; font-variant-numeric: tabular-nums; }
 .vg-vk-keuzes { margin: 12px 0 0; padding: 4px 16px; border: 1px solid var(--lijn); border-radius: 4px; background: rgba(255, 249, 235, .45); }
@@ -444,8 +444,8 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-vk-keuze + .vg-vk-keuze { border-top: 1px solid var(--lijn-zacht); }
 .vg-vk-keuze input { flex: none; appearance: none; width: 24px; height: 24px; margin: 4px 0 0; border: 1.5px solid #8a6a40; border-radius: 50%; background: rgba(255, 249, 235, .8); cursor: pointer; }
 .vg-vk-keuze input:checked { border-color: var(--bordeaux); background: radial-gradient(circle, var(--bordeaux) 0 5px, transparent 5.5px); box-shadow: 0 0 0 3px rgba(132, 28, 34, .15); }
-.vg-vk-keuze b { display: block; font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--inkt); }
-.vg-vk-keuze b + span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--gedempt); }
+.vg-vk-keuze b { display: block; font-size: 18px; font-weight: 500; line-height: 1.2; color: var(--inkt); }
+.vg-vk-keuze b + span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.35; color: var(--gedempt); }
 .vg-vk-noot { margin: 8px 0 0 !important; font-size: 16px; font-style: italic; line-height: 1.4; color: var(--gedempt); }
 .vg-vk-binnenkort { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid rgba(172, 121, 47, .45); border-radius: 999px; background: rgba(34, 24, 18, .07); font-family: var(--font-lees); font-size: 14px; font-weight: 400; color: var(--gedempt); }
 .vg-vk-later p { color: var(--gedempt); }
@@ -511,7 +511,7 @@ html.donker .vg-onderbanner.is-donker { display: block; }
 .vg-jr-lijn button { grid-template-columns: 32px 132px 1fr 18px; }
 .vg-jr-twee .vg-jr-feesten { margin-top: 16px; }
 .vg-jr-feesten { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; border-top: 1px solid var(--lijn); }
-.vg-jr-feesten a { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 8px; font-size: 17px; color: var(--inkt); }
+.vg-jr-feesten a { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 8px; font-size: 18px; color: var(--inkt); }
 .vg-jr-feesten a + a { border-left: 1px solid var(--lijn); padding-left: 12px; }
 .vg-jr-feesten svg:first-child { flex: none; width: 26px; height: 26px; color: var(--goud); }
 .vg-jr-feesten svg:last-child { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--goud-pijl); }
@@ -586,7 +586,7 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
 .vg-feest-rij { margin-top: 16px; text-align: left; }
 .vg-feest-symbool { display: flex; align-items: center; justify-content: center; color: var(--goud); }
 .vg-feest-symbool svg { width: 30px; height: 30px; }
-.vg-feest-sub { margin: 0 0 4px; font-size: 15px; font-style: italic; color: var(--gedempt); }
+.vg-feest-sub { margin: 0 0 4px; font-size: 16px; font-style: italic; color: var(--gedempt); }
 
 /* Kaarsgloed (Kaarsgloed.tsx): een zachte, onregelmatig flakkerende gloed op de kaarsvlammen in de banners */
 .kaarsgloed { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
@@ -664,7 +664,7 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
    met fijne verticale lijnen, het schriftwoord gecentreerd eronder. Kleiner: alles onder elkaar. */
 
 /* Etmaal: "Open het gebed" in de vorm van de kathismaknoppen op Psalmen (.ot-kt-kaart): licht perkament, dun goud kader */
-#etmaal .vg-et-uur .vg-knop { min-height: 56px; padding: 8px 24px; border: 1px solid rgba(167, 118, 52, .4) !important; border-radius: 7px !important; background: rgba(255, 250, 238, .55) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 19px; color: var(--inkt) !important; }
+#etmaal .vg-et-uur .vg-knop { min-height: 56px; padding: 8px 24px; border: 1px solid rgba(167, 118, 52, .4) !important; border-radius: 7px !important; background: rgba(255, 250, 238, .55) !important; box-shadow: none !important; font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; }
 #etmaal .vg-et-uur .vg-knop > span { color: var(--goud-pijl); }
 @media (hover: hover) { #etmaal .vg-et-uur .vg-knop:hover { filter: none; background: rgba(255, 248, 229, .9) !important; border-color: var(--kaartrand) !important; } }
 #etmaal .vg-et-uur .vg-knop:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -730,7 +730,7 @@ button.vg-cy-kaart { width: 100%; font: inherit; color: inherit; text-align: lef
   #vandaag .vg-kop-dag { position: relative; z-index: 2; margin: 8px 16px 0; text-align: center; color: #f5e6c8; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); text-wrap: balance; }
   #vandaag .vg-kop-dag b { display: block; font-family: var(--font-lees); font-size: 26px; font-weight: 400; line-height: 1.15; }
   /* Hooguit twee regels, zodat de kop niet hoger wordt */
-  #vandaag .vg-kop-dag span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 4px; font-family: var(--font-lees); font-size: 15.5px; font-style: italic; line-height: 1.35; }
+  #vandaag .vg-kop-dag span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 4px; font-family: var(--font-lees); font-size: 16px; font-style: italic; line-height: 1.35; }
 }
 
 /* Het feest van vandaag als klein icoon op het perkament (17-11-2026): onder de begroeting in de feesttijd, anders bovenaan

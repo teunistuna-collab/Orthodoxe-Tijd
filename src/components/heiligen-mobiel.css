@@ -8,7 +8,7 @@
 .hm-banner .am-kop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
 .hm-banner .am-merk { font-size: min(14px, 3.8vw); }
 .hm-banner .em-banner-tekst { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 16px; }
-.hm-banner .em-titel { font-size: 40px; }
+.hm-banner .em-titel { font-size: 42px; }
 .hm-banner .am-sierlijn { margin: 8px auto 4px; }
 .hm-banner .am-onder { font-size: 18px; }
 
@@ -27,12 +27,12 @@
 
 /* Datumbalk: vorige, de datum met kalenderknop (datumkiezer), volgende */
 .hm-dagnav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 8px; }
-.hm-datum { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); font-family: var(--font-lees); font-size: 17px; color: var(--inkt); cursor: pointer; }
+.hm-datum { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(255, 249, 235, .7); font-family: var(--font-lees); font-size: 18px; color: var(--inkt); cursor: pointer; }
 .hm-datum svg { flex: none; width: 22px; height: 22px; color: #6a4a24; stroke-width: 1.5; }
 #top#top#top main .hm-datum input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; opacity: 0; cursor: pointer; }
 .hm-datum:focus-within { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 /* "Vandaag" rechts in het kopje, als de links bij de andere kopjes; 48px tikvlak zonder dat het kopje hoger wordt */
-#top#top#top#top#top#top#top#top#top .hm-vandaag { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 48px; margin: -16px 0; padding: 0; border: 0; background: none; font-family: var(--font-lees); font-size: 15px; letter-spacing: 0; text-transform: none; color: #6a4a24; }
+#top#top#top#top#top#top#top#top#top .hm-vandaag { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 48px; margin: -16px 0; padding: 0; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; letter-spacing: 0; text-transform: none; color: #6a4a24; }
 .hm-vandaag svg { width: 16px; height: 16px; }
 
 /* Heiligenkaarten: icoon (of een sober kader met kruisornament), naam, titel en herdenking */
@@ -43,9 +43,9 @@
 .hm-kader { display: grid; place-items: center; width: 100%; height: 100%; padding: 22%; background: #eedcb8 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 4px #eedcb8, inset 0 0 0 5px rgba(172, 121, 47, .45); color: #8a5f2c; }
 .hm-kader svg { width: 100%; height: auto; max-width: 56px; }
 .hm-tekst { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 0; font-family: var(--font-lees); }
-.hm-tekst b { font-size: 19px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
-.hm-tekst span { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
-.hm-tekst small { font-size: 15px; line-height: 1.3; color: var(--gedempt); }
+.hm-tekst b { font-size: 18px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
+.hm-tekst span { font-size: 16px; line-height: 1.3; color: var(--gedempt); }
+.hm-tekst small { font-size: 16px; line-height: 1.3; color: var(--gedempt); }
 .hm-pijl { flex: none; width: 22px; height: 22px; color: #4a3220; }
 #top#top#top#top#top#top#top#top :is(.hm-kaart, .hm-vandaag):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
 /* Heiligen van de dag: alleen de naam */
@@ -62,8 +62,8 @@
 #top#top#top#top#top#top#top#top .hm .vg-hl-rij { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 8px 12px 8px 16px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; background: rgba(250, 241, 222, .75); box-shadow: inset 0 0 0 2px rgba(255, 250, 238, .4), 0 1px 4px rgba(60, 35, 15, .14); text-align: left; }
 .hm .vg-hl-rij > span { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
 #top#top#top#top#top#top#top#top .hm .vg-hl-rij b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 1.32; overflow-wrap: anywhere; }
-#top#top#top#top#top#top#top#top .hm .vg-hl-rij > span > span { font-family: var(--font-lees); font-size: 15px; line-height: 1.35; color: var(--gedempt, #5d5040); }
-.hm .hm-rij-meta { font-family: var(--font-lees); font-size: 15px; color: #6e4a20; }
+#top#top#top#top#top#top#top#top .hm .vg-hl-rij > span > span { font-family: var(--font-lees); font-size: 16px; line-height: 1.35; color: var(--gedempt, #5d5040); }
+.hm .hm-rij-meta { font-family: var(--font-lees); font-size: 16px; color: #6e4a20; }
 .hm .vg-hl-rij > svg { flex: none; width: 20px; height: 20px; color: #4a3220; }
 #top#top#top#top#top#top#top#top .hm .hm-dag-meer { margin: 4px 0 0 4px; }
 
@@ -96,17 +96,17 @@
 #top#top#top#top#top#top#top#top#top .oh-open { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 56px; margin: 0; padding: 8px 4px 8px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--inkt) !important; text-align: left; -webkit-tap-highlight-color: transparent; }
 .oh-open:active { background: rgba(90, 60, 25, .07); }
 .oh-open b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; }
-.oh-open span { font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
-#top#top#top#top#top#top#top#top#top .oh-bewerk { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-family: var(--font-lees); font-size: 15px; color: #6b4512 !important; text-decoration: underline; text-underline-offset: 3px; }
-.oh-leeg { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.45; color: var(--gedempt); }
+.oh-open span { font-family: var(--font-lees); font-size: 16px; color: #5d4630; }
+#top#top#top#top#top#top#top#top#top .oh-bewerk { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-family: var(--font-lees); font-size: 16px; color: #6b4512 !important; text-decoration: underline; text-underline-offset: 3px; }
+.oh-leeg { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.45; color: var(--gedempt); }
 .oh-uitleg { margin: 0 0 12px; font-family: var(--font-lees); font-size: 16px; text-align: center; color: #5d4630; }
 .oh-form { display: grid; gap: 16px; margin-top: 8px; }
-.oh-veld { display: grid; gap: 4px; font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
+.oh-veld { display: grid; gap: 4px; font-family: var(--font-lees); font-size: 16px; color: #5d4630; }
 .oh-veld input, .oh-datum select { min-height: 48px; padding: 0 12px; border: 1px solid #b99455; border-radius: 6px; background: rgba(255, 250, 238, .8); font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
 .oh-datum { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin: 0; padding: 0; border: 0; }
-.oh-datum legend { margin-bottom: 4px; font-family: var(--font-lees); font-size: 15px; color: #5d4630; }
+.oh-datum legend { margin-bottom: 4px; font-family: var(--font-lees); font-size: 16px; color: #5d4630; }
 .oh-datum select { width: 100%; }
-.oh-fout { margin: 0; font-family: var(--font-lees); font-size: 15px; color: #8a2a1a; }
+.oh-fout { margin: 0; font-family: var(--font-lees); font-size: 16px; color: #8a2a1a; }
 /* Ook in het leesvenster (buiten #top als dat in een eigen laag staat): daarom zonder en met voorvoegsel */
 #top#top#top#top#top#top#top#top#top .oh-verwijder { display: block; min-height: 48px; margin: 24px auto 0; padding: 0 12px; border: 0; background: none; font-family: var(--font-lees); font-size: 16px; color: #8a2a1a; text-decoration: underline; text-underline-offset: 3px; }
 #top#top#top#top#top#top#top#top#top :is(.oh, .oh-laag) :is(a, button, input, select):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }

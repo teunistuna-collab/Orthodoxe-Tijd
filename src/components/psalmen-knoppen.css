@@ -7,12 +7,12 @@
 .psalm-controls .pc-note{margin:16px 0 16px;text-align:center;color:#75624b;font-size:14px;line-height:1.5}
 /* Reeksen 1–50, 51–100, 101–150: tekstkoppen op een dunne gouden lijn; de gekozen reeks in bordeaux met een streep eronder */
 .psalm-controls .pc-ranges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px;border-bottom:1px solid rgba(172,121,47,.55)}
-.psalm-controls .pc-scroll{position:relative;justify-self:center;margin-bottom:-1px;background:none;color:var(--inkt,var(--nachtblauw));min-width:0;padding:8px 8px 8px;font:inherit;font-size:22px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .15s}
+.psalm-controls .pc-scroll{position:relative;justify-self:center;margin-bottom:-1px;background:none;color:var(--inkt,var(--nachtblauw));min-width:0;padding:8px 8px 8px;font:inherit;font-size:21px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .15s}
 .psalm-controls .pc-scroll:hover,.psalm-controls .pc-scroll[aria-pressed=true]{color:var(--bordeaux-diep)}
 .psalm-controls button:focus-visible{outline:3px solid #6b4512;outline-offset:4px}
 @media(hover:hover){.psalm-controls button:hover{filter:brightness(1.05)}.psalm-controls button[aria-pressed=false]:hover{color:#7d1521}}
 .psalm-controls button:disabled{opacity:.5;cursor:default;filter:none}
-@media(max-width:540px){.psalm-controls .pc-filters{gap:8px}.psalm-controls .pc-scroll{font-size:15px;padding:8px 4px 8px}.psalm-controls .pc-note{font-size:14px;margin:16px 0}}
+@media(max-width:540px){.psalm-controls .pc-filters{gap:8px}.psalm-controls .pc-scroll{font-size:16px;padding:8px 4px 8px}.psalm-controls .pc-note{font-size:14px;margin:16px 0}}
 @media(prefers-reduced-motion:reduce){.psalm-controls button{transition:none}}
 
 /* Aanvullingen voor deze site */

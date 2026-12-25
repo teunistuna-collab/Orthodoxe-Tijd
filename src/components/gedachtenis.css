@@ -10,18 +10,18 @@
    met fijne oudgouden rand en even brede helften; de gekozen helft warmbruin met goud. De groepkeuze in het venster
    (Naam toevoegen, zeven groepen) gebruikt dezelfde balkstijl als raster van twee kolommen. */
 .gd-lijstkeuze { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; max-width: 360px; margin: 8px auto 16px; padding: 4px; border: 1px solid #b8913f; border-radius: 12px; background: rgba(250, 241, 222, .6); }
-#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { flex: none; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #8a6a3a; border-radius: 20px; background: rgba(250, 241, 222, .75); box-shadow: none; font-family: var(--font-lees); font-size: 15.5px; font-weight: 400; line-height: 1.2; color: var(--inkt); }
+#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { flex: none; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #8a6a3a; border-radius: 20px; background: rgba(250, 241, 222, .75); box-shadow: none; font-family: var(--font-lees); font-size: 16px; font-weight: 400; line-height: 1.2; color: var(--inkt); }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { border-color: #2c180f; background: #2c180f; color: #e0b95a; }
 /* Bidden als knop (gedrukt papier, zoals "Bid stap voor stap"), met het aantal namen eronder */
 .gd-groep h3 { margin: 16px 4px 4px; font-family: var(--font-lees); font-size: 16px; font-weight: 600; color: #5d4630; }
 .gd-naam { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 8px 4px 8px 12px; font-family: var(--font-lees); overflow-wrap: anywhere; }
 .gd-naam b { font-size: 18px; font-weight: 500; color: var(--inkt); }
-.gd-naam span { font-size: 15px; color: #5d4630; }
+.gd-naam span { font-size: 16px; color: #5d4630; }
 .gd-bewerk { padding: 8px 4px 16px; border-bottom: 1px solid rgba(172, 121, 47, .4); }
 .gd .oh-veld select { min-height: 48px; padding: 0 12px; border: 1px solid #b99455; border-radius: 6px; background: rgba(255, 250, 238, .8); font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
 /* Toevoegen is een eigen deel, geen groep: een dunne gouden lijn en meer ruimte erboven */
 .gd-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.gd-opslag { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 15px; line-height: 1.45; font-style: italic; color: #5d4a38; }
+.gd-opslag { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; font-style: italic; color: #5d4a38; }
 #top#top#top#top#top#top#top#top#top .gd :is(a, button, input, select):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 
 /* Gebedsscherm (zoals Bid kort): de gebedshoek van de gebruiker (8-12-2026), eerst met gedoofde kaarsen. "Steek de kaarsen
@@ -39,8 +39,8 @@
 /* Het venster voor een nieuwe naam (ToevoegVenster): klein perkament in het midden; de pagina erachter zacht en wazig */
 .gd-venster { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgba(172, 121, 47, .7); border-radius: 12px; background: #f3e2bd var(--perkament-beeld) center / cover; box-shadow: 0 24px 48px rgba(27, 13, 9, .35); color: #2b1d12; }
 .gd-venster-binnen { position: relative; padding: 24px 16px 16px; }
-.gd-venster h2 { margin: 0 40px; font-family: var(--font-lees); font-size: 24px; font-weight: 500; line-height: 1.2; text-align: center; }
-.gd-venster-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 15px; text-align: center; color: #6b5b45; }
+.gd-venster h2 { margin: 0 40px; font-family: var(--font-lees); font-size: 26px; font-weight: 500; line-height: 1.2; text-align: center; }
+.gd-venster-onder { margin: 4px 0 0; font-family: var(--font-lees); font-size: 16px; text-align: center; color: #6b5b45; }
 #top#top#top#top#top#top#top#top#top .gd-venster-sluit { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 48px; min-height: 48px; height: 48px; padding: 0; border: 1px solid rgba(172, 121, 47, .5); border-radius: 50%; background: rgba(250, 241, 222, .8); box-shadow: none; color: #5d4630; }
 .gd-venster-sluit svg { width: 20px; height: 20px; }
 .gd-venster .oh-form { text-align: left; }
@@ -88,7 +88,7 @@
 .gd-lijstkeuze:not(.gd-groepkeuze)::before { background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 0 0 1px rgba(184, 145, 63, .5); }
 
 /* Persoonlijke gebedsregel (Gebedsregel.tsx, 15-12-2026): zelfde onderdelen als de gedachtenislijst */
-.gr-zin { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 17px; line-height: 1.5; color: #4a3826; }
+.gr-zin { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: #4a3826; }
 .gr .oh-veld { grid-template-columns: minmax(0, 1fr); margin: 12px 0 8px; }
 .gr .oh-veld select { width: 100%; min-width: 0; }
 .gr .gr-rij .gd-naam { flex: 1; }

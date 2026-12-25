@@ -665,9 +665,9 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
   #top#top :is(.text-\[9px\],.text-\[10px\]){font-size:14px!important}
   #top#top .text-\[11px\]{font-size:14px!important}
   #top#top :is(.text-xs,.text-\[12px\]){font-size:14px!important}
-  #top#top :is(.timeline-label,.feast-meta,.major-badge,.major-meta,.dienst-kaart-tijd){font-size:15px!important}
+  #top#top :is(.timeline-label,.feast-meta,.major-badge,.major-meta,.dienst-kaart-tijd){font-size:16px!important}
   #top#top :is(time,.saints-rule-title span,.vandaag-dayhead span){font-size:14px!important}
-  #top#top small{font-size:15px!important} /* kleine toelichtingen leesbaar (14-11-2026) */
+  #top#top small{font-size:16px!important} /* kleine toelichtingen leesbaar (14-11-2026) */
   #top#top table th{font-size:14px!important}
 }
 @media(max-width: 1023.98px){
@@ -719,7 +719,7 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
   .bottom-nav .is-actief:after{content:"";position:absolute;left:50%;bottom:3px;width:26px;height:1.5px;margin-left:-13px;background:#e8cf7a}
   .bottom-nav a:focus-visible,.bottom-nav button:focus-visible{outline:1px solid #e8cf7a;outline-offset:-4px}
   .bottom-nav-blad{display:flex;position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:95;justify-content:space-around;gap:4px;padding:8px;border:1px solid rgba(201,162,39,.55);border-radius:6px;background:#1b110d;box-shadow:0 12px 28px rgba(0,0,0,.4)}
-  .bottom-nav-blad a{position:relative;display:flex;flex:1;min-width:0;min-height:48px;align-items:center;justify-content:center;color:#eadfc8;font-family:var(--font-display);font-size:15px;font-weight:600;text-decoration:none}
+  .bottom-nav-blad a{position:relative;display:flex;flex:1;min-width:0;min-height:48px;align-items:center;justify-content:center;color:#eadfc8;font-family:var(--font-display);font-size:16px;font-weight:600;text-decoration:none}
   .bottom-nav-blad a.is-actief{color:#f0cf7b}
   .bottom-nav-blad a.is-actief:after{content:"";position:absolute;left:50%;bottom:6px;width:22px;height:1.5px;margin-left:-11px;background:#e8cf7a}
 }
@@ -735,7 +735,7 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
   #top#top .ornate-card.ornate-card:has(> h3:first-child):before{inset:6px!important;background-size:26px 26px!important}
   /* titel gecentreerd in goud met korte lijn – ornament – korte lijn */
   #top#top .ornate-card.ornate-card:has(> h3:first-child) h3{width:100%!important;min-height:0!important;margin:0!important;padding:0!important;display:block!important;font-size:clamp(13px,3.6vw,15px)!important;line-height:1.2!important;letter-spacing:.05em!important;overflow-wrap:break-word;hyphens:auto;color:#f2dfb7!important}
-  #top#top .ornate-card.ornate-card:has(> h3:first-child) h3:after{content:"✣"!important;display:block!important;width:74%!important;max-width:110px!important;margin:8px auto 0!important;padding:0!important;border-top:0!important;font-size:13px!important;line-height:1!important;color:#c59635!important;background:linear-gradient(90deg,#b88628 0 34%,transparent 34% 66%,#b88628 66% 100%) center/100% 1px no-repeat!important}
+  #top#top .ornate-card.ornate-card:has(> h3:first-child) h3:after{content:"✣"!important;display:block!important;width:74%!important;max-width:110px!important;margin:8px auto 0!important;padding:0!important;border-top:0!important;font-size:14px!important;line-height:1!important;color:#c59635!important;background:linear-gradient(90deg,#b88628 0 34%,transparent 34% 66%,#b88628 66% 100%) center/100% 1px no-repeat!important}
   /* geen omschrijving, geen "Lees meer"/"Bekijk", geen extra ornamenten */
   #top#top .ornate-card.ornate-card:has(> h3:first-child) p,
   #top#top .ornate-card.ornate-card:has(> h3:first-child) .btn-pill,
@@ -869,12 +869,12 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
   #top#top#top header .kop-link{font-size:16px;letter-spacing:0}
 }
 @media(max-width:1179.98px){
-  #top#top#top header .kop-link{font-size:15px}
+  #top#top#top header .kop-link{font-size:16px}
 }
 @media(max-width:1023.98px){
   #top#top#top header.site-header>div.bg-bark>div{min-height:72px;padding:0 40px}
-  .kop-naam{font-size:15px;letter-spacing:.1em}
-  #top#top#top header .kop-link{font-size:15px}
+  .kop-naam{font-size:16px;letter-spacing:.1em}
+  #top#top#top header .kop-link{font-size:16px}
 }
 /* tablet en kleine laptop (768–1139px): de volledige kop past niet; alleen het logokruis blijft zichtbaar, de naam blijft voor schermlezers */
 @media(max-width:1139.98px){
@@ -882,7 +882,7 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
 }
 /* smalle tablet (768–899px): negen menu-items passen alleen met kleinere tussenruimtes en iets kleinere tekst */
 @media(max-width:899.98px){
-  #top#top#top header .kop-link{font-size:15px}
+  #top#top#top header .kop-link{font-size:16px}
   #top#top#top header.site-header>div.bg-bark>div{gap:8px}
   #top#top#top#top header .kop-nav{gap:8px}
   #top#top#top#top#top header .kop-acties{gap:4px;padding-left:8px}
@@ -924,12 +924,12 @@ header>nav [class*="text-[#e9dcc0]"]{color:#5b402e!important;opacity:1!important
   .zoek-paneel{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
   .bottom-nav-blad{z-index:125}
   .zoek-veld{padding-left:16px}
-  .zoek-veld input{height:64px;font-size:19px}
+  .zoek-veld input{height:64px;font-size:18px}
   .zoek-groep button{min-height:56px;justify-content:center;padding:8px 16px}
   .zoek-groep h2,.zoek-hint{padding-left:16px;padding-right:16px}
 
   /* "Zoeken" als eerste keuze onder Meer: zelfde opmaak als de andere keuzes */
-  .bottom-nav-blad button{position:relative;display:flex;flex:1;min-width:0;min-height:48px;align-items:center;justify-content:center;padding:0;border:0;background:none;color:#eadfc8;font-family:var(--font-display);font-size:15px;font-weight:600;cursor:pointer}
+  .bottom-nav-blad button{position:relative;display:flex;flex:1;min-width:0;min-height:48px;align-items:center;justify-content:center;padding:0;border:0;background:none;color:#eadfc8;font-family:var(--font-display);font-size:16px;font-weight:600;cursor:pointer}
 
   /* vergrootglas rechtsboven op Vandaag */
 }
@@ -1099,8 +1099,8 @@ html{scrollbar-color:rgba(138,90,30,.55) transparent}
   .vm-rij{display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 12px 4px 8px;border:1px solid rgba(201,162,39,.55);border-radius:6px;background:linear-gradient(180deg,#33201a,#231510);box-shadow:inset 0 0 0 2px #2a1911,inset 0 0 0 3px rgba(201,162,39,.16),0 3px 8px rgba(40,20,10,.16);color:#f6ead2;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background-color .15s}
   .vm-rij:active{background:linear-gradient(180deg,#3d2820,#2a1911)}
   .vm-rij-tekst{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
-  .vm-rij-tekst b{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.1;color:#f6ead2}
-  .vm-rij-tekst small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-family:var(--font-body);font-size:15px;line-height:1.28;color:#d9c6a3}
+  .vm-rij-tekst b{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.1;color:#f6ead2}
+  .vm-rij-tekst small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-family:var(--font-body);font-size:16px;line-height:1.28;color:#d9c6a3}
   .vm-rij svg{flex:none;width:16px;height:16px;color:#c9a227;stroke-width:2}
 }
 
@@ -1146,7 +1146,7 @@ html{scrollbar-color:rgba(138,90,30,.55) transparent}
 /* één pijl */
 .pijl{flex:none;font-family:var(--font-body);font-size:28px;font-weight:500;line-height:1;color:var(--color-gold-deep);transition:transform .18s,color .18s}
 :is(button,a):is(:hover,:focus-visible)>.pijl{transform:translateX(3px)}
-@media(max-width:767.98px){#top#top#top .vm-rij .pijl{font-size:24px}}
+@media(max-width:767.98px){#top#top#top .vm-rij .pijl{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.pijl{transition:none}}
 /* één zoekveld: Psalmen, Gebeden en de bibliotheek (Heiligen, Feesten) gelijk */
 #top#top#top .ot-zoek input{min-height:48px;border:1px solid var(--ot-rand)!important;border-radius:4px!important;background:var(--ot-bark2)!important;color:var(--ot-ivory)!important}
@@ -1282,8 +1282,8 @@ details[open]::details-content{height:auto}
   #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child):active{border-color:var(--color-gold-deep)!important}
   /* hoeksier linksboven (::before) en de pijl › (::after), zoals bij de andere rijen */
   #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child):before{content:""!important;inset:auto!important;left:3px!important;top:3px!important;width:12px!important;height:12px!important;border:0!important;background:var(--hoeksier) no-repeat center/contain!important;opacity:.8}
-  #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child):after{content:"›"!important;display:block!important;position:static!important;grid-column:2;grid-row:1/3;font-family:var(--font-body);font-size:24px;font-weight:500;line-height:1;color:var(--color-gold-deep)}
-  #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child) h3{grid-column:1;grid-row:1;align-self:end;text-align:left!important;font-size:17px!important;font-weight:600!important;line-height:1.1!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--color-ink)!important}
+  #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child):after{content:"›"!important;display:block!important;position:static!important;grid-column:2;grid-row:1/3;font-family:var(--font-body);font-size:26px;font-weight:500;line-height:1;color:var(--color-gold-deep)}
+  #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child) h3{grid-column:1;grid-row:1;align-self:end;text-align:left!important;font-size:18px!important;font-weight:600!important;line-height:1.1!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--color-ink)!important}
   #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child) h3:after{content:none!important;display:none!important}
   #top#top#top#top .ornate-card.ornate-card:has(>h3:first-child) p{display:-webkit-box!important;grid-column:1;grid-row:2;align-self:start;margin:0!important;text-align:left!important;overflow:hidden!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;font-size:14px!important;line-height:1.28!important;color:var(--color-ink-soft)!important}
 }
@@ -1324,7 +1324,7 @@ details[open]::details-content{height:auto}
 #top#top#top#top .v15-fasting-panel.fasting-table button.fasting-table-rij:is(:hover,:focus-visible) .fasting-table-naam{color:var(--color-gold-deep)!important}
 #top#top#top#top .v15-fasting-panel.fasting-table .fasting-table-wanneer{color:var(--color-ink-soft)!important}
 #top#top#top#top .v15-fasting-panel.fasting-table .fasting-table-noot{border-top-color:var(--ot-rand)!important;color:var(--color-ink-soft)!important}
-@media(max-width:767.98px){#top#top#top#top .v15-fasting-panel.fasting-table{padding:8px 16px!important}#top#top#top#top .v15-fasting-panel.fasting-table h4{font-size:19px!important}#top#top#top#top .v15-fasting-panel.fasting-table:has(>button[aria-expanded=true]){padding-bottom:16px!important}}
+@media(max-width:767.98px){#top#top#top#top .v15-fasting-panel.fasting-table{padding:8px 16px!important}#top#top#top#top .v15-fasting-panel.fasting-table h4{font-size:18px!important}#top#top#top#top .v15-fasting-panel.fasting-table:has(>button[aria-expanded=true]){padding-bottom:16px!important}}
 
 /* Bouw 112 — desktop en tablet (vanaf 768px): de tegels licht, zoals op mobiel (Bouw 107/109/111). Geldt voor de infotegels
    van de cycli en Vasten, de gebedscategorieën, de feesttegels en de vier grote vastenperiodes. Medaillons blijven donker. */
@@ -1698,7 +1698,7 @@ html.lees-nacht #top#top .adem-gloed{background:radial-gradient(circle,rgba(214,
    kaart/rij gecentreerd en groter (omschrijving eronder ook gecentreerd), de pijl blijft rechts. */
 @media(max-width:767.98px){
   #top#top#top#top#top#top#top :is(.vm-rij-tekst,.mlr-tekst,.bieb-rij-tekst,.ps-rij-tekst,.dienst-kaart-rij>span.min-w-0,.saints-results-list button>span,.ot-kaart>span){flex:1;text-align:center!important;align-items:center}
-  #top#top#top#top#top#top#top :is(.vm-rij-tekst b,.mlr-titel,.bieb-rij-titel,.ps-rij-titel,.dienst-kaart-rij .dienst-kaart-titel,.saints-results-list button strong,.ornate-card h3,.v15-major-fast h4,.ot-kaart>span>span:first-child){display:block;text-align:center!important;font-size:20px!important;line-height:1.2!important}
+  #top#top#top#top#top#top#top :is(.vm-rij-tekst b,.mlr-titel,.bieb-rij-titel,.ps-rij-titel,.dienst-kaart-rij .dienst-kaart-titel,.saints-results-list button strong,.ornate-card h3,.v15-major-fast h4,.ot-kaart>span>span:first-child){display:block;text-align:center!important;font-size:21px!important;line-height:1.2!important}
   #top#top#top#top#top#top#top :is(.ornate-card p,.v15-major-fast p,.dienst-kaart-rij .dienst-kaart-tekst,.dienst-kaart-rij .dienst-kaart-tijd){text-align:center!important}
   #top#top#top#top#top#top#top#top .ornate-card h3{grid-column:1/-1}
 }
@@ -1741,7 +1741,7 @@ html.lees-nacht #top#top#top#top .pk-kop :is(.pk-nav,.pk-sluit,button){color:#f2
 html.lees-nacht #top#top#top#top .pk-datum{color:#e7a08f}
 @media(max-width:640px){
   #top#top#top#top .pk-kop{padding:4px 4px 0 8px;gap:4px}
-  #top#top#top#top .pk-nav{font-size:15px;padding:0 4px}
+  #top#top#top#top .pk-nav{font-size:16px;padding:0 4px}
   #top#top#top#top .pk .pk-titel{font-size:clamp(26px,7.5vw,32px)!important}
 }
 /* heiligen-pop-up: "Op deze dag", "Feest van de dag" en bladeren binnen de dag — als indexregels in een boek */
@@ -1864,7 +1864,7 @@ html:is(.donker,.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#to
 #top#top#top#top#top#top#top .psr-rij{display:grid;grid-template-columns:40px minmax(0,1fr) 14px;align-items:center;gap:16px;width:100%;min-height:56px;margin:0;padding:8px 8px 8px 4px;border:0;border-bottom:1px solid rgba(154,106,31,.3);border-radius:0;background:none;box-shadow:none;text-align:left;cursor:pointer}
 .psr-tekst{display:flex;min-width:0;flex-direction:column;gap:1px}
 .psr-titel{font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.2;color:var(--ot-chocolade)}
-.psr-onder{overflow:hidden;font-family:var(--font-display);font-size:15px;line-height:1.3;color:#5c4330}
+.psr-onder{overflow:hidden;font-family:var(--font-display);font-size:16px;line-height:1.3;color:#5c4330}
 .psr-pijl{font-size:22px;line-height:1;color:var(--color-gold-deep)}
 @media(hover:hover){#top#top#top#top#top#top#top .psr-rij:hover{background:rgba(122,31,26,.045)}}
 #top#top#top#top#top#top#top .psr-rij[aria-current]{background:rgba(122,31,26,.075);box-shadow:inset 3px 0 0 var(--ot-titel)}
@@ -2205,8 +2205,8 @@ html:is(.donker,.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#to
    vorige/volgende alleen als pijl (met aria-label), met een tikvlak van 44 px. */
 @media (max-width:767.98px){
   #top#top#top#top .pk-kop{grid-template-columns:auto minmax(0,1fr) auto;gap:4px;padding:8px 8px 4px 8px}
-  #top#top#top#top .pk-datum{min-width:0;font-size:15px;line-height:1.25;letter-spacing:.06em;white-space:normal;text-wrap:balance}
-  #top#top#top#top .pk-nav{justify-content:center;min-width:44px;font-size:22px}
+  #top#top#top#top .pk-datum{min-width:0;font-size:16px;line-height:1.25;letter-spacing:.06em;white-space:normal;text-wrap:balance}
+  #top#top#top#top .pk-nav{justify-content:center;min-width:44px;font-size:21px}
   #top#top#top#top .pk-nav-woord{display:none}
 }
 
@@ -2217,7 +2217,7 @@ html:is(.donker,.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#to
   #top#top#top#top .lz-nbv .ot-label{justify-content:center}
   #top#top#top#top .lz-nbv-knop{gap:8px;padding:0 16px!important;border:1px solid var(--color-gold-deep)!important;border-radius:4px!important;background:none!important;font-family:var(--font-display);font-size:18px!important;font-weight:500!important;color:var(--color-ink)!important}
   #top#top#top#top .lz-nbv-knop svg{width:16px;height:16px;color:var(--color-gold-deep)}
-  #top#top#top#top .lz-nbv-noot{margin:8px 0 0;font-family:var(--font-display);font-size:15px;font-style:italic;color:var(--color-ink-soft)}
+  #top#top#top#top .lz-nbv-noot{margin:8px 0 0;font-family:var(--font-display);font-size:16px;font-style:italic;color:var(--color-ink-soft)}
 }
 
 /* Mobiel: "Op deze dag" in het heiligen-venster als uitklapper met een lijst (één naam per regel, tikvlak 44 px) */
@@ -2272,9 +2272,9 @@ html:is(.donker,.lees-nacht) #top#top#top#top#top#top#top#top#top#top#top#top#to
   }
   /* Het kader zelf (rand en binnenlijn) op een eigen laag boven het perkament (::before), anders dekt het perkament de rand af */
   #top#top#top#top#top#top#top#top#top#top .m-kader::after{content:"";position:absolute;inset:-16px;z-index:1;border:16px solid transparent;border-image:inherit;pointer-events:none}
-  #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-titel{order:1;display:block;margin:0;font-family:var(--font-lees);font-size:clamp(22px,6.2vw,25px);font-weight:500;font-style:normal;line-height:1.18;text-wrap:balance;color:var(--color-ink,#2b1d12)}
+  #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-titel{order:1;display:block;margin:0;font-family:var(--font-lees);font-size:21px;font-weight:500;font-style:normal;line-height:1.18;text-wrap:balance;color:var(--color-ink,#2b1d12)}
   #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-titel > span{display:block}
-  #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-onder{order:2;margin-top:4px;font-family:var(--font-lees);font-size:15px;font-style:italic;line-height:1.3;color:var(--gedempt,#5d5040)}
+  #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-onder{order:2;margin-top:4px;font-family:var(--font-lees);font-size:16px;font-style:italic;line-height:1.3;color:var(--gedempt,#5d5040)}
   #top#top#top#top#top#top#top#top#top#top .m-kader .am-sierlijn{order:3;margin:4px auto 4px}
   #top#top#top#top#top#top#top#top#top#top .m-kader .m-kader-pil{order:4;display:inline-block;margin:0;padding:4px 4px;border:0;border-radius:0;background:none;box-shadow:none;font-family:var(--font-lees)!important;font-size:16px;font-weight:500;font-style:normal;letter-spacing:0;text-transform:none;line-height:1.4;color:#5d4630!important;text-decoration:underline;text-decoration-color:#b99455;text-decoration-thickness:1px;text-underline-offset:4px}
   #top#top#top#top#top#top#top#top#top#top .m-kader:focus-visible{outline:3px solid var(--color-gold-deep,#6b4512);outline-offset:-6px}

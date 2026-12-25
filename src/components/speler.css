@@ -9,7 +9,7 @@
   .speler.speler { background: linear-gradient(180deg, #2a1d14, #150e09); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 .speler-tekst { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.2; }
-.speler-tekst b { overflow: hidden; font-family: var(--font-lees); font-size: 17px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.speler-tekst b { overflow: hidden; font-family: var(--font-lees); font-size: 18px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
 .speler-tekst span { overflow: hidden; font-family: var(--font-lees); font-size: 14px; white-space: nowrap; text-overflow: ellipsis; color: rgba(246, 234, 210, .85); }
 #top .speler button, .speler button { display: grid; flex: none; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: #f0c977; cursor: pointer; }
 .speler button svg { width: 22px; height: 22px; stroke-width: 1.8; }
@@ -41,7 +41,7 @@
 .speler-uren > p { margin: 0 8px 8px; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #f0c977; }
 .speler-uren ul { margin: 0; padding: 0; list-style: none; }
 #top .speler .speler-uren button, .speler .speler-uren button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; height: auto; min-height: 56px; padding: 8px 8px; border-radius: 6px; text-align: left; color: #f6ead2; }
-.speler-uren button b { font-family: var(--font-lees); font-size: 17px; font-weight: 500; }
+.speler-uren button b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; }
 .speler-uren button span { font-family: var(--font-lees); font-size: 14px; color: rgba(246, 234, 210, .8); }
 .speler-uren button[aria-current="true"] { background: rgba(240, 201, 119, .16); }
 .speler-uren button[aria-current="true"] b { color: #f0c977; }

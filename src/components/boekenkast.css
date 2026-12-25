@@ -13,7 +13,7 @@
 .bkk-kroon { height: 28px; }
 .bkk-kop { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 8px 8px 0; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top .bkk-kop h2 { margin: 0; font-family: var(--font-cinzel, Cinzel), serif; font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #e8b54f !important; text-shadow: 0 1px 2px #000; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top .bkk-alle { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 4px; border: 0; background: none; font-family: var(--font-lees); font-size: 17px; color: #f0d9a4 !important; text-shadow: 0 1px 2px #000; cursor: pointer; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .bkk-alle { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 4px; border: 0; background: none; font-family: var(--font-lees); font-size: 18px; color: #f0d9a4 !important; text-shadow: 0 1px 2px #000; cursor: pointer; }
 .bkk-alle svg { width: 16px; height: 16px; }
 .bkk-rij { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 16px; margin: 0 0 -12px; padding: 0 8px; list-style: none; position: relative; z-index: 3; }
 /* Een boek op de plank: rug, vouw langs de kaft, bladzijden rechts en zijn schaduw op de wand en de plank */
@@ -43,10 +43,10 @@ html:has(.bkv[open]) { overflow: hidden; }
   background: linear-gradient(90deg, rgba(50, 32, 14, .62), rgba(70, 46, 20, .3) 4%, rgba(90, 62, 30, .12) 10%, rgba(255, 255, 255, .22) 20%, transparent 40%, transparent 88%, rgba(90, 62, 30, .14)), url(/images/boeken/bladzijde.webp) 50% / cover;
   box-shadow: 1px 1px 0 #cfc2a0, 2px 2px 0 #f3ead2, 3px 3px 0 #c4b591, 4px 4px 0 #efe5ca, 5px 5px 0 #bcac86, 6px 6px 0 #ece1c4, 8px 8px 0 #4a2c16, 18px 22px 40px rgba(0, 0, 0, .7); }
 html #top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad :is(h2, p) { margin: 0; font-family: var(--font-lees); color: #241c14 !important; background: none; text-shadow: none; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad h2 { font-size: 22px; font-weight: 600; line-height: 1.15; text-align: center; text-wrap: balance; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad h2 { font-size: 21px; font-weight: 600; line-height: 1.15; text-align: center; text-wrap: balance; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad .bkv-auteur { margin: 8px 0 0; font-size: 16px; font-style: italic; line-height: 1.25; text-align: center; text-wrap: balance; }
 .bkv-auteur::after { content: ""; display: block; width: 48px; height: 1px; margin: 12px auto 0; background: #241c14; opacity: .55; }
-#top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad .bkv-tekst { margin: 12px 0; font-size: 17px; line-height: 1.38; hyphens: auto; text-wrap: pretty; }
+#top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad .bkv-tekst { margin: 12px 0; font-size: 18px; line-height: 1.38; hyphens: auto; text-wrap: pretty; }
 #top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad .bkv-onderwerp { margin: auto 0 0; font-size: 14px; font-style: italic; line-height: 1.3; text-align: center; opacity: .8; }
 /* De schaduw van de kaft tijdens het openslaan; de beweging staat in Boekvenster.tsx */
 .bkv-schaduw { position: absolute; inset: 0; overflow: hidden; border-radius: 1px 3px 3px 1px; pointer-events: none; }

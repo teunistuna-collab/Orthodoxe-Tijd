@@ -23,4 +23,4 @@ html.donker .is-later .pw-paneel { filter: brightness(.62) saturate(.8); }
 #top#top#top#top#top#top#top#top#top .pw-stap.is-pascha { display: block; padding: 24px 0; text-align: center; }
 .pw-rij { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
 .pw-rij .pw-paneel { width: min(208px, 60%); padding: 8px; }
-.is-pascha .pw-tekst b { font-size: 34px; }
+.is-pascha .pw-tekst b { font-size: 36px; }

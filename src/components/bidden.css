@@ -11,9 +11,9 @@
 .bd-banner:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(10, 5, 2, .5), rgba(10, 5, 2, 0) 22%, rgba(10, 5, 2, 0) 48%, rgba(26, 15, 7, .78) 80%, #2a1a0d); }
 .bd-banner .am-merk { position: absolute; top: 30px; left: 0; right: 0; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .75); }
 .bd-banner-tekst { position: absolute; left: 0; right: 0; bottom: 26px; z-index: 2; padding: 0 16px; }
-#top#top#top#top#top#top#top#top#top#top .bd-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 46px; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--am-ivoor) !important; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
+#top#top#top#top#top#top#top#top#top#top .bd-titel { margin: 0; font-family: var(--font-lees) !important; font-size: 42px; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--am-ivoor) !important; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
 .bd-banner .am-sierlijn { width: min(170px, 50%); margin-top: 8px; }
-.bd-banner-onder { margin: 8px 0 0; font-family: var(--font-lees); font-size: 17px; line-height: 1.25; color: var(--am-ivoor); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.bd-banner-onder { margin: 8px 0 0; font-family: var(--font-lees); font-size: 18px; line-height: 1.25; color: var(--am-ivoor); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 
 /* De ingangen (het gebedsuur van nu, Psalter, Jezusgebed) op hetzelfde perkament als de andere pagina's, doorlopend tot
    onderaan; de rijen zelf zijn de gedeelde .ov-rij uit ontwerp.css */
