@@ -58,3 +58,12 @@ export function grijpTerug(el: HTMLElement | null | undefined) {
 
 /** Geeft een element dat met grijpTerug is vastgezet weer aan zijn CSS-animaties (vóór de volgende uitgang). */
 export const losLaten = (el: HTMLElement | null | undefined) => el?.style.removeProperty('animation');
+
+/** Of een laag in de pagina staat: zolang hij `open` is, en daarna ook onder een diepere laag die eruit geopend is
+ *  (`dieper`). Een diepere laag die je rechtstreeks opent, krijgt er niets onder. */
+export function useBlijftOnder(open: boolean, dieper: boolean) {
+  const [staat, zet] = useState(open);
+  const nu = open || (staat && dieper);
+  if (nu !== staat) zet(nu);
+  return nu;
+}

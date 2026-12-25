@@ -12,6 +12,7 @@ import { NisLijst } from './Nis';
 import { AftelKaart, InfoRegels, Rij } from './CyclusMobiel';
 import { KaarsVerf, PaaswegStap } from './Paasweg';
 import { SIERKRUIS } from './symbolen';
+import { useBlijftOnder } from '../lib/sluiten';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import './etmaal-mobiel.css';
 import './geboorte-mobiel.css';
@@ -38,17 +39,21 @@ const VERDIEPING: Array<{ key: InfoKey; titel: string }> = [
 ];
 const INLEIDING = 'Van de voorbereidende vasten tot Pinksteren: één beweging van dood naar nieuw leven.';
 
-// Banners: het aangeleverde icoon van de Verrijzenis rond Pascha, het eigen icoon van de dag waar dat er is
-// (public/images/feesten, lib/paascyclusTeksten.ts) en anders een kapel zonder figuren.
+// Banners: bij elke periode de icoon die ook in het overzicht staat (25-12-2026; bronnen: Paasweg.tsx), bij Pascha zelf het
+// aangeleverde beeld van de Verrijzenis.
 const VERRIJZENIS = { src: '/images/vandaag/pascha-verrijzenis-800.webp', srcSet: '/images/vandaag/pascha-verrijzenis-800.webp 800w, /images/vandaag/pascha-verrijzenis-1600.webp 1600w', icoon: false };
-const KAPEL = { src: '/images/etmaal/mobiel/kapel-lamp.webp', srcSet: undefined, icoon: false };
-const ZON = { src: '/images/etmaal/mobiel/kapel-zon.webp', srcSet: undefined, icoon: false };
-function bannerVoor(k: StapKey, van: number) {
-  if (k === 'pascha' || k === 'lichte-week' || k === 'paastijd') return VERRIJZENIS;
-  const icoon = PASCHA_DAGICONEN[van];
-  if (icoon && !icoon.periode) return { src: `/images/feesten/${icoon.bestand}`, srcSet: undefined, icoon: true };
-  return k === 'hemelvaart' || k === 'pinksteren' ? ZON : KAPEL;
-}
+const ICOON: Record<Exclude<StapKey, 'pascha'>, string> = {
+  voorbereiding: '/images/feesten/tollenaar.webp',
+  'grote-vasten': '/images/feesten/orthodoxie.webp',
+  lazarus: '/images/feesten/lazarus.webp',
+  palmzondag: '/images/feesten/palmzondag.webp',
+  'goede-week': '/images/feesten/grote-zaterdag.webp',
+  'lichte-week': '/images/feesten/lichte-vrijdag.webp',
+  paastijd: '/images/feesten/thomas.webp',
+  hemelvaart: '/images/feesten/hemelvaart.webp',
+  pinksteren: '/images/feesten/pinksteren.webp',
+};
+const bannerVoor = (k: StapKey) => (k === 'pascha' ? VERRIJZENIS : { src: ICOON[k], srcSet: undefined, icoon: true });
 
 /** De sfeer van een periode: sober, verstild of feestelijk (alleen kleur en licht, zie pascha-mobiel.css). */
 const SFEER: Record<StapKey, string> = {
@@ -208,7 +213,7 @@ function Periode({ stap, cyclus }: { stap: Stap; cyclus: Paascyclus }) {
       {/* Het merk alleen op de hoofdpagina (10-12-2026) */}
       <Kop terug="#pascha/cyclus" slim />
       <div ref={vlakRef} className="gm-veeg" {...veeg}>
-      <Banner beeld={bannerVoor(stap.key, stap.offsetRange[0])} className={feest ? 'is-hoogfeest' : ''}>
+      <Banner beeld={bannerVoor(stap.key)} className={feest ? 'is-hoogfeest' : ''}>
         {feest ? (
           <p className="pm2-groet">„{GROET[0]}”<br />„{GROET[1]}”</p>
         ) : (
@@ -292,14 +297,17 @@ export default function PaschaMobiel() {
   const [eerste, tweede] = onderdeel.split('/');
   const stap = cyclus.stappen.find((s) => s.key === eerste);
   const info = eerste === 'lees' && tweede && tweede in PASCHA_INFO ? (tweede as InfoKey) : null;
+  // Wat je opende blijft onder een diepere laag staan, zodat Terug er zonder flits en op dezelfde plek weer is (25-12-2026)
+  const metCyclus = useBlijftOnder(eerste === 'cyclus', !!stap);
+  const metPeriode = useBlijftOnder(!!stap && !tweede, !!stap && tweede === 'lees');
   return (
     <>
       <Hoofd cyclus={cyclus} />
-      {eerste === 'cyclus' && <Overzicht cyclus={cyclus} />}
+      {metCyclus && <Overzicht cyclus={cyclus} />}
       {/* key: elke periode een eigen venster, zodat hij bovenaan opent en de focus op de titel komt */}
-      {stap && !tweede && <Periode key={stap.key} stap={stap} cyclus={cyclus} />}
+      {stap && metPeriode && <Periode key={stap.key} stap={stap} cyclus={cyclus} />}
       {stap && tweede === 'lees' && (
-        <LeesWeergave key={stap.key} slim className="em-laag em-lees" titel={stap.label} ondertitel={bereik(stap)} terug={`#pascha/${stap.key}`} deelPad={`pascha/${stap.key}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
+        <LeesWeergave key={`lees-${stap.key}`} slim className="em-laag em-lees" titel={stap.label} ondertitel={bereik(stap)} terug={`#pascha/${stap.key}`} deelPad={`pascha/${stap.key}`} boven={<span className="em-ornament">{SIERKRUIS}</span>}>
           <PopupTekst inhoud={STAP_INHOUD[stap.key]} />
         </LeesWeergave>
       )}

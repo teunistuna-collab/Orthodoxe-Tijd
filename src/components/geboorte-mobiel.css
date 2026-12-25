@@ -59,7 +59,6 @@
 #top#top#top#top#top#top#top#top .gm-rij.is-nu { background: linear-gradient(90deg, rgba(222, 186, 120, .45), rgba(222, 186, 120, .12)); }
 .gm-rij.is-nu:before { top: 10px; bottom: 10px; width: 3px; height: auto; margin: 0; background: var(--gm-goud); transform: none; }
 @media (hover: hover) { .gm-rij:hover { background: rgba(255, 250, 238, .6); } }
-.gm-slot { display: block; width: 100%; height: 170px; margin-top: 16px; object-fit: cover; object-position: 50% 60%; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
 
 /* Lagen: overzicht en periode */
 .gm-laag { background: var(--papyrus, #f5e6c8) var(--perkament-beeld) center top / 100% auto; text-align: center; color: var(--gm-inkt); --gm-goud: #a97720; --gm-rood: #8e1b1b; --gm-inkt: #2b1a0e; --gm-gedempt: #5d4a38; }
@@ -80,9 +79,7 @@
 .gm-lees-icoon { display: block; width: min(70%, 260px); height: auto; margin: 8px auto 8px; border: 1px solid rgba(185, 148, 85, .6); border-radius: 4px; box-shadow: 0 4px 12px rgba(60, 35, 15, .25); }
 /* In de laag (flex-kolom) niet laten krimpen, anders valt de banner weg en daarmee de afgeronde overgang */
 .gm-laag .gm-banner, .gm-laag .gm-laag-papier { flex: none; }
-/* Onderkant: het perkament eindigt ook met afgeronde hoeken en ligt over het kaarslicht heen (geen donkere strook) */
-.gm-papier { border-radius: 0 0 16px 16px; padding-bottom: 16px; border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw), 0 3px 10px rgba(10, 5, 2, .4); }
-.gm-slot { position: relative; z-index: 2; height: 190px; margin-top: -16px; -webkit-mask-image: none; mask-image: none; }
+.gm-papier { padding-bottom: 16px; border-top: 1px solid var(--blad-naad); box-shadow: var(--blad-schaduw); }
 /* Aftelling als kaart zoals het actuele gebedsuur op Etmaal (.em-nu) */
 #top#top#top#top#top#top#top#top .gm-aftel { margin-bottom: 12px; text-align: left; }
 .gm-aftel .gm-groet { margin: 0; font-size: 22px; }

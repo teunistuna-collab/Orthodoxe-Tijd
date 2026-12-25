@@ -5,7 +5,9 @@
 .pm2 { --pm2-accent: #a97720; }
 .pm2-banner img { object-position: 50% 22%; }
 /* Iconen van de dag (staand): het beeld vult de banner met de kern van de icoon in beeld */
-.pm2-banner.is-icoon img { object-position: 50% 30%; }
+/* Iets vergroot: de lichte scanrand van sommige iconen valt buiten beeld */
+.pm2-banner.is-icoon img { object-position: 50% 30%; transform: scale(1.08); }
+.pm2-laag.is-goede-week .pm2-banner.is-icoon img { object-position: 50% 60%; }
 #top#top#top#top#top#top#top#top#top#top .pm2-sectie { margin: 16px 4px 4px; font-family: var(--font-titel) !important; font-size: 14px; font-weight: 600; letter-spacing: .16em; text-align: left; text-transform: uppercase; color: #6a4a24 !important; }
 .pm2-laag .gm-laag-papier > .pm2-sectie:first-of-type { margin-top: 4px; }
 

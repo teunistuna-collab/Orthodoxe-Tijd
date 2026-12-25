@@ -11,6 +11,7 @@ import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { NisLijst } from './Nis';
 import { AftelKaart, InfoRegels, Rij } from './CyclusMobiel';
 import { SIERKRUIS } from './symbolen';
+import { useBlijftOnder } from '../lib/sluiten';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import './etmaal-mobiel.css';
 import './geboorte-mobiel.css';
@@ -24,8 +25,6 @@ import './week-mobiel.css';
 // Gegevens uit lib/geboortecyclus.ts en lib/geboorteInhoud.ts (concepten, als zodanig gemarkeerd). Beelden: aangeleverd op
 // 26-10-2026 (public/images/geboorte), alleen verkleind.
 
-const BEELD = '/images/geboorte';
-const beeld = (naam: string) => ({ src: `${BEELD}/${naam}-800.webp`, srcSet: `${BEELD}/${naam}-800.webp 800w, ${BEELD}/${naam}-1200.webp 1200w` });
 const CONCEPT = `${BRON_CONCEPT}.`;
 const isDag = (s: GeboorteStap) => s.van.getTime() === s.tot.getTime();
 const meerOver = (s: GeboorteStap) => `Lees meer over deze ${isDag(s) ? 'dag' : 'periode'}`;
@@ -110,7 +109,6 @@ function Hoofd({ stappen, huidige, dagenTot, groet }: { stappen: GeboorteStap[];
           {GEBOORTE_VERDIEPING.map((v) => <Rij key={v.key} href={`#geboorte/lees/${v.key}`} titel={v.title} onder={v.intro} />)}
         </ul>
       </div>
-      <img className="gm-slot" src={beeld('kerstkaarsen').src} srcSet={beeld('kerstkaarsen').srcSet} sizes="100vw" alt="" width={1672} height={941} loading="lazy" decoding="async" />
     </section>
   );
 }
@@ -236,10 +234,12 @@ export default function GeboorteMobiel({ info }: { info: Record<GeboorteInfoKey,
   const vorige = cyclus.stappen[i - 1];
   const volgende = cyclus.stappen[i + 1];
   const onderwerp = eerste === 'lees' && tweede && tweede in info ? (tweede as GeboorteInfoKey) : null;
+  // Het overzicht blijft onder een periode staan (zie PaschaMobiel.tsx, 25-12-2026)
+  const metCyclus = useBlijftOnder(eerste === 'cyclus', !!stap);
   return (
     <>
       <Hoofd stappen={cyclus.stappen} huidige={cyclus.huidige} dagenTot={cyclus.dagenTotGeboorte} groet={cyclus.huidige ? geboorteBannerTitel(vandaag, mode) : null} />
-      {eerste === 'cyclus' && <Overzicht stappen={cyclus.stappen} huidige={cyclus.huidige} />}
+      {metCyclus && <Overzicht stappen={cyclus.stappen} huidige={cyclus.huidige} />}
       {stap && !tweede && <Periode key={stap.key} stap={stap} stappen={cyclus.stappen} />}
       {stap && tweede === 'lees' && (
         <LeesPeriode key={stap.key} stap={stap} vorige={vorige} volgende={volgende} mode={mode} />
