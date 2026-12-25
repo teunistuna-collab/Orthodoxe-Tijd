@@ -1,6 +1,6 @@
 /* Onderbalk op mobiel (BottomNav.tsx): een zwevende, dichte balk in warm donkerbruin, los van de bodem en de zijkanten.
    De actieve tab staat in een kleine verlichte nis (de boog van de nis van Christus op Vandaag) die naar de aangetikte tab
-   glijdt; geen scheidingslijnen, streepje of gloed meer (22-12-2026). Licht en donker gelijk.
+   glijdt en krijgt daar een gevuld icoon in kaarslicht (25-12-2026); geen scheidingslijnen of streepje. Licht en donker gelijk.
    --nav-ruimte is de ruimte die de balk onderaan inneemt (pagina's, lagen, spelerbalk). */
 /* Vanaf 768px is er geen onderbalk (index.css) */
 @media (min-width: 768px) { .bottom-nav-waas { display: none; } }
@@ -40,14 +40,16 @@
   }
   /* De nis: even breed als een tab, --tab is het nummer van de actieve tab (0–4) */
   .bottom-nav-nis { position: absolute; top: 0; left: 0; z-index: 1; width: 20%; transform: translateX(calc(var(--tab) * 100%)); transition: transform .38s var(--ease); pointer-events: none; }
-  .bottom-nav-nis::before { content: ""; display: block; width: 44px; height: 32px; margin: 4px auto 0; border-radius: 22px 22px 3px 3px; background: radial-gradient(ellipse at 50% 85%, #75501f, #4a2f16 85%); box-shadow: inset 0 0 0 1px #c99a4a; }
-  #top#top#top#top .bottom-nav a { z-index: 2; min-height: 64px !important; padding: 8px 0; color: #e6d6b6; }
-  .bottom-nav svg { width: 24px; height: 24px; color: inherit; stroke-width: 1.4; }
+  .bottom-nav-nis::before { content: ""; display: block; width: 52px; height: 33px; margin: 4px auto 0; border-radius: 26px 26px 3px 3px; background: radial-gradient(ellipse 70% 80% at 50% 78%, #a8702a, #6a4119 60%, #3e2611); box-shadow: inset 0 0 0 1.5px #e2b559, 0 0 14px rgba(255, 176, 72, .28); }
+  #top#top#top#top .bottom-nav a { z-index: 2; min-height: 64px !important; padding: 8px 0; gap: 4px; color: #cdb88f; }
+  .bottom-nav svg { width: 26px; height: 26px; overflow: visible; fill: none; stroke: #c9a563; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .bottom-nav span { overflow: visible; font-family: var(--font-lees); font-size: min(14px, 4.4vw); font-weight: 500; letter-spacing: .01em; }
-  .bottom-nav :is(a, svg) { transition: color .18s var(--ease) .1s; }
-  /* actief: helder goud; niet vet (EB Garamond is geladen in 400 en 500, vet zou het label laten verspringen) */
-  #top#top#top#top .bottom-nav .is-actief { color: #f3d48e; }
-  .bottom-nav .is-actief svg { color: inherit; }
+  .bottom-nav :is(a, svg, .nav-vlak, .nav-lijn) { transition: color .18s var(--ease) .1s, fill .18s var(--ease) .1s, stroke .18s var(--ease) .1s; }
+  /* actief: licht goud, het icoon gevuld; niet vet (EB Garamond is geladen in 400 en 500, vet zou het label laten verspringen) */
+  #top#top#top#top .bottom-nav .is-actief { color: #ffe9b8; }
+  .bottom-nav .is-actief svg { stroke: #ffe3a0; }
+  .bottom-nav .is-actief .nav-vlak { fill: #ffe3a0; }
+  .bottom-nav .is-actief .nav-lijn { stroke: #4a2c10; }
   .bottom-nav .is-actief:after { content: none; }
   /* Toetsenbordfocus: een zichtbare rand van 3 px in kaarsgoud */
   #top#top#top#top#top#top#top#top .bottom-nav a:focus-visible { outline: 3px solid #e8cf7a !important; outline-offset: -4px; border-radius: 20px; }
@@ -62,5 +64,5 @@
   #top#top#top#top .bottom-nav a:not(.is-actief) { color: #fbf3e2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bottom-nav-nis, .bottom-nav :is(a, svg) { transition: none; }
+  .bottom-nav-nis, .bottom-nav :is(a, svg, .nav-vlak, .nav-lijn) { transition: none; }
 }
