@@ -305,8 +305,14 @@ export default function App() {
   // Na het opstarten, als de telefoon niets te doen heeft, de code van de andere pagina's alvast ophalen. Pas na de
   // stille opening (± 7 s, lib/stilleOpening.ts), zodat het uitzoomen van het ikoon niet hapert (19-12-2026)
   useEffect(() => {
-    const haal = () => Object.values(PAGINA_CODE).forEach((f) => f().catch(() => {}));
-    const id = setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(haal) : haal()), 7500);
+    // Eén pagina tegelijk, en alleen als er niets beweegt: alles ineens liet een lopende beweging haperen (25-12-2026)
+    const rij = Object.values(PAGINA_CODE);
+    let id = 0;
+    const haal = () => {
+      if (document.getAnimations().some((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity && a.timeline === document.timeline)) id = window.setTimeout(haal, 500);
+      else rij.shift()?.().catch(() => {}).finally(() => { id = window.setTimeout(haal, 100); });
+    };
+    id = window.setTimeout(haal, 7500);
     return () => clearTimeout(id);
   }, []);
 

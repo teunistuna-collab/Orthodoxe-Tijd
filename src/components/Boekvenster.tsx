@@ -36,13 +36,33 @@ export default function Boekvenster({ boek, sleutel, bewaard, naarLijst, onSluit
     const van = r
       ? { transform: `translate(${r.left - doel.left}px, ${r.top - doel.top}px) scale(${r.width / doel.width})` }
       : { transform: 'translateY(24px) scale(.9)', opacity: 0 };
-    const t: KeyframeAnimationOptions = { easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'both', direction: terug ? 'reverse' : 'normal' };
     const stil = rustig();
     if (plek) plek.style.visibility = 'hidden';
+    // `heen` en `weg`: wanneer deze beweging begint bij het openen en bij het sluiten (ms)
+    const lopend: Animation[] = [];
+    const beweeg = (el: Element, stappen: Keyframe[], duur: number, heen: number, weg: number, composite: CompositeOperation = 'replace') => {
+      const a = el.animate(stappen, { easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'both', direction: terug ? 'reverse' : 'normal', duration: stil ? 0 : duur, delay: stil ? 0 : terug ? weg : heen, composite });
+      lopend.push(a);
+      return a.finished;
+    };
+    const kantel = (graden: number) => ({ transform: `translateY(50%) perspective(1200px) rotateY(${graden}deg) translateY(-50%)` });
+    const blad = o.querySelector('.bkv-blad')!;
     const klaar = Promise.all([
-      o.animate([van, { transform: 'none', opacity: 1 }], { ...t, duration: stil ? 0 : 420, delay: terug && !stil ? 260 : 0 }).finished,
-      kaft.current!.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-152deg)' }], { ...t, duration: stil ? 0 : 560, delay: terug || stil ? 0 : 260 }).finished,
+      beweeg(o, [van, { transform: 'none', opacity: 1 }], 420, 0, 260),
+      // Onderweg kantelt het boek even, alsof je het van de plank naar je toe haalt
+      beweeg(o, [kantel(0), kantel(22), kantel(0)], 420, 0, 260, 'add'),
+      beweeg(kaft.current!, [{ transform: 'rotateY(0)' }, { transform: 'rotateY(-152deg)' }], 560, 260, 0),
+      // De schaduw van de kaft trekt over de bladzijde weg naar de rug; de tekst verschijnt als de kaft halverwege is
+      beweeg(o.querySelector('.bkv-schaduw i')!, [{ transform: 'scaleX(1.6)', opacity: 1 }, { transform: 'scaleX(.7)', opacity: 0.8, offset: 0.55 }, { transform: 'scaleX(.1)', opacity: 0 }], 640, 260, 0),
+      ...[...blad.children].map((el) => beweeg(el, [{ opacity: 0 }, { opacity: 1 }], 300, 400, 0)),
     ]).catch(() => undefined);
+    // Bij het openen eerst het venster en de omslag laten tekenen, dan pas bewegen: anders hapert het begin
+    if (!terug && !stil) {
+      lopend.forEach((a) => a.pause());
+      const beeld = kaft.current!.querySelector('img')?.decode().catch(() => undefined);
+      Promise.race([beeld, new Promise((r) => setTimeout(r, 200))]).then(() =>
+        requestAnimationFrame(() => requestAnimationFrame(() => lopend.forEach((a) => a.playState === 'paused' && a.play()))));
+    }
     return { klaar, vrij: () => void plek?.style.removeProperty('visibility') };
   };
 
@@ -83,6 +103,7 @@ export default function Boekvenster({ boek, sleutel, bewaard, naarLijst, onSluit
           <p className="bkv-tekst">{boek.samenvatting}</p>
           <p className="bkv-onderwerp">{onderwerpen(boek).join(' · ')}</p>
         </div>
+        <div className="bkv-schaduw" aria-hidden="true"><i /></div>
         <div ref={kaft} className="bkv-kaft" aria-hidden="true">{omslag && <img src={omslag} alt="" />}</div>
       </div>
       <div className="bkv-knoppen">

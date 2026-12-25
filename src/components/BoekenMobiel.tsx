@@ -48,6 +48,11 @@ const labelVan = (boek: Boek, filter?: string) => {
 
 // De boekenkast: vier planken met drie boeken (24-12-2026). "Alle 11" toont alle boeken over dat onderwerp, net als de knop bovenaan.
 function Kast({ boeken, kies }: { boeken: Boek[]; kies: (filter: string) => void }) {
+  // De letters van de bladzijde alvast laden: gebeurt dat pas bij het eerste boek, dan hapert het openslaan
+  useEffect(() => {
+    const letter = getComputedStyle(document.documentElement).getPropertyValue('--font-lees') || 'serif';
+    for (const stijl of ['italic 400', '400', '600']) document.fonts?.load(`${stijl} 16px ${letter}`).catch(() => undefined);
+  }, []);
   return (
     <div className="bkk">
       <div className="bkk-hout bkk-kroon" aria-hidden="true" />
