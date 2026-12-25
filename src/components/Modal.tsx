@@ -111,6 +111,8 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
   const papierRef = useRef<HTMLDivElement | null>(null);
   const balkRef = useRef<HTMLSpanElement | null>(null);
   const [hervat, setHervat] = useState<number | null>(null);
+  // De grote titel is uit beeld gescrold: hij staat dan klein in de bovenbalk, op de plek van de datum (25-12-2026)
+  const [titelWeg, setTitelWeg] = useState(false);
   const leesSleutel = `leesplek:${deel?.pad ?? title}`;
   useEffect(() => {
     const papier = papierRef.current;
@@ -126,6 +128,8 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
     const opScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        const titelVak = papier.querySelector('.pk-titel');
+        setTitelWeg(!!titelVak && titelVak.getBoundingClientRect().bottom < papier.getBoundingClientRect().top);
         const max = papier.scrollHeight - papier.clientHeight;
         const deelGelezen = max > 0 ? papier.scrollTop / max : 0;
         balkRef.current?.style.setProperty('--gelezen', String(deelGelezen));
@@ -304,7 +308,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, actions
           <div className="pk-links">
             {kopNav && onVorige ? <button type="button" className="pk-nav" onClick={() => blader('l')} aria-label={vorigeLabel}><span aria-hidden="true">‹</span><span className="pk-nav-woord"> vorige</span></button> : leadingActions}
           </div>
-          <p className="pk-datum">{kopDatum}</p>
+          {titelWeg ? <p key="titel" className="pk-datum is-titel" aria-hidden="true">{title}</p> : <p key="datum" className="pk-datum">{kopDatum}</p>}
           <div className="pk-rechts">
             {kopNav && onVolgende && <button type="button" className="pk-nav" onClick={() => blader('r')} aria-label={volgendeLabel}><span className="pk-nav-woord">volgende </span><span aria-hidden="true">›</span></button>}
             {actions}

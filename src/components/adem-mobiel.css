@@ -211,6 +211,16 @@ html.lees-nacht #top#top#top#top#top#top#top#top .am-lees > .am-kop { background
 html.lees-nacht #top#top#top#top#top#top#top#top .pm-lees > .am-kop { background: #1c120c; }
 .am-laag > .am-kop { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
 .am-laag > .am-kop.is-verborgen:not(:focus-within) { transform: translateY(-100%); }
+/* De titel in de kopbalk zodra de grote titel uit beeld is; bij verder lezen blijft alleen een smalle strook met de titel */
+.am-kop-titel { position: absolute; left: 104px; right: 104px; bottom: 0; height: 52px; overflow: hidden; font-family: var(--font-lees); font-size: 18px; font-weight: 500; line-height: 52px; text-align: center; text-overflow: ellipsis; white-space: nowrap; color: var(--inkt); opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s cubic-bezier(.22, 1, .36, 1); }
+.pm-lees .am-kop-titel { left: 88px; right: 156px; } /* drie knoppen rechts */
+html:is(.donker, .lees-nacht) .am-kop-titel { color: #e9dcc0; }
+.am-kop > :is(.am-terug, .am-kop-rechts) { transition: opacity .2s; }
+.am-kop.met-titel .am-kop-titel { opacity: 1; }
+.am-laag > .am-kop.is-smal:not(:has(:focus-visible)) { transform: translateY(-24px); }
+.am-laag > .am-kop.is-smal:not(:has(:focus-visible)) .am-kop-titel { left: 16px; right: 16px; transform: translateY(10px) scale(.89); }
+.am-kop.is-smal:not(:has(:focus-visible)) > :is(.am-terug, .am-kop-rechts) { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .am-kop-titel { transition: opacity .2s; } }
 
 
 /* Bladeren (lib/bladeren.ts): de laag blijft staan, alleen de inhoud wisselt; geen opkomst van de laag zelf */

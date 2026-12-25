@@ -320,6 +320,7 @@ function LeesKop({ terug, titel, deelPad, leeg, slim }: { terug: string; titel: 
         licht
         merk={false}
         slim={slim}
+        titel={titel}
         rechts={
           <>
             {/* Bewaren en delen alleen als er tekst is (een lege pagina bewaar je niet) */}

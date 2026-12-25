@@ -193,8 +193,10 @@ export function Laag({ className, label, children }: { className: string; label:
     };
   }, []);
   useEffect(() => randVeeg(ref.current!, (el) => el.querySelector<HTMLAnchorElement>('.am-kop .am-terug')), []);
-  // Leeslagen (met Aa): de kopbalk blijft bovenaan staan (adem-mobiel.css), maar schuift bij verder lezen weg en komt bij
+  // Leeslagen (met Aa): de kopbalk blijft bovenaan staan (adem-mobiel.css), maar maakt bij verder lezen plaats en komt bij
   // een stukje terugscrollen weer terug, zoals in Safari (10-12-2026). Niet terwijl het paneel Aa open is.
+  // Is de grote titel uit beeld, dan staat hij klein in de balk; bij verder lezen blijft daarvan een smalle strook over, met
+  // alleen de titel (25-12-2026). Een tik op die strook haalt de hele balk terug.
   useEffect(() => {
     const el = ref.current;
     const kop = el?.querySelector<HTMLElement>(':scope > .am-kop');
@@ -203,12 +205,24 @@ export function Laag({ className, label, children }: { className: string; label:
     const opScroll = () => {
       const y = el.scrollTop;
       const d = y - vorig;
+      const h1 = kop.querySelector('.am-kop-titel') && el.querySelector('h1');
+      const titel = !!h1 && h1.getBoundingClientRect().bottom < el.getBoundingClientRect().top + kop.offsetHeight;
+      kop.classList.toggle('met-titel', titel);
+      if (!titel) kop.classList.remove('is-smal');
       if (Math.abs(d) < 8) return;
       vorig = y;
-      kop.classList.toggle('is-verborgen', d > 0 && y > kop.offsetHeight * 2 && !el.querySelector('.aa-paneel'));
+      // Aan het eind van de tekst staat de hele balk er weer, met Terug
+      const weg = d > 0 && y > kop.offsetHeight * 2 && y + el.clientHeight < el.scrollHeight - 8 && !el.querySelector('.aa-paneel');
+      kop.classList.toggle('is-smal', weg && titel);
+      kop.classList.toggle('is-verborgen', weg && !titel && !h1);
     };
+    const opTik = () => kop.classList.remove('is-smal');
     el.addEventListener('scroll', opScroll, { passive: true });
-    return () => el.removeEventListener('scroll', opScroll);
+    kop.addEventListener('click', opTik);
+    return () => {
+      el.removeEventListener('scroll', opScroll);
+      kop.removeEventListener('click', opTik);
+    };
   }, []);
   useEffect(() => {
     const los = vergrendelScroll();
@@ -252,7 +266,7 @@ export function Laag({ className, label, children }: { className: string; label:
 /** Kopbalk met "Terug". Met `slim`: kwam je van een ander scherm van dezelfde pagina (bijv. #pascha → #pascha/goede-week),
  *  dan gaat Terug echt een stap terug (ook de terugknop van de telefoon blijft kloppen); anders naar `terug`, zonder een
  *  extra stap in de geschiedenis. */
-export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: string; licht?: boolean; merk?: boolean; rechts?: ReactNode; slim?: boolean }) {
+export function Kop({ terug, licht, merk = licht, rechts, slim, titel }: { titel?: string; terug: string; licht?: boolean; merk?: boolean; rechts?: ReactNode; slim?: boolean }) {
   const kopRef = useRef<HTMLDivElement>(null);
   // Op een pagina (niet in een laag, die veegt zelf): terugvegen vanaf de rand zoals in de lagen (10-12-2026). Niet vanuit
   // een laag of pop-up die in de pagina openstaat.
@@ -344,6 +358,7 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
         <ChevronLeft aria-hidden="true" /> Terug
       </a>
       {merk ? <span className="am-merk">Orthodoxe Tijd</span> : <span />}
+      {titel && <span className="am-kop-titel" aria-hidden="true">{titel}</span>}
       <span className="am-kop-rechts">{rechts}</span>
     </div>
   );
@@ -377,6 +392,7 @@ export function LeesWeergave({ titel, ondertitel, onder, boven, terug, deelPad, 
         licht
         merk={false}
         slim={slim}
+        titel={titel}
         rechts={
           <>
             <DeelKnop titel={titel} pad={deelPad} className="am-knopje" />

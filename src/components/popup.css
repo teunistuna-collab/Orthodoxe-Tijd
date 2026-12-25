@@ -185,3 +185,7 @@ html.donker #top#top#top#top#top#top#top#top#top .zoek-titel mark { color: #e8b5
 /* Het venster ligt in de bovenste laag van de browser (popover="manual", Modal.tsx). De standaardopmaak van een popover
    (rand, binnenmarge, eigen kleuren, passend formaat) weg, zodat het achtervlak blijft zoals het was. */
 .exact-modal-backdrop[popover] { width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; overflow: visible; }
+
+/* De titel in de bovenbalk zodra de grote titel uit beeld is (Modal.tsx) */
+#top#top#top#top#top#top#top#top#top#top .pk-datum.is-titel { min-width: 0; overflow: hidden; font-family: var(--font-lees); font-size: 18px; font-weight: 500; letter-spacing: 0; text-transform: none; text-overflow: ellipsis; white-space: nowrap; animation: pk-titel-in .2s; }
+@keyframes pk-titel-in { from { opacity: 0; transform: translateY(8px); } }
