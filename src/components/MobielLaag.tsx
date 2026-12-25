@@ -179,6 +179,7 @@ export function Laag({ className, label, children }: { className: string; label:
       const spook = el.cloneNode(true) as HTMLElement;
       spook.inert = true;
       spook.removeAttribute('role');
+      losLaten(spook); // een vastgezette animatie niet meekopiëren
       spook.classList.remove('is-terugkomst');
       spook.classList.add(heen ? 'is-wijkend' : 'is-sluitend');
       // Heen ligt de kopie onder het nieuwe hoofdstuk (ervoor in de pagina), terug erboven (een laag die terugkomt kan
@@ -298,6 +299,7 @@ export function Kop({ terug, licht, merk = licht, rechts, slim }: { terug: strin
         laag.style.opacity = nu.opacity;
       }
       laag.classList.add('is-sluitend');
+      laag.dispatchEvent(new Event('laag-sluit')); // kwam de laag uit een kaart, dan krimpt hij daar weer naartoe (lib/kaartovergang.ts)
       const grijp = () => {
         window.clearTimeout(klok);
         laag.classList.remove('is-sluitend');

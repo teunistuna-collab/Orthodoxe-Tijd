@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, X } from 'lucide-react';
+import { uitsnede } from '../lib/kaartovergang';
 import { rustig } from '../lib/sluiten';
 import { useTerugSluit } from '../lib/terug';
 import './icoonvenster.css';
@@ -50,19 +51,8 @@ function Venster({ klein, src, titel, onSluit }: { klein: RefObject<HTMLImageEle
     setKanZoomen(o.max > 1);
     Object.assign(groot.current!.style, { width: `${o.b}px`, height: `${o.h}px`, left: `${o.x0}px`, top: `${o.y0}px` });
   };
-  // Zo ligt het grote icoon precies op de uitsnede (object-fit: cover) in de pagina
-  const uitsnede = () => {
-    const { b, h, x0, y0 } = m.current;
-    const k = klein.current!.getBoundingClientRect();
-    const [px, py] = getComputedStyle(klein.current!).objectPosition.split(' ').map((p) => parseFloat(p) / 100);
-    const f = Math.max(k.width / b, k.height / h);
-    const dx = (k.width - b * f) * px;
-    const dy = (k.height - h * f) * py;
-    return {
-      transform: `translate(${k.left + dx - x0}px, ${k.top + dy - y0}px) scale(${f})`,
-      clipPath: `inset(${-dy / f}px ${(b * f + dx - k.width) / f}px ${(h * f + dy - k.height) / f}px ${-dx / f}px)`,
-    };
-  };
+  // Zo ligt het grote icoon precies op de uitsnede in de pagina
+  const uitsnedeNu = () => uitsnede(klein.current!, m.current);
   const zet = () => {
     const o = m.current;
     // Het icoon blijft in beeld: niet verder schuiven dan zijn rand
@@ -88,7 +78,7 @@ function Venster({ klein, src, titel, onSluit }: { klein: RefObject<HTMLImageEle
     maat();
     zet();
     const duur = rustig() ? 0 : 520;
-    const van = uitsnede();
+    const van = uitsnedeNu();
     v.querySelector('.iv-nacht')!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duur, easing: ZACHT });
     v.querySelectorAll('.iv-rest').forEach((e) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duur && 300, delay: duur && 280, fill: 'backwards' }));
     const a = groot.current!.animate([van, { transform: 'none', clipPath: 'inset(0px)' }], { duration: duur, easing: ZACHT });
@@ -120,7 +110,7 @@ function Venster({ klein, src, titel, onSluit }: { klein: RefObject<HTMLImageEle
     const opties: KeyframeAnimationOptions = { duration: rustig() ? 0 : 380, easing: ZACHT, fill: 'forwards' };
     v.querySelectorAll('.iv-rest').forEach((e) => e.animate([{ opacity: 0 }], { ...opties, duration: rustig() ? 0 : 120 }));
     v.querySelector('.iv-nacht')!.animate([{ opacity: 0 }], opties);
-    g.animate([van, uitsnede()], opties).finished.then(onSluit, onSluit);
+    g.animate([van, uitsnedeNu()], opties).finished.then(onSluit, onSluit);
   };
   useTerugSluit(true, sluit);
   // Sluit de browser het venster zelf (Escape of het teruggebaar van Android), dan toch met de beweging terug

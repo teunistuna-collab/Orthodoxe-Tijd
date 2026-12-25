@@ -1,6 +1,6 @@
 import { Bladwijzer } from './Knoppen';
 import { hashNu } from '../lib/adres';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { bladerKlik, useVeegBlader } from '../lib/bladeren';
 import { BidVlak } from './Gebedshoek';
 import { amenNaar, sluitNaar, useStartVan } from '../lib/bidstap';
@@ -17,6 +17,7 @@ import { Doorsturen, Jezusgebed } from './Gebedsweg';
 import { FEEST_HEILIGENJAAR, GEKOPPELDE_FEESTTEKSTEN } from '../lib/feestHeiligenjaar';
 import { useHeiligenjaarTekst } from '../lib/heiligenjaarTekst';
 import { bannerFeest } from '../lib/feestdagen';
+import { kaartOvergang, kiesKaart } from '../lib/kaartovergang';
 import { normaliseer } from '../lib/zoekwoorden';
 import IcoonKnop from './IcoonVenster';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
@@ -105,7 +106,7 @@ function Kaart({ f, onder, klein, direct }: { f: Feest; onder: string; klein?: s
   const t = titels(f);
   return (
     <li>
-      <a className="hm-kaart fm-kaart" href={`#feesten/${f.id}`}>
+      <a className="hm-kaart fm-kaart" href={`#feesten/${f.id}`} onClick={(e) => kiesKaart(f.id, e.currentTarget)}>
         <Beeld id={f.id} direct={direct} />
         <span className="hm-tekst">
           <b>{t.titel}</b>
@@ -418,10 +419,12 @@ function Detail({ item, terug }: { item: FeestItem; terug: string }) {
   const t = titels(f);
   const hjId = FEEST_HEILIGENJAAR[f.id] ?? (f.id.startsWith('hj-') ? f.id : undefined);
   const icoon = icoonVan(f.id);
+  const icoonVak = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => kaartOvergang(f.id, icoonVak.current!), [f.id]);
   return (
     <Laag className="em-laag fm-laag fm-detail" label={t.titel}>
       <Kop terug={terug} merk={false} slim />
-      <div className={`fm-icoon${icoon ? '' : ' is-leeg'}`}>
+      <div ref={icoonVak} className={`fm-icoon${icoon ? '' : ' is-leeg'}`}>
         {icoon ? <IcoonKnop key={f.id} src={icoon} titel={t.titel} /> : <span className="hm-kader"><KRUIS /></span>}
       </div>
       <div className="fm-laag-papier">
