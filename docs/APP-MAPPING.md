@@ -136,7 +136,7 @@ De ondernavigatie is **warm donkerbruin en dekkend** (22-12-2026; vervangt het e
 
 ### Kalender
 
-- Compacte banner; maandraster en dagselectie.
+- Compacte banner; maandraster en dagselectie. Een tik op de maandnaam toont het hele jaar (twaalf kleine maanden); een tik op een maand opent die maand (25-12-2026).
 - **Bij het tikken op een datum verschijnen dagdetails direct onder de kalender**; geen verplichte overstap naar een nieuwe pagina.
 - De geselecteerde dag blijft bewaard bij terugnavigatie.
 - Dagdetails: heiligen en feesten, vastenregel, Schriftlezingen.

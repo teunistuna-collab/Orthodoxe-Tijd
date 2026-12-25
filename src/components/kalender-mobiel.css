@@ -203,3 +203,35 @@ html.donker .km-band-staal { background: rgba(232, 181, 79, .28); }
 #top#top#top#top#top#top#top#top#top .is-achtergrond .km-regel { min-height: 48px; padding-block: 8px; }
 #top#top#top#top#top#top#top#top#top .is-achtergrond :is(.km-regel-beeld, .km-regel-beeld img) { width: 36px; height: 36px; }
 .km-regels > .is-achtergrond { margin-top: 8px; padding-top: 16px; }
+
+/* Het hele jaar (25-12-2026): de maandnaam bovenaan wisselt tussen maand en jaar; twaalf kleine maanden met stippen */
+#top#top#top#top#top#top#top#top#top .km-maandnav .km-jaarknop { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 8px; font: inherit; color: inherit; cursor: pointer; }
+.km-maandnav .km-jaarknop svg { width: 18px; height: 18px; color: #8a5f2c; transition: transform .2s; }
+.km-jaarknop svg.is-open { transform: rotate(180deg); }
+.km-jaar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 0; touch-action: pan-y; }
+#top#top#top#top#top#top#top#top .km-mini { display: block; min-width: 0; padding: 8px 4px; border: 0; border-radius: 8px; background: none; color: #2b1a0e; text-align: left; cursor: pointer; }
+#top#top#top#top#top#top#top#top .km-mini:active { background: rgba(138, 90, 43, .16); }
+#top#top#top#top#top#top#top#top .km-mini:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 0; }
+.km-mini b { display: block; margin: 0 0 4px 4px; font-family: var(--font-lees); font-size: 16px; font-weight: 500; line-height: 1.25; }
+#top#top#top#top#top#top#top#top .km-mini.is-huidig { box-shadow: inset 0 0 0 1px rgba(176, 126, 37, .7); }
+.km-mini-dagen { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(6, 14px); color: rgba(74, 50, 32, .5); }
+.km-mini-dagen i { position: relative; display: grid; place-items: center; }
+.km-mini-dagen i:first-child { grid-column-start: var(--begin); }
+.km-mini-dagen i::before, .km-stip { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.km-mini-dagen .is-vasten { background: rgba(190, 135, 45, .28); }
+.km-mini-dagen .is-begin { border-top-left-radius: 7px; border-bottom-left-radius: 7px; }
+.km-mini-dagen .is-eind { border-top-right-radius: 7px; border-bottom-right-radius: 7px; }
+.km-mini-dagen .is-groot, .km-mini-dagen .is-pascha, .km-stip { color: #850d17; }
+.km-mini-dagen .is-groot::before, .km-stip { width: 7px; height: 7px; }
+.km-mini-dagen .is-pascha::before { content: none; }
+.km-mini-dagen .is-pascha svg { width: 14px; height: 14px; }
+.km-mini-dagen .is-vandaag::after { content: ""; position: absolute; top: 50%; left: 50%; width: 11px; height: 11px; border: 1.5px solid #6b3d17; border-radius: 50%; transform: translate(-50%, -50%); }
+.km-stip { display: inline-block; }
+.km-sleutel.is-jaar { justify-content: center; padding-block: 8px 16px; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .km-mini-dagen i { color: rgba(239, 228, 204, .5) !important; }
+html.donker .km-mini-dagen .is-vasten { background: rgba(232, 181, 79, .22); }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top :is(.km-mini-dagen .is-groot, .km-mini-dagen .is-pascha, .km-stip) { color: #e58a7c !important; }
+html.donker .km-mini-dagen .is-vandaag::after { border-color: #e8b54f; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .km-jaarknop { color: #efe4cc !important; }
+html.donker .km-maandnav .km-jaarknop svg { color: #e8b54f; }
+@media (prefers-reduced-motion: reduce) { .km-jaarknop svg { transition: none; } }

@@ -1,16 +1,17 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react';
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { kerkRegel, MAANDEN, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang } from '../lib/kalender';
+import { addDays, dagInfo, kerkRegel, MAANDEN, utc, WEEKDAGEN_KORT, formatDag, hoofdletter, maandRooster, formatLang } from '../lib/kalender';
 import { useSwipe } from '../lib/swipe';
 import { NIVEAUS, VASTEN_GROEPEN, vastenGroep, type VastenGroep } from '../lib/vasten';
 import { isPaascyclus, lezingSoort, roosterMelding, vertaalRef, vertaalTag, type HtcLezingRef } from '../lib/htc';
 import { OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
 import { usePaginaOpen } from '../lib/paginaOpen';
+import { useTerugSluit } from '../lib/terug';
 import { useMobiel } from '../lib/desktop';
 import { actieveCyclus } from '../lib/seizoen';
 import { geboortecyclusVoor } from '../lib/geboortecyclus';
-import type { DagInfo } from '../lib/kalender';
+import type { DagInfo, Mode } from '../lib/kalender';
 import { VastenSymbool, KruisTeken } from './ui';
 import { eersteHeilige, heiligeTitel, heiligenVanDag as dagHeiligen } from '../lib/heiligenPopup';
 import NisKop from './NisKop';
@@ -81,12 +82,55 @@ function MRegel({ titel, beeld, onClick, href, niveau, children }: { titel: stri
 
 const ICONEN = '/images/vandaag/iconen';
 
+// Het hele jaar in één beeld (25-12-2026): twaalf kleine maanden met alleen stippen; de vastentijden als band, de grote
+// feesten rood en Pascha als kruis. Een tik op een maand opent die maand.
+function JaarRaster({ jaar, maand, mode, vandaagYmd, kies }: { jaar: number; maand: number; mode: Mode; vandaagYmd: string; kies: (m: number) => void }) {
+  const maanden = useMemo(() => {
+    const uit: DagInfo[][] = Array.from({ length: 12 }, () => []);
+    for (let d = utc(jaar, 1, 1); d.getUTCFullYear() === jaar; d = addDays(d, 1)) uit[d.getUTCMonth()].push(dagInfo(d, mode, vandaagYmd));
+    return uit;
+  }, [jaar, mode, vandaagYmd]);
+  const alle = maanden.flat();
+  let n = 0;
+  return maanden.map((dagen, i) => {
+    const groot = dagen.filter((c) => c.feesten[0]?.groot || c.feesten[0]?.soort === 'pascha');
+    return (
+      <button
+        key={i}
+        type="button"
+        className={`km-mini${i + 1 === maand ? ' is-huidig' : ''}`}
+        onClick={() => kies(i + 1)}
+        aria-label={[`${hoofdletter(MAANDEN[i])} ${jaar}`, ...groot.map((c) => `${c.dag}: ${c.feesten[0].naam}`)].join(', ')}
+      >
+        <b>{hoofdletter(MAANDEN[i])}</b>
+        <span className="km-mini-dagen" style={{ '--begin': ((dagen[0].civil.getUTCDay() + 6) % 7) + 1 } as CSSProperties}>
+          {dagen.map((c) => {
+            const t = vastentijd(c);
+            const begin = t && vastentijd(alle[n - 1]) !== t && n > 0;
+            const eind = t && vastentijd(alle[n + 1]) !== t && n < alle.length - 1;
+            n++;
+            const pascha = c.feesten[0]?.soort === 'pascha';
+            return (
+              <i key={c.ymd} className={[t && 'is-vasten', begin && 'is-begin', eind && 'is-eind', pascha ? 'is-pascha' : c.feesten[0]?.groot && 'is-groot', c.isVandaag && 'is-vandaag'].filter(Boolean).join(' ') || undefined}>
+                {pascha && TEKEN.pascha}
+              </i>
+            );
+          })}
+        </span>
+      </button>
+    );
+  });
+}
+
 export default function Kalender() {
   const { mode, vandaag, vandaagYmd, heiligen, rooster, vraagRooster, openDag, openDagLezingen, openDagHeiligen, openDagPascha } = useApp();
   const open = usePaginaOpen('kalender');
   const [cur, setCur] = useState({ y: vandaag.getUTCFullYear(), m: vandaag.getUTCMonth() + 1 });
   const [geselecteerdeYmd, setGeselecteerdeYmd] = useState(vandaagYmd);
   const [legendaOpen, setLegendaOpen] = useState(false);
+  // Mobiel: het hele jaar in beeld; de terugknop van de telefoon gaat terug naar de maand
+  const [jaarOpen, setJaarOpen] = useState(false);
+  useTerugSluit(open && jaarOpen, () => setJaarOpen(false));
   // Bladert iemand in het dagvenster naar een andere dag, dan loopt de kalender mee (App.tsx: openDag).
   useEffect(() => {
     const opDag = (e: Event) => {
@@ -130,7 +174,10 @@ export default function Kalender() {
   useLayoutEffect(() => {
     const raster = rasterRef.current;
     const kiezer = kiezerRef.current;
-    if (!raster || !kiezer) return;
+    if (!raster || !kiezer) {
+      kiezerMaand.current = '';
+      return;
+    }
     const zet = (glij: boolean) => {
       const cel = raster.querySelector<HTMLElement>('.km-cel.is-gekozen');
       if (!cel) return;
@@ -146,7 +193,7 @@ export default function Kalender() {
     const ro = new ResizeObserver(() => (eerste ? (eerste = false) : zet(false)));
     ro.observe(raster);
     return () => ro.disconnect();
-  }, [geselecteerd.ymd, cur.y, cur.m]);
+  }, [geselecteerd.ymd, cur.y, cur.m, jaarOpen]);
   const maandRichting = useRef<'l' | 'r' | null>(null);
   const stil = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const naarMaand = (y: number, m: number) => {
@@ -156,8 +203,35 @@ export default function Kalender() {
   };
   const blader = (r: 'l' | 'r') => {
     maandRichting.current = r;
-    (r === 'l' ? vorige : volgende)();
+    if (jaarOpen) setCur((c) => ({ y: c.y + (r === 'r' ? 1 : -1), m: c.m }));
+    else (r === 'l' ? vorige : volgende)();
   };
+  // Van maand naar jaar en terug: het raster zoomt uit of in rond de gekozen kleine maand
+  const miniRef = useRef<DOMRect | null>(null);
+  const wisselJaar = (m = cur.m) => {
+    miniRef.current = (jaarOpen && rasterRef.current?.children[m - 1]?.getBoundingClientRect()) || null;
+    maandRichting.current = null;
+    if (m !== cur.m) setCur({ y: cur.y, m });
+    setJaarOpen(!jaarOpen);
+  };
+  const wasJaar = useRef(false);
+  useLayoutEffect(() => {
+    const el = rasterRef.current;
+    if (!el || wasJaar.current === jaarOpen) return;
+    wasJaar.current = jaarOpen;
+    const vak = el.getBoundingClientRect();
+    const mini = jaarOpen ? el.querySelector('.is-huidig')?.getBoundingClientRect() : miniRef.current;
+    const vaag = { opacity: 0 };
+    let van: Keyframe = vaag;
+    if (mini && !stil()) {
+      const schaal = mini.width / vak.width;
+      const x = mini.left - vak.left;
+      const y = mini.top - vak.top;
+      van = { ...vaag, transform: jaarOpen ? `scale(${1 / schaal}) translate(${-x}px, ${-y}px)` : `translate(${x}px, ${y}px) scale(${schaal})` };
+    }
+    el.style.transformOrigin = '0 0';
+    el.animate([van, { opacity: 1, transform: 'none' }], { duration: stil() ? 150 : 360, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  }, [jaarOpen]);
   useEffect(() => {
     const el = rasterRef.current;
     const r = maandRichting.current;
@@ -208,6 +282,7 @@ export default function Kalender() {
     },
   };
   const naarVandaag = () => {
+    setJaarOpen(false);
     naarMaand(vandaag.getUTCFullYear(), vandaag.getUTCMonth() + 1);
     setGeselecteerdeYmd(vandaagYmd);
   };
@@ -267,10 +342,20 @@ export default function Kalender() {
 
         <div className="km-maand">
           <div className="km-maandnav">
-            <button type="button" onClick={() => blader('l')} aria-label="Vorige maand"><ChevronLeft aria-hidden="true" /></button>
-            <h2 aria-live="polite">{hoofdletter(MAANDEN[cur.m - 1])} {cur.y}</h2>
-            <button type="button" onClick={() => blader('r')} aria-label="Volgende maand"><ChevronRight aria-hidden="true" /></button>
+            <button type="button" onClick={() => blader('l')} aria-label={jaarOpen ? 'Vorig jaar' : 'Vorige maand'}><ChevronLeft aria-hidden="true" /></button>
+            <h2 aria-live="polite">
+              <button type="button" className="km-jaarknop" aria-expanded={jaarOpen} title={jaarOpen ? 'Terug naar de maand' : 'Toon het hele jaar'} onClick={() => wisselJaar()}>
+                {jaarOpen ? cur.y : `${hoofdletter(MAANDEN[cur.m - 1])} ${cur.y}`}
+                <ChevronDown className={jaarOpen ? 'is-open' : undefined} aria-hidden="true" />
+              </button>
+            </h2>
+            <button type="button" onClick={() => blader('r')} aria-label={jaarOpen ? 'Volgend jaar' : 'Volgende maand'}><ChevronRight aria-hidden="true" /></button>
           </div>
+          {jaarOpen ? (
+          <div className="km-jaar" ref={rasterRef} {...veegRaster} onTouchCancel={veegRaster.onTouchEnd}>
+            <JaarRaster jaar={cur.y} maand={cur.m} mode={mode} vandaagYmd={vandaagYmd} kies={wisselJaar} />
+          </div>
+          ) : (
           <div className="km-raster met-kiezer" ref={rasterRef} {...veegRaster} onTouchCancel={veegRaster.onTouchEnd}>
             <span className="km-kiezer" ref={kiezerRef} aria-hidden="true" />
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
@@ -320,13 +405,23 @@ export default function Kalender() {
               );
             })}
           </div>
+          )}
           {/* Onder het raster, zodat het raster bij het bladeren op zijn plek blijft */}
-          {!isHuidigeMaand && (
+          {(jaarOpen ? cur.y !== vandaag.getUTCFullYear() : !isHuidigeMaand) && (
             <button type="button" className="km-tekstknop km-naar-vandaag" onClick={naarVandaag}>
               Naar vandaag ›
             </button>
           )}
           {/* Alleen de tekens die in deze maand voorkomen; de volledige legenda klapt uit */}
+          {jaarOpen ? (
+          <div className="km-sleutel is-jaar">
+            <ul aria-label="Tekens in het jaar">
+              <li><span className="km-stip" aria-hidden="true" /> Groot feest</li>
+              <li><span className="km-teken is-groot" aria-hidden="true">{TEKEN.pascha}</span> Pascha</li>
+              <li><span className="km-band-staal" aria-hidden="true" /> Vastentijd</li>
+            </ul>
+          </div>
+          ) : (
           <div className="km-sleutel">
             <ul aria-label="Tekens in de kalender">
               {inMaand.some((c) => c.feesten[0] && !c.feesten[0].groot && c.feesten[0].soort !== 'pascha') && <li><span className="km-teken" aria-hidden="true">{TEKEN.ander}</span> Feest</li>}
@@ -339,7 +434,8 @@ export default function Kalender() {
               Alle tekens <ChevronDown className={legendaOpen ? 'is-open' : undefined} aria-hidden="true" />
             </button>
           </div>
-          {legendaOpen && (
+          )}
+          {legendaOpen && !jaarOpen && (
             <ul className="km-legenda">
               <li><span className="km-teken" aria-hidden="true">{TEKEN.ander}</span> Feestdag</li>
               <li><span className="km-teken is-groot" aria-hidden="true">{TEKEN.groot}</span> Groot feest</li>
@@ -354,7 +450,7 @@ export default function Kalender() {
           )}
         </div>
 
-        <div className="km-dag">
+        {!jaarOpen && <div className="km-dag">
           <h2 id="km-dag-datum" className="km-dagtitel" aria-live="polite">{hoofdletter(formatLang(geselecteerd.civil))}</h2>
           <p className="km-seizoen">{periode}</p>
           <p className="km-kerkdatum">{kerkRegelTekst}</p>
@@ -406,7 +502,7 @@ export default function Kalender() {
               </MRegel>
             )}
           </ul>
-        </div>
+        </div>}
       </section>
     );
   }
