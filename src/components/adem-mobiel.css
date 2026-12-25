@@ -140,6 +140,7 @@ html:not(.lees-nacht) .am-lees { --inkt: #2b1d12; }
 .am-kaarshoek :is(.kh-vlam, .kh-gloed, .kh-vonk, .kh-lichtcirkel) { transform-box: view-box; transform-origin: var(--lont-x) var(--lont-y); }
 .am-kaarshoek .kh-vlam, .am-kaarshoek .kh-gloed, .am-kaarshoek .kh-vonk { opacity: 0; }
 .am-kaarshoek .kh-licht { opacity: 0; }
+.am-kaarshoek .kh-adem { opacity: 0; transform-box: view-box; transform-origin: var(--lont-x) var(--lont-y); }
 .am-kaarshoek .kh-lichtcirkel { transform: scale(0); }
 .am-kaarshoek .kh-tik { cursor: pointer; outline: none; }
 .am-kaarshoek.is-aan .kh-tik { cursor: default; }

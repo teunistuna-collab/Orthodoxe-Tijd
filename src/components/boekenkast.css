@@ -33,13 +33,13 @@
 /* ---------- Het open boek ---------- */
 html:has(.bkv[open]) { overflow: hidden; }
 .bkv { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: none; overflow: hidden auto; }
-.bkv[open] { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 16px; }
+.bkv[open] { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 32px; }
 .bkv::backdrop { background: rgba(18, 8, 3, .93); transition: opacity .3s; animation: bkv-in .35s; }
 .bkv.is-sluitend::backdrop { opacity: 0; transition-delay: .35s; }
 @keyframes bkv-in { from { opacity: 0; } }
-.bkv-boek { position: relative; flex: none; width: min(74vw, 320px, calc((100dvh - 256px) / 1.5)); min-width: 224px; margin-left: 40px; transform-origin: 0 0; perspective: 1400px; perspective-origin: 30% 50%; }
+.bkv-boek { position: relative; flex: none; width: min(74vw, 320px, calc((100dvh - 304px) / 1.5)); min-width: 224px; margin-left: 40px; transform-origin: 0 0; perspective: 1400px; perspective-origin: 30% 50%; }
 /* De bladzijde: papier, bolling bij de rug, en rechts en onder de randen van de bladzijden eronder */
-.bkv-blad { display: flex; flex-direction: column; box-sizing: border-box; aspect-ratio: 2 / 3; width: 100%; padding: 24px 24px 16px 32px; overflow: auto; border-radius: 1px 3px 3px 1px; color: #241c14;
+.bkv-blad { display: flex; flex-direction: column; box-sizing: border-box; aspect-ratio: 2 / 3; width: 100%; padding: 24px 24px 16px 40px; overflow: auto; border-radius: 1px 3px 3px 1px; color: #241c14;
   background: linear-gradient(90deg, rgba(50, 32, 14, .62), rgba(70, 46, 20, .3) 4%, rgba(90, 62, 30, .12) 10%, rgba(255, 255, 255, .22) 20%, transparent 40%, transparent 88%, rgba(90, 62, 30, .14)), url(/images/boeken/bladzijde.webp) 50% / cover;
   box-shadow: 1px 1px 0 #cfc2a0, 2px 2px 0 #f3ead2, 3px 3px 0 #c4b591, 4px 4px 0 #efe5ca, 5px 5px 0 #bcac86, 6px 6px 0 #ece1c4, 8px 8px 0 #4a2c16, 18px 22px 40px rgba(0, 0, 0, .7); }
 html #top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad :is(h2, p) { margin: 0; font-family: var(--font-lees); color: #241c14 !important; background: none; text-shadow: none; }
@@ -60,3 +60,13 @@ html #top#top#top#top#top#top#top#top#top#top#top#top#top .bkv-blad :is(h2, p) {
 .bkv.is-sluitend .bkv-knoppen { opacity: 0; animation: none; }
 #top#top#top#top#top .bkv .k-link:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { color: #f0d9a4 !important; }
 @media (prefers-reduced-motion: reduce) { .bkv::backdrop, .bkv-knoppen { animation: none; } }
+
+/* ---------- Het leeslint van een bewaard boek (scripts/boekenkast.mjs) ---------- */
+.bkk-boek.is-bewaard::before, .bkv-lint i { background: url(/images/boeken/leeslint.webp) 0 100% / 24px 600px no-repeat; }
+/* Op de plank hangt het onder het boek uit, over de rand van het hout; bovenaan in de schaduw van het boek */
+.bkk-boek.is-bewaard::before { content: ""; position: absolute; z-index: 1; top: calc(100% - 1px); left: 8%; width: 24px; height: 36px; background-image: linear-gradient(rgba(14, 5, 2, .75), transparent 35%), url(/images/boeken/leeslint.webp); background-size: 11px 16px, 24px 600px; background-position: 5px 0, 0 100%; }
+/* In het open boek ligt het langs de rug op de bladzijde en steekt het er onderaan uit */
+.bkv-lint { position: absolute; top: 0; left: 8px; width: 24px; height: calc(100% + 28px); overflow: hidden; pointer-events: none; }
+.bkv-lint i { position: absolute; inset: 0; transform: translateY(-101%); transition: transform .3s cubic-bezier(.5, 0, .8, .4); }
+.bkv-lint.is-bewaard i { transform: none; transition: transform .7s cubic-bezier(.3, 1.25, .5, 1); }
+@media (prefers-reduced-motion: reduce) { .bkv-lint i, .bkv-lint.is-bewaard i { transition: none; } }

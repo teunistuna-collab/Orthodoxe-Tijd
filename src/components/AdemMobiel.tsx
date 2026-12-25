@@ -157,6 +157,19 @@ function Bidden({ vorm, metAdem }: { vorm: Vorm; metAdem: boolean }) {
     herstart.current = false;
     fasenRef.current?.querySelectorAll('span').forEach((s) => s.getAnimations().forEach((a) => (a.currentTime = 0)));
   }, [ritme]);
+  // Brandt de kaars, dan ademt haar gloed mee: groter bij het inademen, kleiner bij het uitademen, gelijk met de woorden
+  useEffect(() => {
+    const gloed = fasenRef.current?.closest('.am-bid')?.querySelector('.kh-adem');
+    if (!actief || !kaars || !gloed || rustig()) return;
+    const rust = { opacity: 0, transform: 'scale(1)', easing: 'ease-in-out' };
+    const adem = gloed.animate([rust, { opacity: 1, transform: 'scale(3)', easing: 'ease-in-out' }, rust], { duration: ritme * 1000, iterations: Infinity });
+    adem.currentTime = fasenRef.current?.querySelector('.adem-in')?.getAnimations()[0]?.currentTime ?? 0;
+    return () => {
+      const { opacity, transform } = getComputedStyle(gloed);
+      adem.cancel();
+      gloed.animate([{ opacity, transform }, { opacity: 0, transform }], { duration: 600, easing: 'ease-out' });
+    };
+  }, [actief, kaars, ritme]);
   const wisselAdem = () => {
     if (!actief) setRitme(tempo.sec);
     setActief((a) => !a);

@@ -1,4 +1,4 @@
-// Tekent het hout van de boekenkast (plank, achterwand) en het papier van de bladzijde op Boeken.
+// Tekent het hout van de boekenkast (plank, achterwand) het papier van de bladzijde en het leeslint op Boeken.
 // Gebruik: node scripts/boekenkast.mjs
 import sharp from 'sharp';
 const uit = 'public/images/boeken';
@@ -29,4 +29,23 @@ async function maak(naam,w,h,f,q=82){const b=Buffer.alloc(w*h*3);for(let y=0;y<h
  await maak('bladzijde.webp',640,960,(x,y)=>{const a=ruis(x*.008,y*.008,61),b=ruis(x*.05,y*.05,62),c=ruis(x*.55,y*.35,63),d=rnd(x,y,64),vz=ruis(x*.9+ruis(y*.03,1,66)*30,y*.09,65);
   let l=1+(a-.5)*.03+(b-.5)*.015+(c-.5)*.03+(d-.5)*.022-(vz>.9?(vz-.9)*.35:0);const vlek=ruis(x*.02,y*.02,67)>.86?.988:1;
   return[243*l*vlek,233*l*vlek,209*l*vlek]},86);
+ // Het leeslint: satijn dat licht golft en kantelt, met geweven randen, een schuin geknipt rafelig eind en zijn schaduw
+ {const w=72,h=1800,b=Buffer.alloc(w*h*4),gl01=(a,z,v)=>gl(Math.max(0,Math.min(1,(v-a)/(z-a))));
+  const golf=y=>{const e=h-y;return Math.sin(e*.0042+.9)*.7+Math.sin(e*.0101+2.2)*.3};
+  const lint=(x,y)=>{const g=golf(y),mid=30+g*3.2,half=16.5-1.8*Math.abs(Math.sin((h-y)*.0042+.5)),u=(x-mid)/half;
+   const rafel=rnd(Math.round(x),1,81)*9+ruis(x*.3,2,82)*5,eind=h-16-(u*.5+.5)*20-rafel*.7;
+   return{u,g,dek:gl01(half+.7,half-.7,Math.abs(x-mid))*gl01(eind+1,eind-1,y),rand:eind-y}};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=lint(x,y),helling=(golf(y+6)-golf(y-6))*14;
+   // glans waar de stof naar het licht kantelt, schuin over de breedte
+   const glans=Math.exp(-Math.pow((p.u*.6+helling*.9+.15)/.62,2));
+   let l=.66+.3*glans-.13*p.u-.06*Math.abs(helling);
+   l*=1+.07*Math.sin(y*2.1)+(ruis(x*1.1,y*.05,83)-.5)*.16+(rnd(x,y,84)-.5)*.07;
+   const a=Math.abs(p.u);if(a>.86)l*=.72+.2*Math.sin(y*1.3);else if(a>.78)l*=1.12;
+   if(p.rand<16)l*=1+(rnd(x,3,85)-.5)*.5*(1-p.rand/16);
+   const wit=Math.pow(Math.max(0,glans-.6),2)*110,c=[168*l+wit,22*l+wit*.62,34*l+wit*.6];
+   // schaduw rechts onder het lint; verder weg waar het lint hoger ligt
+   let sch=0;const af=4+2.5*(p.g+1);for(const[k,m]of[[-3,.2],[-1,.3],[1,.3],[3,.2]])sch+=lint(x-af-k,Math.max(0,y-5)).dek*m;
+   const A=p.dek+(1-p.dek)*sch*.5,i=(y*w+x)*4;
+   for(let k=0;k<3;k++)b[i+k]=Math.max(0,Math.min(255,(c[k]*p.dek+[24,12,4][k]*(1-p.dek)*sch*.5)/(A||1)));b[i+3]=A*255}
+  await sharp(b,{raw:{width:w,height:h,channels:4}}).webp({quality:86,alphaQuality:90}).toFile(uit+'/leeslint.webp')}
 })()

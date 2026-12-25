@@ -37,12 +37,20 @@ export default function KaarsHoek({ aan, steekAan }: { aan: boolean; steekAan: (
           <stop offset=".45" stopColor="#ffb35c" stopOpacity=".18" />
           <stop offset="1" stopColor="#ff9a40" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="kh-adem" cx={LONT.x} cy={LONT.y - 60} r="190" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffcf80" stopOpacity=".7" />
+          <stop offset=".3" stopColor="#ffb45a" stopOpacity=".42" />
+          <stop offset=".65" stopColor="#ff9a40" stopOpacity=".14" />
+          <stop offset="1" stopColor="#ff9a40" stopOpacity="0" />
+        </radialGradient>
       </defs>
       <image href="/images/adem/gebedshoek-gedoofd-941.webp" width={B} height={H} />
       {/* Het licht van de kaars: dezelfde foto, belicht, alleen zichtbaar rond de vlam */}
       <g className="kh-licht" mask="url(#kh-licht)">
         <image href="/images/adem/gebedshoek-gedoofd-941.webp" width={B} height={H} filter="url(#kh-warm)" />
       </g>
+      {/* Ademt mee met de ademhulp (AdemMobiel.tsx) */}
+      <circle className="kh-adem" cx={LONT.x} cy={LONT.y - 60} r="190" fill="url(#kh-adem)" />
       <circle className="kh-gloed" cx={LONT.x} cy={LONT.y - 60} r="190" fill="url(#kh-gloed)" />
       <circle className="kh-vonk" cx={LONT.x} cy={LONT.y - 4} r="9" fill="#ffe2a6" />
       <image className="kh-vlam" href="/images/adem/vlam.webp" x={LONT.x - 50} y={LONT.y - 190} width="100" height="200" />

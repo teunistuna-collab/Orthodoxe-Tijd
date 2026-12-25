@@ -103,6 +103,8 @@ export default function Boekvenster({ boek, sleutel, bewaard, naarLijst, onSluit
           <p className="bkv-tekst">{boek.samenvatting}</p>
           <p className="bkv-onderwerp">{onderwerpen(boek).join(' · ')}</p>
         </div>
+        {/* Het leeslint van een bewaard boek: zakt uit de rug als je op Bewaar tikt */}
+        <div className={`bkv-lint${bewaard ? ' is-bewaard' : ''}`} aria-hidden="true"><i /></div>
         <div className="bkv-schaduw" aria-hidden="true"><i /></div>
         <div ref={kaft} className="bkv-kaft" aria-hidden="true">{omslag && <img src={omslag} alt="" />}</div>
       </div>
@@ -113,7 +115,6 @@ export default function Boekvenster({ boek, sleutel, bewaard, naarLijst, onSluit
         }}>
           <Bookmark aria-hidden="true" /> {bewaard ? 'Bewaard in mijn boekenlijst' : 'Bewaar in mijn boekenlijst'}
         </button>
-        {bewaard && naarLijst && <a className="k-link" href="#boeken/lijst">Naar mijn boekenlijst <ChevronRight aria-hidden="true" /></a>}
         {link && (
           <>
             <a className="k-link" href={link.url} target="_blank" rel="noopener noreferrer" aria-describedby={`${titelId}-extern`}>
@@ -123,6 +124,8 @@ export default function Boekvenster({ boek, sleutel, bewaard, naarLijst, onSluit
           </>
         )}
         <button type="button" className="k-link bkv-terug" autoFocus onClick={sluit}>Terug op de plank</button>
+        {/* De plek is er altijd, zodat het boek niet verspringt terwijl het lint zakt */}
+        {naarLijst && <a className="k-link" href="#boeken/lijst" style={{ visibility: bewaard ? 'visible' : 'hidden' }}>Naar mijn boekenlijst <ChevronRight aria-hidden="true" /></a>}
       </div>
     </dialog>
   );

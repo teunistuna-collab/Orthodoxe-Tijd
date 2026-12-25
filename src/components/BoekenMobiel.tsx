@@ -47,7 +47,7 @@ const labelVan = (boek: Boek, filter?: string) => {
 };
 
 // De boekenkast: vier planken met drie boeken (24-12-2026). "Alle 11" toont alle boeken over dat onderwerp, net als de knop bovenaan.
-function Kast({ boeken, kies }: { boeken: Boek[]; kies: (filter: string) => void }) {
+function Kast({ boeken, bewaard, kies }: { boeken: Boek[]; bewaard: string[]; kies: (filter: string) => void }) {
   // De letters van de bladzijde alvast laden: gebeurt dat pas bij het eerste boek, dan hapert het openslaan
   useEffect(() => {
     const letter = getComputedStyle(document.documentElement).getPropertyValue('--font-lees') || 'serif';
@@ -64,7 +64,7 @@ function Kast({ boeken, kies }: { boeken: Boek[]; kies: (filter: string) => void
           </div>
           <ul className="bkk-rij">
             {slugs.map((s) => boeken.find((b) => b.slug === s)).filter((b) => b !== undefined).map((b) => (
-              <li key={b.slug}><a className="bkk-boek" data-omslag={b.slug} href={`#${pad(b)}`} aria-label={`${b.titel}, ${b.auteur}`}><img src={boekOmslag(b)} alt="" decoding="async" /></a></li>
+              <li key={b.slug}><a className={`bkk-boek${bewaard.includes(pad(b)) ? ' is-bewaard' : ''}`} data-omslag={b.slug} href={`#${pad(b)}`} aria-label={`${b.titel}, ${b.auteur}${bewaard.includes(pad(b)) ? ', bewaard' : ''}`}><img src={boekOmslag(b)} alt="" decoding="async" /></a></li>
             ))}
           </ul>
           <div className="bkk-hout" aria-hidden="true" />
@@ -133,7 +133,7 @@ function Zoekveld({ zoek, setZoek }: { zoek: string; setZoek: (z: string) => voi
 }
 
 // 1. Overzicht
-function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFilter }: { boeken: Boek[] | null; fout: boolean; opnieuw: () => void; lijst: number; zoek: string; setZoek: (z: string) => void; filter: string; setFilter: (f: string) => void }) {
+function Overzicht({ boeken, fout, opnieuw, lijst, bewaard, zoek, setZoek, filter, setFilter }: { boeken: Boek[] | null; fout: boolean; opnieuw: () => void; lijst: number; bewaard: string[]; zoek: string; setZoek: (z: string) => void; filter: string; setFilter: (f: string) => void }) {
   const wis = () => {
     setZoek('');
     setFilter('alle');
@@ -171,7 +171,7 @@ function Overzicht({ boeken, fout, opnieuw, lijst, zoek, setZoek, filter, setFil
             {gefilterd.length ? <ul className="bkm-lijst">{gefilterd.map((b) => <Rij key={b.slug} boek={b} filter={filter} />)}</ul> : <GeenResultaat filter={filter} wis={wis} />}
           </section>
         ) : (
-          <Kast boeken={boeken} kies={kies} />
+          <Kast boeken={boeken} bewaard={bewaard} kies={kies} />
         )}
         {/* De ingangen blijven, ook tijdens zoeken of filteren */}
         {boeken && (
@@ -293,7 +293,7 @@ export default function BoekenMobiel() {
   const bewaard = (boeken ?? []).filter((b) => favorieten.includes(pad(b)));
   return (
     <>
-      <Overzicht boeken={boeken} fout={fout} opnieuw={laad} lijst={bewaard.length} zoek={zoek} setZoek={setZoek} filter={filter} setFilter={setFilter} />
+      <Overzicht boeken={boeken} fout={fout} opnieuw={laad} lijst={bewaard.length} bewaard={favorieten} zoek={zoek} setZoek={setZoek} filter={filter} setFilter={setFilter} />
       {/* De lijst blijft onder een geopend boek staan: terug kom je op dezelfde plek */}
       {(onderdeel === 'alle' || (boek && herkomst === 'alle')) && boeken && <Lijst titel="De hele bibliotheek" onder={`${boeken.length} Nederlandstalige boeken`} boeken={boeken} leeg="Geen boeken." zoeken={{ zoek, setZoek, filter, setFilter }} />}
       {(onderdeel === 'lijst' || (boek && herkomst === 'lijst')) && boeken && (
