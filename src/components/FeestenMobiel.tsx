@@ -18,6 +18,7 @@ import { FEEST_HEILIGENJAAR, GEKOPPELDE_FEESTTEKSTEN } from '../lib/feestHeilige
 import { useHeiligenjaarTekst } from '../lib/heiligenjaarTekst';
 import { bannerFeest } from '../lib/feestdagen';
 import { normaliseer } from '../lib/zoekwoorden';
+import IcoonKnop from './IcoonVenster';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
@@ -421,7 +422,7 @@ function Detail({ item, terug }: { item: FeestItem; terug: string }) {
     <Laag className="em-laag fm-laag fm-detail" label={t.titel}>
       <Kop terug={terug} merk={false} slim />
       <div className={`fm-icoon${icoon ? '' : ' is-leeg'}`}>
-        {icoon ? <img src={icoon} alt={`Ikoon: ${t.titel}`} decoding="async" /> : <span className="hm-kader"><KRUIS /></span>}
+        {icoon ? <IcoonKnop key={f.id} src={icoon} titel={t.titel} /> : <span className="hm-kader"><KRUIS /></span>}
       </div>
       <div className="fm-laag-papier">
         <h1 className="fm-titel" tabIndex={-1}>{t.titel}</h1>
