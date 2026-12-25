@@ -1,7 +1,7 @@
 /* Spelerbalk (Speler.tsx): zwevend boven de onderbalk, in dezelfde vorm en kleuren (warm donker glas, ronde hoeken).
-   --speler-hoogte (lib/speler.ts: 56px balk + 8px tussenruimte) schuift pagina's en lagen op, zodat de balk niets bedekt. */
+   --speler-hoogte (lib/speler.ts: 56px balk + 8px tussenruimte; boven de onderbalk × 1,25, want daar steekt de boog uit) schuift pagina's en lagen op, zodat de balk niets bedekt. */
 :root { --speler-hoogte: 0px; }
-.speler { position: fixed; left: 8px; right: 8px; bottom: calc(var(--nav-ruimte, calc(60px + env(safe-area-inset-bottom))) + 8px); z-index: 140; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px 0 16px; border: 1px solid rgba(216, 173, 99, .3); border-radius: 16px; background: linear-gradient(180deg, #2a1d14, #150e09); box-shadow: inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 24px rgba(10, 5, 2, .35); color: #f6ead2; }
+.speler { position: fixed; left: 8px; right: 8px; bottom: calc(var(--nav-ruimte, calc(60px + env(safe-area-inset-bottom))) + 24px); z-index: 140; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px 0 16px; border: 1px solid rgba(216, 173, 99, .3); border-radius: 16px; background: linear-gradient(180deg, #2a1d14, #150e09); box-shadow: inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 24px rgba(10, 5, 2, .35); color: #f6ead2; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .speler { background: linear-gradient(180deg, rgba(42, 29, 20, .68), rgba(21, 14, 9, .8)); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-color: rgba(246, 236, 216, .22); }
 }
@@ -19,8 +19,8 @@
 
 /* Ruimte voor de balk: onderaan de pagina's, de lagen boven de onderbalk (Etmaal) en de volledige lagen (gebed, Psalter) */
 @media (max-width: 767.98px) {
-  #top#top { padding-bottom: calc(var(--nav-ruimte) + var(--speler-hoogte)) !important; }
-  #top .em-laag:not(.em-lees):not(.vm2-bidden) { bottom: calc(var(--nav-ruimte) + var(--speler-hoogte)) !important; }
+  #top#top { padding-bottom: calc(var(--nav-ruimte) + var(--speler-hoogte) * 1.25) !important; }
+  #top .em-laag:not(.em-lees):not(.vm2-bidden) { bottom: calc(var(--nav-ruimte) + var(--speler-hoogte) * 1.25) !important; }
   .am-laag:is(:not(.em-laag), .em-lees, .vm2-bidden) { padding-bottom: var(--speler-hoogte); }
   /* In een volledige laag (die de onderbalk bedekt) zit de balk helemaal onderaan */
   html:has(.am-laag:is(:not(.em-laag), .em-lees, .vm2-bidden)) .speler { bottom: calc(8px + env(safe-area-inset-bottom)); }
@@ -31,7 +31,7 @@
   /* Psalter: "Vorige psalm / Volgende psalm" boven de spelerbalk, en de tekst houdt daar ruimte voor */
   #top#top .pm-lees-vlak { padding-bottom: calc(env(safe-area-inset-bottom) + 72px + var(--speler-hoogte)); }
   /* Zoeken: het venster eindigt boven de spelerbalk */
-  .zoek-achtergrond { bottom: calc(var(--nav-ruimte) + var(--speler-hoogte)) !important; }
+  .zoek-achtergrond { bottom: calc(var(--nav-ruimte) + var(--speler-hoogte) * 1.25) !important; }
 }
 
 /* Keuzelijst van de gebedsuren (Speler.tsx): de titel is een knop; de lijst schuift boven de balk open */
