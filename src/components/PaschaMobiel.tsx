@@ -10,6 +10,7 @@ import { PASCHA_INFO } from '../lib/cyclusTeksten';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn } from './MobielLaag';
 import { NisLijst } from './Nis';
 import { AftelKaart, InfoRegels, Rij } from './CyclusMobiel';
+import { KaarsVerf, PaaswegStap } from './Paasweg';
 import { SIERKRUIS } from './symbolen';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import './etmaal-mobiel.css';
@@ -150,12 +151,13 @@ function Hoofd({ cyclus }: { cyclus: Paascyclus }) {
 
 // 2. De Paschacyclus
 function Overzicht({ cyclus }: { cyclus: Paascyclus }) {
+  const { vandaag } = useApp();
   // Het jaar één keer bovenaan (het jaar van Pascha), de data in de lijst zonder jaar (10-12-2026)
   const jaar = cyclus.stappen.find((s) => s.key === 'pascha')!.van.getUTCFullYear();
   // Tijdens de cyclus staat de periode van nu bij het openen direct in beeld (zonder animatie)
   const papier = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    papier.current?.querySelector('.gm-rij.is-nu')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    papier.current?.querySelector('.pw-stap.is-nu')?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, []);
   return (
     <Laag className="em-laag gm-laag gm-overzicht pm2-laag" label="De Paschacyclus">
@@ -166,14 +168,15 @@ function Overzicht({ cyclus }: { cyclus: Paascyclus }) {
       </div>
       <div ref={papier} className="gm-laag-papier">
         <h1 className="gm-laag-titel" tabIndex={-1}>De Paschacyclus</h1>
-        <p className="gm-laag-onder">Pascha {jaar}</p>
+        <p className="gm-laag-onder">Pascha {jaar}{cyclus.dagenTotPascha > 0 && ` · nog ${cyclus.dagenTotPascha} ${cyclus.dagenTotPascha === 1 ? 'dag' : 'dagen'}`}</p>
         <Sierlijn />
         <p className="gm-tekst gm-midden">{INLEIDING}</p>
+        <KaarsVerf />
         {DELEN.map((d) => (
           <section key={d.titel} aria-label={d.titel}>
             <h2 className="am-label pm2-sectie pm2-deel">{d.titel}</h2>
-            <ul className="gm-lijst gm-dagen">
-              {d.keys.map((k) => cyclus.stappen.find((s) => s.key === k)!).map((s) => <Rij key={s.key} href={`#pascha/${s.key}`} datum={bereik(s)} titel={s.label} onder={s.short} nu={s.key === cyclus.huidige} />)}
+            <ul className="pw-lijst">
+              {d.keys.map((k) => cyclus.stappen.find((s) => s.key === k)!).map((s) => <PaaswegStap key={s.key} stap={s} bereik={bereik(s)} vandaag={vandaag} cyclus={cyclus} />)}
             </ul>
           </section>
         ))}

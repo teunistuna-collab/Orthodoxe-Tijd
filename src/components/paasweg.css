@@ -1,0 +1,26 @@
+/* De weg naar Pascha (Paasweg.tsx): iconen in een smalle lijst van verweerd goud, met een waskaars per periode */
+.pw-verf { position: absolute; }
+.pw-lijst { margin: 0; padding: 0; list-style: none; }
+#top#top#top#top#top#top#top#top#top .pw-stap { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr) 24px; align-items: center; column-gap: 16px; padding: 16px 4px; color: var(--inkt); text-align: left; text-decoration: none; }
+#top#top#top#top#top#top#top#top#top .pw-stap:active { background: rgba(138, 90, 43, .1); }
+.pw-paneel { display: block; padding: 4px; overflow: hidden; border-radius: 2px; background: linear-gradient(160deg, #e9c877, #a8752a 35%, #7d5218 60%, #cf9f48); box-shadow: inset 0 1px 0 rgba(255, 240, 200, .35), 0 4px 10px rgba(12, 5, 1, .55); }
+.pw-paneel img { display: block; width: 100%; height: auto; }
+.pw-tekst { display: block; min-width: 0; font-family: var(--font-lees); }
+.pw-tekst b { display: block; font-size: 21px; font-weight: 500; line-height: 1.2; color: var(--inkt); }
+.pw-tekst > span { display: block; font-size: 16px; line-height: 1.35; color: #4f4030; }
+#top#top#top#top#top#top#top#top#top .pw-tekst > .pw-nu { margin-bottom: 4px; font-family: var(--font-titel); font-size: 14px; font-weight: 600; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; color: #7a4f1c; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .pw-tekst b { color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .pw-tekst > span { color: #cdbd9c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top .pw-tekst > .pw-nu { color: #e8b54f !important; }
+.pw-kaars { display: block; justify-self: end; overflow: visible; pointer-events: none; }
+/* Wat nog komt, ligt in de schemer */
+.is-later .pw-paneel { filter: brightness(.8) saturate(.75); }
+html.donker .is-later .pw-paneel { filter: brightness(.62) saturate(.8); }
+.is-nu .pw-vlam { transform-origin: 12px 30px; animation: pw-flakker 3.2s ease-in-out infinite; }
+@keyframes pw-flakker { 0%, 100% { transform: none; } 30% { transform: scale(.96, 1.05) rotate(-1.5deg); } 60% { transform: scale(1.03, .96) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .is-nu .pw-vlam { animation: none; } }
+/* Pascha */
+#top#top#top#top#top#top#top#top#top .pw-stap.is-pascha { display: block; padding: 24px 0; text-align: center; }
+.pw-rij { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+.pw-rij .pw-paneel { width: min(208px, 60%); padding: 8px; }
+.is-pascha .pw-tekst b { font-size: 34px; }
