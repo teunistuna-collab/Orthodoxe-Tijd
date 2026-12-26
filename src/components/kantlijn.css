@@ -1,0 +1,16 @@
+/* Eén kantlijn, één leesletter en doorlopend perkament op mobiel (26-12-2026). Het blad heeft links en rechts 8 px, kopjes en
+   rijen daarbinnen nog 8 px: alle tekst begint op 16 px, de lijnen lopen van rand tot rand van het blad. */
+@media (max-width: 767.98px) {
+  /* Eén leesletter: ook de titels en onderregels in EB Garamond; Cinzel blijft voor de kopjes */
+  :root { --font-display: "EB Garamond", Georgia, "Times New Roman", serif; --font-body: "EB Garamond", Georgia, "Times New Roman", serif; }
+
+  /* Het blad loopt door tot de onderbalk, ook als de lijst kort is (zoals .mm en .bd) */
+  #top#top#top :is(.am, .vg):not(.am-laag):has(> :is(.hm-papier, .ism-papier, .gm-papier, .em-papier, .am-verdieping)) { display: flex; flex-direction: column; min-height: 100dvh; margin-bottom: calc(-1 * var(--nav-ruimte, 64px)); padding-bottom: var(--nav-ruimte, 64px); }
+  #top#top#top :is(.am, .vg):not(.am-laag) > :is(.hm-papier, .ism-papier, .gm-papier, .em-papier, .am-verdieping) { flex: 1 0 auto; }
+
+  #top#top#top#top#top#top#top#top#top#top :is(.hm-papier, .mm-papier, .ism-papier, .gm-papier, .am-verdieping, .em-papier, .bd-kaarten, .vsm-papier) { padding-left: 8px; padding-right: 8px; }
+  #top#top#top#top#top#top#top#top#top#top#top#top :is(.ov-label, #bidden .bd-kopje, .hm-lijnlabel, .hm-kop, #heiligen .hm-kop.is-midden, .vsm-label, .gm-kop, .wl-letter, .gd-opslag, .cm-uitleg, .cm-leeg, .cm-bron) { margin-left: 8px; margin-right: 8px; }
+  #top#top#top#top#top#top#top#top#top#top :is(.ov-rij, .em-lijst a, .gm-rij) { padding-left: 8px; padding-right: 8px; }
+  .gm-rij:not(.is-nu):before { display: none; }
+  .gm-rij.is-nu:before { left: 0; }
+}

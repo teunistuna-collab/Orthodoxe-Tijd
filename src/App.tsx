@@ -31,6 +31,7 @@ import './components/ontwerp.css';
 // Donkere modus: als laatste, zodat de donkere regels voorgaan (components/donker.css)
 import './components/donker.css';
 import './components/knoppen.css';
+import './components/kantlijn.css';
 import { FooterInhoud } from './components/Footer';
 import Vandaag from './components/Vandaag';
 import DagModal from './components/DagModal';
