@@ -1,6 +1,6 @@
 import { hashNu } from '../lib/adres';
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Search, X } from 'lucide-react';
+import { ChevronRight, Search, X } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { metZondagdatum, type Resultaat } from '../lib/heiligenPopup';
 import HeiligePopup from './HeiligePopup';
@@ -21,7 +21,14 @@ import type { Deel } from './Leesbediening';
 // Centraal zoekvenster: op desktop een donker paneel onder de kop, op mobiel schermvullend (Bouw 70 in index.css).
 // Openen via de zoekknop in de kop, het vergrootglas op de vijf hoofdpagina's (ZoekKnop.tsx), of de toets / en Ctrl+K.
 
-const VOORBEELDEN = ['Jezusgebed', 'Psalm 50', 'Kruisverheffing', 'Nicolaas', '6 augustus', 'Pascha 2027'];
+const VOORBEELDEN = [
+  { term: 'Jezusgebed', onder: 'Een gebed' },
+  { term: 'Psalm 50', onder: 'Een psalm op nummer' },
+  { term: 'Kruisverheffing', onder: 'Een feest' },
+  { term: 'Nicolaas', onder: 'Een heilige' },
+  { term: '6 augustus', onder: 'Een dag in de kalender' },
+  { term: 'Pascha 2027', onder: 'Pascha in een bepaald jaar' },
+];
 const UITWEGEN = [
   { id: 'bidden/uren', titel: 'Gebedsuren', onder: 'Bid de uren van dag en nacht' },
   { id: 'psalmen', titel: 'Psalter', onder: 'Lees en bid de psalmen' },
@@ -167,14 +174,20 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
 
             <div id="zoek-resultaten" ref={lijstRef} className="zoek-resultaten" aria-live="polite">
               {zoekterm.length < 2 ? (
-                <div className="zoek-hint">
-                  <p>Bijvoorbeeld:</p>
-                  <div className="zoek-voorbeelden">
+                <section className="zoek-groep">
+                  <h2 className="ot-label ot-label-licht">Zoek bijvoorbeeld</h2>
+                  <ul>
                     {VOORBEELDEN.map((v) => (
-                      <button key={v} type="button" className="k-onderwerp" onClick={() => setInvoer(v)}>{v}</button>
+                      <li key={v.term}>
+                        <button type="button" onClick={() => setInvoer(v.term)}>
+                          <span className="zoek-titel">{v.term}</span>
+                          <span className="zoek-onder">{v.onder}</span>
+                          <ChevronRight className="zoek-pijl" aria-hidden="true" />
+                        </button>
+                      </li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
+                </section>
               ) : groepen.length === 0 ? (
                 <section className="zoek-groep">
                   <p className="zoek-hint">Niets gevonden voor “{zoekterm}”. Misschien vind je het hier:</p>
@@ -184,6 +197,7 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
                         <button type="button" onClick={() => { onClose(); gaNaar(u.id); }}>
                           <span className="zoek-titel">{u.titel}</span>
                           <span className="zoek-onder">{u.onder}</span>
+                          <ChevronRight className="zoek-pijl" aria-hidden="true" />
                         </button>
                       </li>
                     ))}
@@ -201,6 +215,7 @@ export default function Zoeken({ open, onOpen, onClose }: { open: boolean; onOpe
                               <span className="zoek-titel">{t.soort === 'heilige' ? <Gemarkeerd titel={t.titel} zoekterm={zoekterm} /> : t.titel}</span>
                               {t.soort === 'heilige' && t.over && <span className="zoek-over">{t.over}</span>}
                               <span className="zoek-onder">{t.onder}</span>
+                              <ChevronRight className="zoek-pijl" aria-hidden="true" />
                             </button>
                           </li>
                         ))}
