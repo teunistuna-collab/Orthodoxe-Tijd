@@ -3,7 +3,8 @@ import { useRef, useSyncExternalStore } from 'react';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { JAAR_INFO } from '../lib/cyclusTeksten';
-import { bereikLang } from '../lib/kalender';
+import { useApp } from '../lib/context';
+import { bereikLang, formatDag, MAANDEN, volgendeKerkdatum, type Mode } from '../lib/kalender';
 import { Kop, Laag, LeesWeergave, PopupTekst, Sierlijn, Verdieping } from './MobielLaag';
 import { volgendeVan, vorigeVan } from '../lib/navigatie';
 import DeelKnop from './DeelKnop';
@@ -102,8 +103,15 @@ function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; kom
 // Een seizoen: banner met de naam en de korte omschrijving, daaronder de bestaande tekst; geen beeld onderaan.
 // Een feestregel uit de bron: "8 september — Geboorte van de Moeder Gods."
 const FEESTREGEL = /^(\d+ [a-z]+) — (.+)$/;
+// Net als de periode in de banner en de rest van de app: de burgerlijke datum voorop, bij de oude kalender de kerkelijke erachter.
+const feestDatum = (kerkelijk: string, vanaf: Date | undefined, mode: Mode) => {
+  if (mode !== 'oud' || !vanaf) return kerkelijk;
+  const [dag, maand] = kerkelijk.split(' ');
+  return `${formatDag(volgendeKerkdatum(`${MAANDEN.indexOf(maand) + 1}-${dag}`, vanaf, mode))} · kerkelijk ${kerkelijk}`;
+};
 
 function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: { tijd: JaarTijd; tekst: JaarTekst; noten: JaarNoot[]; grens?: [Date, Date]; isNu: boolean; vorige: JaarTijd; volgende: JaarTijd; elders: string[] }) {
+  const { mode } = useApp();
   const vlakRef = useRef<HTMLDivElement>(null);
   const richting = useBladerIn(vlakRef);
   const veeg = useVeegBlader(vlakRef, `#jaar/${vorige.key}`, `#jaar/${volgende.key}`);
@@ -153,7 +161,7 @@ function Seizoen({ tijd, tekst, noten, grens, isNu, vorige, volgende, elders }: 
               <ul className="jm-feesten">
                 {feesten.map(([, datum, naam]) => (
                   <li key={datum}>
-                    <span className="jm-datum">{datum}</span>
+                    <span className="jm-datum">{feestDatum(datum, grens?.[0], mode)}</span>
                     {naam}
                   </li>
                 ))}

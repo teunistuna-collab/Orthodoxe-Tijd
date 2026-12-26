@@ -58,7 +58,8 @@ html.lees-nacht #top#top#top#top#top#top#top#top .wm-kalender :is(b, span) { col
 
 /* Jaar: een tijd. Datum en plaats onder de titel, de feesten als rustige lijst; de eerste sectie zonder sierlijn
    (die staat al onder de titel) */
-.jm-nu { margin-right: .6em; padding: 1px 8px; border: 1px solid rgba(236, 201, 126, .7); border-radius: 10px; }
+/* Op een eigen regel boven de periode, zodat de datums niet van rand tot rand lopen (26-12-2026) */
+.jm-nu { display: table; margin: 0 auto 8px; padding: 0 8px; border: 1px solid rgba(236, 201, 126, .7); border-radius: 10px; }
 .jm-plaats { margin: 8px 0 0; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: var(--am-ivoor, #f6ead2); opacity: .85; }
 .jm-tekst .lees-tekst > section:first-child > .am-sierlijn:first-child { display: none; }
 .jm-feesten { margin: 0; padding: 0; list-style: none; }

@@ -8,6 +8,11 @@
 /* Banner: beeld met titel als tekstlaag over de donkere onderkant */
 .bd-banner { position: relative; height: min(82vw, 350px); overflow: hidden; background: #150b06; color: var(--am-ivoor); }
 .bd-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* Mobiel: de icoon onder het zoekknopje, zodat het gezicht van Christus vrij blijft (26-12-2026). Het beeld zakt en schuift
+   iets naar rechts; de vrijgekomen rand vloeit over in het donker. Op smalle schermen telt de rechterkant van het beeld. */
+@media (max-width: 767.98px) {
+  .bd-banner img { top: calc(32px + env(safe-area-inset-top)); left: 16px; object-position: 100% 40%; -webkit-mask: linear-gradient(transparent, #000 40px), linear-gradient(90deg, transparent, #000 40px); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 40px) intersect, linear-gradient(90deg, transparent, #000 40px); }
+}
 .bd-banner:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(10, 5, 2, .5), rgba(10, 5, 2, 0) 22%, rgba(10, 5, 2, 0) 48%, rgba(26, 15, 7, .78) 80%, #2a1a0d); }
 .bd-banner .am-merk { position: absolute; top: 30px; left: 0; right: 0; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .75); }
 .bd-banner-tekst { position: absolute; left: 0; right: 0; bottom: 26px; z-index: 2; padding: 0 16px; }
