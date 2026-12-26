@@ -1,6 +1,15 @@
 /* Gedachtenislijst (#gedachtenis, spec 2026-12-08). Formuliervelden, knoppen en rijen komen uit heiligen-mobiel.css
    (.oh-*); #top-voorvoegsel: de knop- en tekstopmaak van index.css en ontwerp.css zijn zeer specifiek. */
 .gd-papier { text-align: left; }
+.gd { --gw-tekst: var(--inkt, #2b1a0e); --gw-zacht: var(--gedempt, #5d5040); --gw-lijn: rgba(172, 121, 47, .4); }
+html.donker .gd { --gw-tekst: #efe4cc; --gw-zacht: #cdbd9c; --gw-lijn: rgba(214, 163, 64, .45); }
+.gd-tabs { display: flex; margin: 0 8px; border-bottom: 1px solid var(--lijn, rgba(172, 121, 47, .55)); }
+#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top#top .gd .gw-kerk.nis { margin: 40px 8px 16px; padding: 16px 24px; }
+#top#top#top#top#top#top#top#top#top#top .gd .gw-hoofd { margin-block: 0; padding-top: 8px; border-top: 0; }
+#top#top#top#top#top#top#top#top#top#top .gd .gw-rij { width: calc(100% - 16px); margin: 0 8px; }
+.gd .gd-groep { margin: 0 8px; }
+.gd .gd-groep h3 { margin-inline: 0; }
+.gd .gd-groep .gd-naam { padding-left: 0; }
 /* Keuze tussen de twee lijsten: naast elkaar, in de stijl van de dagkiezer op Heiligen (.hm-datum): rechthoekig,
    licht perkament met gouden rand; de gekozen met een donkerder rand en een warme vulling */
 /* Keuze: ronde lichte chips, de
@@ -21,7 +30,7 @@
 .gd .oh-veld select { min-height: 48px; padding: 0 12px; border: 1px solid #b99455; border-radius: 6px; background: rgba(255, 250, 238, .8); font-family: var(--font-lees); font-size: 18px; color: #2b1d12; }
 /* Toevoegen is een eigen deel, geen groep: een dunne gouden lijn en meer ruimte erboven */
 .gd-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.gd-opslag { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; font-style: italic; color: #5d4a38; }
+.gd-opslag { margin: 24px 4px 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: #5d4a38; }
 #top#top#top#top#top#top#top#top#top .gd :is(a, button, input, select):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 
 /* Gebedsscherm (zoals Bid kort): de gebedshoek van de gebruiker (8-12-2026), eerst met gedoofde kaarsen. "Steek de kaarsen
@@ -69,23 +78,12 @@
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { display: grid; place-items: center; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; text-align: center; }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: #2c180f; color: #e0b95a; }
 .gd-lijstkeuze.gd-groepkeuze { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; max-width: none; }
-/* Glijdende keuze (9-12-2026): in de balk met twee helften schuift één warmbruin vlak naar de gekozen helft in plaats van
-   te springen; de knoppen zelf blijven doorzichtig en wisselen alleen van tekstkleur. Zonder overshoot (ease-out), en bij
-   'minder beweging' een directe wissel. De groepkeuze (raster) houdt zijn eigen gevulde vakje. */
-.gd-lijstkeuze:not(.gd-groepkeuze) { position: relative; isolation: isolate; }
-.gd-lijstkeuze:not(.gd-groepkeuze)::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; z-index: -1; width: calc(50% - 4px); border-radius: 8px; background: #2c180f; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
-.gd-lijstkeuze:not(.gd-groepkeuze):has(> button:nth-child(2)[aria-pressed="true"])::before { transform: translateX(100%); }
-#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button { transition: color .3s; }
-#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button[aria-pressed="true"] { background: none; }
-@media (prefers-reduced-motion: reduce) { .gd-lijstkeuze:not(.gd-groepkeuze)::before, #top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button { transition: none; } }
 /* Zachte selectie (9-12-2026), naar de gesegmenteerde keuze van Apple: geen hard donkerbruin vlak meer, maar een licht
    opliggend perkamentblad in een iets dieper bakje. De gekozen keuze krijgt donkere inkt, de andere gedempte inkt
    (#5d4630 op het bakje ±6:1). Geldt voor de balk (glijdend blad) en het groepraster. */
 .gd-lijstkeuze { border-color: rgba(184, 145, 63, .5); background: rgba(185, 148, 85, .16); }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button { color: #5d4630; }
 #top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 0 0 1px rgba(184, 145, 63, .5); color: #2b1d12; }
-#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button[aria-pressed="true"] { box-shadow: none; }
-.gd-lijstkeuze:not(.gd-groepkeuze)::before { background: #fbf4e4; box-shadow: 0 1px 3px rgba(60, 40, 20, .16), 0 0 0 1px rgba(184, 145, 63, .5); }
 
 /* Persoonlijke gebedsregel (Gebedsregel.tsx, 15-12-2026): zelfde onderdelen als de gedachtenislijst */
 .gr-zin { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 18px; line-height: 1.5; color: #4a3826; }

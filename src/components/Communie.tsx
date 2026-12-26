@@ -145,9 +145,9 @@ export default function Communie() {
       </header>
       <div className="mm-papier cm-papier">
         {/* De keuze alleen als beide kanten tekst hebben; zolang Biecht leeg is alleen Communie (12-12-2026) */}
-        {kanten.length > 1 && <div className="gd-lijstkeuze" role="group" aria-label="Onderwerp">
+        {kanten.length > 1 && <div className="gd-tabs" role="group" aria-label="Onderwerp">
           {kanten.map((k) => (
-            <button key={k} type="button" aria-pressed={kant === k} onClick={() => setKant(k)}>
+            <button key={k} type="button" className="pc-tab" aria-pressed={kant === k} onClick={() => setKant(k)}>
               {KANT_TITEL[k]}
             </button>
           ))}

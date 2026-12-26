@@ -217,12 +217,8 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-venster-sluit {
 /* Gesegmenteerde lijstkeuze in donker (9-12-2026): warmbruine balk met gouden rand, gekozen helft vol goud. */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze { background: rgba(62, 32, 12, .42); border-color: rgba(214, 163, 64, .55); }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button:not([aria-pressed="true"]) { background: none !important; border-color: transparent !important; }
-html.donker .gd-lijstkeuze:not(.gd-groepkeuze)::before { background: #e8b54f; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button[aria-pressed="true"] { background: none !important; } /* glijdend vlak draagt het goud */
 /* Zachte selectie in donker (9-12-2026): geen vol goud meer, maar een gloed van goud met een fijne gouden rand en gouden tekst. */
-html.donker .gd-lijstkeuze:not(.gd-groepkeuze)::before { background: rgba(232, 181, 79, .16); box-shadow: 0 0 0 1px rgba(232, 181, 79, .6); }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze button[aria-pressed="true"] { background: rgba(232, 181, 79, .16) !important; border-color: transparent !important; box-shadow: 0 0 0 1px rgba(232, 181, 79, .6) !important; color: #e8b54f !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top .gd-lijstkeuze:not(.gd-groepkeuze) button[aria-pressed="true"] { box-shadow: none !important; }
 /* Dagomschrijving Kalender in donker (9-12-2026): geen tegel achter de iconen, label in goud zoals op Vandaag. */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-regel-beeld { background: none !important; border-color: transparent !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .km-regel-tekst b { color: #e8b54f !important; }

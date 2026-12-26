@@ -1,5 +1,6 @@
 import { hashNu } from '../lib/adres';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
+import { ChevronRight, Plus } from 'lucide-react';
 import { GEBEDEN, LIJSTEN, MAX_NAMEN, MAX_TEKST, WAARLIJK, hoortBij, vulGebed, type Lijst, type Naam } from '../lib/gedachtenis';
 import { useGedachtenis, verwijder, voegToe, wijzig } from '../lib/gedachtenisOpslag';
 import { formatDatum, parseYmd, vandaag, ymd } from '../lib/kalender';
@@ -7,6 +8,7 @@ import { Aanbidding, Slotgebed } from './Gebedsweg';
 import Gebedstekst from './Gebedstekst';
 import { Gebedshoek } from './Gebedshoek';
 import { Kop, Sierlijn } from './MobielLaag';
+import { NisLijst } from './Nis';
 import Venster, { useVensterSluit } from './Venster';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
@@ -165,6 +167,8 @@ function ToevoegVenster({ lijst, onKlaar, onToegevoegd }: { lijst: Lijst; onKlaa
   );
 }
 
+const VOL = `De lijst is vol (${MAX_NAMEN} namen).`;
+
 type Bid = { lijst: Lijst; stap: number };
 const leesBid = (): Bid | null => {
   const m = decodeURIComponent(hashNu()).match(/^#gedachtenis\/(levenden|ontslapenen)(?:\/([234]))?$/);
@@ -220,6 +224,7 @@ export default function Gedachtenis() {
     document.querySelector(`[data-id="${nieuw}"]`)?.scrollIntoView({ block: 'center', behavior: zacht ? 'smooth' : 'auto' });
   }, [nieuw, toevoegen]);
   const aantal = namen.filter((n) => n.lijst === lijst).length;
+  const vol = namen.length >= MAX_NAMEN;
   useEffect(() => {
     const opAdres = () => setBid(leesBid());
     window.addEventListener('hashchange', opAdres);
@@ -248,32 +253,51 @@ export default function Gedachtenis() {
         </div>
       </header>
       <div className="mm-papier gd-papier">
-        <div className="gd-lijstkeuze" role="group" aria-label="Lijst">
+        {/* Tabbladen op een gouden lijn, zoals in het Psalter */}
+        <div className="gd-tabs" role="group" aria-label="Lijst">
           {LIJSTEN.map((l) => (
-            <button key={l} type="button" aria-pressed={lijst === l} onClick={() => setLijst(l)}>
+            <button key={l} type="button" className="pc-tab" aria-pressed={lijst === l} onClick={() => setLijst(l)}>
               {GEBEDEN[l].titel}
             </button>
           ))}
         </div>
-        {/* Bidden opent het gebedsscherm van deze lijst, met de namen hieronder op de puntjes */}
-        <a ref={rij} className="k-knop is-breed" href={`#gedachtenis/${lijst}`}>
-          <span>
-            Bid {GEBEDEN[lijst].titel.toLowerCase()}
-            <small>{aantal ? `Met ${aantal} ${aantal === 1 ? 'naam' : 'namen'}` : 'Nog zonder namen'}</small>
-          </span>
-        </a>
-        {namen.length >= MAX_NAMEN ? (
-          <p className="oh-leeg">De lijst is vol ({MAX_NAMEN} namen).</p>
+        {/* De hoofdkeuze in de gouden lijst en de andere als rij, zoals bij een gebedsuur. Zolang deze lijst leeg is, is dat
+            een naam toevoegen; daarna bidden, met de namen op de puntjes (26-12-2026) */}
+        <div className="gw-kerk m-kader nis">
+          <NisLijst />
+          {aantal ? (
+            <a ref={rij} className="gw-hoofd" href={`#gedachtenis/${lijst}`}>
+              <b>Bid {GEBEDEN[lijst].titel.toLowerCase()}</b>
+              <span className="gw-keuze-onder">{`Met ${aantal} ${aantal === 1 ? 'naam' : 'namen'}`}</span>
+              <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
+            </a>
+          ) : vol ? (
+            <p className="gw-keuze-onder">{VOL}</p>
+          ) : (
+            <button type="button" className="gw-hoofd gd-plus" onClick={() => setToevoegen(true)}>
+              <b>Naam toevoegen</b>
+              <span className="gw-keuze-onder">Voor wie wil je bidden?</span>
+              <Plus className="gw-keuze-pijl" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        {!aantal ? (
+          <a ref={rij} className="gw-rij" href={`#gedachtenis/${lijst}`}>
+            <b>Bid zonder namen</b>
+            <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
+          </a>
+        ) : vol ? (
+          <p className="oh-leeg">{VOL}</p>
         ) : (
-          <button type="button" className="k-link is-midden gd-plus" onClick={() => setToevoegen(true)}>
-            <span aria-hidden="true">+ </span>Naam toevoegen
+          <button type="button" className="gw-rij gd-plus" onClick={() => setToevoegen(true)}>
+            <b>Naam toevoegen</b>
+            <Plus className="gw-keuze-pijl" aria-hidden="true" />
           </button>
         )}
         <Namen namen={namen} lijst={lijst} nieuw={nieuw} />
         <p className="gd-opslag">
-          Als het mogelijk is, bid dan in plaats van deze korte gebeden de gebeden voor de levenden en ontslapenen uit je gebedenboek.
+          Bid zo mogelijk de gebeden uit je gebedenboek. De namen staan alleen op dit toestel; wis je de browsergegevens, dan zijn ze weg.
         </p>
-        <p className="gd-opslag">De namen staan alleen op dit toestel. Wis je de browsergegevens of gebruik je een ander toestel, dan is de lijst er niet.</p>
       </div>
       {toevoegen && <ToevoegVenster lijst={lijst} onKlaar={() => setToevoegen(false)} onToegevoegd={setNieuw} />}
       {bid && <Bidscherm {...bid} namen={namen} kaars={kaars} steekAan={() => setKaars(true)} />}
