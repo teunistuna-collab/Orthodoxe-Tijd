@@ -1,7 +1,7 @@
 import { Bladwijzer, Slotkader } from './Knoppen';
 import { hashNu } from '../lib/adres';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Bookmark, ChevronRight, Search, X } from 'lucide-react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { BookOpen, Bookmark, ChevronDown, ChevronRight, Search, X } from 'lucide-react';
 import { useFavorieten, wisselFavoriet } from '../lib/favorieten';
 import { KATHISMATA, PSALMEN, beginMetHoofdletter, kathismaStappen, psalmBereik, verzenVanStuk, zoekPsalmen, type Kathisma, type KathismaStap, type Psalm, type PsalmBlok, type PsalmTekst, type PsalmTeksten } from '../lib/psalmen';
 import DeelKnop from './DeelKnop';
@@ -14,7 +14,8 @@ import { rustig } from '../lib/sluiten';
 import { bladerKlik, useBladerIn, useVeegBlader } from '../lib/bladeren';
 import { KATHISMA_UITLEG, LEESPLEK, NIET_BESCHIKBAAR, UIT_EIGEN_PSALTER, kathismaPad, naStasePad, leesPlek, stukNaam } from './psalmenAdres';
 import { useApp } from '../lib/context';
-import Psalterlezing from './Psalterlezing';
+import { STATUS_TEKST, lezingTekst, psalterlezing, type Lezing, type Psalterlezing as Lezinguitkomst } from '../lib/psalterlezing';
+import { WEEKDAGEN, formatDag, parseYmd } from '../lib/kalender';
 import { SIERKRUIS } from './symbolen';
 import HexaStrofen from './HexaStrofen';
 import { NA_STASE, SLOT_PSALMEN } from '../lib/psalmSlot';
@@ -68,13 +69,42 @@ export function VerderLezen({ laatst }: { laatst: number | null }) {
   );
 }
 
-/** Wat je vandaag bidt: de psalterlezing van vandaag (Metten en Vespers), dezelfde gegevens als op de webversie. */
+/** De kathisma's van een dienst als nummers; de Polyeleos en "of" als gewone tekst. */
+function KathismaNummers({ r }: { r: Lezinguitkomst }) {
+  const item = (l: Lezing, i: number): ReactNode =>
+    l.soort === 'keuze' ? (
+      l.opties.map((o, j) => <Fragment key={`${i}-${j}`}>{j > 0 && <i>of</i>}{item(o, j)}</Fragment>)
+    ) : l.soort === 'polyeleos' ? (
+      <span key={i}>Polyeleos</span>
+    ) : (
+      <a key={i} href={`#psalmen/kathisma/${l.nr}?datum=${r.datum}`} aria-label={`Kathisma ${l.nr}${l.soort === 'deel' ? `, deel ${l.deel}` : ''}`}>
+        {l.nr}
+        {l.soort === 'deel' && <small>deel {l.deel}</small>}
+      </a>
+    );
+  if (!r.lezingen.length) return <span>{r.status === 'geen' ? 'Geen kathisma' : 'Zie het rooster'}</span>;
+  return <><span>Kathisma</span>{r.lezingen.map(item)}</>;
+}
+
+/** Wat je vandaag bidt (rustiger sinds 26-12-2026): per dienst één regel met de nummers, dan de weg naar alle kathisma's;
+ *  de toelichting staat achter een tik. Dezelfde gegevens als op de webversie (lib/psalterlezing.ts). */
 export function PsalterVandaag() {
   const { mode, vandaagYmd } = useApp();
+  const metten = psalterlezing(vandaagYmd, 'metten', mode);
+  const vespers = psalterlezing(vandaagYmd, 'vespers', mode);
+  const dag = parseYmd(vespers.liturgischeDag);
+  // Wat voor beide diensten geldt, staat er één keer
+  const noten = [...new Set([`De Vespers van vanavond horen bij ${WEEKDAGEN[dag.getUTCDay()]} ${formatDag(dag)}.`, ...[metten, vespers].flatMap((r) => [...r.toelichting, r.zonderFeest && `Gewone indeling zonder feest: ${lezingTekst(r.zonderFeest)}.`, STATUS_TEKST[r.status]])])].filter((t): t is string => !!t);
   return (
     <section className="pm-vandaag" aria-labelledby="pm-vandaag-kop">
       <h2 id="pm-vandaag-kop" className="am-label pm-kop">Vandaag in het Psalter</h2>
-      <Psalterlezing datum={vandaagYmd} mode={mode} />
+      <div className="pm-dienst"><b>Metten</b><div><KathismaNummers r={metten} /></div></div>
+      <div className="pm-dienst"><b>Vespers <small>vanavond</small></b><div><KathismaNummers r={vespers} /></div></div>
+      <a className="pm-dienst" href="#psalmen/kathisma"><b>De twintig kathisma’s</b><ChevronRight aria-hidden="true" /></a>
+      <details className="pm-toelichting">
+        <summary className="pm-dienst"><b>Toelichting</b><ChevronDown aria-hidden="true" /></summary>
+        {noten.map((t) => <p key={t}>{t}</p>)}
+      </details>
     </section>
   );
 }

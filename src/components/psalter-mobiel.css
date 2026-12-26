@@ -19,7 +19,6 @@
 /* Beginpagina (lijst): verder lezen en de knop naar de kathisma's onder het zoekveld */
 .ot-psalmen.pm .pm-verder { margin: 0; }
 /* Kathisma's: een kleine tekstlink links, direct onder Verder lezen (box-sizing/padding herstellen tegen de regel voor icoonlinks) */
-#top#top#top#top#top#top#top#top#top .pm-alle.pm-naar-kathismas { justify-content: flex-start; box-sizing: border-box; min-height: 36px; margin: 4px 0 8px; padding: 0 4px; }
 /* Luisteren in de lezer: een sobere regel met lijn, ook in de avondweergave leesbaar (currentColor) */
 .pm-verder-boek svg { width: 30px; height: 30px; }
 .pm-rij-tekst { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
@@ -117,11 +116,9 @@ html.lees-nacht .pm-lees .am-sierlijn { color: rgba(201, 162, 98, .55); }
 /* Vandaag in het Psalter: de psalterlezing als rustige kaart onder Verder lezen */
 .pm-vandaag { margin: 0 0 4px; padding: 4px 16px 4px; border: 1px solid rgba(185, 148, 85, .45); border-radius: 5px; background: rgba(255, 250, 238, .55); }
 #top#top#top#top#top#top#top#top#top#top .pm-vandaag .pm-kop { margin: 12px 0 4px !important; }
-.pm-vandaag .psl-dienst:last-child { border-bottom: 0; }
 .ot-psalmen.pm .pm-vandaag { margin-top: 8px; }
 
 /* De kathisma-link blijft een tekstlink, maar met een tikvlak van 44 px */
-#top#top#top#top#top#top#top#top#top .pm-alle.pm-naar-kathismas { min-height: 48px; }
 
 /* Uitleg bij de kathisma's en het bereik op de tegels */
 .pm-uitleg { margin: 0 4px 12px; font-family: var(--font-lees); font-size: 16px; line-height: 1.45; color: var(--gedempt, #5d5040); }
@@ -165,7 +162,6 @@ html.donker :is(.pm-raster a, .pm-verder, .pm-stasis, a.pm-psalm, .pm-geheel, .p
 .pm-alle { transition: opacity .2s; }
 .pm-alle:active { opacity: .55; transition: none; }
 /* Wat voor Metten en Vespers samen geldt: één keer onder de kaart */
-.pm-vandaag .psl-gedeeld { padding: 0 0 12px; }
 
 /* ---------- Beweging 10-12-2026 ---------- */
 /* Bladeren: de laag blijft staan (geen venster-in van onderen); alleen de tekst schuift van opzij in (PsalterLezer) */
@@ -221,15 +217,33 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top #psalmen .psr-pijl { co
 #top#top#top#top#top#top#top#top#top#top .pm-vandaag { padding: 0; }
 #top#top#top#top#top#top#top#top#top#top#top .pm-vandaag .pm-kop { margin-left: 0 !important; margin-right: 0 !important; }
 #top#top#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .pm-intro { padding: 0; }
-#top#top#top#top#top#top#top#top#top#top .pm-alle.pm-naar-kathismas { padding: 0; }
 #top#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .psr-rij { padding-left: 0 !important; }
-#top#top#top#top#top#top#top#top#top#top .pm-vandaag .psl-lezingen { display: block; }
-#top#top#top#top#top#top#top#top#top#top .pm-vandaag .psl a.psl-kathisma { display: flex; gap: 4px; width: 100%; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--pm-lijn); border-radius: 0; background: none; }
-.pm-vandaag .psl a.psl-kathisma::after { content: "›"; margin-left: auto; font-size: 26px; line-height: 1; color: var(--goud-pijl, #6b4512); }
 
-/* Vandaag in het Psalter compacter (24-12-2026): de kathisma's naast elkaar in drie kolommen in plaats van onder elkaar */
-#top#top#top#top#top#top#top#top#top#top#top .pm-vandaag .psl-lezingen:has(> a) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--pm-lijn); }
-#top#top#top#top#top#top#top#top#top#top#top .pm-vandaag .psl .psl-lezingen > a.psl-kathisma { justify-content: center; border: 0; }
-#top#top#top#top#top#top#top#top#top#top#top .pm-vandaag .psl .psl-lezingen > a.psl-kathisma + a.psl-kathisma { border-left: 1px solid var(--pm-lijn); }
-.pm-vandaag .psl .psl-lezingen > a.psl-kathisma::after { content: none; }
 #top#top#top#top#top#top#top#top#top#top#top#top main .pm-alle-pagina .pm-intro { margin: 24px 0 16px; }
+
+/* Vandaag in het Psalter rustig (26-12-2026): vier gelijke regels, de kathisma's als nummers in een fijn kader */
+#top#top#top#top#top#top#top#top#top#top .pm-dienst { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; border-bottom: 1px solid var(--pm-lijn); font-family: var(--font-lees); font-size: 18px; color: var(--inkt) !important; text-decoration: none; list-style: none; cursor: inherit; }
+.pm-vandaag > .pm-dienst:first-of-type { border-top: 1px solid var(--pm-lijn); }
+.pm-dienst > b { font-weight: 500; }
+.pm-dienst > b small { margin-left: 4px; font-size: 16px; font-weight: 400; color: var(--gedempt); }
+.pm-dienst > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 0; }
+.pm-dienst > div :is(span, i) { font-size: 16px; color: var(--gedempt); }
+#top#top#top#top#top#top#top#top#top#top .pm-dienst > div a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 48px; padding: 0 8px; border: 1px solid rgba(172, 121, 47, .55); border-radius: 4px; background: rgba(255, 250, 238, .5); font-size: 21px; font-variant-numeric: lining-nums; color: var(--inkt) !important; text-decoration: none; }
+.pm-dienst > div a small { font-size: 14px; }
+.pm-dienst > svg { flex: none; width: 20px; height: 20px; color: var(--goud-pijl); transition: transform .25s var(--ease); }
+.pm-dienst::-webkit-details-marker { display: none; }
+.pm-toelichting > summary { cursor: pointer; }
+.pm-toelichting[open] > summary { border-bottom-color: transparent; }
+.pm-toelichting[open] > summary svg { transform: rotate(180deg); }
+.pm-toelichting[open] { padding-bottom: 12px; border-bottom: 1px solid var(--pm-lijn); }
+.pm-toelichting > p { margin: 0 0 8px; font-family: var(--font-lees); font-size: 16px; line-height: 1.4; color: var(--gedempt); }
+:is(.pm-dienst > div a, a.pm-dienst, .pm-toelichting > summary):active { opacity: .55; }
+#top#top#top#top#top#top#top#top#top :is(.pm-dienst > div a, a.pm-dienst, .pm-toelichting > summary):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .pm-dienst > div a { border-color: rgba(214, 163, 64, .55); background: rgba(62, 32, 12, .42); color: #efe4cc !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.pm-dienst > div :is(span, i), .pm-dienst > b small, .pm-toelichting > p) { color: #cdbd9c !important; }
+html.donker .pm-dienst > svg { color: #e8b54f; }
+@media (prefers-reduced-motion: reduce) { .pm-dienst > svg { transition: none; } }
+.pm-vandaag { margin-bottom: 24px !important; }
+#top#top#top#top#top#top#top#top#top#top .pm-verder { padding-right: 0; }
+.pm-alle-pagina .pc-alleen:not(#k#k#k#k#k#k#k#k#k#k#k#k) { justify-content: flex-start; text-align: left; }
+@media (max-width: 340px) { .pm-dienst > div > span:has(+ a) { display: none; } } /* drie kathisma's blijven op één regel */

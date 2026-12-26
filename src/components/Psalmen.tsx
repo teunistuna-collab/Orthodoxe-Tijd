@@ -304,9 +304,6 @@ export default function Psalmen({ actief }: { actief: boolean }) {
             <>
               <VerderLezen laatst={laatst} />
               <PsalterVandaag />
-              <a className="pm-alle pm-naar-kathismas" href="#psalmen/kathisma">
-                De twintig kathisma’s <ChevronRight aria-hidden="true" />
-              </a>
             </>
           )}
 
