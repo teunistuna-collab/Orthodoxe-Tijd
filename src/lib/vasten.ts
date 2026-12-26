@@ -263,3 +263,13 @@ export function vastenGroep(niveau: VastenNiveau): VastenGroep | null {
   if (niveau === 'vrij' || niveau === 'geen') return null;
   return 'strikt'; // zonder-olie, vastendag, streng, onthouding
 }
+
+/** Splitst een label ("Geboortevasten — vis toegestaan (weekend)") in de aanleiding en het korte antwoord ("Vis toegestaan"). */
+export function splitsLabel(label: string): { aanleiding?: string; antwoord: string } {
+  const [voor, na] = label.split(' — ');
+  if (!na) return { antwoord: voor };
+  // Bij de vastenvrije week van de Tollenaar en Farizeeër staat het antwoord voorop
+  if (voor === 'Vastenvrije week') return { aanleiding: na, antwoord: voor };
+  const kort = na.replace(/ \([^)]*\)$/, '');
+  return { aanleiding: voor, antwoord: kort[0].toUpperCase() + kort.slice(1) };
+}

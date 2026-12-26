@@ -25,7 +25,7 @@
 .vsm-tekst { display: block; margin: 8px 0 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.4; color: #5d4a38; }
 /* Losse beschrijving onder een kop: dezelfde maat en kleur als de inleidingen elders (10-12-2026) */
 p.vsm-tekst { font-size: 18px; line-height: 1.45; color: var(--gedempt); }
-.vsm-periode { margin: 8px 0 0; font-family: var(--font-lees); font-size: 16px; font-weight: 600; color: #8a5f2c; }
+.vsm-periode { margin: 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.3; color: #6a4a24; }
 
 /* Uitklapper "Wat mag ik vandaag eten?" */
 #top#top#top#top#top#top#top#top .vsm-uitklap { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; margin-top: 12px; padding: 0; border: 0; border-top: 1px solid rgba(172, 121, 47, .45); background: none; font-family: var(--font-lees); font-size: 18px; color: #2b1a0e; text-align: left; }
@@ -36,9 +36,6 @@ p.vsm-tekst { font-size: 18px; line-height: 1.45; color: var(--gedempt); }
 .vsm-eten .vt-tegels { margin-top: 4px; gap: 8px; }
 .vsm-eten .vt-teken { width: 26px; height: 26px; box-shadow: 0 0 0 1.5px rgba(247, 236, 212, .9); }
 .vsm-eten .vt-teken svg { width: 17px; height: 17px; }
-.vsm-dagnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; border-top: 1px solid rgba(172, 121, 47, .35); }
-#top#top#top#top#top#top#top#top .vsm-dagnav button { min-height: 48px; padding: 0 4px; border: 0; background: none; font-family: var(--font-lees); font-size: 18px; color: #3b2a1a; }
-#top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag { font-size: 16px; color: #8a5f2c; }
 
 /* Rijen met pijl: periodekaart en verdieping */
 #top#top#top#top#top#top#top#top .vsm-rij { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 12px 16px 12px 16px; border: 0; background: none; font: inherit; color: #2b1a0e; text-align: left; }
@@ -49,7 +46,7 @@ p.vsm-tekst { font-size: 18px; line-height: 1.45; color: var(--gedempt); }
 .vsm-lijst b { font-size: 21px; font-weight: 500; line-height: 1.2; }
 .vsm-lijst .vsm-rij-tekst span { font-size: 16px; line-height: 1.3; color: #5d4a38; }
 .vsm-pijl { flex: none; width: 22px; height: 22px; color: #4a3220; }
-#top#top#top#top#top#top#top#top :is(.vsm-rij, .vsm-uitklap, .vsm-dagnav button):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
+#top#top#top#top#top#top#top#top :is(.vsm-rij, .vsm-uitklap):focus-visible { outline: 3px solid #6b4512; outline-offset: 2px; }
 #top#top#top#top#top#top#top#top#top .vsm-banner .am-kop :is(a, button):focus-visible { outline: 3px solid #e0b95a; outline-offset: 2px; }
 /* Bannerhoogte gelijk aan de andere nieuwe mobiele pagina's */
 #top #vasten.vsm .vg-kop { height: min(82vw, 350px); }
@@ -57,16 +54,10 @@ p.vsm-tekst { font-size: 18px; line-height: 1.45; color: var(--gedempt); }
 #top #vasten.vsm .vg-sierboog { display: none; }
 #top #vasten.vsm .vg-kop-achter { -webkit-mask: none; mask: none; }
 
-/* Een dag: eerst de dag, dan het antwoord groot */
-.vsm-dag { margin: 0; font-family: var(--font-lees); font-size: 18px; line-height: 1.3; color: #6a4a24; }
+/* Een dag: de dagkiezer, dan de aanleiding klein en het antwoord groot, links zoals de rest (26-12-2026) */
 #top#top#top#top#top#top#top#top#top#top .vsm-antwoord { margin: 4px 0 0; font-family: var(--font-lees) !important; font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: 0; text-transform: none; color: #2b1a0e !important; }
 .vsm-juliaans { margin: 8px 0 0; font-family: var(--font-lees); font-size: 16px; font-style: italic; color: #5d4a38; }
 .vsm-melding { margin: 0 4px 8px; font-family: var(--font-lees); font-size: 16px; color: #6e2a1e; }
-/* Bladeren: direct onder de regel, boven het eten */
-.vsm-dagnav { margin-top: 12px; }
-#top#top#top#top#top#top#top#top .vsm-dagnav button { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; }
-.vsm-dagnav svg { width: 18px; height: 18px; color: #6a4a24; }
-#top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag[aria-disabled="true"] { color: #8a7a64; cursor: default; }
 #top#top#top#top#top#top#top#top#top .vsm-uitklap { min-height: 56px; }
 /* Tegels: namen leesbaar; niet-toegestaan gedimd (zoals op desktop) */
 #top#top#top#top#top#top#top#top .vsm-eten .vt-naam { font-size: min(15px, 4.2vw); }
@@ -78,8 +69,6 @@ p.vsm-tekst { font-size: 18px; line-height: 1.45; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top a.vsm-rij { color: #2b1a0e !important; text-decoration: none; }
 .vsm-verder { margin-top: 16px; }
 
-/* Vasten vandaag: datum, antwoord en uitleg gecentreerd */
-#top#top#top#top#top#top#top#top#top#top .vsm-dagwissel > :is(.vsm-dag, .vsm-antwoord, .vsm-tekst) { text-align: center; }
 
 /* De week vooruit: zeven rijen (dag, vastensymbool, regel); vrije dagen rustig grijs; de getoonde dag gemarkeerd */
 .vsm-week { padding: 0; list-style: none; overflow: hidden; }
@@ -104,8 +93,6 @@ p.vsm-tekst { font-size: 18px; line-height: 1.45; color: var(--gedempt); }
 #top#top#top#top#top#top#top#top#top .vsm-verdieping .vsm-rij { min-height: 56px; }
 .vsm-lijst.vsm-verdieping b { font-size: 18px; }
 
-/* De periode onder de regel van de dag gecentreerd, zoals de dag, de regel en de uitleg erboven */
-#top#top#top#top#top#top#top#top#top .vsm-regel .vsm-periode { text-align: center; }
 
 /* Beweging (10-12-2026). Bladeren, met de knoppen of door te vegen (lib/bladeren.ts): de nieuwe dag schuift 24px in vanuit
    de richting, zoals Week en Pascha; bij minder beweging alleen vervagen */
@@ -127,7 +114,7 @@ p.vsm-tekst { font-size: 18px; line-height: 1.45; color: var(--gedempt); }
 /* Reactie bij het indrukken: rijen een lichte tint (zoals de week), tekstknoppen dimmen even */
 .vsm-lijst { overflow: hidden; }
 #top#top#top#top#top#top#top#top#top#top .vsm-lijst .vsm-rij:active { background: rgba(90, 60, 25, .07); }
-#top#top#top#top#top#top#top#top#top#top :is(.vsm-uitklap, .vsm-dagnav button):active { opacity: .55; }
+#top#top#top#top#top#top#top#top#top#top .vsm-uitklap:active { opacity: .55; }
 #top#top#top#top#top#top#top#top#top#top .vsm-lijst .vsm-rij:focus-visible { outline-offset: -3px; }
 
 /* "Wat mag ik vandaag eten?" als vaste kop boven de tegels (11-12-2026), in de stijl van de uitklapregels eronder */
@@ -140,3 +127,11 @@ html.donker #top#top#top#top#top#top#top#top#top .vsm-eten-kop { color: #efe4cc;
 #top#top#top#top#top#top#top#top#top#top .vsm-label:not(:first-child) { margin-top: 32px; }
 #top#top#top#top#top#top#top#top .vsm-lijst .vsm-rij { padding-inline: 8px; }
 html.donker .vsm-kaart:is(.vsm-week, .vsm-lijst), html.donker .vsm-kaart > li + li { border-color: rgba(232, 181, 79, .3); }
+
+/* Bovenaan (26-12-2026): het kopje met rechts "Vandaag" bij een andere dag, en ruimte tussen dag, antwoord en eten */
+.vsm-kop { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+#top#top#top#top#top#top#top#top#top#top#top .vsm-kop > .vsm-label { flex: 1; min-width: 0; margin-top: 0; margin-bottom: 8px; }
+.vsm-kop > .hm-vandaag { padding-right: 8px !important; }
+.vsm-regel > .hm-dagnav { margin-inline: -8px; }
+.vsm-dagwissel { padding: 24px 0 8px; }
+#top#top#top#top#top#top#top#top#top#top#top .vsm-dagwissel > .vsm-tekst { margin-top: 8px; }

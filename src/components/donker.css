@@ -133,8 +133,8 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-beeld, .bkm
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek) input { color: #efe4cc !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.vg-hl-zoek, .fm-zoek) input::placeholder { color: rgba(205, 189, 156, .75) !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart b, .hm-rij b, .bkm-rij b, .vsm-kaart b, .vsm-kaart h2, .vsm-kaart h3) { color: #efe4cc !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart span, .hm-rij span, .vsm-tekst, .vsm-vandaag, .vsm-weekdatum, .vg-hl-leeg, .bkm-auteur) { color: #cdbd9c !important; }
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-label, .oh-bewerk, .oh-zelf, .vsm-dag, .vsm-periode, .vsm-datum, .bkm-label) { color: #e8b54f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-kaart span, .hm-rij span, .vsm-tekst, .vsm-weekdatum, .vg-hl-leeg, .bkm-auteur) { color: #cdbd9c !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.hm-label, .vsm-label, .oh-bewerk, .oh-zelf, .vsm-periode, .vsm-datum, .bkm-label) { color: #e8b54f !important; }
 
 /* ---------- Instellingen (.ism) ---------- */
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.ism-papier, .ism-laag-papier) { background-color: #17110d !important; background-blend-mode: normal !important; background-image: var(--perkament-beeld) !important; background-size: 100% auto !important; background-repeat: repeat-y !important; background-position: center top !important; }
@@ -238,5 +238,5 @@ html.donker .vt-tegel.is-niet .vt-naam { border-radius: 2px; background: rgba(23
 
 /* Lijniconen en pijlen met een vaste donkere inkt (het vangnet hierboven pakt alleen tekst, geen svg) en het tropaar bij
    een feest: goud en ivoor, zodat ze op het donkere papier zichtbaar zijn (23-12-2026) */
-html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.fm-datum svg, .fm-lezing svg, .fm-rij-pijl, .gw-keuze-pijl, .gr-pijl, .hm-datum svg, .hm-pijl, .vg-hl-rij > svg, .ism-pijl, .mm-pijl, .psr-pijl, .vsm-uitklap svg, .vsm-pijl, .vsm-dagnav svg) { color: #e8b54f !important; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top :is(.fm-datum svg, .fm-lezing svg, .fm-rij-pijl, .gw-keuze-pijl, .gr-pijl, .hm-datum svg, .hm-pijl, .vg-hl-rij > svg, .ism-pijl, .mm-pijl, .psr-pijl, .vsm-uitklap svg, .vsm-pijl) { color: #e8b54f !important; }
 html.donker #top#top#top#top#top#top#top#top#top#top#top#top .fm-troparion { color: #efe4cc !important; }

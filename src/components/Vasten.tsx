@@ -2,11 +2,11 @@ import { hashNu, naarAdres, zetStil } from '../lib/adres';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useVeegBlader } from '../lib/bladeren';
 import { OPEN_POPUP_EVENT, type OpenPopupDetail } from '../lib/events';
-import { ChevronDown, ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { addDays, dagInfo, daysBetween, formatDag, formatDatum, formatKort, formatLang, hoofdletter, kerkRegel, parseYmd, WEEKDAGEN_KORT, ymd } from '../lib/kalender';
+import { addDays, dagInfo, daysBetween, formatDag, formatDatum, formatKort, formatLang, formatLangDitJaar, hoofdletter, kerkRegel, parseYmd, WEEKDAGEN_KORT, ymd } from '../lib/kalender';
 import { periodeVoortgang, vastenPeriodes, type Periode } from '../lib/overzicht';
-import { LADDER, NIVEAUS, vastenGroep } from '../lib/vasten';
+import { LADDER, NIVEAUS, splitsLabel, vastenGroep } from '../lib/vasten';
 import { VASTEN_POPUPS } from '../lib/cyclusTeksten';
 import { VastenBadge, VastenSymbool } from './ui';
 import Modal from './Modal';
@@ -28,6 +28,7 @@ import './adem-mobiel.css';
 import './etmaal-mobiel.css';
 import './Vandaag.css';
 import './ontwerp.css';
+import './heiligen-mobiel.css';
 import './vasten-mobiel.css';
 
 const CONTENT = 'mx-auto w-full max-w-[1500px] px-4 sm:px-8 lg:px-12';
@@ -303,6 +304,9 @@ export default function Vasten() {
     const betekenisM = vastenBetekenis(dagM);
     // De gewone datum als hoofddatum; de kalender en de kerkelijke datum klein eronder (lib/kalender.ts kerkRegel)
     const dagTitel = hoofdletter(formatLang(dagM.civil));
+    const { aanleiding, antwoord } = splitsLabel(dagM.vasten.label);
+    const periodeErbij = dagM.vasten.periode && !dagM.vasten.label.includes(dagM.vasten.periode) ? dagM.vasten.periode : undefined;
+    const boven = [aanleiding, periodeErbij].filter(Boolean).join(' · ');
     return (
       <>
         <section id="vasten" className="vg ot-redesign ot-vasten vsm">
@@ -316,27 +320,34 @@ export default function Vasten() {
             </div>
           </div>
           <div className="vg-papier vsm-papier">
-            <h2 className="vsm-label"><span>{isVandaag ? 'Vasten vandaag' : 'Vasten op deze dag'}</span></h2>
+            <div className="vsm-kop">
+              <h2 className="vsm-label">{isVandaag ? 'Vasten vandaag' : 'Vasten op deze dag'}</h2>
+              {!isVandaag && <button type="button" className="hm-vandaag" onClick={() => stap(0)}>Vandaag <ChevronRight aria-hidden="true" /></button>}
+            </div>
             {hashOngeldig && <p className="vsm-melding" role="status">Deze datum bestaat niet; je ziet de vastenregel van vandaag.</p>}
             <div ref={regelRef} className="vsm-kaart vsm-regel">
-              {/* Eerst de dag, dan het antwoord (groot), dan de uitleg; bij bladeren schuift de nieuwe dag in vanuit de richting */}
-              <div key={verschuiving} ref={dagRef} className={`vsm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>
-              <p className="vsm-dag">{dagTitel}</p>
+              {/* De dagkiezer van Heiligen en Feesten */}
+              <div className="hm-dagnav">
+                <button type="button" className="hm-stap" aria-label="Vorige dag" onClick={() => stap(verschuiving - 1)}><ChevronLeft aria-hidden="true" /></button>
+                <label className="hm-datum">
+                  <span>{hoofdletter(formatLangDitJaar(dagM.civil, vandaag))}</span>
+                  <CalendarDays aria-hidden="true" />
+                  <input type="date" aria-label="Kies een datum" value={ymd(dagM.civil)} onChange={(e) => e.target.value && stap(daysBetween(vandaag, parseYmd(e.target.value)))} />
+                </label>
+                <button type="button" className="hm-stap" aria-label="Volgende dag" onClick={() => stap(verschuiving + 1)}><ChevronRight aria-hidden="true" /></button>
+              </div>
               <p className="kerk-regel">{kerkRegel(dagM.civil, mode)}</p>
-              <h3 className="vsm-antwoord">{dagM.vasten.label}</h3>
+              {/* De aanleiding klein, het antwoord groot, dan de uitleg; bij bladeren schuift de nieuwe dag in vanuit de richting */}
+              <div key={verschuiving} ref={dagRef} className={`vsm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>
+              {boven && <p className="vsm-periode">{boven}</p>}
+              <h3 className="vsm-antwoord">{antwoord}</h3>
               {dagM.vasten.detail !== `${dagM.vasten.label}.` && <p className="vsm-tekst">{dagM.vasten.detail}</p>}
-              {dagM.vasten.periode && !dagM.vasten.label.includes(dagM.vasten.periode) && <p className="vsm-periode">{dagM.vasten.periode}</p>}
               {mode === 'oud' && /\d+ (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)/.test(dagM.vasten.detail) && (
                 <p className="vsm-juliaans">De datums in deze tekst volgen de kerkelijke (juliaanse) kalender.</p>
               )}
               </div>
               {/* Een schermlezer hoort alleen de nieuwe dag en de regel */}
               <p className="sr-only" aria-live="polite">{verschuiving === 0 && !gestapt ? '' : `${dagTitel}: ${dagM.vasten.label}`}</p>
-              <div className="vsm-dagnav">
-                <button type="button" onClick={() => stap(verschuiving - 1)}><ChevronLeft aria-hidden="true" /> Vorige dag</button>
-                <button type="button" className="vsm-vandaag" aria-disabled={isVandaag} onClick={() => !isVandaag && stap(0)}>Vandaag</button>
-                <button type="button" onClick={() => stap(verschuiving + 1)}>Volgende dag <ChevronRight aria-hidden="true" /></button>
-              </div>
               {/* Op een dag zonder voedsel geen raster van gerechten: de regel hierboven zegt genoeg */}
               {!nietsToegestaan && (
                 <>
@@ -363,7 +374,7 @@ export default function Vasten() {
             </div>
 
             {/* De week vooruit: een tik toont die dag in de kaart hierboven */}
-            <h2 className="vsm-label"><span>De week vooruit</span></h2>
+            <h2 className="vsm-label">De week vooruit</h2>
             <ul className="vsm-kaart vsm-week">
               {week.map(({ v, d }) => {
                 const groep = vastenGroep(d.vasten.niveau);
@@ -376,7 +387,7 @@ export default function Vasten() {
                       }}>
                       <span className="vsm-weekdatum">{WEEKDAGEN_KORT[d.civil.getUTCDay()]} {formatKort(d.civil)}</span>
                       <span className="vsm-weeksymbool" aria-hidden="true">{groep && <VastenSymbool groep={groep} className="vsm-symbool" />}</span>
-                      <span className="vsm-weeklabel">{d.vasten.label.includes(' — ') ? hoofdletter(d.vasten.label.split(' — ')[1]) : d.vasten.label}</span>
+                      <span className="vsm-weeklabel">{splitsLabel(d.vasten.label).antwoord}</span>
                     </button>
                   </li>
                 );
@@ -384,7 +395,7 @@ export default function Vasten() {
             </ul>
 
             {/* De vier grote vasten: van elke de lopende of eerstvolgende keer; de periode van de getoonde dag met voortgang */}
-            <h2 className="vsm-label"><span>De vier grote vasten</span></h2>
+            <h2 className="vsm-label">De vier grote vasten</h2>
             <ul className="vsm-kaart vsm-lijst">
               {komendeVier.map((p) => (
                 <li key={p.id}>
@@ -408,7 +419,7 @@ export default function Vasten() {
               ))}
             </ul>
 
-            <h2 className="vsm-label"><span>Verdieping</span></h2>
+            <h2 className="vsm-label">Verdieping</h2>
             {/* Zelfde kaart als de vier grote vasten */}
             <ul className="vsm-kaart vsm-lijst vsm-verdieping">
               {VERDIEPING_M.map((v) => (

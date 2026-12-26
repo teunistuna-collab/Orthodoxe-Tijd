@@ -2445,7 +2445,6 @@ html.donker #top#top#top#top#top#top#top#top#top#top#top#top#top#top .bronnen-in
 html.donker #top#top#top#top#top .lz-nbv .ot-label { color: #d9a441 !important; }
 #top#top#top#top :is(.gm-banner, .em-banner) .am-kop :is(.am-merk, .am-terug) { text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 6px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .8); }
 #top#top#top#top :is(.gm-banner, .em-banner) .am-kop .am-merk { color: #f3dfae; } /* lichter goud: los van het goud in de icoon */
-#top#top#top#top#top#top#top#top#top .vsm-dagnav .vsm-vandaag[aria-disabled="true"] { color: #5d4a38; }
 
 /* Geen blauw meer in de interface (11-12-2026): balken, avondvlakken en focusranden in de warme bruintinten van de site.
    Deze regels gaan voor de blauwe waarden in components/ontwerp.css. Blauw blijft alleen waar het iets betekent: de
