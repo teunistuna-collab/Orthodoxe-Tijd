@@ -252,8 +252,6 @@ export default function Heiligen() {
 
             {mobiel && !query ? (
               <>
-                {/* Onze heiligen bovenaan, direct onder de zoekbalk: je eigen heiligen en "+ Heilige toevoegen" meteen in beeld (10-12-2026) */}
-                <OnzeHeiligenBlok onLees={leesOnze} alle={alle} />
                 <div className="hm-kop is-midden">
                   <h2 className="hm-label">Heiligen van de dag</h2>
                   {/* Rechts in het kopje: verschijnen schuift de lijst niet op */}
@@ -288,6 +286,9 @@ export default function Heiligen() {
                   </button>
                 )}
                 </div>
+
+                {/* Je eigen heiligen onder die van vandaag (26-12-2026) */}
+                <OnzeHeiligenBlok onLees={leesOnze} alle={alle} />
 
                 {/* Geen apart kopje meer: de rij zegt het al (9-12-2026) */}
                 <ul className="ov-lijst hm-ll-lijst">

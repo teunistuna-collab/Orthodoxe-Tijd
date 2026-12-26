@@ -112,7 +112,7 @@ function Kernvers({ kernvers }: { kernvers: ServiceMapping['kernvers'] }) {
 function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: Onderdeel[] | null; terug: string; slim: boolean; extra?: ReactNode }) {
   const { vandaag, vandaagYmd, mode, heiligen } = useApp();
   const burgerDag = useMemo(() => dagInfo(vandaag, mode, vandaagYmd), [vandaag, mode, vandaagYmd]);
-  // De Kerk vandaag volgt de liturgische dag (vanaf de vespers de volgende); het vasten blijft bij de gewone dag
+  // De Kerk vandaag volgt de liturgische dag (vanaf de vespers de volgende)
   const litDatum = useLiturgischeDatum();
   const dag = useMemo(() => dagInfo(litDatum, mode, vandaagYmd), [litDatum, mode, vandaagYmd]);
   const vanafVespers = dag.ymd !== burgerDag.ymd;
@@ -127,7 +127,7 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
     : heilige
       ? `${heiligeTitel(heilige.naam)}${meer > 0 ? ` en nog ${meer} ${meer === 1 ? 'heilige' : 'heiligen'}` : ''}`
       : null;
-  const ritme = [dag.toon ? `Toon ${dag.toon}` : null, dag.seizoen, burgerDag.vasten.label.toLowerCase()].filter(Boolean).join(' · ');
+  const dagRegel = [`${hoofdletter(dag.weekdagNaam)} ${formatDag(mode === 'oud' ? dag.kerk : dag.civil)}`, dag.toon ? `toon ${dag.toon}` : null, gedachtenis].filter(Boolean).join(' · ');
   const tebidden = delen?.filter((o) => o.beschikbaar) ?? [];
   const kort = delen ? kortVan(d, delen).filter((s) => s.soort === 'kernvers').length : 1; // aantal kernverzen in Kort
   // Derde en zesde uur samen: bij het Derde uur ook de psalmen van het Zesde uur beluisteren
@@ -150,37 +150,35 @@ function UurBegin({ d, delen, terug, slim, extra }: { d: ServiceMapping; delen: 
         </div>
       </div>
       <div className="gw-papier">
-        {/* Kaartvorm van het pijlgebed op Vandaag (.m-kader), maar compact en ingetogen: wie hier komt, komt om te bidden */}
+        {/* In de gouden lijst: de dag van de Kerk in één regel en daaronder de hoofdkeuze, het uur bidden (rustiger sinds
+            26-12-2026). Kort en Beluister als gewone rijen eronder; wat het uur bevat, staat onder Inhoud van dit uur. */}
         <section className="gw-kerk m-kader nis" aria-label={vanafVespers ? 'De Kerk vanaf de vespers' : 'De Kerk vandaag'}>
           <NisLijst />
           <p className="gw-label">{vanafVespers ? 'De Kerk vanaf de vespers' : 'De Kerk vandaag'}</p>
-          <b className="m-kader-titel">{hoofdletter(dag.weekdagNaam)} {formatDag(mode === 'oud' ? dag.kerk : dag.civil)}</b>
-          {gedachtenis && <span className="m-kader-onder">{gedachtenis}</span>}
-          <span className="m-kader-onder">{ritme}</span>
-        </section>
-        {/* Het hele uur is de hoofdkeuze (21-12-2026); Kort en Beluister rustiger eronder. Een pijltje rechts nodigt uit om te tikken. */}
-        <div className="gw-keuzes">
+          <p className="gw-dag">{dagRegel}</p>
           {tebidden.length ? (
-            <a className="gw-keuze is-hoofd" href={bidPad(slug, 'heel', 1)}>
+            <a className="gw-hoofd" href={bidPad(slug, 'heel', 1)}>
               {/* Zegt wat de knop werkelijk opent: het hele uur, of alleen de onderdelen die er al zijn */}
               <b>{heelUurLabel(delen ?? [])}</b>
-              <span className="gw-keuze-onder">{tebidden.map((o) => o.titel).join(' · ')}</span>
+              <span className="gw-keuze-onder">{tebidden.length === delen?.length ? `${tebidden.length} onderdelen, van begin tot slot` : `${tebidden.length} van ${delen?.length} onderdelen`}</span>
               <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
             </a>
           ) : (
-            <p className="gw-keuze is-sober is-uit" aria-disabled="true">
+            <p className="gw-hoofd is-uit" aria-disabled="true">
               <b>Bid het hele uur</b>
               <span className="gw-keuze-onder">{delen ? 'De teksten van dit uur volgen nog' : 'Wordt geladen…'}</span>
             </p>
           )}
-          <a className="gw-keuze is-sober" href={bidPad(slug, 'kort', 1)}>
+        </section>
+        <div className="gw-rijen">
+          <a className="gw-rij" href={bidPad(slug, 'kort', 1)}>
             <b>Bid kort · 2 min</b>
             <span className="gw-keuze-onder">{kort > 1 ? `${kort} kernverzen en het slotgebed` : 'Het kernvers en het slotgebed'}</span>
             <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
           </a>
           {/* Beluister dit uur: de psalmen van dit uur met een opname achter elkaar (spelerbalk onderaan) */}
           {luister.length > 0 && (
-            <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, samen ? 'Derde en zesde uur' : naamVan(d))}>
+            <button type="button" className="gw-rij gw-luister" onClick={() => speel(luister, samen ? 'Derde en zesde uur' : naamVan(d))}>
               <b>Beluister dit uur</b>
               <span className="gw-keuze-onder">{opnameTekst(opnames, aantalPsalmen)}</span>
               <Headphones className="gw-keuze-pijl" aria-hidden="true" />
@@ -444,21 +442,21 @@ function DienstBegin({ sleutel, bestand, terug, slim }: { sleutel: DienstSleutel
         </div>
       </div>
       <div className="gw-papier">
-        <div className="gw-keuzes">
+        <div className="gw-rijen">
           {tebidden.length ? (
-            <a className="gw-keuze is-sober" href={bidPad(sleutel, weg, 1)}>
+            <a className="gw-rij" href={bidPad(sleutel, weg, 1)}>
               <b>{naam}</b>
               <span className="gw-keuze-onder">{tebidden.length === delen?.length ? 'Het hele gebed' : `${tebidden.length} van ${delen?.length} delen zijn er al`}</span>
               <ChevronRight className="gw-keuze-pijl" aria-hidden="true" />
             </a>
           ) : (
-            <p className="gw-keuze is-sober is-uit" aria-disabled="true">
+            <p className="gw-rij is-uit" aria-disabled="true">
               <b>{naam}</b>
               <span className="gw-keuze-onder">{geladen ? 'De teksten volgen nog' : 'Wordt geladen…'}</span>
             </p>
           )}
           {luister.length > 0 && (
-            <button type="button" className="gw-keuze is-sober gw-luister" onClick={() => speel(luister, naam)}>
+            <button type="button" className="gw-rij gw-luister" onClick={() => speel(luister, naam)}>
               <b>Beluister de psalmen</b>
               <span className="gw-keuze-onder">{opnameTekst(opnames, totaal)}</span>
               <Headphones className="gw-keuze-pijl" aria-hidden="true" />

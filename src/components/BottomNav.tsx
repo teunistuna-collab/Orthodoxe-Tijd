@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
+import { hashNu } from '../lib/adres';
 import { groepVan } from '../lib/navigatie';
 import './bottom-nav.css';
 
@@ -72,9 +73,16 @@ const ITEMS: Array<{ id: string; label: string; icoon: ReactNode }> = [
 // Meer: Boeken, instellingen en informatie; Feesten, Heiligen en Vasten horen bij Ontdek (lib/navigatie.ts)
 const MEER = ['meer', 'boeken', 'woordenlijst', 'instellingen', 'bronnen'];
 
+const volgAdres = (f: () => void) => {
+  window.addEventListener('hashchange', f);
+  return () => window.removeEventListener('hashchange', f);
+};
+
 // Op mobiel staat er één pagina tegelijk in beeld; de actieve knop volgt die pagina.
 export default function BottomNav({ pagina: actief }: { pagina: string }) {
-  const groep = groepVan(actief);
+  // Een gebedsuur bidden (#etmaal/<uur>/bid) hoort altijd bij Bidden, ook vanaf Vandaag; de achtergrond bij Ontdek
+  const bidt = useSyncExternalStore(volgAdres, () => /^#etmaal\/[^/]+\/bid/.test(hashNu()));
+  const groep = actief === 'etmaal' && bidt ? 'bidden' : groepVan(actief);
   const isAan = (id: string) =>
     id === actief || (id === 'bidden' && groep === 'bidden') || (id === 'cycli' && groep === 'ontdek') || (id === 'meer' && MEER.includes(actief));
   return (

@@ -17,12 +17,9 @@
 /* De Kerk vandaag, in de gouden lijst van nis.css: compact, met kleine onderregels, zodat de keuze om te bidden het
    middelpunt blijft */
 #top#top#top#top#top#top#top#top#top#top#top .gw-kerk .gw-label { order: 0; margin: 0 0 4px; font-size: 14px; letter-spacing: .12em; color: #6b4512; }
-#top#top#top#top#top#top#top#top#top#top#top .gw-kerk .m-kader-titel { font-size: 21px; font-weight: 400; }
-#top#top#top#top#top#top#top#top#top#top#top .gw-kerk .m-kader-onder { margin-top: 1px; font-size: 16px; line-height: 1.3; }
 .gw-keuzes { display: grid; gap: 8px; margin-top: 4px; }
 #top#top#top#top#top#top#top#top#top .gw-keuze { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 80px; margin: 0; padding: 12px 16px; border: 1px solid var(--kaartrand, #b99455); border-radius: 6px; background: #f6ead0 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 2px rgba(255, 248, 232, .3), 0 1px 3px rgba(20, 10, 4, .2); color: var(--gw-tekst) !important; text-decoration: none; }
 #top#top#top#top#top#top#top#top#top .gw-keuze.is-hoofd { background: linear-gradient(rgba(214, 176, 108, .38), rgba(214, 176, 108, .38)), #ead3a6 var(--perkament-beeld) center / cover; box-shadow: inset 0 0 0 3px rgba(255, 250, 238, .6), 0 1px 3px rgba(20, 10, 4, .2); }
-.gw-keuze.is-uit { opacity: .55; }
 .gw-keuze b { font-family: var(--font-lees); font-weight: 500; font-size: 21px; color: #2b1d12; }
 .gw-keuze-onder { font-family: var(--font-lees); font-size: 16px; color: #5d4630; }
 /* Uitnodiging om te tikken (kritiek 06-11-2026): een klein pijltje rechts en een zachte reactie bij aanraken, zoals de
@@ -31,14 +28,22 @@
 .gw-keuze-pijl { position: absolute; top: 50%; right: 12px; width: 20px; height: 20px; transform: translateY(-50%); color: #6b4512; }
 #top#top#top#top#top#top#top#top#top :is(a, button).gw-keuze:active { border-color: rgba(125, 82, 24, .75); box-shadow: inset 0 0 0 999px rgba(90, 60, 25, .08), 0 1px 2px rgba(20, 10, 4, .2); }
 #top#top#top#top#top#top#top#top#top .gw-keuze.is-hoofd { min-height: 88px; }
-#top#top#top#top#top#top#top#top#top .gw-keuze.is-sober { min-height: 64px; border-color: rgba(185, 148, 85, .55); background: rgba(255, 250, 238, .35); box-shadow: none; }
-.gw-keuze.is-sober b { font-size: 18px; }
-.gw-keuze.is-sober .gw-keuze-onder { font-size: 16px; }
-.gw-inhoud-kop { margin: 24px 0 8px; }
+#top#top#top#top#top#top#top#top#top#top#top .gw-kerk { align-items: stretch; text-align: left; }
+.gw-dag { margin: 0; font-family: var(--font-lees); font-size: 16px; line-height: 1.35; color: var(--gw-zacht); }
+#top#top#top#top#top#top#top#top#top :is(.gw-hoofd, .gw-rij) { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; width: 100%; margin: 0; padding: 8px 32px 8px 0; border: 0; background: none; text-align: left; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+#top#top#top#top#top#top#top#top#top .gw-hoofd { min-height: 72px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--gw-lijn); }
+#top#top#top#top#top#top#top#top#top .gw-rij { min-height: 64px; border-bottom: 1px solid var(--gw-lijn); }
+:is(.gw-hoofd, .gw-rij).is-uit { opacity: .55; }
+:is(.gw-hoofd, .gw-rij) b { font-family: var(--font-lees); font-size: 18px; font-weight: 500; color: var(--gw-tekst); }
+.gw-hoofd b { font-size: 26px; line-height: 1.15; }
+:is(.gw-hoofd, .gw-rij) .gw-keuze-pijl { right: 0; }
+:is(a, button):is(.gw-hoofd, .gw-rij):active { opacity: .55; }
+#top#top#top#top#top#top#top#top#top :is(.gw-hoofd, .gw-rij):focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: 2px; }
+.gw-inhoud-kop { margin: 32px 0 8px; text-align: left; }
 .gw .em-kathisma { margin-top: 24px; }
 .gw-inhoud { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--gw-lijn); text-align: left; }
-.gw-inhoud li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 12px; border-bottom: 1px solid var(--gw-lijn); font-family: var(--font-lees); font-size: 18px; }
-#top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 -12px; padding: 0 8px 0 12px; font-size: 18px; font-style: normal; color: var(--gw-tekst) !important; text-decoration: none; }
+.gw-inhoud li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0; border-bottom: 1px solid var(--gw-lijn); font-family: var(--font-lees); font-size: 18px; }
+#top#top#top#top#top#top#top#top#top .gw-inhoud .gw-inhoud-link { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0; padding: 0; font-size: 18px; font-style: normal; color: var(--gw-tekst) !important; text-decoration: none; }
 .gw-inhoud-link .am-pijl { flex: none; width: 18px; height: 18px; color: var(--gw-accent); }
 #top#top#top#top#top#top#top#top#top .gw-inhoud-link:focus-visible { outline: 3px solid var(--focus, #6b4512); outline-offset: -3px; }
 #top#top#top#top#top#top#top#top#top .gw-inhoud :is(em, a:not(.gw-inhoud-link)) { font-size: 16px; font-style: italic; color: var(--gw-zacht) !important; }
