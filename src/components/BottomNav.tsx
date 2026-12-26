@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { groepVan } from '../lib/navigatie';
 import './bottom-nav.css';
 
@@ -72,31 +72,13 @@ const ITEMS: Array<{ id: string; label: string; icoon: ReactNode }> = [
 // Meer: Boeken, instellingen en informatie; Feesten, Heiligen en Vasten horen bij Ontdek (lib/navigatie.ts)
 const MEER = ['meer', 'boeken', 'woordenlijst', 'instellingen', 'bronnen'];
 
-/** De gouden lijst met de boog; x=500 is het midden van de actieve tab. Breed genoeg om overal de balk te vullen. */
-const LIJST = (
-  <svg className="bottom-nav-lijst" viewBox="0 0 1000 60" aria-hidden="true">
-    <defs>
-      <linearGradient id="bn-goud" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="21"><stop offset="0" stopColor="#f6dc94" /><stop offset=".55" stopColor="#d9ab52" /><stop offset="1" stopColor="#9a6a24" /></linearGradient>
-      <radialGradient id="bn-licht" gradientUnits="userSpaceOnUse" cx="500" cy="34" r="34"><stop offset="0" stopColor="#c17f30" /><stop offset=".55" stopColor="#7d4a1b" /><stop offset="1" stopColor="#4a2610" /></radialGradient>
-      <linearGradient id="bn-uit" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="58"><stop offset="0" stopColor="#fff" /><stop offset=".35" stopColor="#fff" stopOpacity=".7" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-      <mask id="bn-masker" maskUnits="userSpaceOnUse" x="460" y="0" width="80" height="60"><rect x="460" y="0" width="80" height="60" fill="url(#bn-uit)" /></mask>
-    </defs>
-    <path d="M466 18.5C480 18.5 479 2.5 500 2.5S520 18.5 534 18.5C530 40 520 58 500 58S470 40 466 18.5Z" fill="url(#bn-licht)" mask="url(#bn-masker)" />
-    <path d="M-300 20.5H465C483 20.5 481 4.5 500 4.5S517 20.5 535 20.5H1300" stroke="rgba(20,8,2,.6)" strokeWidth="3" />
-    <path d="M-300 18.5H465C481 18.5 479 2.5 500 2.5S519 18.5 535 18.5H1300" stroke="url(#bn-goud)" strokeWidth="3" />
-    <path d="M-300 22.5H466C484 22.5 482 6.5 500 6.5S516 22.5 534 22.5H1300" stroke="#a5382b" strokeWidth="1" />
-  </svg>
-);
-
 // Op mobiel staat er één pagina tegelijk in beeld; de actieve knop volgt die pagina.
 export default function BottomNav({ pagina: actief }: { pagina: string }) {
   const groep = groepVan(actief);
   const isAan = (id: string) =>
     id === actief || (id === 'bidden' && groep === 'bidden') || (id === 'cycli' && groep === 'ontdek') || (id === 'meer' && MEER.includes(actief));
-  const tab = ITEMS.findIndex(({ id }) => isAan(id));
   return (
     <nav className="bottom-nav" aria-label="Onderbalk">
-      {tab >= 0 && <i className="bottom-nav-nis" style={{ '--tab': tab } as CSSProperties} aria-hidden="true">{LIJST}</i>}
       <ul>
         {ITEMS.map(({ id, label, icoon }) => (
           <li key={id}>

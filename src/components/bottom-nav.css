@@ -1,6 +1,6 @@
 /* Onderbalk op mobiel (BottomNav.tsx, 25-12-2026): een houten plank over de volle breedte, vast aan de onderkant, met het hout
-   van de boekenkast. Bovenlangs loopt een gouden lijst met een rode binnenlijn, die boven de actieve tab omhoog buigt zoals de
-   boog van de gebedsnis (nis.css) en meeschuift naar de aangetikte tab. Licht en donker gelijk.
+   van de boekenkast. Bovenlangs loopt een rechte gouden lijst met een rode binnenlijn. Er beweegt niets: de actieve
+   tab is te zien aan het gevulde gouden icoon in zacht kaarslicht (26-12-2026). Licht en donker gelijk.
    --nav-ruimte is de ruimte die de balk onderaan inneemt (pagina's, lagen, spelerbalk). */
 @media (max-width: 767.98px) {
   :root { --nav-ruimte: calc(64px + env(safe-area-inset-bottom)); }
@@ -15,29 +15,29 @@
   }
   #top#top .bottom-nav:before { content: none; }
   .bottom-nav ul {
-    position: relative; /* zonder z-index: de nis ligt tussen de balk en de knoppen */
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     padding: 0 0 env(safe-area-inset-bottom);
     background: linear-gradient(180deg, rgba(24, 10, 3, .15), rgba(24, 10, 3, .3) 50%, rgba(10, 4, 1, .6)), url(/images/boeken/kast-plank.webp) 38% -52px / 1200px 150px #1d0f07;
-    box-shadow: 0 -10px 22px rgba(12, 5, 1, .5);
+    box-shadow: inset 0 1px #f6dc94, inset 0 2px #d9ab52, inset 0 3px #9a6a24, inset 0 5px rgba(20, 8, 2, .6), inset 0 6px #a5382b, 0 -10px 22px rgba(12, 5, 1, .5);
   }
-  /* De lijst met de boog: even breed als een tab, de lijst steekt aan beide kanten uit; --tab is het nummer van de actieve tab (0–4) */
-  .bottom-nav-nis { position: absolute; top: 0; left: 0; z-index: 1; width: 20%; transform: translateX(calc(var(--tab) * 100%)); transition: transform .38s var(--ease); pointer-events: none; }
-  .bottom-nav svg.bottom-nav-lijst { position: absolute; top: -17px; left: 50%; width: 1000px; max-width: none; height: 60px; margin-left: -500px; stroke: none; }
-  #top#top#top#top .bottom-nav a { z-index: 2; min-height: 64px !important; padding: 8px 0; gap: 4px; color: #dcc79c; text-shadow: 0 1px 2px rgba(10, 4, 1, .9); }
+  #top#top#top#top .bottom-nav a { min-height: 64px !important; padding: 12px 0 4px; gap: 4px; color: #dcc79c; text-shadow: 0 1px 2px rgba(10, 4, 1, .9); }
   .bottom-nav svg { width: 26px; height: 26px; overflow: visible; fill: none; stroke: #d9b36c; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .bottom-nav a svg { filter: drop-shadow(0 1px 1px rgba(10, 4, 1, .8)); }
   .bottom-nav span { overflow: visible; font-family: var(--font-lees); font-size: min(14px, 4.4vw); font-weight: 500; letter-spacing: .01em; }
-  .bottom-nav :is(a, svg, .nav-vlak, .nav-lijn) { transition: color .18s var(--ease) .1s, fill .18s var(--ease) .1s, stroke .18s var(--ease) .1s, transform .38s var(--ease); }
+  .bottom-nav :is(a, svg, .nav-vlak, .nav-lijn) { transition: color .18s var(--ease) .1s, fill .18s var(--ease) .1s, stroke .18s var(--ease) .1s; }
+  /* Kaarslicht op het hout achter de actieve tab: dooft op de ene plek en gaat op de andere aan, zonder te schuiven */
+  #top#top#top#top .bottom-nav a { isolation: isolate; }
+  #top#top#top#top .bottom-nav a:before { content: ""; position: absolute; z-index: -1; inset: 6px 0 0; background: radial-gradient(ellipse 50% 62% at 50% 34%, rgba(255, 190, 92, .62), rgba(226, 134, 44, .34) 45%, rgba(200, 100, 30, 0)); opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
+  #top#top#top#top .bottom-nav a.is-actief:before { opacity: 1; }
   /* actief: licht goud, het icoon gevuld; niet vet (EB Garamond is geladen in 400 en 500, vet zou het label laten verspringen) */
   #top#top#top#top .bottom-nav .is-actief { color: #ffe9b8; }
-  .bottom-nav .is-actief svg { stroke: #ffe3a0; transform: translateY(-5px); }
+  .bottom-nav .is-actief svg { stroke: #ffe3a0; }
   .bottom-nav .is-actief .nav-vlak { fill: #ffe3a0; }
   .bottom-nav .is-actief .nav-lijn { stroke: #4a2c10; }
   .bottom-nav .is-actief:after { content: none; }
   /* Toetsenbordfocus: een zichtbare rand van 3 px in kaarsgoud */
   #top#top#top#top#top#top#top#top .bottom-nav a:focus-visible { outline: 3px solid #e8cf7a !important; outline-offset: -4px; }
-  /* De balk is 64px hoog (de boog steekt er 17px boven uit): ruimte onderaan de pagina en de lagen boven de balk laten eindigen.
+  /* De balk is 64px hoog: ruimte onderaan de pagina en de lagen boven de balk laten eindigen.
      Vaste regel (10-12-2026): pagina's en subpagina's houden de onderbalk; pop-ups en lezen of bidden op het volle scherm
      (leesweergave .em-lees, het pijlgebed .vm2-bidden, Psalter, gebedsweg) bedekken hem, met Terug als uitweg. */
   #top { padding-bottom: var(--nav-ruimte) !important; }
@@ -48,5 +48,5 @@
   #top#top#top#top .bottom-nav a:not(.is-actief) { color: #fbf3e2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bottom-nav-nis, .bottom-nav :is(a, svg, .nav-vlak, .nav-lijn) { transition: none; }
+  .bottom-nav :is(a, svg, .nav-vlak, .nav-lijn), #top#top#top#top .bottom-nav a:before { transition: none; }
 }
