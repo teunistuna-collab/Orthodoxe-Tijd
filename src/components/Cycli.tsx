@@ -2,15 +2,17 @@ import { ChevronRight } from 'lucide-react';
 import { Sierlijn } from './MobielLaag';
 import { usePaginaOpen } from '../lib/paginaOpen';
 import './Vandaag.css';
+import './paasweg.css';
 import DonkerKnop from './DonkerKnop';
 import ZoekKnop from './ZoekKnop';
 
 // Ontdek (#cycli): onder de banner drie groepen (20-11-2026): Gebed en dagelijks leven, Het kerkelijk jaar, Feesten en
 // heiligen. Per onderwerp de naam met een korte vaste informatieregel; aftellingen en wat er nu speelt staan op de
-// pagina's zelf. Elke regel heeft een ronde uitsnede van het bestaande beeld. Adem en Gebedsuren openen de
+// pagina's zelf. Elke regel heeft een ronde uitsnede van het bestaande beeld;
+// een ikoon staat nooit in een cirkel maar volledig in een gouden lijst (`ikoon`, 26-12-2026). Adem en Gebedsuren openen de
 // hoofdpagina's Adem en Etmaal.
 
-const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: string; beeld: string; positie?: string }[] }[] = [
+const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: string; beeld: string; positie?: string; ikoon?: boolean }[] }[] = [
   {
     titel: 'Gebed en dagelijks leven',
     regels: [
@@ -31,7 +33,7 @@ const GROEPEN: { titel: string; regels: { href: string; titel: string; onder: st
     titel: 'Feesten en heiligen',
     regels: [
       { href: '#feesten', titel: 'Feesten', onder: 'Wat de Kerk viert, door het jaar heen', beeld: '/images/banners/rond/feesten.webp' },
-      { href: '#heiligen', titel: 'Heiligen', onder: 'Wie de Kerk vandaag gedenkt', beeld: '/images/banners/rond/heiligen.webp' },
+      { href: '#heiligen', titel: 'Heiligen', onder: 'Wie de Kerk vandaag gedenkt', beeld: '/images/heiligen/nicolaas-paneel.webp', ikoon: true },
       { href: '#vasten', titel: 'Vasten', onder: 'Wat je vandaag eet en waarom', beeld: '/images/banners/rond/vasten.webp' },
     ],
   },
@@ -64,10 +66,10 @@ export default function Cycli() {
           <section key={g.titel} className="ov-groep" aria-labelledby={`ov-groep-${i}`}>
             <h2 className="ov-label" id={`ov-groep-${i}`}>{g.titel}</h2>
             <ul className="ov-lijst">
-              {g.regels.map(({ href, titel, onder, beeld, positie }) => (
+              {g.regels.map(({ href, titel, onder, beeld, positie, ikoon }) => (
                 <li key={href}>
                   <a className="ov-rij is-rond" href={href}>
-                    <span className="ov-beeld is-rond" aria-hidden="true">
+                    <span className={ikoon ? 'pw-paneel ov-ikoon' : 'ov-beeld is-rond'} aria-hidden="true">
                       <img src={beeld} alt="" loading="lazy" decoding="async" style={positie ? { objectPosition: positie } : undefined} />
                     </span>
                     <span className="ov-tekst">

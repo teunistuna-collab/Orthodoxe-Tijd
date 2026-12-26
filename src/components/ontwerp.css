@@ -700,6 +700,7 @@ button.vt-tegel-binnen { cursor: pointer; }
 /* Ronde uitsneden naast de onderwerpen (20-11-2026, Bidden en Ontdek): overal 60 px met een dunne, gedempte gouden rand */
 @media (max-width: 767.98px) {
   #top#top#top#top#top#top#top#top#top .ov-rij.is-rond { grid-template-columns: 60px minmax(0, 1fr) 20px; column-gap: 16px; padding-left: 4px; }
+  .ov-ikoon { justify-self: center; box-sizing: border-box; width: 44px; }
   .ov-beeld.is-rond { width: 60px; height: 60px; border: 1px solid rgba(176, 126, 37, .7); border-radius: 50%; box-shadow: 0 1px 3px rgba(40, 20, 6, .25); }
 
   /* Bidden: het gebedsuur van nu bovenaan, daaronder "Kies een ander gebedsuur" en de andere gebedsvormen */

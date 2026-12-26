@@ -12,6 +12,7 @@ import AaKnop from './AaKnop';
 import { SIERKRUIS } from './symbolen';
 import './etmaal-mobiel.css';
 import './week-mobiel.css';
+import './paasweg.css';
 
 // Jaar op mobiel (mock-up jaar), zelfde opbouw als Week (WeekMobiel.tsx): 1. overzicht met de tijd van nu, de zes
 // seizoenen van het heil, de feesten en de verdieping; 2. een seizoen (#jaar/<tijd>) met banner en de bestaande tekst;
@@ -44,7 +45,7 @@ const volgHash = (f: () => void) => {
 };
 const useOnderdeel = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#jaar\/(.+)$/)?.[1] ?? '');
 
-function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; komend: Komend }) {
+function Overzicht({ tijden, nu, grenzen, komend }: { tijden: JaarTijd[]; nu: string; grenzen: Record<string, [Date, Date]>; komend: Komend }) {
   return (
     <section id="jaar" className="am em wm">
       <div className="em-banner wm-banner">
@@ -57,16 +58,17 @@ function Overzicht({ tijden, nu, komend }: { tijden: JaarTijd[]; nu: string; kom
         </div>
       </div>
       <div className="em-papier">
-        {/* Het seizoen van nu staat in de tijdlijn zelf (goud, "nu" en de korte omschrijving); de andere seizoenen alleen met
-            hun naam. Geen aparte kaart voor nu en geen inleidende zin meer: die staat bij Verdieping (review 11-12-2026). */}
+        {/* Elk seizoen met het voorwerp uit zijn eigen banner in de gouden lijst van de Paascyclus (public/images/jaar/paneel,
+            uitgesneden uit seizoen/) en zijn periode; het seizoen van nu met "nu" en een gouden regel (26-12-2026). Geen aparte kaart voor nu en geen inleidende zin meer: die staat bij Verdieping (review 11-12-2026). */}
         <h2 className="am-label em-kop">De seizoenen van het heil</h2>
-        <ol className="em-lijst cy-lijst">
+        <ol className="em-lijst cy-lijst jm-seizoenen">
           {tijden.map((t) => (
             <li key={t.key}>
               <a className={t.key === nu ? 'is-nu' : undefined} href={`#jaar/${t.key}`} aria-current={t.key === nu ? 'true' : undefined}>
+                <span className="pw-paneel"><img src={`/images/jaar/paneel/${t.key}.webp`} alt="" width={240} height={240} decoding="async" /></span>
                 <span className="cy-tekst">
                   <b>{t.label}{t.key === nu && <span className="cy-nu"><span className="cy-kruis" aria-hidden="true">{SIERKRUIS}</span>nu</span>}</b>
-                  {t.key === nu && <span>{t.short}</span>}
+                  <span>{bereikLang(...grenzen[t.key])}</span>
                 </span>
                 <ChevronRight className="am-pijl" aria-hidden="true" />
               </a>
@@ -237,7 +239,7 @@ export default function JaarMobiel({ tijden, teksten, noten, nu, grenzen, komend
   const info = eerste === 'lees' && tweede && tweede in JAAR_INFO ? (tweede as keyof typeof JAAR_INFO) : null;
   return (
     <>
-      <Overzicht tijden={tijden} nu={nu} komend={komend} />
+      <Overzicht tijden={tijden} nu={nu} grenzen={grenzen} komend={komend} />
       {tijd && (
         <Seizoen
           key={tijd.key}
