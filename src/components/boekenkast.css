@@ -2,7 +2,7 @@
    plank komt en openslaat (Boekvenster.tsx). Hout en papier: scripts/boekenkast.mjs. */
 
 /* ---------- De kast ---------- */
-.bkk { position: relative; max-width: 560px; margin: 16px -16px 0; padding: 0 12px; background: url(/images/boeken/kast-wand.webp) 50% 0 / 400px; box-shadow: 0 12px 24px -8px rgba(40, 20, 6, .6); }
+.bkk { position: relative; max-width: 560px; margin: 40px -8px 40px; padding: 0 12px; background: url(/images/boeken/kast-wand.webp) 50% 0 / 400px; box-shadow: 0 0 14px 6px rgba(58, 30, 12, .6), 0 0 36px 16px rgba(128, 76, 34, .5); /* het perkament loopt zacht donker toe, zoals onder de banners */ }
 @media (min-width: 592px) { .bkk { margin-inline: auto; } }
 /* De stijlen links en rechts en de lijst bovenop: hetzelfde hout als de planken */
 .bkk::before, .bkk::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 12px; background: linear-gradient(90deg, rgba(255, 200, 140, .2), transparent 25%, rgba(0, 0, 0, .5)), url(/images/boeken/kast-wand.webp) 20px 0 / 560px; filter: brightness(1.6); }

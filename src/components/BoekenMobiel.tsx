@@ -5,6 +5,7 @@ import { FILTERS, OMSLAGEN_AAN, PLANKEN, boekOmslag, laadBoeken, onderwerpen, ti
 import { useFavorieten } from '../lib/favorieten';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import Boekvenster from './Boekvenster';
+import { rustig } from '../lib/sluiten';
 import { vervangAdres, vorigeAdres } from '../lib/vorigAdres';
 import Laadregels from './Laadregels';
 import './etmaal-mobiel.css';
@@ -94,16 +95,19 @@ function Rij({ boek, filter }: { boek: Boek; filter?: string }) {
 }
 
 // De eerste knop toont op het overzicht de aanbevolen boeken, in de bibliotheek alle boeken
-// Eerst zes onderwerpen, met "Alle onderwerpen" de rest; een gekozen onderwerp blijft altijd in beeld (23-12-2026)
-const EERST = 6;
+// Alle onderwerpen op één regel die je opzij schuift (26-12-2026); het gekozen onderwerp schuift naar het midden
 function Filters({ filter, setFilter, eerste }: { filter: string; setFilter: (f: string) => void; eerste: string }) {
-  const [alles, setAlles] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const rij = ref.current;
+    const knop = rij?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (rij && knop) rij.scrollTo({ left: knop.offsetLeft - (rij.clientWidth - knop.offsetWidth) / 2, behavior: rustig() ? 'instant' : 'smooth' });
+  }, [filter]);
   return (
-    <div className="k-onderwerpen bkm-onderwerpen" role="group" aria-label="Onderwerp">
-      {FILTERS.filter((f, i) => alles || i < EERST || f.id === filter).map((f) => (
+    <div ref={ref} className="k-onderwerpen bkm-onderwerpen" role="group" aria-label="Onderwerp">
+      {FILTERS.map((f) => (
         <button key={f.id} type="button" className="k-onderwerp" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.id === 'alle' ? eerste : f.label}</button>
       ))}
-      <button type="button" className="k-link" aria-expanded={alles} onClick={() => setAlles(!alles)}>{alles ? 'Minder onderwerpen' : 'Alle onderwerpen'}</button>
     </div>
   );
 }

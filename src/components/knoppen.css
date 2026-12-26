@@ -91,7 +91,10 @@ html.donker .k-onderwerp:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):is([aria-presse
 .gd-steekaan:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin: 0 auto 8px; }
 .gd-plus:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-block: 4px 8px; }
 .ism-bewaar:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { margin-top: 16px; }
-.bkm-onderwerpen { margin-bottom: 8px; }
+/* Boeken: één regel die opzij schuift, van rand tot rand; rechts vervaagt hij, zodat je ziet dat er meer is */
+.bkm-onderwerpen { position: relative; flex-wrap: nowrap; margin: 0 -8px 8px; padding: 4px 32px 4px 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.bkm-onderwerpen::-webkit-scrollbar { display: none; }
+.bkm-onderwerpen > .k-onderwerp { flex: none; white-space: nowrap; }
 .k-knop.is-pop svg { animation: bkm-pop .22s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .k-knop.is-pop svg { animation: none; } }
 .hm-stap:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) { padding: 0; }
