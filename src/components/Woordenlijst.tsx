@@ -42,15 +42,13 @@ function Letterbalk({ letters }: { letters: string[] }) {
   const [actief, setActief] = useState('');
   const [belY, setBelY] = useState(0); // de bel volgt de vinger langs de balk
   const balk = useRef<HTMLDivElement>(null);
-  // Niet over de banner: pas zichtbaar als de banner uit beeld is
-  const [inBeeld, setInBeeld] = useState(false);
+  // De letter waar je nu bent: het deel dat net onder de bovenrand staat
+  const [hier, setHier] = useState('');
   useEffect(() => {
-    const kop = document.querySelector('#woordenlijst > .em-banner');
-    if (!kop) return;
-    const io = new IntersectionObserver(([e]) => setInBeeld(!e.isIntersecting));
-    io.observe(kop);
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setHier(e.target.getAttribute('data-letter') ?? '')), { rootMargin: '-10% 0px -89%' });
+    document.querySelectorAll('#woordenlijst [data-letter]').forEach((x) => io.observe(x));
     return () => io.disconnect();
-  }, []);
+  }, [letters.length]);
   const kies = (e: PointerEvent) => {
     const r = balk.current!.getBoundingClientRect();
     const i = Math.min(letters.length - 1, Math.max(0, Math.floor(((e.clientY - r.top) / r.height) * letters.length)));
@@ -62,11 +60,10 @@ function Letterbalk({ letters }: { letters: string[] }) {
     document.getElementById(`wl-${l}`)?.scrollIntoView({ block: 'start' });
   };
   if (letters.length < 2) return null;
-  // Altijd aanwezig, zodat hij zacht in- en uitvaagt als de banner uit of in beeld komt (begrippen.css)
   return (
     <div
       ref={balk}
-      className={`wl-balk${inBeeld ? ' is-zichtbaar' : ''}${actief ? ' is-bezig' : ''}`}
+      className={`wl-balk${actief ? ' is-bezig' : ''}`}
       aria-hidden="true"
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -77,7 +74,7 @@ function Letterbalk({ letters }: { letters: string[] }) {
       onPointerCancel={() => setActief('')}
     >
       {letters.map((l) => (
-        <span key={l} className={l === actief ? 'is-actief' : undefined}>{l}</span>
+        <span key={l} className={l === (actief || hier) ? 'is-actief' : undefined}>{l}</span>
       ))}
       {actief && <b className="wl-bel" style={{ top: belY }}>{actief}</b>}
     </div>
@@ -136,8 +133,9 @@ export default function Woordenlijst() {
         {lijst.length === 0 ? (
           <p className="wl-leeg">Geen begrip gevonden voor ‘{gezocht}’.</p>
         ) : (
-          groepen.map(([l, bs]) => (
-            <section key={l} aria-labelledby={`wl-${l}`}>
+          <div className="wl-delen">
+          {groepen.map(([l, bs]) => (
+            <section key={l} data-letter={l} aria-labelledby={`wl-${l}`}>
               <h2 id={`wl-${l}`} className="wl-letter">{l}</h2>
               <ul className="ov-lijst">
                 {bs.map((b) => (
@@ -155,10 +153,11 @@ export default function Woordenlijst() {
                 ))}
               </ul>
             </section>
-          ))
+          ))}
+          <div className="wl-kant"><Letterbalk letters={groepen.map(([l]) => l)} /></div>
+          </div>
         )}
       </div>
-      {!open && <Letterbalk letters={groepen.map(([l]) => l)} />}
       <NaarBoven />
       {/* key: bij Zie ook opent het venster opnieuw voor het nieuwe begrip (bovenaan, uitklap dicht) */}
       <LiturgicalPopup kop="Woordenlijst"

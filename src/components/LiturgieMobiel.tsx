@@ -29,9 +29,10 @@ const volgHash = (f: () => void) => {
 };
 const useLees = () => useSyncExternalStore(volgHash, () => decodeURIComponent(hashNu()).match(/^#liturgie\/lees\/(.+)$/)?.[1] ?? '');
 
-const Rij = ({ href, titel }: { href: string; titel: string }) => (
+const Rij = ({ href, titel, nr }: { href: string; titel: string; nr?: number }) => (
   <li>
     <a href={href}>
+      {nr && <span className="lm-nr">{nr}</span>}
       <span className="cy-tekst"><b>{titel}</b></span>
       <ChevronRight className="am-pijl" aria-hidden="true" />
     </a>
@@ -58,16 +59,21 @@ export default function LiturgieMobiel() {
           <ul className="em-lijst cy-lijst">
             <Rij href="#liturgie/lees/inleiding" titel={INLEIDING.title} />
             <Rij href="#liturgie/lees/kerk" titel={WAAR_IN_DE_KERK.title} />
-            <Rij href={`#liturgie/lees/${STAPPEN[0].id}`} titel={`${STAPPEN[0].nr}. ${STAPPEN[0].titel}`} />
           </ul>
+          {/* De tien stappen als één weg: een gouden lijn van de oorsprong tot de communie (26-12-2026) */}
+          <div className="lm-weg">
+          <ol className="em-lijst cy-lijst">
+            <Rij href={`#liturgie/lees/${STAPPEN[0].id}`} titel={STAPPEN[0].titel} nr={STAPPEN[0].nr} />
+          </ol>
           {GROEPEN.map((g) => (
             <section key={g.titel} aria-label={g.titel}>
               <h2 className="am-label em-kop">{g.titel}</h2>
               <ol className="em-lijst cy-lijst">
-                {g.stappen.map((s) => <Rij key={s} href={`#liturgie/lees/${s}`} titel={`${stapVan(s)?.nr}. ${stapVan(s)?.titel}`} />)}
+                {g.stappen.map((s) => <Rij key={s} href={`#liturgie/lees/${s}`} titel={stapVan(s)?.titel ?? ''} nr={stapVan(s)?.nr} />)}
               </ol>
             </section>
           ))}
+          </div>
         </div>
       </section>
       {inhoud && (

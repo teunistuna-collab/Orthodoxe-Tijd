@@ -166,6 +166,15 @@ html.donker .cy-nu .cy-kruis { filter: sepia(1) saturate(2.2) brightness(2.3); }
 #top#top#top#top#top#top #liturgie > .lm-banner img { object-position: 50% 0; }
 /* Liturgie-leeslaag (11-12-2026): een beeld bovenaan de stap (in een gouden lijst, in plaats van het sierkruis) en de
    gezongen woorden in goud (Begrippen.tsx gezongen) */
+/* De weg van de Liturgie (26-12-2026): een gouden lijn achter de nummers langs, van stap 1 tot 10; de rijen en kopjes ernaast */
+.lm-weg { position: relative; margin-top: 16px; }
+.lm-weg::before { content: ""; position: absolute; top: 32px; bottom: 32px; left: 23px; width: 2px; background: linear-gradient(#d9ab52, #a8752a 50%, #cf9f48); }
+.lm-weg .em-lijst { border-top: 0; }
+.lm-weg .em-lijst li { margin-left: 48px; }
+#top#top#top#top#top#top#top#top#top#top .lm-weg .em-lijst a { margin-left: -48px; padding-left: 8px; gap: 16px; }
+#top#top#top#top#top#top#top#top#top#top .lm-weg .em-kop { margin-left: 56px !important; }
+.em-lijst a > .lm-nr { position: relative; z-index: 1; display: grid; flex: none; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border: 2px solid #b98a3a; border-radius: 50%; background: #f7e9c9; box-shadow: 0 1px 3px rgba(60, 35, 15, .3); font-family: var(--font-lees); font-size: 16px; font-weight: 600; font-variant-numeric: lining-nums; color: #6b4512; }
+html.donker #top#top#top#top#top#top#top#top#top#top#top#top .lm-nr { border-color: #d6a340; background: #2a170d; color: #e8b54f !important; }
 #top#top#top#top#top#top .lm-lees .lm-stap-beeld { display: block; width: 100%; height: auto; aspect-ratio: 960 / 400; object-fit: cover; margin: 8px auto 16px; border: 1px solid rgba(184, 145, 63, .7); border-radius: 4px; box-shadow: 0 8px 24px rgba(43, 26, 14, .22); }
 #top#top#top#top#top#top .lm-lees .bg-gezang { color: #6b4512; font-style: italic; }
 html.donker #top#top#top#top#top#top .lm-lees .bg-gezang { color: #e8c37a; }
