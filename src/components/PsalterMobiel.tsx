@@ -18,6 +18,7 @@ import Psalterlezing from './Psalterlezing';
 import { SIERKRUIS } from './symbolen';
 import HexaStrofen from './HexaStrofen';
 import { NA_STASE, SLOT_PSALMEN } from '../lib/psalmSlot';
+import Laadregels from './Laadregels';
 import './gebedsweg.css';
 import './psalter-mobiel.css';
 
@@ -434,8 +435,10 @@ export function PsalterLezer({ nr, vers, tekst, laadFout, kathisma }: { nr: numb
         </header>
         {verzen ? (
           <Verzen verzen={verzen} idVoorvoegsel="pm-vers" />
+        ) : psalm.hasText && !laadFout ? (
+          <Laadregels />
         ) : (
-          <p className="pm-melding">{!psalm.hasText ? UIT_EIGEN_PSALTER : laadFout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>
+          <p className="pm-melding">{!psalm.hasText ? UIT_EIGEN_PSALTER : 'De tekst kon niet worden geladen.'}</p>
         )}
         {verzen && <PsalmMiniatuur />}
       </article>
@@ -508,7 +511,7 @@ export function PsalterGeheel({ k, teksten, laadFout, datum }: { k: Kathisma; te
                 Psalm {nummer(psalm)}
                 {s.vanVers ? <small> · verzen {s.vanVers}–{s.totVers}</small> : null}
               </h2>
-              {deel ? <Verzen verzen={deel} idVoorvoegsel={`pm-geheel-${j}`} /> : <p className="pm-melding">{!psalm.hasText || (tekst && deel === null) ? UIT_EIGEN_PSALTER : laadFout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>}
+              {deel ? <Verzen verzen={deel} idVoorvoegsel={`pm-geheel-${j}`} /> : !psalm.hasText || (tekst && deel === null) ? <p className="pm-melding">{UIT_EIGEN_PSALTER}</p> : laadFout ? <p className="pm-melding">De tekst kon niet worden geladen.</p> : <Laadregels />}
               {deel && <PsalmMiniatuur />}
               {/* Na de laatste psalm van een stase: na stase 1 en 2 "Na de stase", na stase 3 het slot (lib/psalmSlot.ts) */}
               {(j === stappen.length - 1 || stappen[j + 1].deel !== s.deel) && <HexaStrofen strofen={j === stappen.length - 1 ? SLOT_PSALMEN : NA_STASE} />}

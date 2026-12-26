@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Bron van public/og-image.jpg (1200 × 630), het beeld bij een gedeelde link. Openen met de dev-server op
+     /scripts/deelafbeelding.html en er een schermafdruk van 1200 × 630 van maken (jpeg, kwaliteit 86). -->
+<html lang="nl"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="/node_modules/@fontsource/cinzel/500.css" />
+<link rel="stylesheet" href="/node_modules/@fontsource/eb-garamond/400-italic.css" />
+<style>
+body { margin: 0; }
+main { position: relative; width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(90deg, transparent 50%, rgba(12, 5, 1, .45)), url(/public/images/ui/perkament-donker.webp) center / cover #24130a; }
+.nis { position: absolute; left: 0; top: 0; width: 640px; height: 630px; object-fit: cover; object-position: 50% 62%; mask-image: linear-gradient(90deg, #000 78%, transparent); }
+.tekst { position: absolute; left: 610px; right: 56px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.kruis { width: 64px; height: 64px; margin-bottom: 24px; }
+h1 { margin: 0; color: #f3d892; font: 500 72px/1.12 Cinzel, serif; letter-spacing: .05em; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+hr { width: 320px; height: 2px; margin: 32px 0 24px; border: 0; background: linear-gradient(90deg, transparent, #d9ab52 25%, #d9ab52 75%, transparent); }
+p { margin: 0; color: #f1e3c6; font: italic 400 36px/1.3 'EB Garamond', serif; }
+.lijst { position: absolute; inset: 16px; border: 3px solid #d2a24a; border-radius: 10px; box-shadow: inset 0 0 0 3px rgba(20, 8, 2, .5), inset 0 0 0 4px #a5382b; }
+</style></head>
+<body><main>
+<img class="nis" src="/public/images/vandaag/christus-nis.webp" alt="" />
+<div class="tekst"><img class="kruis" src="/public/images/ui/sierkruis.webp" alt="" /><h1>Orthodoxe<br />Tijd</h1><hr /><p>Gebed, kalender en heiligen<br />voor elke dag</p></div>
+<div class="lijst"></div>
+</main></body></html>

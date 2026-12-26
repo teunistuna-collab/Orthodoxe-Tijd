@@ -6,6 +6,7 @@ import { useFavorieten } from '../lib/favorieten';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
 import Boekvenster from './Boekvenster';
 import { vervangAdres, vorigeAdres } from '../lib/vorigAdres';
+import Laadregels from './Laadregels';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './feesten-mobiel.css';
@@ -203,7 +204,7 @@ function Laden({ fout, opnieuw }: { fout: boolean; opnieuw: () => void }) {
       <button type="button" className="k-knop" onClick={opnieuw}>Opnieuw proberen</button>
     </div>
   ) : (
-    <p className="vg-hl-leeg">De boeken worden geladen…</p>
+    <Laadregels melding="De boeken worden geladen…" />
   );
 }
 

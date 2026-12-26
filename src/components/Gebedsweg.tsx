@@ -29,6 +29,7 @@ import { NA_STASE, SLOT_PSALMEN, alsGebed } from '../lib/psalmSlot';
 import { Bladwijzer } from './Knoppen';
 import { LuisterKnop } from './Speler';
 import { SIERKRUIS } from './symbolen';
+import Laadregels from './Laadregels';
 import './gebedsweg.css';
 
 // De gebedsweg op mobiel (spec: docs/superpowers/specs/2026-11-05-gebedsweg-design.md), onder #etmaal/<slug>/bid:
@@ -334,7 +335,7 @@ function HexapsalmStap({ nr, d }: { nr: number; d: ServiceMapping }) {
       <Sierlijn />
       <LuisterKnop nr={nr} titel={naamVan(d)} />
       {psalm === null ? (
-        <p className="gw-noot">De tekst wordt geladen…</p>
+        <Laadregels />
       ) : psalm === 'fout' ? (
         <p className="gw-noot">De tekst kon niet worden geladen.</p>
       ) : (
@@ -359,7 +360,7 @@ function PsalmStap({ nr, titel, d }: { nr: number; titel: string; d: ServiceMapp
       <h1 className="gw-titel" tabIndex={-1}>{titel}</h1>
       <Sierlijn />
       <LuisterKnop nr={nr} titel={naamVan(d)} />
-      {tekst ? <Verzen verzen={tekst.verzen} idVoorvoegsel="gw-vers" /> : <p className="gw-noot">{fout ? 'De tekst kon niet worden geladen.' : 'De tekst wordt geladen…'}</p>}
+      {tekst ? <Verzen verzen={tekst.verzen} idVoorvoegsel="gw-vers" /> : fout ? <p className="gw-noot">De tekst kon niet worden geladen.</p> : <Laadregels />}
       {tekst && <PsalmMiniatuur />}
     </>
   );

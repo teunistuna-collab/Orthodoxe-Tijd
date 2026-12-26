@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ServiceMapping } from '../lib/etmaal';
 import { leesPdfTekst, pdfTekstUitCache, type PdfLine } from './dienstPdf';
+import Laadregels from './Laadregels';
 
 // De diensttekst uit de PDF van een dienst, opgemaakt zoals in het dienstvenster op desktop (UrenCyclus.tsx): regels met
 // hun inspringing, nieuwe alinea na een korte regel die met een leesteken eindigt; het kernvers bovenaan valt weg omdat
@@ -20,7 +21,7 @@ export default function DienstTekst({ dienst }: { dienst: ServiceMapping }) {
     };
   }, [url]);
 
-  if (pages === undefined) return <p className="etmaal-pdf-melding">De tekst wordt geladen…</p>;
+  if (pages === undefined) return <Laadregels />;
   if (pages === null)
     return (
       <p className="etmaal-pdf-melding">

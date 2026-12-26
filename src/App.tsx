@@ -46,6 +46,7 @@ import { AppContext, type HeiligenData, type LezingKeuze } from './lib/context';
 import { vandaag as bepaalVandaag, hoofdletter, ymd, type Mode } from './lib/kalender';
 import { kerkjaarVan, laadRoosterJaar, type Rooster } from './lib/htc';
 import { useHerinneringPlanner } from './lib/herinneringen';
+import Laadregels from './components/Laadregels';
 
 // Snelheid (18-12-2026): alleen Vandaag zit in het startbestand; de andere pagina's laden pas als je ze opent, en kort
 // na het opstarten in stilte vooruit (zie App), zodat wisselen daarna toch direct gaat.
@@ -300,7 +301,7 @@ export default function App() {
   }, [pagina]);
   const p = (id: string) => (id === pagina ? 'pagina' : 'pagina pagina-verborgen');
   // Alleen bezochte pagina's staan in de DOM; de rest wordt pas bij het eerste bezoek opgebouwd.
-  const blad = (id: string, inhoud: ReactNode) => (bezocht.has(id) ? <div className={p(id)}><Suspense fallback={null}>{inhoud}</Suspense></div> : null);
+  const blad = (id: string, inhoud: ReactNode) => (bezocht.has(id) ? <div className={p(id)}><Suspense fallback={<Laadregels pagina melding="De pagina wordt geladen…" />}>{inhoud}</Suspense></div> : null);
 
   // Na het opstarten, als de telefoon niets te doen heeft, de code van de andere pagina's alvast ophalen. Pas na de
   // stille opening (± 7 s, lib/stilleOpening.ts), zodat het uitzoomen van het ikoon niet hapert (19-12-2026)

@@ -21,6 +21,7 @@ import { kaartOvergang, kiesKaart } from '../lib/kaartovergang';
 import { normaliseer } from '../lib/zoekwoorden';
 import IcoonKnop from './IcoonVenster';
 import { Kop, Laag, Sierlijn } from './MobielLaag';
+import Laadregels from './Laadregels';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './feesten-mobiel.css';
@@ -316,7 +317,7 @@ function HjTekst({ id }: { id: string }) {
 }
 function HjAlineas({ id, opnieuw }: { id: string; opnieuw: () => void }) {
   const tekst = useHeiligenjaarTekst(id);
-  if (!tekst) return <p className="fm-tekst fm-leeg" aria-busy="true">De tekst wordt geladen…</p>;
+  if (!tekst) return <Laadregels />;
   const fout = tekst.length === 1 && tekst[0].startsWith('De tekst kon niet worden geladen');
   return (
     <>

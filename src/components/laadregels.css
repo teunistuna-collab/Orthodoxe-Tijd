@@ -1,0 +1,11 @@
+/* Laadregels.tsx: regels in de kleur van de tekst, dus goed in licht en donker */
+.laadregels { width: 100%; padding: 8px 0 24px; animation: laadregels-in .4s ease-out .25s both; }
+.laadregels i { display: block; height: 10px; margin: 0 0 16px; border-radius: 5px; background: currentColor; opacity: .14; animation: laadregels-adem 2.4s ease-in-out infinite alternate; }
+.laadregels i:nth-of-type(3n + 2) { width: 92%; }
+.laadregels i:nth-of-type(3n) { width: 97%; }
+.laadregels i:last-of-type { width: 58%; }
+/* Een hele pagina waarvan de code nog binnenkomt */
+.laadregels.is-pagina { box-sizing: border-box; max-width: 720px; min-height: 100vh; margin: 0 auto; padding: 208px 24px 0; }
+@keyframes laadregels-in { from { opacity: 0; } }
+@keyframes laadregels-adem { to { opacity: .07; } }
+@media (prefers-reduced-motion: reduce) { .laadregels, .laadregels i { animation: none; } }

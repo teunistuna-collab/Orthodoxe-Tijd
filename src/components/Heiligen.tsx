@@ -15,6 +15,7 @@ import { useMobiel } from '../lib/desktop';
 import { Kop, Sierlijn } from './MobielLaag';
 import { OnzeHeiligenBlok } from './OnzeHeiligen';
 import type { OnzeHeilige } from '../lib/onzeHeiligen';
+import Laadregels from './Laadregels';
 import './etmaal-mobiel.css';
 import './heiligen-mobiel.css';
 import './Vandaag.css';
@@ -168,7 +169,7 @@ export default function Heiligen() {
   const lijst = (
     <>
       {!heiligen ? (
-        <p className="vg-hl-leeg">De heiligen worden geladen…</p>
+        <Laadregels melding="De heiligen worden geladen…" />
       ) : groepen.length === 0 ? (
         <p className="vg-hl-leeg">{query ? `Geen heilige gevonden voor “${zoek.trim()}”. Probeer een andere schrijfwijze, een deel van de naam, of kies een datum bij Heiligen van de dag.` : 'Geen heiligen gevonden.'}</p>
       ) : (
@@ -275,7 +276,7 @@ export default function Heiligen() {
                 <p className="kerk-regel">{kerkRegel(dagDatum, mode)}</p>
                 <div key={verschuiving} ref={dagRef} className={`hm-dagwissel${richting ? ` is-${richting}` : ''}`} {...veegDag}>
                 {!heiligen ? (
-                  <p className="vg-hl-leeg">De heiligen worden geladen…</p>
+                  <Laadregels melding="De heiligen worden geladen…" />
                 ) : vanDag.length === 0 ? (
                   <p className="vg-hl-leeg">Geen heiligen opgenomen voor deze dag.</p>
                 ) : (

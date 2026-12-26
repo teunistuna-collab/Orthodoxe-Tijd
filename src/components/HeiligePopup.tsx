@@ -7,13 +7,13 @@ import { lageLandenTekst } from '../lib/heiligenIconen';
 import { vermeldingenVanDag, type Resultaat } from '../lib/heiligenPopup';
 import { useHeiligenjaarTekeningen, useHeiligenjaarTekst, type Tekening } from '../lib/heiligenjaarTekst';
 import { ToevoegenInLeesvenster } from './OnzeHeiligen';
+import Laadregels from './Laadregels';
 
 // Leesvenster van één heilige of gedachtenis, als een blad uit het Synaxarion: bovenaan de kerkelijke datum met
 // vorige/volgende dag, de volledige tekst uit het Heiligenjaar (bij een Heilige van de Lage Landen eerst de eigen
 // levensbeschrijving), daaronder "Op deze dag" (de andere vermeldingen van de dag, klikbaar), "Feest van de dag" en
 // vorige/volgende heilige van dezelfde dag. Gebruikt door Vandaag, Kalender, Heiligen en Zoeken.
 
-const LADEN = ['De tekst wordt geladen…'];
 
 // Tekening uit het Heiligenjaar: inkt op het perkament (wit valt weg), zoals in het boek bij het begin van de vermelding.
 function TekeningBeeld({ t, eerste }: { t: Tekening; eerste?: boolean }) {
@@ -67,7 +67,7 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
   const [kopBeeld, ...meerBeelden] = useHeiligenjaarTekeningen(hjId);
   if (!actief) return null;
   const eigen = actief.nl ? lageLandenTekst(actief) ?? (actief.kort ? [actief.kort] : null) : null;
-  const alineas = eigen ?? (actief.nl && !actief.heiligenjaar ? [] : tekst ?? LADEN);
+  const alineas = eigen ?? (actief.nl && !actief.heiligenjaar ? [] : tekst);
 
   return (
     <Modal
@@ -90,7 +90,7 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
       <div className="exact-popup-reading synax">
         {kopBeeld && <TekeningBeeld key={kopBeeld.src} t={kopBeeld} eerste />}
         <div className="exact-popup-prose">
-          {alineas.map((p, i) => <p key={`${actief.id}-${i}`}>{p}</p>)}
+          {alineas ? alineas.map((p, i) => <p key={`${actief.id}-${i}`}>{p}</p>) : <Laadregels />}
         </div>
         {meerBeelden.map((b) => <TekeningBeeld key={b.src} t={b} />)}
         {/* Onze heiligen (alleen vanaf de Heiligen-pagina, mobiel) */}
@@ -98,7 +98,7 @@ export default function HeiligePopup({ heilige, onClose, toevoegen }: { heilige:
         {eigen && actief.heiligenjaar && (
           <section className="exact-popup-sectie">
             <h3>Uit het Heiligenjaar</h3>
-            {(tekst ?? LADEN).map((p, i) => <p key={`hj-${i}`}>{p}</p>)}
+            {tekst ? tekst.map((p, i) => <p key={`hj-${i}`}>{p}</p>) : <Laadregels />}
           </section>
         )}
 

@@ -18,6 +18,7 @@ import { useApp } from '../lib/context';
 import { WEEKDAGEN, addDays, formatDag } from '../lib/kalender';
 import Verdieping from './Verdieping';
 import { PSALMEN, laadPsalmTeksten, type PsalmTeksten } from '../lib/psalmen';
+import Laadregels from './Laadregels';
 
 type ModalState = {
   serviceIndex: number;
@@ -251,7 +252,7 @@ export default function UrenCyclus() {
                 <PsalmLezer psalm={PSALMEN[psalmNr - 1]} tekst={psalmTeksten?.[psalmNr]} laadFout={psalmFout} idVoorvoegsel={`etmaal-psalm-${psalmNr}`} />
               </div>
             )}
-            {psalmNr === null && (pdfStatus === 'loading' || pdfStatus === 'idle') && <p className="etmaal-pdf-melding">De tekst wordt geladen…</p>}
+            {psalmNr === null && (pdfStatus === 'loading' || pdfStatus === 'idle') && <Laadregels />}
             {pdfStatus === 'error' && (
               <p className="etmaal-pdf-melding">
                 De tekst kon niet worden geladen.{' '}
